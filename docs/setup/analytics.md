@@ -117,6 +117,10 @@ gh run watch && gh run view --log | grep -A40 "## Realtime"
 - **Geography** is GA4's country/region/city, derived by Google; no IP is stored by this site, and small counts are directional.
 - **Before October 27, 2026**, campaign visits were often recorded as Direct/referral in GA4's session dimensions (campaign values still appeared on custom events), and `contact_submit` included failed attempts.
 
+## iOS app
+
+The private **Site Analytics** app (`apps/PortfolioAnalytics/`) shows live, any-period GA4 traffic, first-party sessions and publishing history on iPhone and iPad. It reads the API Worker's `/analytics/app/*` routes, which need the Worker secrets `GA_PROPERTY_ID` and `GA_SERVICE_ACCOUNT_JSON`. See [the app guide](../analytics/ios-app.md).
+
 ## Daily report: what it means
 
 The email starts with a daily summary, then **Where visits came from** lists the top countries and states or regions with GA4 session counts. GA4 estimates geographic origin, and these totals can include automated traffic. The email includes leading traffic sources and the most useful project and action details. GA4 page and action totals remain visible when first-party coverage is empty or partial. The optional footer links to the private full report and session explorer. Samples are available in [docs/analytics/samples](../analytics/samples/).

@@ -236,7 +236,7 @@ function windowFromQuery(url: URL, now: number): { from: number; to: number } | 
 }
 
 let titleCache: { at: number; map: Map<string, string> } | null = null;
-async function titleLookup(env: SessionEnv, now: number): Promise<(path: string) => string> {
+export async function titleLookup(env: SessionEnv, now: number): Promise<(path: string) => string> {
   if (!titleCache || now - titleCache.at > 60 * 60 * 1000) {
     const map = new Map<string, string>();
     try {

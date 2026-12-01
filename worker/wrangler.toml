@@ -48,6 +48,8 @@ SESSION_DAILY_SESSION_CAP = "3000"
 #   NOTION_API_KEY     Notion integration connected to both private trackers
 #   INTERNAL_TOKEN      shared bearer for /internal/* endpoints (GH Actions)
 #   ANALYTICS_ADMIN_PASSWORD  unrelated 256-bit owner password for /analytics/*
+#   GA_PROPERTY_ID / GA_SERVICE_ACCOUNT_JSON  read-only GA4 reporting account for
+#                       the iOS app routes /analytics/app/* (docs/analytics/ios-app.md)
 # ---------------------------------------------------------------------------
 
 [[routes]]

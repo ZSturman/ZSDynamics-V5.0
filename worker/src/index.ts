@@ -11,6 +11,7 @@ import {
   pruneSessionData,
   type SessionEnv,
 } from "./sessions";
+import { handleAppApi, type AppApiEnv } from "./app-api";
 
 /**
  * zacharysturman.com API Worker
@@ -21,6 +22,7 @@ import {
  *   POST /internal/daily-summary   — bearer-protected; relays a daily GA summary email
  *   POST /collect                  — anonymous first-party session analytics (see sessions.ts)
  *   GET  /analytics/explorer       — private session explorer and stored detailed reports
+ *   GET  /analytics/app/*          — read-only JSON for the owner's iOS analytics app (see app-api.ts)
  *   GET  /health                   — liveness probe
  *
  * Spam controls:
@@ -32,7 +34,7 @@ import {
  * subscribers receive new-writing emails. Request bodies are never logged.
  */
 
-export interface Env extends IntakeEnv, SessionEnv {
+export interface Env extends IntakeEnv, SessionEnv, AppApiEnv {
   // vars
   ALLOWED_ORIGINS: string;
   CONTACT_FROM_EMAIL: string;
@@ -269,6 +271,8 @@ export default {
     }
     const sessionRead = await handleSessionRead(request, env);
     if (sessionRead) return sessionRead;
+    const appApi = await handleAppApi(request, env);
+    if (appApi) return appApi;
 
     // Signed subscription links are served by the API itself. Their HTML forms
     // submit with the API Origin, rather than the portfolio's Origin.

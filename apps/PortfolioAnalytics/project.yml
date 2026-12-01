@@ -1,0 +1,71 @@
+name: PortfolioAnalytics
+options:
+  bundleIdPrefix: com.zacharysturman
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: MF8J7AY2X3
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PortfolioAnalytics:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zacharysturman.portfolioanalytics
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        PRODUCT_NAME: Site Analytics
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Site Analytics
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  PortfolioAnalyticsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: PortfolioAnalytics
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Site Analytics.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Site Analytics"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  PortfolioAnalyticsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: PortfolioAnalytics
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PortfolioAnalytics
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.zacharysturman.portfolioanalytics.uitests
+schemes:
+  PortfolioAnalytics:
+    build:
+      targets:
+        PortfolioAnalytics: all
+        PortfolioAnalyticsTests: [test]
+        PortfolioAnalyticsUITests: [test]
+    test:
+      targets:
+        - PortfolioAnalyticsTests
+        - PortfolioAnalyticsUITests

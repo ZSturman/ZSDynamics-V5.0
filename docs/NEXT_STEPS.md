@@ -1,3 +1,41 @@
+## Site Analytics iOS app — December 1, 2026
+
+**Site Analytics** (`apps/PortfolioAnalytics/`) is a private iPhone/iPad app for checking the portfolio at any time instead of waiting for the daily email. It has four tabs:
+- *Live*: GA4 realtime and first-party sessions from the last 30 minutes, refreshed every 30 s.
+- *Traffic*: GA4 from Today through 12 months, compared with the previous period.
+- *Visitors*: first-party sessions classified as people, uncertain or automated.
+- *Content*: a projects-and-articles library with update dates and per-item views, and a publishing timeline.
+
+See the [app guide](analytics/ios-app.md).
+
+**Production (Cloudflare Worker `zacharysturman-api`):** version `bc0cfaf7-7c8f-4637-9653-6483658e74b4` serves the read-only `/analytics/app/*` routes. The owner deployed `6a7ff8a3…` with both GA secrets, and this release adds zero-filled daily series and the release fallback. The rollback target is `8186cbbe-6ef2-4a28-884b-28e1a8b23b3b`. The secrets are `GA_PROPERTY_ID` and `GA_SERVICE_ACCOUNT_JSON`, a new key for the reporting service account.
+
+**Verified against production:**
+- GA4 authentication works.
+- App API totals for Nov 28, 29 and 30 exactly match the daily workflow's stored reports for users, sessions, page views and new users (93/94/109/95, 149/150/180/151 and 63/63/68/62).
+- Anonymous requests, the automation bearer and wrong passwords all get 401.
+- Existing behavior is unchanged: `/health`, `/collect` origin and validation rejections, the contact preflight, the explorer login and the internal bearer gate all behave as before, and the session stream kept ingesting.
+- **Physical iPad:** the full UI acceptance suite passed (`UITests/AcceptanceUITests.swift`).
+
+**Fixed during acceptance:**
+- Live never auto-refreshed after the first load. It now uses a visibility- and foreground-gated 30 s timer.
+- GA4 omitted empty days from daily series; they are now zero-filled.
+- GitHub returns 403 to the Worker's shared Cloudflare egress, which left the release timeline empty. The Worker now keeps a week-long last-good copy, and the app reads GitHub directly from the device.
+- Cancelled loads left screens stuck loading; they now settle.
+- A rejected password is now cleared from the field.
+- Large percentage changes now show the previous value beside them.
+- The app icon's alpha channel was removed, and a privacy manifest was added.
+
+**Known issues:**
+- During one iPad run, every UI step waited 60 s for the system to report animations complete. It happened on the static sign-in screen too, and the run passed; an earlier run of the same screens took under 2 minutes. This looks like device state, not the app.
+- XCTest logs a prefix of typed text. An admin-password prefix appeared in a session transcript, so **rotate the password**: `cd worker && openssl rand -hex 32 > ~/.config/portfolio-analytics/admin-password && npx wrangler secret put ANALYTICS_ADMIN_PASSWORD < ~/.config/portfolio-analytics/admin-password`, then sign in again in the app and the browser.
+
+**TestFlight (owner action):** create the App Store Connect app record for `com.zacharysturman.portfolioanalytics` (name "Site Analytics"). Then run `cd apps/PortfolioAnalytics && ASC_KEY_ID=… ASC_ISSUER_ID=… BUILD_NUMBER=1 bash scripts/testflight.sh all` and add the build to the internal tester group.
+
+**Try it:** `pbcopy < ~/.config/portfolio-analytics/admin-password`, open Site Analytics, paste. Compare Traffic → Yesterday with the morning email.
+
+---
+
 ## Portfolio session analytics — November 23, 2026
 
 The anonymous first-party stream is live from **3:56 p.m. Pacific on November 23, 2026** (`2026-11-23T23:56:36Z`). The launch day has partial first-party coverage. D1 migration `0002_sessions.sql` is applied, with no pending production migrations. The release starts new session-level history while GA4 remains the source of historical aggregates.
