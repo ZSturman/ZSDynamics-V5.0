@@ -115,10 +115,11 @@ struct ContentLibraryView: View {
                 ForEach(ContentSort.allCases) { Text($0.title).tag($0) }
             }
         } footer: {
-            if views.isLoading && !haveViews {
-                Text("Loading views…")
+            let shown = DayRange(views.value?.range)
+            if views.isLoading && (!haveViews || shown != range) {
+                Text("Loading views for \(preset.title.lowercased())…")
             } else if haveViews {
-                Text("\(Format.exact(totalViews)) views across these pages in \(range.label.lowercased() == "today" ? "today" : range.label). \(unseen) had no views.")
+                Text("\(Format.exact(totalViews)) views across these pages in \((shown ?? range).label). \(unseen) had no views.")
             } else if let error = views.error {
                 Text("Views unavailable: \(error)")
             }
@@ -295,7 +296,7 @@ struct ContentDetailView: View {
                 }
             } header: {
                 HStack {
-                    Text("Visits · \(range.label)")
+                    Text("Visits · \((DayRange(state.value?.range) ?? range).label)")
                     Spacer()
                     Menu(preset.title) {
                         Picker("Period", selection: $preset) { ForEach(RangePreset.allCases) { Text($0.title).tag($0) } }
@@ -304,7 +305,11 @@ struct ContentDetailView: View {
                     .textCase(nil)
                 }
             } footer: {
-                if state.value?.totals != nil { Text("Change compares with the previous \(range.dayCount) days.") }
+                if state.isLoading, DayRange(state.value?.range) != range {
+                    Text("Loading \(preset.title.lowercased())…")
+                } else if state.value?.totals != nil {
+                    Text("Change compares with the previous \((DayRange(state.value?.range) ?? range).dayCount) days.")
+                }
             }
 
             if let detail = state.value {

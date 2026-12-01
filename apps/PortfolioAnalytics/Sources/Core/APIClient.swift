@@ -89,6 +89,10 @@ enum DebugHooks {
     }
 
     static var prefilledPassword: String? { environment["UITEST_ADMIN_PASSWORD"] }
+
+    /// UITEST_GITHUB_DOWN=1 reproduces production's GitHub refusal: the API returns no runs with a 403 warning,
+    /// and the device's own GitHub request is refused too.
+    static var gitHubDown: Bool { environment["UITEST_GITHUB_DOWN"] == "1" }
 }
 #endif
 
@@ -156,7 +160,11 @@ struct APIClient: Sendable {
     }
 
     func releases() async throws -> ReleaseHistory {
-        try await get(ReleaseHistory.self, path: "/analytics/app/releases")
+        var history = try await get(ReleaseHistory.self, path: "/analytics/app/releases")
+        #if DEBUG
+        if DebugHooks.gitHubDown { history.runs = []; history.staleSince = nil; history.warnings = ["Release history: GitHub returned 403"] }
+        #endif
+        return history
     }
 
     /// First-party sessions by start day, analysed by the Worker (same data as the browser explorer).
@@ -166,6 +174,9 @@ struct APIClient: Sendable {
 
     /// Direct read of the public production-deploy history, used when the API's GitHub call is refused.
     func releasesFromGitHub() async throws -> [ReleaseHistory.Run] {
+        #if DEBUG
+        if DebugHooks.gitHubDown { throw APIError.http(403) }
+        #endif
         struct Page: Decodable {
             struct Run: Decodable {
                 var id: Int; var display_title: String?; var head_sha: String?; var status: String?; var conclusion: String?

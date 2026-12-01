@@ -358,7 +358,15 @@ final class AcceptanceUITests: XCTestCase {
         search.typeText("zzqx")
         XCTAssertTrue(app.staticTexts["Nothing matches."].waitForExistence(timeout: 5))
         shot("14-content-search-empty")
-        if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() } else { app.buttons["Close"].firstMatch.tap() }
+        // iPhone shows Cancel; the iPad toolbar search field has only a clear button.
+        if app.buttons["Cancel"].exists {
+            app.buttons["Cancel"].tap()
+        } else {
+            let clear = search.buttons.firstMatch
+            if clear.exists { clear.tap() } else { search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 20)) }
+            if app.keyboards.firstMatch.exists { app.keyboards.buttons["Hide keyboard"].firstMatch.tap() }
+        }
+        XCTAssertFalse(app.staticTexts["Nothing matches."].waitForExistence(timeout: 2), "search cleared")
 
         // Detail: views match the production page report for the same 90-day range.
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sort'")).firstMatch.tap()
@@ -412,6 +420,17 @@ final class AcceptanceUITests: XCTestCase {
         sleep(2)
         shot("17-timeline-landscape")
         XCUIDevice.shared.orientation = .portrait
+
+        // GitHub refuses both the API and the device: the saved history is still shown, clearly dated.
+        app.terminate()
+        launch(["UITEST_GITHUB_DOWN": "1"])
+        tab("Content")
+        let timeline = app.buttons["Timeline"].firstMatch
+        XCTAssertTrue(timeline.waitForExistence(timeout: 10))
+        timeline.tap()
+        XCTAssertTrue(any("label BEGINSWITH \"GitHub didn't respond, so releases are as of\"").waitForExistence(timeout: 20), "dated fallback note")
+        XCTAssertTrue(any("label BEGINSWITH 'Site release'").exists, "saved releases remain visible")
+        shot("17b-timeline-github-down")
         app.buttons["Library"].firstMatch.tap()
     }
 
@@ -461,5 +480,65 @@ final class AcceptanceUITests: XCTestCase {
         launch(["UITEST_ADMIN_PASSWORD": password])
         app.buttons["Sign In"].tap()
         XCTAssertTrue(app.staticTexts["updatedAt"].waitForExistence(timeout: 40))
+    }
+
+    // MARK: 8. Real network loss (Airplane Mode via Control Center) — run only on a USB-connected device
+
+    private var springboard: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.springboard") }
+
+    private func openControlCenter() {
+        let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.005))
+        top.press(forDuration: 0.1, thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.6)))
+        XCTAssertTrue(springboard.buttons["Airplane Mode"].firstMatch.waitForExistence(timeout: 8) || springboard.switches["Airplane Mode"].firstMatch.waitForExistence(timeout: 2), "Control Center opened")
+    }
+
+    private func closeControlCenter() {
+        XCUIDevice.shared.press(.home)   // dismisses Control Center (and any Wi-Fi menu it opened)
+        sleep(1)
+    }
+
+    private func airplaneToggle() -> XCUIElement {
+        let button = springboard.buttons["Airplane Mode"].firstMatch
+        return button.exists ? button : springboard.switches["Airplane Mode"].firstMatch
+    }
+
+    /// Airplane Mode is the only switch touched: turning it off makes iOS restore Wi-Fi and cellular as they were.
+    private func setNetwork(offline: Bool) {
+        openControlCenter()
+        let airplane = airplaneToggle()
+        let label = { "\(airplane.label) \(airplane.value as? String ?? "")".lowercased() }
+        let currentlyOn = label().contains("on") && !label().contains("off")
+        if currentlyOn != offline { airplane.tap(); sleep(3) }
+        print("NETWORK airplane=\(label())")
+        shot(offline ? "21-control-center-offline" : "23-control-center-online")
+        closeControlCenter()
+        app.activate()
+    }
+
+    func test8_RealNetworkLoss() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["REAL_NETWORK"] == "1", "Set TEST_RUNNER_REAL_NETWORK=1 on a USB-connected device")
+        addTeardownBlock { [self] in setNetwork(offline: false) }   // never leave the device offline
+        launch()
+        tab("Traffic")
+        XCTAssertTrue(app.descendants(matching: .any)["tile-Users"].waitForExistence(timeout: 30), "Traffic loaded online")
+        tab("Live")
+        let updated = app.staticTexts["updatedAt"]
+        XCTAssertTrue(updated.waitForExistence(timeout: 30), "Live loaded online")
+
+        setNetwork(offline: true)
+        let banner = app.descendants(matching: .any)["refreshFailed"]
+        XCTAssertTrue(banner.waitForExistence(timeout: 45), "a real offline refresh is flagged on Live")
+        XCTAssertTrue(banner.label.lowercased().contains("offline") || banner.label.lowercased().contains("connection"), banner.label)
+        shot("22-real-offline-live")
+        tab("Traffic")
+        pullToRefresh()
+        XCTAssertTrue(app.descendants(matching: .any)["refreshFailed"].waitForExistence(timeout: 20), "Traffic flags the outage over its earlier data")
+        shot("22b-real-offline-traffic")
+        tab("Live")
+
+        setNetwork(offline: false)
+        let cleared = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: banner)], timeout: 75)
+        XCTAssertEqual(cleared, .completed, "Live recovers on its own once the network returns")
+        shot("24-real-recovered")
     }
 }

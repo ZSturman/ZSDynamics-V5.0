@@ -51,6 +51,17 @@ struct DayRange: Hashable {
     var start: Date
     var end: Date
 
+    /// The range a response actually covers, so labels never describe data that hasn't arrived yet.
+    init?(_ info: RangeInfo?) {
+        guard let info, let start = ReportingCalendar.day(info.start), let end = ReportingCalendar.day(info.end) else { return nil }
+        self.init(start: start, end: end)
+    }
+
+    init(start: Date, end: Date) {
+        self.start = start
+        self.end = end
+    }
+
     var startString: String { ReportingCalendar.string(start) }
     var endString: String { ReportingCalendar.string(end) }
 

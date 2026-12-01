@@ -8,40 +8,37 @@
 
 See the [app guide](analytics/ios-app.md) for install, update, reinstall and provisioning expiry.
 
-**Production (Cloudflare Worker `zacharysturman-api`):** the code deployed as `bc0cfaf7-7c8f-4637-9653-6483658e74b4` serves the read-only `/analytics/app/*` routes. The live version is `067b2bb3-036e-45cc-9a3e-9c8bbdcaf6b1`, created by the password rotation's secret change with unchanged code. The rollback target is `8186cbbe-6ef2-4a28-884b-28e1a8b23b3b`. The Worker secrets `GA_PROPERTY_ID` and `GA_SERVICE_ACCOUNT_JSON` are set. The owner rotated the admin password on December 1 at 10:11. The new value is not the one whose prefix leaked, the server accepts it, and the old one no longer works.
+**Production (Cloudflare Worker `zacharysturman-api`):** version `499fa184-445f-4afd-a732-3caca87f6652` (deployed December 1 afternoon, which adds per-batch `timingsMs`) serves the read-only `/analytics/app/*` routes. The rollback target is `8186cbbe-6ef2-4a28-884b-28e1a8b23b3b`. The Worker secrets `GA_PROPERTY_ID` and `GA_SERVICE_ACCOUNT_JSON` are set. The owner rotated the admin password on December 1 at 10:11. The new value is not the one whose prefix leaked, the server accepts it, and the old one no longer works.
 
-**Installed:** a Release build is on the iPhone 16 Pro Max (`00008140-000538120A43801C`) and is signed in. The team profile expires **September 9, 2027**.
+**Installed:** Release builds are on the iPad Pro (`00008103-000261C91EC3001E`, verified on December 1) and the iPhone 16 Pro Max (`00008140-000538120A43801C`). The iPhone copy predates the afternoon fixes below and is pending reinstall (see *Open*). Both are signed in. The team profile expires **September 9, 2027**.
 
-**iPhone acceptance (physical device, production data):** The final suite passed **7 of 7** on the final code (`UITests/AcceptanceUITests.swift`):
-1. Authentication: Sign In stays disabled while the field is empty; a wrong password is rejected and cleared; the correct password signs in; and the session persists across terminate and relaunch.
-2. Live: automatic 30 s refresh, pull-to-refresh, session detail or the empty state, and landscape.
-3. Traffic: all six periods, the three chart metrics, "Show all", Top page → detail, and landscape.
-4. Visitors: four periods, four filters, the action toggle with its empty state, and session detail.
-5. Content: the type filters, four sorts, search and its empty state, detail period menu, "Open on site" → Safari → back, the Timeline's four filters, and landscape.
-6. Network loss: the offline error, retry while offline, recovery, and a refresh-failed banner that clears.
-7. Settings and sign-out: the credential is removed; the device is then signed back in.
+**iPad acceptance (physical, USB, production data, December 1 afternoon).** Coordinated with the Home Page session, which was also testing on the iPad. Results:
+- Tests 1–4, 6 and 7 passed in the full run. Tests 5 and 8 passed after test-only fixes for the iPad search field and Control Center.
+- **Real network loss:** with Airplane Mode on, Live and Traffic showed "Couldn't refresh. Showing earlier data. You're offline…". With Airplane Mode off, Wi-Fi reconnected and Live recovered on its own.
+- **GitHub refusal:** with both the API and the device refused, the Timeline kept the saved releases with a dated note.
+- **Accuracy matched production:** Traffic Nov 30 (63/63/68), Visitors Nov 30 (31 sessions, 2 people), Better Workspace 90 days (76 views).
+- **Release build:** passed the Live test, and contains no test hooks.
+- **Standalone:** launched without a debugger, the app called production `/analytics/app/live` every 30 s (14:03:48, 14:04:19, 14:04:49; all 200).
 
-Accuracy against production, on the device:
-- Traffic, Nov 30: users 63, sessions 63, views 68.
-- Visitors, Nov 30: 31 sessions, 2 likely people.
-- Better Workspace, 90 days: 76 views.
+**Earlier iPhone acceptance (morning build):** 7 of 7 passed. Real Airplane Mode testing was not possible over its Wi-Fi pairing.
 
-All three match exactly. On the Mac, the API also matched the stored daily reports for Nov 29 and 30.
+**Fixed this afternoon:**
+- Headers and footers named the newly selected period while the previous period's numbers were still on screen, for up to 20 s during a slow GA4 response. They now name the period the data covers, and a "Loading <period>…" row shows what's on the way.
+- A failed GA4 totals batch would have shown "0" tiles. It now shows "—" with "Unavailable".
+- Release history is saved on the device and shown with its date when both the Worker and GitHub fail.
+- The Worker reports per-batch GA4 timings (`timingsMs`), deployed as Worker `499fa184-445f-4afd-a732-3caca87f6652`. The rollback target is `8186cbbe-6ef2-4a28-884b-28e1a8b23b3b`.
 
-First loads take about 1.1–1.2 s per tab on the phone. The installed Release build passed the Live test separately.
+**Latency findings:** see the guide's Latency section. Uncached 12-month requests have a median of 0.8 s, and about 1 in 10–20 stalls for 5–20 s inside GA4. A hedged duplicate request didn't help, so it was not kept.
 
-**Fixed during iPhone acceptance:**
-- Network errors showed raw `NSURLErrorDomain error -1009`; they now read, for example, "You're offline. Check your connection and try again."
-- When a refresh failed, earlier data stayed on screen with no indication. A "Couldn't refresh. Showing earlier data." banner now appears on every tab and clears on the next success.
-- Counts read "1 users"; they are now pluralized correctly.
-- A one-day comparison read "Nov 29 – Nov 29"; it now shows the date once.
+**Production checks (December 1):**
+- Auth returns 401/401/401 for none, bearer and wrong, and 200 for the right password.
+- First-party collection is ingesting (7 sessions today).
+- GA4 overview and live respond.
+- The release timeline served the Worker's saved copy while GitHub was refusing.
+- The contact preflight returns 204, and `/collect` rejects foreign origins with 403.
 
-Fixes from the iPad acceptance earlier the same day: Live auto-refresh, zero-filled series, the release-history fallback, settling of cancelled loads, clearing a rejected password, and showing the previous value beside large changes.
-
-**Known limitations:**
-- Network loss is simulated in the app's network layer (Debug-only hook). The wireless test connection rules out toggling Airplane Mode.
-- XCTest's per-period figure (~5.3 s) is mostly menu handling. The production API answers in 0.1–0.2 s from cache and 0.5–1 s uncached. One uncached 12-month request took 11 s; three repeats took 0.25–0.85 s.
-- GitHub intermittently refuses the Worker (HTTP 403). The timeline then uses a saved copy or reads GitHub from the device.
+**Open:**
+- Reinstall the current Release build on the iPhone and run the suite there, including test 8 over USB. This needs the iPhone connected by USB and unlocked.
 
 **Try it:** open Site Analytics on the iPhone. Compare Traffic → Yesterday with the morning email.
 

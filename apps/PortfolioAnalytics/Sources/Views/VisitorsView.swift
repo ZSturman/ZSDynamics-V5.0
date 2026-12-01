@@ -27,6 +27,7 @@ struct VisitorsView: View {
     @State private var filter: VisitorFilter = .all
     @State private var onlyActions = false
     @State private var state: Loadable<ExplorerData> = .idle
+    @State private var loadedRange: DayRange?
 
     private var range: DayRange { .preset(preset) }
 
@@ -60,6 +61,7 @@ struct VisitorsView: View {
         do {
             let data = try await model.fetch { try await $0.sessions(requested) }
             guard requested == range else { return }
+            loadedRange = requested
             state = .loaded(data, at: .now)
         } catch is CancellationError {
             state = state.settled
@@ -75,9 +77,10 @@ struct VisitorsView: View {
         let shown = all.filter { filter.matches($0) && (!onlyActions || ($0.actionCount ?? 0) > 0) }.sorted { $0.startedAt > $1.startedAt }
         List {
             RefreshFailedBanner(message: state.error)
+            if state.isLoading, loadedRange != range { PeriodLoadingRow(loading: preset.title.lowercased(), showing: loadedRange?.label) }
             Section {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                    StatTile(title: "Sessions", value: "\(all.count)", caption: range.label)
+                    StatTile(title: "Sessions", value: "\(all.count)", caption: (loadedRange ?? range).label)
                     StatTile(title: "Likely people", value: "\(counts[.people] ?? 0)", caption: "\(counts[.uncertain] ?? 0) uncertain · \(counts[.automated] ?? 0) automated")
                     StatTile(title: "Took an action", value: "\(data.summary.actionSessions ?? 0)", caption: "opened a link, download or demo")
                     StatTile(title: "Median active (people)", value: Format.duration(ms: data.summary.medianActiveMsPeople), caption: "\(data.summary.sustainedHuman ?? 0) stayed engaged")
@@ -85,7 +88,7 @@ struct VisitorsView: View {
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
             } footer: {
-                if range.start < sessionStreamStart {
+                if (loadedRange ?? range).start < sessionStreamStart {
                     Text("The session stream started on November 23, 2026 and keeps 30 days. Use Traffic for older history.")
                 }
             }

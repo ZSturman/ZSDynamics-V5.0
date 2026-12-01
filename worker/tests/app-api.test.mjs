@@ -22,6 +22,7 @@ let failBatchContaining = null;
 let tokenRequests = 0;
 let githubDown = false;
 
+
 function loadSql(file) {
   return readFileSync(file, "utf8")
     .split("\n").map((line) => line.replace(/--.*$/, "")).join("\n")
@@ -129,13 +130,15 @@ test("overview validates ranges and compares with the preceding period of equal 
 });
 
 test("a failed GA4 batch becomes a warning while other sections still return", async () => {
-  failBatchContaining = "deviceCategory";
+  failBatchContaining = "eventName";
   const body = await (await get("/analytics/app/overview?start=2026-10-01&end=2026-10-07")).json();
   assert.equal(body.ok, true);
   assert.equal(body.warnings.length, 1);
-  assert.match(body.warnings[0], /devices.*429/);
-  assert.deepEqual(body.devices, []);
+  assert.match(body.warnings[0], /events.*429/);
+  assert.deepEqual(body.events, []);
   assert.equal(body.totals.current.activeUsers, 10);
+  assert.ok(body.pages.length > 0 && body.countries.length > 0, "reports in the other batch still return");
+  assert.equal(Object.keys(body.timingsMs).length, 2, "per-batch timings are reported");
 });
 
 test("page detail filters both trailing-slash variants of one path", async () => {

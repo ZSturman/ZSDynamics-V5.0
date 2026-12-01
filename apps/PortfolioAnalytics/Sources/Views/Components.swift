@@ -243,3 +243,23 @@ struct RefreshFailedBanner: View {
         }
     }
 }
+
+/// Shown while a different period is loading; the numbers below still describe `showing`.
+struct PeriodLoadingRow: View {
+    var loading: String
+    var showing: String?
+
+    var body: some View {
+        Section {
+            HStack(spacing: 10) {
+                ProgressView()
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Loading \(loading)…").font(.subheadline.weight(.semibold))
+                    if let showing { Text("Showing \(showing) until it arrives.").font(.caption).foregroundStyle(.secondary) }
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("periodLoading")
+        }
+    }
+}

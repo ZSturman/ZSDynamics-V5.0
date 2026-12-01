@@ -61,6 +61,7 @@ final class AppModel {
         catalog = ContentCatalog()
         catalogState = .idle
         releases = .idle
+        ReleaseStore.clear()
     }
 
     /// Runs an authenticated request; a rejected password returns the app to sign-in.
@@ -98,13 +99,62 @@ final class AppModel {
                     history.runs = runs
                     history.warnings = []
                     history.staleSince = nil
-                } else if let saved = Format.iso(history.staleSince) {
-                    history.warnings = ["GitHub didn't respond, so releases are as of \(saved.formatted(date: .abbreviated, time: .shortened))."]
                 }
             }
-            releases = .loaded(history, at: .now)
+            releases = .loaded(Self.withSavedFallback(history), at: .now)
+        } catch is CancellationError {
+            releases = releases.settled
+        } catch APIError.unauthorized {
+            releases = .failed(APIError.unauthorized.localizedDescription, previous: nil)
         } catch {
-            releases = .failed(error.localizedDescription, previous: releases.value)
+            // Worker unreachable: the last history this device saw is still useful, clearly dated.
+            if let saved = ReleaseStore.load() {
+                releases = .loaded(Self.withSavedFallback(ReleaseHistory(ok: true, deployed: saved.history.deployed, runs: [], warnings: [error.localizedDescription])), at: .now)
+            } else {
+                releases = .failed(error.localizedDescription, previous: releases.value)
+            }
         }
     }
+
+    /// Saves fresh history; when the response has no fresh runs, substitutes the device's saved copy with its date.
+    static func withSavedFallback(_ history: ReleaseHistory, store: ReleaseStore.Type = ReleaseStore.self) -> ReleaseHistory {
+        var history = history
+        if !history.runs.isEmpty && history.staleSince == nil {
+            store.save(history)
+            return history
+        }
+        if let saved = store.load(), saved.history.runs.count >= history.runs.count {
+            history.runs = saved.history.runs
+            history.deployed = history.deployed ?? saved.history.deployed
+            history.staleSince = nil
+            history.warnings = ["GitHub didn't respond, so releases are as of \(saved.savedAt.formatted(date: .abbreviated, time: .shortened))."]
+        } else if let staleSince = Format.iso(history.staleSince) {
+            history.warnings = ["GitHub didn't respond, so releases are as of \(staleSince.formatted(date: .abbreviated, time: .shortened))."]
+        }
+        return history
+    }
+}
+
+/// The last successfully loaded release history, kept in the app's Application Support folder.
+enum ReleaseStore {
+    struct Saved: Codable { var savedAt: Date; var history: ReleaseHistory }
+
+    static var fileURL: URL {
+        let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return directory.appending(path: "release-history.json")
+    }
+
+    static func save(_ history: ReleaseHistory, at date: Date = .now) {
+        do {
+            try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try JSONEncoder().encode(Saved(savedAt: date, history: history)).write(to: fileURL, options: .atomic)
+        } catch { /* a missing cache only loses the offline fallback */ }
+    }
+
+    static func load() -> Saved? {
+        guard let data = try? Data(contentsOf: fileURL) else { return nil }
+        return try? JSONDecoder().decode(Saved.self, from: data)
+    }
+
+    static func clear() { try? FileManager.default.removeItem(at: fileURL) }
 }

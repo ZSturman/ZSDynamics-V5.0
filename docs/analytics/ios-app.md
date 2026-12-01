@@ -29,6 +29,29 @@ A personal iPhone/iPad app for checking portfolio traffic and publishing records
 - `live` combines GA4 realtime with sessions whose `last_seen_at` falls within the last 30 minutes.
 - `releases` returns production deploy runs from the public GitHub API and the live `deployment.json`. It is cached for 5 minutes, and a last-good copy is kept for a week. GitHub intermittently refuses unauthenticated calls from Cloudflare's shared egress (HTTP 403). When the Worker has no runs to return, the app reads the same public endpoint directly from the device, which has its own rate allowance.
 - Daily series are zero-filled across the whole range, because GA4 omits days without data even with `keepEmptyRows`.
+- `overview` returns `timingsMs`, the GA4 latency of each report batch, so slow responses can be diagnosed in production.
+
+### Release history when GitHub refuses
+
+GitHub intermittently answers the Worker's unauthenticated requests with HTTP 403, because Cloudflare's egress is shared. The fallbacks run in this order:
+1. The Worker serves its last good copy, kept for up to a week in that data centre's cache, with a warning.
+2. The app then reads the public GitHub endpoint directly from the device, which has its own allowance.
+3. If that fails too, the app shows the history it last saved on the device (`Application Support/release-history.json`) with "GitHub didn't respond, so releases are as of …".
+
+Content updates and work logs come from the site's manifests and are unaffected. Sign-out deletes the saved copy. `UITEST_GITHUB_DOWN=1`, a Debug-only hook, reproduces the double refusal for on-device testing.
+
+### Latency (measured December 1, 2026)
+
+| Request | Typical | Notes |
+| --- | --- | --- |
+| Any period, served from the Worker cache | 0.1–0.2 s | 2 min cache for ranges ending in the last two days, 30 min otherwise |
+| 7–90 days, uncached | 0.5–1.0 s | 20+ samples, no outliers |
+| 12 months, uncached | median 0.8 s, p90 0.9 s | about 1 request in 10–20 stalls for 5–20 s |
+
+The stalls happen inside GA4's Data API. Per-batch timings showed the stall landing in a different batch each time (`sources` once, `totals` another), while the other batch finished in about 0.5 s. A hedged duplicate request sent after 2.5 s was equally slow, so it was removed rather than kept as needless complexity. Splitting reports into more batches didn't help either. The app is built to tolerate this:
+- While a different period loads, it shows "Loading 12 months… Showing Nov 2 – Dec 1 until it arrives".
+- Headers and footers always name the period the numbers actually cover.
+- If GA4 fails a report batch, those tiles show "—" with "Unavailable" rather than zeros, and a warning lists the missing sections.
 
 GA4 access needs two Worker secrets: the reporting service account already used by the daily workflow, and the property id.
 
@@ -88,7 +111,14 @@ If the app shows "Untrusted Developer" or won't open, reinstall it. A new device
   5. Content: type, sort and search, item views compared with the production page report, the detail period, "Open on site", and the Timeline filters.
   6. Simulated network loss and recovery.
   7. Settings and sign-out.
+  8. Real network loss with Airplane Mode (USB only, opt-in).
 
   It also rotates to landscape and logs `PERF` and `ACCURACY` lines. The password is passed to the app through a Debug-only launch variable and is never typed, so XCTest's activity log never contains it. Delete the `.xcresult` after exporting what you need. The suite ends signed in. Because it runs the Debug build, reinstall the Release build afterwards; the sign-in carries over.
 
-Network interruption is simulated in the app's network layer (`UITEST_OFFLINE_AFTER` / `UITEST_OFFLINE_FOR`). The paired iPhone talks to Xcode over Wi-Fi, so toggling Airplane Mode would also cut the test connection.
+Test 6 simulates network interruption in the app's network layer (`UITEST_OFFLINE_AFTER` / `UITEST_OFFLINE_FOR`). **Test 8 cuts the network for real.** It turns on Airplane Mode through Control Center, checks that Live and Traffic flag the outage over their earlier data, and turns Airplane Mode off; iOS then restores Wi-Fi. It confirms that Live recovers on its own. Restoration runs as a teardown step even if the test fails. Test 8 runs only with `TEST_RUNNER_REAL_NETWORK=1` and only on a **USB-connected** device, because a Wi-Fi-paired device would lose its test connection. Check the transport with `xcrun devicectl list devices --json-output -` (`transportType: wired`).
+
+Test 5 also relaunches with `UITEST_GITHUB_DOWN=1`. In that state both the API and the device's own GitHub request are refused, and the Timeline must still list the saved releases with a dated note.
+
+**Independence from the Mac.** A Release build has no test hooks: `strings "…/Site Analytics" | grep -c UITEST_` returns 0. It needs no debugger or Xcode connection. It reads the Keychain credential and talks only to `api.zacharysturman.com`, `zacharysturman.com` and `api.github.com`. To confirm on a device, launch it normally and watch `cd worker && npx wrangler tail --format json`. Requests with the user agent `Site%20Analytics/1` reach `/analytics/app/live` every 30 s.
+
+**Shared devices.** Other projects run UI tests on the same iPad, and two XCTest sessions on one device interfere with each other: each launches its app over the other's and steps stall. Agree on turns before running the suite.

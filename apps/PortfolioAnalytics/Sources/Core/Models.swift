@@ -123,6 +123,7 @@ struct PageDetail: Codable {
     }
     var ok: Bool
     var gaConfigured: Bool?
+    var range: RangeInfo?
     var totals: Pair?
     var series: [Point]?
     var countries: [Named]?

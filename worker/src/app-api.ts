@@ -121,16 +121,22 @@ function gaConfigured(env: AppApiEnv): boolean {
 }
 
 /** Runs up to five reports per batchRunReports call; failed batches become warnings and empty reports. */
-async function runReports(env: AppApiEnv, fetcher: Fetcher, labelled: Array<[string, GaRequest]>, warnings: string[], now: number): Promise<Map<string, GaResponse>> {
+/** Per-batch GA4 latency, returned with each response so slow reports can be identified in production. */
+type Timings = Record<string, number>;
+
+async function runReports(env: AppApiEnv, fetcher: Fetcher, labelled: Array<[string, GaRequest]>, warnings: string[], now: number, timings?: Timings): Promise<Map<string, GaResponse>> {
   const out = new Map<string, GaResponse>();
   const chunks: Array<Array<[string, GaRequest]>> = [];
   for (let i = 0; i < labelled.length; i += 5) chunks.push(labelled.slice(i, i + 5));
   await Promise.all(chunks.map(async (chunk) => {
+    const started = Date.now();
     try {
       const result = await gaCall<{ reports?: GaResponse[] }>(env, fetcher, "batchRunReports", { requests: chunk.map(([, r]) => r) }, now);
       chunk.forEach(([label], i) => out.set(label, result.reports?.[i] || {}));
     } catch (error) {
       warnings.push(`${chunk.map(([l]) => l).join(", ")}: ${(error as Error).message}`);
+    } finally {
+      if (timings) timings[chunk.map(([l]) => l).join("+")] = Date.now() - started;
     }
   }));
   return out;
@@ -211,6 +217,7 @@ async function overview(env: AppApiEnv, url: URL, fetcher: Fetcher, now: number)
   const warnings: string[] = [];
   if (!gaConfigured(env)) return { body: { ok: true, gaConfigured: false, range, warnings: ["GA4 is not configured on the API (GA_PROPERTY_ID / GA_SERVICE_ACCOUNT_JSON)."] }, cacheable: false };
   const current = [{ startDate: range.start, endDate: range.end }];
+  const timings: Timings = {};
   const reports = await runReports(env, fetcher, [
     ["totals", { dateRanges: [...current, { startDate: range.prevStart, endDate: range.prevEnd }], metrics: mets(...TOTAL_METRICS) }],
     ["series", { dateRanges: current, dimensions: dims("date"), metrics: mets("activeUsers", "sessions", "screenPageViews"), orderBys: [{ dimension: { dimensionName: "date" } }], keepEmptyRows: true, limit: 1000 }],
@@ -222,7 +229,7 @@ async function overview(env: AppApiEnv, url: URL, fetcher: Fetcher, now: number)
     ["events", { dateRanges: current, dimensions: dims("eventName"), metrics: mets("eventCount", "totalUsers"), orderBys: desc("eventCount"), limit: 40 }],
     ["landings", { dateRanges: current, dimensions: dims("landingPage"), metrics: mets("sessions", "engagedSessions"), orderBys: desc("sessions"), limit: 25 }],
     ["audience", { dateRanges: current, dimensions: dims("newVsReturning"), metrics: mets("activeUsers") }],
-  ], warnings, now);
+  ], warnings, now, timings);
   const series = reports.has("series")
     ? fillDays(gaRows(reports.get("series")), range.start, range.end, (r) => ({ users: Number(r.activeUsers), sessions: Number(r.sessions), views: Number(r.screenPageViews) }), { users: 0, sessions: 0, views: 0 })
     : [];
@@ -243,6 +250,7 @@ async function overview(env: AppApiEnv, url: URL, fetcher: Fetcher, now: number)
       landings: gaRows(reports.get("landings")).map((r) => ({ path: r.landingPage, sessions: r.sessions, engagedSessions: r.engagedSessions })),
       audience: gaRows(reports.get("audience")).map((r) => ({ name: r.newVsReturning || "(not set)", users: r.activeUsers })),
       warnings,
+      timingsMs: timings,
     },
     cacheable: warnings.length === 0,
   };

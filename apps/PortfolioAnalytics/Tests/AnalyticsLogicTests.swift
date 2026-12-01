@@ -93,4 +93,23 @@ final class AnalyticsLogicTests: XCTestCase {
         XCTAssertEqual(APIError.network(URLError(.notConnectedToInternet)).errorDescription, "You're offline. Check your connection and try again.")
         XCTAssertFalse(APIError.network(URLError(.timedOut)).errorDescription!.contains("NSURLErrorDomain"))
     }
+
+    func testReleaseHistoryFallsBackToTheSavedCopyWithItsDate() {
+        ReleaseStore.clear()
+        defer { ReleaseStore.clear() }
+        let run = ReleaseHistory.Run(id: 1, title: "Ship", sha: "abc", conclusion: "success", startedAt: "2026-11-24T00:03:54Z")
+        let fresh = ReleaseHistory(ok: true, runs: [run], warnings: [])
+        XCTAssertEqual(AppModel.withSavedFallback(fresh).runs.count, 1)
+        XCTAssertNotNil(ReleaseStore.load(), "a fresh history is saved")
+
+        let refused = ReleaseHistory(ok: true, runs: [], warnings: ["Release history: GitHub returned 403"])
+        let fallback = AppModel.withSavedFallback(refused)
+        XCTAssertEqual(fallback.runs.map(\.title), ["Ship"], "the saved runs are shown")
+        XCTAssertTrue(fallback.warnings?.first?.hasPrefix("GitHub didn't respond, so releases are as of") == true)
+
+        ReleaseStore.clear()
+        let nothingSaved = AppModel.withSavedFallback(refused)
+        XCTAssertTrue(nothingSaved.runs.isEmpty)
+        XCTAssertEqual(nothingSaved.warnings, ["Release history: GitHub returned 403"], "with no saved copy the refusal is shown as-is")
+    }
 }

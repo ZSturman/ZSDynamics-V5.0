@@ -59,27 +59,31 @@ struct TrafficView: View {
 
     @ViewBuilder
     private func content(_ o: Overview) -> some View {
+        // A failed totals report shows "—", never zeros that look like real numbers.
+        let hasTotals = o.totals?.current != nil
         let current = o.totals?.current ?? Totals()
         let previous = o.totals?.previous
         let catalog = model.catalog
         List {
             RefreshFailedBanner(message: state.error)
+            let shown = DayRange(o.range)
+            if state.isLoading, shown != range { PeriodLoadingRow(loading: preset.title.lowercased(), showing: shown?.label) }
             Section {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                    StatTile(title: "Users", value: Format.count(current.activeUsers), change: previous.flatMap { Format.change(current.activeUsers, $0.activeUsers) }, was: previous.map { Format.count($0.activeUsers) })
-                    StatTile(title: "New users", value: Format.count(current.newUsers), change: previous.flatMap { Format.change(current.newUsers, $0.newUsers) }, was: previous.map { Format.count($0.newUsers) })
-                    StatTile(title: "Sessions", value: Format.count(current.sessions), change: previous.flatMap { Format.change(current.sessions, $0.sessions) }, was: previous.map { Format.count($0.sessions) })
-                    StatTile(title: "Page views", value: Format.count(current.screenPageViews), change: previous.flatMap { Format.change(current.screenPageViews, $0.screenPageViews) }, was: previous.map { Format.count($0.screenPageViews) })
-                    StatTile(title: "Engaged sessions", value: Format.percent(current.engagementRate), change: previous.flatMap { Format.change(current.engagementRate, $0.engagementRate) }, was: previous.map { Format.percent($0.engagementRate) })
-                    StatTile(title: "Engaged time / user", value: Format.duration(seconds: current.engagedSecondsPerUser), change: previous.flatMap { Format.change(current.engagedSecondsPerUser, $0.engagedSecondsPerUser) }, was: previous.map { Format.duration(seconds: $0.engagedSecondsPerUser) })
+                    StatTile(title: "Users", value: hasTotals ? Format.count(current.activeUsers) : "—", change: !hasTotals ? nil : previous.flatMap { Format.change(current.activeUsers, $0.activeUsers) }, caption: hasTotals ? nil : "Unavailable", was: !hasTotals ? nil : previous.map { Format.count($0.activeUsers) })
+                    StatTile(title: "New users", value: hasTotals ? Format.count(current.newUsers) : "—", change: !hasTotals ? nil : previous.flatMap { Format.change(current.newUsers, $0.newUsers) }, caption: hasTotals ? nil : "Unavailable", was: !hasTotals ? nil : previous.map { Format.count($0.newUsers) })
+                    StatTile(title: "Sessions", value: hasTotals ? Format.count(current.sessions) : "—", change: !hasTotals ? nil : previous.flatMap { Format.change(current.sessions, $0.sessions) }, caption: hasTotals ? nil : "Unavailable", was: !hasTotals ? nil : previous.map { Format.count($0.sessions) })
+                    StatTile(title: "Page views", value: hasTotals ? Format.count(current.screenPageViews) : "—", change: !hasTotals ? nil : previous.flatMap { Format.change(current.screenPageViews, $0.screenPageViews) }, caption: hasTotals ? nil : "Unavailable", was: !hasTotals ? nil : previous.map { Format.count($0.screenPageViews) })
+                    StatTile(title: "Engaged sessions", value: hasTotals ? Format.percent(current.engagementRate) : "—", change: !hasTotals ? nil : previous.flatMap { Format.change(current.engagementRate, $0.engagementRate) }, caption: hasTotals ? nil : "Unavailable", was: !hasTotals ? nil : previous.map { Format.percent($0.engagementRate) })
+                    StatTile(title: "Engaged time / user", value: hasTotals ? Format.duration(seconds: current.engagedSecondsPerUser) : "—", change: !hasTotals ? nil : previous.flatMap { Format.change(current.engagedSecondsPerUser, $0.engagedSecondsPerUser) }, caption: hasTotals ? nil : "Unavailable", was: !hasTotals ? nil : previous.map { Format.duration(seconds: $0.engagedSecondsPerUser) })
                 }
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
             } header: {
-                Text(range.label)
+                Text((DayRange(o.range) ?? range).label)
             } footer: {
                 if let r = o.range {
-                    Text("Compared with \(r.prevStart == r.prevEnd ? Format.shortDay(r.prevStart) : "\(Format.shortDay(r.prevStart)) – \(Format.shortDay(r.prevEnd))").\(range.includesToday ? " Today is still in progress." : "")")
+                    Text("Compared with \(r.prevStart == r.prevEnd ? Format.shortDay(r.prevStart) : "\(Format.shortDay(r.prevStart)) – \(Format.shortDay(r.prevEnd))").\((DayRange(r) ?? range).includesToday ? " Today is still in progress." : "")")
                 }
             }
 
