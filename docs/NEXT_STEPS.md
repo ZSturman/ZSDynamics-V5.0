@@ -15,7 +15,8 @@ See the [app guide](analytics/ios-app.md).
 - App API totals for Nov 28, 29 and 30 exactly match the daily workflow's stored reports for users, sessions, page views and new users (93/94/109/95, 149/150/180/151 and 63/63/68/62).
 - Anonymous requests, the automation bearer and wrong passwords all get 401.
 - Existing behavior is unchanged: `/health`, `/collect` origin and validation rejections, the contact preflight, the explorer login and the internal bearer gate all behave as before, and the session stream kept ingesting.
-- **Physical iPad:** the full UI acceptance suite passed (`UITests/AcceptanceUITests.swift`).
+- **Physical iPad:** the full UI acceptance suite passed (`UITests/AcceptanceUITests.swift`) on the final build: 12 checkpoints in 148 s with no stalls.
+- **Physical iPhone:** not yet run. The phone stayed locked, so Xcode could not launch the test runner. The final build is installed. To rerun with the phone unlocked: `cd apps/PortfolioAnalytics && TEST_RUNNER_ADMIN_PASSWORD="$(cat ~/.config/portfolio-analytics/admin-password)" xcodebuild test -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics -only-testing:PortfolioAnalyticsUITests -destination 'id=00008140-000538120A43801C' -derivedDataPath build/DerivedData-ios 2>&1 | grep -v "Type '" | tail -5`
 
 **Fixed during acceptance:**
 - Live never auto-refreshed after the first load. It now uses a visibility- and foreground-gated 30 s timer.
@@ -30,7 +31,7 @@ See the [app guide](analytics/ios-app.md).
 - During one iPad run, every UI step waited 60 s for the system to report animations complete. It happened on the static sign-in screen too, and the run passed; an earlier run of the same screens took under 2 minutes. This looks like device state, not the app.
 - XCTest logs a prefix of typed text. An admin-password prefix appeared in a session transcript, so **rotate the password**: `cd worker && openssl rand -hex 32 > ~/.config/portfolio-analytics/admin-password && npx wrangler secret put ANALYTICS_ADMIN_PASSWORD < ~/.config/portfolio-analytics/admin-password`, then sign in again in the app and the browser.
 
-**TestFlight (owner action):** create the App Store Connect app record for `com.zacharysturman.portfolioanalytics` (name "Site Analytics"). Then run `cd apps/PortfolioAnalytics && ASC_KEY_ID=… ASC_ISSUER_ID=… BUILD_NUMBER=1 bash scripts/testflight.sh all` and add the build to the internal tester group.
+**TestFlight (owner action):** the Release archive and App Store export are built (`apps/PortfolioAnalytics/build/AppStore/export/Site Analytics.ipa`, build 1). Create the App Store Connect app record for `com.zacharysturman.portfolioanalytics` (name "Site Analytics"). Then run `cd apps/PortfolioAnalytics && ASC_KEY_ID=… ASC_ISSUER_ID=… BUILD_NUMBER=1 bash scripts/testflight.sh all` and add the build to the internal tester group.
 
 **Try it:** `pbcopy < ~/.config/portfolio-analytics/admin-password`, open Site Analytics, paste. Compare Traffic → Yesterday with the morning email.
 
