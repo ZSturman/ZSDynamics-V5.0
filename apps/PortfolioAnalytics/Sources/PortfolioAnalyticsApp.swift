@@ -76,6 +76,9 @@ struct SignInView: View {
                 }
             }
             .navigationTitle("Site Analytics")
+            #if DEBUG
+            .onAppear { if password.isEmpty, let value = DebugHooks.prefilledPassword { password = value } }
+            #endif
         }
     }
 

@@ -34,6 +34,7 @@ struct StatTile: View {
         .padding(12)
         .background(.background.secondary, in: .rect(cornerRadius: 12))
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("tile-\(title)")
     }
 }
 
@@ -218,5 +219,27 @@ struct TrafficBadge: View {
             .padding(.vertical, 2)
             .foregroundStyle(kind.color)
             .background(kind.color.opacity(0.12), in: .capsule)
+    }
+}
+
+/// Shown above data that is still on screen after a refresh failed, so stale numbers are never silent.
+struct RefreshFailedBanner: View {
+    var message: String?
+
+    var body: some View {
+        if let message {
+            Section {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Couldn't refresh. Showing earlier data.").font(.subheadline.weight(.semibold))
+                        Text(message).font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "wifi.exclamationmark").foregroundStyle(.orange)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("refreshFailed")
+            }
+        }
     }
 }

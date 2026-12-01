@@ -1,16 +1,27 @@
 import XCTest
 
-/// End-to-end acceptance against production. Requires TEST_RUNNER_ADMIN_PASSWORD
-/// (passed by xcodebuild as ADMIN_PASSWORD); the value is typed, never logged by this code.
+/// On-device acceptance against the production API. Run on a physical device with
+/// TEST_RUNNER_ADMIN_PASSWORD set (xcodebuild passes it to this runner as ADMIN_PASSWORD).
+/// The password reaches the app only through a Debug-only launch variable that pre-fills the
+/// field; it is never typed, so XCTest's activity log cannot record it.
+/// Tests run in name order and share the app's Keychain state.
 final class AcceptanceUITests: XCTestCase {
     private var app: XCUIApplication!
+    private var password: String { ProcessInfo.processInfo.environment["ADMIN_PASSWORD"] ?? "" }
 
-    override func setUp() async throws {
+    override func setUpWithError() throws {
         continueAfterFailure = false
+        try XCTSkipIf(password.isEmpty, "Set TEST_RUNNER_ADMIN_PASSWORD")
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
     }
 
-    /// Every failure carries a screenshot of the device screen.
+    override func tearDown() {
+        XCUIDevice.shared.orientation = .portrait
+        super.tearDown()
+    }
+
+    /// Every failure carries a screenshot.
     override func record(_ issue: XCTIssue) {
         var issue = issue
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
@@ -20,6 +31,8 @@ final class AcceptanceUITests: XCTestCase {
         super.record(issue)
     }
 
+    // MARK: Helpers
+
     private func shot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name + ".png"
@@ -27,126 +40,426 @@ final class AcceptanceUITests: XCTestCase {
         add(attachment)
     }
 
+    /// Logs a timing line ("PERF <label> <ms>") for the report.
+    @discardableResult
+    private func timed(_ label: String, _ element: XCUIElement, timeout: TimeInterval = 30) -> Bool {
+        let start = Date()
+        let found = element.waitForExistence(timeout: timeout)
+        print("PERF \(label) \(Int(Date().timeIntervalSince(start) * 1000)) ms\(found ? "" : " (not found)")")
+        return found
+    }
+
+    private func launch(_ environment: [String: String] = [:]) {
+        app.launchEnvironment = environment
+        app.launch()
+    }
+
     private func tab(_ name: String) {
         let tabBarButton = app.tabBars.buttons[name]
-        if tabBarButton.exists { tabBarButton.tap(); return }
-        app.buttons[name].firstMatch.tap()
+        if tabBarButton.exists { tabBarButton.tap() } else { app.buttons[name].firstMatch.tap() }
     }
 
-    private func signOutIfNeeded() {
-        guard !app.secureTextFields.firstMatch.waitForExistence(timeout: 3) else { return }
+    private func any(_ format: String, _ args: CVarArg...) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: format, argumentArray: args)).firstMatch
+    }
+
+    private func pickPeriod(_ title: String) {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Period:'")).firstMatch.tap()
+        app.buttons[title].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Period: \(title)"].waitForExistence(timeout: 10), "period \(title) selected")
+    }
+
+    /// The value inside a stat tile ("Users, 63, Up 12% …" → "63").
+    private func tileValue(_ title: String, timeout: TimeInterval = 30) -> String? {
+        let tile = app.descendants(matching: .any)["tile-\(title)"]
+        guard tile.waitForExistence(timeout: timeout) else { return nil }
+        let parts = tile.label.components(separatedBy: ", ")
+        return parts.count > 1 ? parts[1] : nil
+    }
+
+    private func pullToRefresh() {
+        let list = app.collectionViews.firstMatch
+        // A deliberate, human-speed pull with a short hold, as a person would do it.
+        list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
+            .press(forDuration: 0.2, thenDragTo: list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)),
+                   withVelocity: .slow, thenHoldForDuration: 0.6)
+    }
+
+    private func scrollTo(_ element: XCUIElement, attempts: Int = 10) -> Bool {
+        for _ in 0..<attempts where !(element.exists && element.isHittable) { app.swipeUp() }
+        return element.exists
+    }
+
+    private func openSettingsAndSignOut() {
         app.buttons["Settings"].firstMatch.tap()
-        tapSignOut()
-    }
-
-    private func tapSignOut() {
         let button = app.buttons["Sign Out"]
-        for _ in 0..<6 where !(button.exists && button.isHittable) { app.swipeUp() }
+        _ = scrollTo(button)
         button.tap()
     }
 
-    private func signIn(_ password: String) {
+    private func isSignedIn() -> Bool {
+        !app.secureTextFields.firstMatch.waitForExistence(timeout: 4)
+    }
+
+    /// Reads production JSON the same way the app does (Basic credential), for accuracy comparisons.
+    private func fetch(_ url: URL, authenticated: Bool) throws -> Any {
+        var request = URLRequest(url: url, timeoutInterval: 60)
+        if authenticated {
+            request.setValue("Basic " + Data("portfolio-admin:\(password)".utf8).base64EncodedString(), forHTTPHeaderField: "Authorization")
+        }
+        var result: Result<Data, Error> = .failure(URLError(.unknown))
+        let done = expectation(description: url.path)
+        URLSession.shared.dataTask(with: request) { data, _, error in
+            result = data.map { .success($0) } ?? .failure(error ?? URLError(.badServerResponse))
+            done.fulfill()
+        }.resume()
+        wait(for: [done], timeout: 70)
+        return try JSONSerialization.jsonObject(with: result.get())
+    }
+
+    private func api(_ path: String) throws -> [String: Any] {
+        try XCTUnwrap(fetch(URL(string: "https://api.zacharysturman.com\(path)")!, authenticated: true) as? [String: Any])
+    }
+
+    private func pacificDay(offset: Int) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        let day = calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: Date()))!
+        let f = DateFormatter()
+        f.calendar = calendar; f.timeZone = calendar.timeZone; f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: day)
+    }
+
+    private func number(_ value: Any?) -> Int { Int(((value as? NSNumber)?.doubleValue ?? 0).rounded()) }
+
+    /// Path of a project or article from the public manifests, by title.
+    private func contentPath(title: String) throws -> String? {
+        for (file, prefix) in [("projects/projects.json", "/projects/"), ("articles/articles.json", "/articles/")] {
+            let list = try fetch(URL(string: "https://zacharysturman.com/\(file)")!, authenticated: false) as? [[String: Any]] ?? []
+            if let item = list.first(where: { $0["title"] as? String == title }) {
+                return (item["href"] as? String) ?? "\(prefix)\(item["slug"] as? String ?? "")"
+            }
+        }
+        return nil
+    }
+
+    // MARK: 1. Authentication and persistence
+
+    func test1_AuthenticationAndPersistence() throws {
+        launch()
+        if isSignedIn() { openSettingsAndSignOut() }
         let field = app.secureTextFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
-        // The Passwords AutoFill bar can swallow the first keystrokes; retype until the button enables.
-        for _ in 0..<3 where !app.buttons["Sign In"].isEnabled {
-            field.tap()
-            sleep(1)
-            field.typeText(password)
-        }
-        XCTAssertTrue(app.buttons["Sign In"].isEnabled, "password entered")
+        XCTAssertFalse(app.buttons["Sign In"].isEnabled, "Sign In is disabled while the field is empty")
+
+        field.tap()
+        field.typeText("definitely-not-the-password")
+        XCTAssertTrue(app.buttons["Sign In"].isEnabled)
         app.buttons["Sign In"].tap()
+        XCTAssertTrue(app.staticTexts["The password was not accepted."].waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["Sign In"].isEnabled, "a rejected password is cleared")
+        shot("01-sign-in-rejected")
+
+        // Correct password: pre-filled by the Debug-only hook, then submitted through the real button.
+        app.terminate()
+        launch(["UITEST_ADMIN_PASSWORD": password])
+        XCTAssertTrue(app.buttons["Sign In"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Sign In"].isEnabled)
+        app.buttons["Sign In"].tap()
+        XCTAssertTrue(timed("sign-in→live", app.staticTexts["updatedAt"], timeout: 40), "signed in and Live loaded")
+
+        // Session persistence across termination and relaunch (no password supplied).
+        app.terminate()
+        launch()
+        XCTAssertTrue(timed("relaunch→live", app.staticTexts["updatedAt"], timeout: 40), "still signed in after relaunch")
+        shot("02-relaunch-signed-in")
     }
 
-    func testFullAcceptance() throws {
-        let password = try XCTUnwrap(ProcessInfo.processInfo.environment["ADMIN_PASSWORD"], "set TEST_RUNNER_ADMIN_PASSWORD")
-        app.launch()
-        signOutIfNeeded()
+    // MARK: 2. Live
 
-        // Authentication: a wrong password is rejected with a clear message.
-        signIn("definitely-not-the-password")
-        XCTAssertTrue(app.staticTexts["The password was not accepted."].waitForExistence(timeout: 20))
-        shot("01-sign-in-rejected")
-        XCTAssertFalse(app.buttons["Sign In"].isEnabled, "the rejected password is cleared")
-        signIn(password)
-
-        // Live: loads, then refreshes on its own within ~30 s.
+    func test2_Live() throws {
+        launch()
         let updated = app.staticTexts["updatedAt"]
-        let liveLoaded = updated.waitForExistence(timeout: 30)
-        shot("02-live")
-        XCTAssertTrue(liveLoaded, "Live loaded")
-        XCTAssertTrue(app.staticTexts["Active now (GA4)"].exists)
-        let firstStamp = updated.label
-        let refreshed = NSPredicate(format: "label != %@", firstStamp)
-        let result = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: refreshed, object: updated)], timeout: 45)
-        XCTAssertEqual(result, .completed, "Live refreshed automatically")
-        shot("03-live-refreshed")
+        XCTAssertTrue(timed("live", updated))
+        XCTAssertNotNil(tileValue("Active now (GA4)"))
+        XCTAssertNotNil(tileValue("Sessions seen"))
+        shot("03-live")
 
-        // Traffic: default period, then 7 days and 12 months.
-        tab("Traffic")
-        XCTAssertTrue(app.staticTexts["Page views"].waitForExistence(timeout: 30))
-        shot("04-traffic-30d")
-        for period in ["7 days", "12 months"] {
-            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Period:'")).firstMatch.tap()
-            app.buttons[period].firstMatch.tap()
-            XCTAssertTrue(app.buttons["Period: \(period)"].waitForExistence(timeout: 30))
-            XCTAssertTrue(app.staticTexts["Users"].waitForExistence(timeout: 30))
-        }
-        shot("05-traffic-12m")
-        app.swipeUp(); app.swipeUp()
-        shot("06-traffic-breakdowns")
+        // Automatic refresh within ~30 s.
+        let first = updated.label
+        let auto = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", first), object: updated)], timeout: 45)
+        XCTAssertEqual(auto, .completed, "Live refreshed on its own")
 
-        // Visitors: sessions and classification detail.
-        tab("Visitors")
-        XCTAssertTrue(app.staticTexts["Likely people"].waitForExistence(timeout: 30))
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Period:'")).firstMatch.tap()
-        app.buttons["7 days"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Period: 7 days"].waitForExistence(timeout: 30))
-        shot("07-visitors")
-        app.swipeUp()
+        // Pull to refresh.
+        let second = updated.label
+        sleep(1)
+        pullToRefresh()
+        let manual = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", second), object: updated)], timeout: 20)
+        XCTAssertEqual(manual, .completed, "pull to refresh reloaded Live")
+
+        // A recent session opens to its detail, if one exists; otherwise the empty state shows.
         let session = app.buttons.matching(NSPredicate(format: "label CONTAINS ' active'")).firstMatch
-        if session.waitForExistence(timeout: 10) {
+        if scrollTo(session, attempts: 4) {
             session.tap()
-            XCTAssertTrue(app.staticTexts["Why this classification"].waitForExistence(timeout: 10) || app.otherElements["Why this classification"].exists || app.swipeUpUntil("Why this classification"))
-            shot("08-session-detail")
+            XCTAssertTrue(scrollTo(app.staticTexts["Why this classification"]))
+            shot("04-live-session")
             app.navigationBars.buttons.firstMatch.tap()
+        } else {
+            print("NOTE no first-party session in the last 30 minutes; checking the empty state")
+            XCTAssertTrue(scrollTo(app.staticTexts["No first-party sessions in the last 30 minutes."]))
         }
 
-        // Content: library sorted by least viewed, an item detail, then the timeline.
-        tab("Content")
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH ' items'")).firstMatch.waitForExistence(timeout: 30))
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'views across these pages' OR label BEGINSWITH 'Views unavailable'")).firstMatch.waitForExistence(timeout: 45), "library view counts loaded")
-        shot("09-content-library")
-        let item = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Updated '")).firstMatch
-        XCTAssertTrue(item.waitForExistence(timeout: 15))
-        item.tap()
-        XCTAssertTrue(app.staticTexts["Last updated"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Views' OR label == 'No views in this period.' OR label BEGINSWITH 'GA4 isn'")).firstMatch.waitForExistence(timeout: 30), "page analytics loaded")
-        shot("10-content-detail")
-        app.navigationBars.buttons.firstMatch.tap()
-        app.swipeDown()
-        app.buttons["Timeline"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Live build"].waitForExistence(timeout: 30))
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Site release'")).firstMatch.waitForExistence(timeout: 15))
-        shot("11-content-timeline")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        app.swipeDown(); app.swipeDown()
+        shot("05-live-landscape")
+        XCUIDevice.shared.orientation = .portrait
+    }
 
-        // Sign out returns to sign-in and clears the credential.
+    // MARK: 3. Traffic: accuracy, periods, metrics, navigation
+
+    func test3_Traffic() throws {
+        launch()
+        tab("Traffic")
+        XCTAssertTrue(timed("traffic", app.descendants(matching: .any)["tile-Users"]))
+
+        // Accuracy: Yesterday's tiles equal the production overview for the same Pacific day.
+        let yesterday = pacificDay(offset: -1)
+        let overview = try api("/analytics/app/overview?start=\(yesterday)&end=\(yesterday)")
+        let current = try XCTUnwrap((overview["totals"] as? [String: Any])?["current"] as? [String: Any])
+        pickPeriod("Yesterday")
+        let users = number(current["activeUsers"]), sessions = number(current["sessions"]), views = number(current["screenPageViews"])
+        XCTAssertLessThan(max(users, sessions, views), 1000, "exact comparison needs uncompacted numbers")
+        XCTAssertEqual(tileValue("Users"), "\(users)")
+        XCTAssertEqual(tileValue("Sessions"), "\(sessions)")
+        XCTAssertEqual(tileValue("Page views"), "\(views)")
+        print("ACCURACY traffic \(yesterday) users=\(users) sessions=\(sessions) views=\(views) matched")
+        shot("06-traffic-yesterday")
+
+        // Every period loads.
+        for period in ["Today", "7 days", "30 days", "90 days", "12 months"] {
+            let start = Date()
+            pickPeriod(period)
+            XCTAssertNotNil(tileValue("Users"), period)
+            print("PERF traffic-\(period.replacingOccurrences(of: " ", with: "")) \(Int(Date().timeIntervalSince(start) * 1000)) ms")
+        }
+        pickPeriod("30 days")
+
+        // Metric picker.
+        for metric in ["Sessions", "Views", "Users"] {
+            let segment = app.buttons[metric].firstMatch
+            XCTAssertTrue(scrollTo(segment))
+            segment.tap()
+            XCTAssertTrue(segment.isSelected, metric)
+        }
+        shot("07-traffic-30d")
+
+        // "Show all" opens the full list and returns.
+        let showAll = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Show all'")).firstMatch
+        XCTAssertTrue(scrollTo(showAll))
+        showAll.tap()
+        XCTAssertTrue(app.navigationBars.buttons.firstMatch.waitForExistence(timeout: 5))
+        shot("08-traffic-show-all")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        // A content page in Top pages opens its detail.
+        let page = app.buttons.matching(NSPredicate(format: "label CONTAINS '/projects/' OR label CONTAINS '/articles/'")).firstMatch
+        if !page.exists { for _ in 0..<6 { app.swipeDown() } }
+        XCTAssertTrue(scrollTo(page))
+        page.tap()
+        XCTAssertTrue(app.staticTexts["Last updated"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        for _ in 0..<6 { app.swipeDown() }
+        shot("09-traffic-landscape")
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    // MARK: 4. Visitors: accuracy, filters, empty state, detail
+
+    func test4_Visitors() throws {
+        launch()
+        tab("Visitors")
+        XCTAssertTrue(timed("visitors", app.descendants(matching: .any)["tile-Sessions"]))
+
+        let yesterday = pacificDay(offset: -1)
+        let data = try api("/analytics/explorer/data?from_date=\(yesterday)&to_date=\(yesterday)&tz=America/Los_Angeles")
+        func category(_ s: [String: Any]) -> String? { (s["classification"] as? [String: Any])?["category"] as? String }
+        let sessions = (data["sessions"] as? [[String: Any]] ?? []).filter { category($0) != "known_internal" }
+        let people = sessions.filter { category($0) == "likely_human" }.count
+        pickPeriod("Yesterday")
+        XCTAssertEqual(tileValue("Sessions"), "\(sessions.count)")
+        XCTAssertEqual(tileValue("Likely people"), "\(people)")
+        print("ACCURACY visitors \(yesterday) sessions=\(sessions.count) people=\(people) matched")
+        shot("10-visitors-yesterday")
+
+        for period in ["Today", "30 days", "7 days"] {
+            let start = Date()
+            pickPeriod(period)
+            XCTAssertNotNil(tileValue("Sessions"), period)
+            print("PERF visitors-\(period.replacingOccurrences(of: " ", with: "")) \(Int(Date().timeIntervalSince(start) * 1000)) ms")
+        }
+
+        // Filters and the action toggle.
+        let header = any("label BEGINSWITH 'Sessions ('")
+        for filter in ["People", "Uncertain", "Automated", "All"] {
+            let segment = app.buttons[filter].firstMatch
+            XCTAssertTrue(scrollTo(segment), filter)
+            segment.tap()
+            XCTAssertTrue(segment.isSelected, filter)
+            XCTAssertTrue(header.exists || scrollTo(header), filter)
+        }
+        app.buttons["Automated"].firstMatch.tap()
+        let toggle = app.switches["Only sessions with an action"]
+        XCTAssertTrue(scrollTo(toggle))
+        toggle.switches.firstMatch.tap()
+        XCTAssertTrue(any("label BEGINSWITH 'Sessions ('").waitForExistence(timeout: 5))
+        if app.staticTexts["No matching sessions."].waitForExistence(timeout: 3) { shot("11-visitors-empty-state") }
+        toggle.switches.firstMatch.tap()
+        app.buttons["All"].firstMatch.tap()
+
+        let session = app.buttons.matching(NSPredicate(format: "label CONTAINS ' active'")).firstMatch
+        XCTAssertTrue(scrollTo(session))
+        session.tap()
+        XCTAssertTrue(app.staticTexts["Started"].waitForExistence(timeout: 5))
+        XCTAssertTrue(scrollTo(app.staticTexts["Why this classification"]))
+        shot("12-visitors-session-detail")
+        app.navigationBars.buttons.firstMatch.tap()
+    }
+
+    // MARK: 5. Content: library, search, sort, detail accuracy, links, timeline
+
+    func test5_Content() throws {
+        launch()
+        tab("Content")
+        XCTAssertTrue(timed("content-library", any("label CONTAINS 'views across these pages'"), timeout: 45), "library view counts loaded")
+        shot("13-content-library")
+
+        for kind in ["Projects", "Articles", "All"] {
+            app.buttons[kind].firstMatch.tap()
+            XCTAssertTrue(app.buttons[kind].firstMatch.isSelected, kind)
+            XCTAssertTrue(any("label ENDSWITH ' items'").waitForExistence(timeout: 5), kind)
+        }
+        for sort in ["Most viewed", "Least viewed", "Title", "Recently updated"] {
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sort'")).firstMatch.tap()
+            app.buttons[sort].firstMatch.tap()
+            XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sort' AND label CONTAINS %@", sort)).firstMatch.waitForExistence(timeout: 5), sort)
+        }
+
+        // Search: a match, then the empty state.
+        let search = app.searchFields.firstMatch
+        if !search.exists { app.swipeDown() }
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("Recallable")
+        XCTAssertTrue(any("label CONTAINS 'Recallable' AND label CONTAINS 'Updated'").waitForExistence(timeout: 5))
+        search.typeText("zzqx")
+        XCTAssertTrue(app.staticTexts["Nothing matches."].waitForExistence(timeout: 5))
+        shot("14-content-search-empty")
+        if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() } else { app.buttons["Close"].firstMatch.tap() }
+
+        // Detail: views match the production page report for the same 90-day range.
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sort'")).firstMatch.tap()
+        app.buttons["Most viewed"].firstMatch.tap()
+        let item = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Updated '")).firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 10))
+        item.tap()
+        XCTAssertTrue(timed("content-detail", app.descendants(matching: .any)["tile-Views"]))
+        let title = app.navigationBars.firstMatch.identifier
+        let path = try XCTUnwrap(contentPath(title: title), "path for \(title)")
+        let page = try api("/analytics/app/page?path=\(path)&start=\(pacificDay(offset: -89))&end=\(pacificDay(offset: 0))")
+        let views = number(((page["totals"] as? [String: Any])?["current"] as? [String: Any])?["views"])
+        XCTAssertEqual(tileValue("Views"), "\(views)")
+        print("ACCURACY content \(path) 90d views=\(views) matched")
+        shot("15-content-detail")
+
+        // Period menu inside the detail.
+        app.buttons["90 days"].firstMatch.tap()
+        app.buttons["7 days"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["7 days"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertNotNil(tileValue("Views"))
+
+        // "Open on site" opens Safari; return to the app.
+        let open = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Open on site'")).firstMatch
+        for _ in 0..<8 where !(open.exists && open.isHittable) { app.swipeDown() }
+        XCTAssertTrue(open.isHittable, "Open on site is reachable")
+        open.tap()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), "Safari opened the page")
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+
+        // Timeline with every filter (scroll back to the segment control first).
+        let timelineSegment = app.buttons["Timeline"].firstMatch
+        for _ in 0..<10 where !(timelineSegment.exists && timelineSegment.isHittable) { app.swipeDown() }
+        timelineSegment.tap()
+        XCTAssertTrue(timed("timeline", app.staticTexts["Live build"]))
+        XCTAssertTrue(any("label BEGINSWITH 'Site release'").waitForExistence(timeout: 20), "releases listed")
+        shot("16-timeline")
+        for filter in ["Releases", "Content", "Work logs", "All"] {
+            app.buttons[filter].firstMatch.tap()
+            XCTAssertTrue(app.buttons[filter].firstMatch.isSelected, filter)
+        }
+        app.buttons["Releases"].firstMatch.tap()
+        XCTAssertTrue(any("label BEGINSWITH 'Site release'").waitForExistence(timeout: 5))
+        XCTAssertFalse(any("label BEGINSWITH 'Project updated'").exists, "the release filter hides content updates")
+        app.buttons["All"].firstMatch.tap()
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        shot("17-timeline-landscape")
+        XCUIDevice.shared.orientation = .portrait
+        app.buttons["Library"].firstMatch.tap()
+    }
+
+    // MARK: 6. Network interruption and recovery (simulated in the app's network layer)
+
+    func test6_NetworkInterruption() throws {
+        // Offline from launch for 25 s: error state, retry fails, then succeeds after recovery.
+        launch(["UITEST_OFFLINE_FOR": "25"])
+        XCTAssertTrue(app.staticTexts["Couldn't load"].waitForExistence(timeout: 15), "error state while offline")
+        XCTAssertTrue(any("label CONTAINS[c] 'offline'").exists, "the error explains the cause")
+        shot("18-offline-error")
+        app.buttons["Try again"].tap()
+        XCTAssertTrue(app.staticTexts["Couldn't load"].waitForExistence(timeout: 10), "retry while offline still fails cleanly")
+        sleep(22)
+        app.buttons["Try again"].tap()
+        XCTAssertTrue(app.staticTexts["updatedAt"].waitForExistence(timeout: 30), "recovered after connectivity returned")
+
+        // Loaded, then offline from 10 s to 45 s: the 30 s refresh fails visibly, a later refresh recovers.
+        app.terminate()
+        launch(["UITEST_OFFLINE_AFTER": "10", "UITEST_OFFLINE_FOR": "35"])
+        XCTAssertTrue(app.staticTexts["updatedAt"].waitForExistence(timeout: 10))
+        let banner = app.descendants(matching: .any)["refreshFailed"]
+        XCTAssertTrue(banner.waitForExistence(timeout: 40), "stale data is flagged when a refresh fails")
+        shot("19-refresh-failed-banner")
+        let cleared = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: banner)], timeout: 50)
+        XCTAssertEqual(cleared, .completed, "the banner clears after the next successful refresh")
+    }
+
+    // MARK: 7. Settings and sign-out
+
+    func test7_SettingsAndSignOut() throws {
+        launch()
         app.buttons["Settings"].firstMatch.tap()
-        shot("12-settings")
-        tapSignOut()
+        XCTAssertTrue(app.staticTexts["Where the numbers come from"].waitForExistence(timeout: 5))
+        shot("20-settings")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts["updatedAt"].waitForExistence(timeout: 20))
+
+        openSettingsAndSignOut()
         XCTAssertTrue(app.secureTextFields.firstMatch.waitForExistence(timeout: 10))
         app.terminate()
-        app.launch()
-        XCTAssertTrue(app.secureTextFields.firstMatch.waitForExistence(timeout: 10), "credential was removed")
-    }
-}
+        launch()
+        XCTAssertTrue(app.secureTextFields.firstMatch.waitForExistence(timeout: 10), "sign-out removed the saved credential")
 
-private extension XCUIApplication {
-    func swipeUpUntil(_ text: String, attempts: Int = 6) -> Bool {
-        for _ in 0..<attempts {
-            if staticTexts[text].exists { return true }
-            swipeUp()
-        }
-        return staticTexts[text].exists
+        // Leave the device signed in so the installed Release build keeps working (Keychain survives reinstall).
+        app.terminate()
+        launch(["UITEST_ADMIN_PASSWORD": password])
+        app.buttons["Sign In"].tap()
+        XCTAssertTrue(app.staticTexts["updatedAt"].waitForExistence(timeout: 40))
     }
 }

@@ -46,6 +46,7 @@ struct ContentLibraryView: View {
                 if let error = model.catalogState.error, model.catalog.entries.isEmpty {
                     Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
+                if mode == .library { RefreshFailedBanner(message: views.value == nil ? nil : views.error) }
                 switch mode {
                 case .library: library
                 case .timeline: timeline
@@ -309,12 +310,12 @@ struct ContentDetailView: View {
             if let detail = state.value {
                 if let sources = detail.sources, !sources.isEmpty {
                     Section("Came from") {
-                        ForEach(sources) { s in LabeledContent(s.name == "(direct)" ? "Direct / unknown" : s.name, value: "\(Format.exact(s.views ?? 0)) views") }
+                        ForEach(sources) { s in LabeledContent(s.name == "(direct)" ? "Direct / unknown" : s.name, value: "\(Format.units(s.views ?? 0, "view"))") }
                     }
                 }
                 if let countries = detail.countries, !countries.isEmpty {
                     Section("Countries") {
-                        ForEach(countries) { c in LabeledContent(c.name, value: "\(Format.exact(c.users ?? 0)) users") }
+                        ForEach(countries) { c in LabeledContent(c.name, value: "\(Format.units(c.users ?? 0, "user"))") }
                     }
                 }
                 WarningBanner(messages: detail.warnings ?? [])

@@ -56,6 +56,7 @@ struct LiveView: View {
     private func content(_ live: LiveSnapshot) -> some View {
         let people = live.sessions.filter { $0.trafficKind == .people }.count
         List {
+            RefreshFailedBanner(message: state.error)
             Section {
                 HStack(spacing: 12) {
                     StatTile(title: "Active now (GA4)", value: live.ga?.activeUsers.map(Format.exact) ?? "—", caption: "users, last 30 min")
@@ -87,7 +88,7 @@ struct LiveView: View {
                 let maxPage = ga.pages.map(\.users).max() ?? 0
                 RankedSection(title: "Pages being viewed", items: ga.pages) { page in
                     RankedRow(title: page.title.isEmpty ? "(not set)" : page.title, value: page.users, maxValue: maxPage,
-                              valueText: "\(Format.exact(page.users)) · \(Format.exact(page.views)) views")
+                              valueText: "\(Format.units(page.users, "user")) · \(Format.units(page.views, "view"))")
                 }
                 let maxCountry = ga.countries.map(\.users).max() ?? 0
                 RankedSection(title: "Where they are", items: ga.countries) { c in

@@ -1,6 +1,6 @@
 # Site Analytics iOS app
 
-A private iPhone/iPad app for checking portfolio traffic and publishing records any time, instead of waiting for the daily email. Source: `apps/PortfolioAnalytics/` (XcodeGen, SwiftUI, Swift Charts, iOS 18+). Bundle id `com.zacharysturman.portfolioanalytics`, team `MF8J7AY2X3`. Not distributed through the App Store.
+A personal iPhone/iPad app for checking portfolio traffic and publishing records any time, instead of waiting for the daily email. Source: `apps/PortfolioAnalytics/` (XcodeGen, SwiftUI, Swift Charts, iOS 18+). Bundle id `com.zacharysturman.portfolioanalytics`, team `MF8J7AY2X3`. It is installed directly from Xcode with development signing. There is no App Store or TestFlight distribution.
 
 ## Tabs
 
@@ -41,42 +41,54 @@ npm test && npx wrangler deploy
 
 Without the GA4 secrets the Worker still serves Live sessions, Visitors, the Content library (without view counts) and the Timeline. GA4 sections show a "not configured" warning.
 
-## Build, test and install
+## Install, update and reinstall
+
+The app is installed directly from this Mac with the team's automatic **development** signing. No App Store Connect record is involved.
+
+**Install or update** (also after pulling changes). The iPhone must be unlocked, and on the same network if it is paired wirelessly:
 
 ```sh
 cd apps/PortfolioAnalytics
 xcodegen generate
-xcodebuild test -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath build/DerivedData-ios
-xcodebuild build -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics \
+xcodebuild build -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData-ios -allowProvisioningUpdates
-xcrun devicectl device install app --device <udid> "build/DerivedData-ios/Build/Products/Debug-iphoneos/Site Analytics.app"
+xcrun devicectl device install app --device 00008140-000538120A43801C \
+  "build/DerivedData-ios/Build/Products/Release-iphoneos/Site Analytics.app"
 ```
 
-Worker tests: `cd worker && npm test`. `tests/app-api.test.mjs` mocks Google and GitHub.
+Use the **Release** configuration for the installed copy. Debug builds contain UI-test hooks (`DebugHooks`: simulated offline windows and a pre-filled password) that Release builds compile out. Installing over an existing copy keeps the Keychain sign-in. Run `xcrun devicectl list devices` to find another device's UDID.
 
-On-device acceptance (`UITests/AcceptanceUITests.swift`) runs against production on a physical device. It covers rejected and accepted sign-in, Live loading and refreshing on its own, Traffic periods, Visitors and session detail, the Content library, item detail and Timeline, and sign-out clearing the Keychain. Pass the password only through the environment:
+**Provisioning and expiry.** Builds are signed with `iOS Team Provisioning Profile: *` (team MF8J7AY2X3, paid program). The current profile was created September 9, 2026, includes this iPhone and the iPad, and **expires September 9, 2027**. After that date the app will not launch. Before then, rebuild and reinstall with the commands above. `-allowProvisioningUpdates` fetches a renewed profile, so no other step is needed while the membership is active. To check a build's expiry:
 
 ```sh
-TEST_RUNNER_ADMIN_PASSWORD="$(cat ~/.config/portfolio-analytics/admin-password)" xcodebuild test \
-  -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics -only-testing:PortfolioAnalyticsUITests \
-  -destination 'id=<device udid>' -derivedDataPath build/DerivedData-ios -resultBundlePath build/Acceptance.xcresult
+security cms -D -i "build/DerivedData-ios/Build/Products/Release-iphoneos/Site Analytics.app/embedded.mobileprovision" | plutil -extract ExpirationDate raw -
 ```
 
-XCTest's activity log records the first characters of any typed text. Treat the console output and `.xcresult` as sensitive: filter `Type '` lines and delete the bundle after exporting screenshots.
-
-## TestFlight
-
-`scripts/testflight.sh` follows the pattern of the other apps (`Content Manager/scripts/testflight.sh`). The App Store Connect API key stays outside the repository:
-
-```sh
-cd apps/PortfolioAnalytics
-export ASC_KEY_ID=… ASC_ISSUER_ID=…     # key file: ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8
-BUILD_NUMBER=1 bash scripts/testflight.sh all      # archive → export → validate → upload
-```
-
-Before the first upload, an App Store Connect app record must exist for `com.zacharysturman.portfolioanalytics`. Distribute through the existing **internal** tester group only. Internal builds need no beta review and last 90 days, so rerun the script with a higher `BUILD_NUMBER` before expiry. The release includes `PrivacyInfo.xcprivacy` (UserDefaults, reason CA92.1, no tracking or collected data) and declares no non-exempt encryption.
+If the app shows "Untrusted Developer" or won't open, reinstall it. A new device must be registered with the team first: connect it once and let Xcode register it, or add it in the developer portal. If Xcode reports that the device is locked, unlock it and run the install again.
 
 **Sign in:** on the Mac, run `pbcopy < ~/.config/portfolio-analytics/admin-password` and paste the password into the app. Universal Clipboard carries it to the device. The password is kept only in that device's Keychain (`AfterFirstUnlockThisDeviceOnly`). If the password is rotated, the app signs out on its next request and asks again.
 
-Development-signed builds expire with the team provisioning profile. Reinstall with the commands above when that happens.
+## Tests
+
+- **Unit tests** (simulator): `xcodebuild test -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics -only-testing:PortfolioAnalyticsTests -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath build/DerivedData-ios`
+- **Worker tests:** `cd worker && npm test`. `tests/app-api.test.mjs` mocks Google and GitHub.
+- **On-device acceptance** (`UITests/AcceptanceUITests.swift`) runs against **production** on a physical, unlocked device, and takes about 10 minutes:
+
+  ```sh
+  TEST_RUNNER_ADMIN_PASSWORD="$(cat ~/.config/portfolio-analytics/admin-password)" xcodebuild test \
+    -project PortfolioAnalytics.xcodeproj -scheme PortfolioAnalytics -only-testing:PortfolioAnalyticsUITests \
+    -destination 'id=<device udid>' -derivedDataPath build/DerivedData-ios -resultBundlePath build/Acceptance.xcresult
+  ```
+
+  The suite covers:
+  1. Authentication and persistence across relaunch.
+  2. Live, including automatic and pull-to-refresh.
+  3. Traffic: Yesterday's tiles compared with the production API, every period, metrics, "Show all" and page detail.
+  4. Visitors: Yesterday's counts compared with the explorer data, filters, the action toggle and session detail.
+  5. Content: type, sort and search, item views compared with the production page report, the detail period, "Open on site", and the Timeline filters.
+  6. Simulated network loss and recovery.
+  7. Settings and sign-out.
+
+  It also rotates to landscape and logs `PERF` and `ACCURACY` lines. The password is passed to the app through a Debug-only launch variable and is never typed, so XCTest's activity log never contains it. Delete the `.xcresult` after exporting what you need. The suite ends signed in. Because it runs the Debug build, reinstall the Release build afterwards; the sign-in carries over.
+
+Network interruption is simulated in the app's network layer (`UITEST_OFFLINE_AFTER` / `UITEST_OFFLINE_FOR`). The paired iPhone talks to Xcode over Wi-Fi, so toggling Airplane Mode would also cut the test connection.

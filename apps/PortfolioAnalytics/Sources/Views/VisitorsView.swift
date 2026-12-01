@@ -74,6 +74,7 @@ struct VisitorsView: View {
         let counts = Dictionary(grouping: all, by: \.trafficKind).mapValues(\.count)
         let shown = all.filter { filter.matches($0) && (!onlyActions || ($0.actionCount ?? 0) > 0) }.sorted { $0.startedAt > $1.startedAt }
         List {
+            RefreshFailedBanner(message: state.error)
             Section {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     StatTile(title: "Sessions", value: "\(all.count)", caption: range.label)

@@ -12,7 +12,6 @@
 		399ABC5B505BA40503F44787 /* AnalyticsLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18B7C7F5E54F143A57793A7 /* AnalyticsLogicTests.swift */; };
 		3CA4351E643428D2CE0E90C2 /* LiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D349C381C7136A5D26E092CC /* LiveView.swift */; };
 		41C908FDF5359791884FCA3A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 94D202A12236E557DAE7E075 /* Assets.xcassets */; };
-		59D3BDB39FF2478E86021080 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 415DC70221D3977AEB4F85D3 /* PrivacyInfo.xcprivacy */; };
 		5A0C03C00FB9FA76C0A7F561 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75449CAD90B36829150F3C3F /* Models.swift */; };
 		712D15B573B4755AB1D716D6 /* AcceptanceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128BB37A7FC3D7CD01C13BE5 /* AcceptanceUITests.swift */; };
 		720526CF93A9190F3A6CE136 /* TrafficView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B43334C4D7F4EA215A0C3F /* TrafficView.swift */; };
@@ -44,7 +43,6 @@
 /* Begin PBXFileReference section */
 		128BB37A7FC3D7CD01C13BE5 /* AcceptanceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcceptanceUITests.swift; sourceTree = "<group>"; };
 		1C857056B2EF38ACCFCF7CFD /* VisitorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitorsView.swift; sourceTree = "<group>"; };
-		415DC70221D3977AEB4F85D3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		440346225C5D4962CEE3A260 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		507279B6358B8B5B0E90B83E /* PortfolioAnalyticsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PortfolioAnalyticsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6FF184C689228006DBA17B78 /* PortfolioAnalyticsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioAnalyticsApp.swift; sourceTree = "<group>"; };
@@ -77,7 +75,6 @@
 			isa = PBXGroup;
 			children = (
 				94D202A12236E557DAE7E075 /* Assets.xcassets */,
-				415DC70221D3977AEB4F85D3 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -249,7 +246,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				41C908FDF5359791884FCA3A /* Assets.xcassets in Resources */,
-				59D3BDB39FF2478E86021080 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

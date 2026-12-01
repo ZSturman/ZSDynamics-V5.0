@@ -63,6 +63,7 @@ struct TrafficView: View {
         let previous = o.totals?.previous
         let catalog = model.catalog
         List {
+            RefreshFailedBanner(message: state.error)
             Section {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     StatTile(title: "Users", value: Format.count(current.activeUsers), change: previous.flatMap { Format.change(current.activeUsers, $0.activeUsers) }, was: previous.map { Format.count($0.activeUsers) })
@@ -78,7 +79,7 @@ struct TrafficView: View {
                 Text(range.label)
             } footer: {
                 if let r = o.range {
-                    Text("Compared with \(Format.shortDay(r.prevStart)) – \(Format.shortDay(r.prevEnd)).\(range.includesToday ? " Today is still in progress." : "")")
+                    Text("Compared with \(r.prevStart == r.prevEnd ? Format.shortDay(r.prevStart) : "\(Format.shortDay(r.prevStart)) – \(Format.shortDay(r.prevEnd))").\(range.includesToday ? " Today is still in progress." : "")")
                 }
             }
 
@@ -123,13 +124,13 @@ struct TrafficView: View {
                 let maxSource = sources.map(\.sessions).max() ?? 0
                 RankedSection(title: "Where visits came from", items: sources) { s in
                     RankedRow(title: s.source == "(direct)" ? "Direct / unknown" : s.source, subtitle: s.medium == "(none)" ? nil : s.medium,
-                              value: s.sessions, maxValue: maxSource, valueText: "\(Format.exact(s.sessions)) sessions")
+                              value: s.sessions, maxValue: maxSource, valueText: "\(Format.units(s.sessions, "session"))")
                 }
 
                 let countries = o.countries ?? []
                 let maxCountry = countries.map(\.users).max() ?? 0
                 RankedSection(title: "Countries", items: countries) { c in
-                    RankedRow(title: c.name.isEmpty ? "(not set)" : c.name, value: c.users, maxValue: maxCountry, valueText: "\(Format.exact(c.users)) users")
+                    RankedRow(title: c.name.isEmpty ? "(not set)" : c.name, value: c.users, maxValue: maxCountry, valueText: "\(Format.units(c.users, "user"))")
                 }
 
                 let regions = o.regions ?? []
@@ -140,10 +141,10 @@ struct TrafficView: View {
 
                 Section("Audience") {
                     ForEach(o.devices ?? []) { d in
-                        LabeledContent(d.name.capitalized, value: "\(Format.exact(d.users)) users")
+                        LabeledContent(d.name.capitalized, value: "\(Format.units(d.users, "user"))")
                     }
                     ForEach(o.audience ?? []) { a in
-                        LabeledContent(a.name == "new" ? "New" : a.name == "returning" ? "Returning" : a.name.capitalized, value: "\(Format.exact(a.users)) users")
+                        LabeledContent(a.name == "new" ? "New" : a.name == "returning" ? "Returning" : a.name.capitalized, value: "\(Format.units(a.users, "user"))")
                     }
                 }
 
@@ -157,7 +158,7 @@ struct TrafficView: View {
                 let events = o.events ?? []
                 let maxEvent = events.map(\.count).max() ?? 0
                 RankedSection(title: "Events", footer: "Every GA4 event, including the site's custom actions (project opens, resource clicks, downloads).", items: events) { e in
-                    RankedRow(title: e.name, value: e.count, maxValue: maxEvent, valueText: "\(Format.exact(e.count)) · \(Format.exact(e.users)) users")
+                    RankedRow(title: e.name, value: e.count, maxValue: maxEvent, valueText: "\(Format.exact(e.count)) · \(Format.units(e.users, "user"))")
                 }
 
                 WarningBanner(messages: o.warnings ?? [])
@@ -171,7 +172,7 @@ struct TrafficView: View {
     @ViewBuilder
     private func pageRow(_ page: PageStat, catalog: ContentCatalog, maxViews: Double) -> some View {
         let row = RankedRow(title: catalog.title(forPath: page.path), subtitle: page.path, value: page.views, maxValue: maxViews,
-                            valueText: "\(Format.exact(page.views)) views")
+                            valueText: "\(Format.units(page.views, "view"))")
         if let entry = catalog.entry(forPath: page.path) {
             NavigationLink { ContentDetailView(entry: entry) } label: { row }
         } else {

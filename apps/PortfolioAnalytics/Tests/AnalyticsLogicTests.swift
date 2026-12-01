@@ -82,4 +82,15 @@ final class AnalyticsLogicTests: XCTestCase {
         XCTAssertEqual(Loadable<Int>.loading(previous: 7).settled.value, 7)
         XCTAssertFalse(Loadable<Int>.loading(previous: 7).settled.isLoading)
     }
+
+    func testCountsAreGrammatical() {
+        XCTAssertEqual(Format.units(1, "user"), "1 user")
+        XCTAssertEqual(Format.units(2, "user"), "2 users")
+        XCTAssertEqual(Format.units(0, "view"), "0 views")
+    }
+
+    func testNetworkErrorsArePlainLanguage() {
+        XCTAssertEqual(APIError.network(URLError(.notConnectedToInternet)).errorDescription, "You're offline. Check your connection and try again.")
+        XCTAssertFalse(APIError.network(URLError(.timedOut)).errorDescription!.contains("NSURLErrorDomain"))
+    }
 }

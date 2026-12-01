@@ -57,7 +57,40 @@ enum APIError: LocalizedError {
         case .transport(let detail): detail
         }
     }
+
+    /// Plain-language text for network failures instead of raw NSURLErrorDomain codes.
+    static func network(_ error: URLError) -> APIError {
+        switch error.code {
+        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff:
+            .transport("You're offline. Check your connection and try again.")
+        case .timedOut:
+            .transport("The analytics server took too long to respond. Try again in a moment.")
+        case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed:
+            .transport("Couldn't reach api.zacharysturman.com. Try again in a moment.")
+        case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate:
+            .transport("A secure connection to the analytics server couldn't be made.")
+        default:
+            .transport(error.localizedDescription)
+        }
+    }
 }
+
+#if DEBUG
+/// UI-test hooks, compiled into Debug builds only. UITEST_OFFLINE_AFTER / UITEST_OFFLINE_FOR (seconds from
+/// launch) make every request fail as if the device were offline, to exercise error and recovery states.
+enum DebugHooks {
+    static let launchedAt = Date()
+    static let environment = ProcessInfo.processInfo.environment
+
+    static var isOffline: Bool {
+        guard let duration = environment["UITEST_OFFLINE_FOR"].flatMap(Double.init) else { return false }
+        let start = launchedAt.addingTimeInterval(environment["UITEST_OFFLINE_AFTER"].flatMap(Double.init) ?? 0)
+        return Date() >= start && Date() < start.addingTimeInterval(duration)
+    }
+
+    static var prefilledPassword: String? { environment["UITEST_ADMIN_PASSWORD"] }
+}
+#endif
 
 /// Talks to the portfolio API Worker and the public site. All analytics routes use
 /// the same administrator Basic credential as the browser explorer.
@@ -80,10 +113,14 @@ struct APIClient: Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         let data: Data
         let response: URLResponse
+        #if DEBUG
+        if DebugHooks.isOffline { throw APIError.network(URLError(.notConnectedToInternet)) }
+        #endif
         do {
             (data, response) = try await session.data(for: request)
         } catch {
             if error is CancellationError || (error as? URLError)?.code == .cancelled { throw CancellationError() }
+            if let urlError = error as? URLError { throw APIError.network(urlError) }
             throw APIError.transport(error.localizedDescription)
         }
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0

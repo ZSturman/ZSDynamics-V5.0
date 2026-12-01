@@ -95,6 +95,12 @@ enum Format {
         Int(value.rounded()).formatted()
     }
 
+    /// "1 user", "2 users", "1,204 views".
+    static func units(_ value: Double, _ singular: String) -> String {
+        let n = Int(value.rounded())
+        return "\(n.formatted()) \(n == 1 ? singular : singular + "s")"
+    }
+
     static func percent(_ value: Double) -> String {
         value.formatted(.percent.precision(.fractionLength(0)))
     }
