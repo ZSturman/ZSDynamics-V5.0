@@ -1,6 +1,6 @@
 # Site Analytics iOS app
 
-A personal iPhone/iPad app for checking portfolio traffic and publishing records any time, instead of waiting for the daily email. Source: `apps/PortfolioAnalytics/` (XcodeGen, SwiftUI, Swift Charts, iOS 18+). Bundle id `com.zacharysturman.portfolioanalytics`, team `MF8J7AY2X3`. It is installed directly from Xcode with development signing. There is no App Store or TestFlight distribution.
+A personal iPhone/iPad app, with Home Screen and Lock Screen widgets, for checking portfolio traffic and publishing records any time, instead of waiting for the daily email. Source: `apps/PortfolioAnalytics/` (XcodeGen, SwiftUI, Swift Charts, iOS 18+). Bundle id `com.zacharysturman.portfolioanalytics`, team `MF8J7AY2X3`. It is installed directly from Xcode with development signing. There is no App Store or TestFlight distribution.
 
 ## Tabs
 
@@ -10,6 +10,21 @@ A personal iPhone/iPad app for checking portfolio traffic and publishing records
 | **Traffic** | Users, new users, sessions, page views, engaged-session rate and engaged time per user for Today, Yesterday, 7/30/90 days or 12 months. Each figure is compared with the preceding period of the same length. Also shows a daily chart and top pages, sources, countries, states/regions, devices, new vs returning, landing pages and every GA4 event. | GA4 Data API |
 | **Visitors** | First-party sessions (Today … 30 days), split into likely people, uncertain and automated. Shows what visitors did and where sessions started. Each session opens to its full timeline, active time by page and classification evidence. | `/analytics/explorer/data` (same as the browser explorer) |
 | **Content** | *Library*: every project and article with its last-updated date and GA4 views in a chosen period, sortable by recently updated, most viewed or least viewed. Each item opens to dates, status, a views chart with an "updated" marker, sources, countries and work logs. *Timeline*: production releases, projects added/updated, articles published/updated and work logs, newest first, with the live build. | Site manifests, GitHub Actions `firebase-hosting-merge.yml` runs, GA4 |
+
+## Widgets
+
+The `SiteAnalyticsWidgets` extension (`apps/PortfolioAnalytics/Widgets/`) puts the numbers on the Home Screen and Lock Screen. Long-press the Home Screen, tap **Edit → Add Widget**, and search for **Site Analytics**.
+
+| Widget | Sizes | Shows | Refresh |
+| --- | --- | --- | --- |
+| **Traffic** | Small, medium, large; Lock Screen circular, rectangular, inline | GA4 users with the change against the previous period and its old value, plus views and sessions. Medium adds a daily users chart; for Today or Yesterday that is the 7 days ending on that day, with today's partial bar highlighted. Large adds the change for every figure and the top pages. Long-press → **Edit Widget** to choose Today, Yesterday, 7 days or 30 days. | About every 20 min for periods that include today, hourly for Yesterday, and always just after midnight Pacific |
+| **Live** | Small; Lock Screen circular, rectangular, inline | GA4 realtime active users, a per-minute bar strip for the last 30 minutes, and first-party sessions and likely people in the same window. | About every 15 min (WidgetKit's daily budget), so it is a recent snapshot rather than live |
+
+Tapping a widget opens the matching tab; a Traffic widget also switches the Traffic tab to its period. The Today widget shows yesterday's value ("Yesterday 41") rather than a percentage, because a partial day against a full one always reads as a drop.
+
+- **Sign-in:** widgets read the app's Keychain password through the shared group `MF8J7AY2X3.com.zacharysturman.portfolioanalytics.shared` (`keychain-access-groups` in both targets). The team's wildcard profile already allows it, so no App Group or portal change is needed. Builds before widgets stored the password in the app's own group; the first app launch after updating moves it. Until then, and after sign-out, widgets say "Open Site Analytics and sign in". Signing in or out reloads every widget.
+- **Failures:** each widget keeps its last good data in the extension's caches. If a refresh fails, the widget shows that data with an orange "As of <time>". It shows an error only when there is nothing recent to fall back on: a Today snapshot from an earlier day is never shown, and Live data expires after 2 hours. When GA4 fails a report batch, the footer reads "Partial" and missing totals show "—", never 0.
+- **Requests:** widgets call the same `/analytics/app/overview` and `/analytics/app/live` routes as the app, with a 20 s timeout. A medium or large Today/Yesterday widget makes one more overview request for the 7-day chart. The Worker caches overview for 2 minutes, so widgets add little GA4 load.
 
 ## Accuracy rules
 
@@ -114,6 +129,8 @@ If the app shows "Untrusted Developer" or won't open, reinstall it. A new device
   8. Real network loss with Airplane Mode (USB only, opt-in).
 
   It also rotates to landscape and logs `PERF` and `ACCURACY` lines. The password is passed to the app through a Debug-only launch variable and is never typed, so XCTest's activity log never contains it. Delete the `.xcresult` after exporting what you need. The suite ends signed in. Because it runs the Debug build, reinstall the Release build afterwards; the sign-in carries over.
+
+**Widget check** (`UITests/WidgetCheckUITests.swift`, opt-in because it changes the Home Screen). It goes to the first Home Screen page and adds a medium Traffic widget and a small Live widget if they aren't already there. It logs their text as `WIDGET` lines for comparison with production, and taps each one to confirm it opens Traffic (on Today) or Live. The widgets are left in place. Add `TEST_RUNNER_WIDGET_CHECK=1` to the acceptance command and use `-only-testing:PortfolioAnalyticsUITests/WidgetCheckUITests`. It only looks at the first page, so if the widgets live on another page, move them to the first page or skip this check, or it adds duplicates.
 
 Test 6 simulates network interruption in the app's network layer (`UITEST_OFFLINE_AFTER` / `UITEST_OFFLINE_FOR`). **Test 8 cuts the network for real.** It turns on Airplane Mode through Control Center, checks that Live and Traffic flag the outage over their earlier data, and turns Airplane Mode off; iOS then restores Wi-Fi. It confirms that Live recovers on its own. Restoration runs as a teardown step even if the test fails. Test 8 runs only with `TEST_RUNNER_REAL_NETWORK=1` and only on a **USB-connected** device, because a Wi-Fi-paired device would lose its test connection. Check the transport with `xcrun devicectl list devices --json-output -` (`transportType: wired`).
 

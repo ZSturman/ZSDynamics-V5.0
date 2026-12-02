@@ -7,23 +7,38 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0480249B48C8FFD2EC69FC49 /* WidgetCheckUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D1660687EB322C5B91C345 /* WidgetCheckUITests.swift */; };
 		06C89857ED7C5456C5D53F7A /* ContentViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A713AE8C0CFCD1FEF27EB121 /* ContentViews.swift */; };
 		1A35C55E45BD06489E252BB5 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B434BD3D565000C00E6708 /* APIClient.swift */; };
+		223E1FB18338E0C449C36B11 /* SiteAnalyticsWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DF3719E919240CCB86E186 /* SiteAnalyticsWidgets.swift */; };
 		399ABC5B505BA40503F44787 /* AnalyticsLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18B7C7F5E54F143A57793A7 /* AnalyticsLogicTests.swift */; };
 		3CA4351E643428D2CE0E90C2 /* LiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D349C381C7136A5D26E092CC /* LiveView.swift */; };
 		41C908FDF5359791884FCA3A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 94D202A12236E557DAE7E075 /* Assets.xcassets */; };
+		47C28AED5D3EFD9E219C2F5E /* DayRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1005DA143E2E4FB22E2AD54 /* DayRange.swift */; };
+		56EDA0F441CA6CA6D8DE4255 /* SiteAnalyticsWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EBAE1B344800FE461E357985 /* SiteAnalyticsWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5A0C03C00FB9FA76C0A7F561 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75449CAD90B36829150F3C3F /* Models.swift */; };
+		63D16C4068D1D8CB0907DAFA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75449CAD90B36829150F3C3F /* Models.swift */; };
+		6E22D9A47C3E55AD9734A3DB /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE0E9CD6CA0B2AD64164452 /* WidgetData.swift */; };
 		712D15B573B4755AB1D716D6 /* AcceptanceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128BB37A7FC3D7CD01C13BE5 /* AcceptanceUITests.swift */; };
 		720526CF93A9190F3A6CE136 /* TrafficView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B43334C4D7F4EA215A0C3F /* TrafficView.swift */; };
 		98C52934B0F44FC18D19AFE6 /* PortfolioAnalyticsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FF184C689228006DBA17B78 /* PortfolioAnalyticsApp.swift */; };
 		AC8892DE314FAC4BC6AFE9CD /* VisitorsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C857056B2EF38ACCFCF7CFD /* VisitorsView.swift */; };
 		AF51D352F89794697B0146FD /* DayRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1005DA143E2E4FB22E2AD54 /* DayRange.swift */; };
 		B6CB816B10CB7F6FD83B98FE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F23B9E2AC3B4A6602505D29 /* AppModel.swift */; };
+		D41CFA8698D315D6942E267E /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B434BD3D565000C00E6708 /* APIClient.swift */; };
+		E1E54C0FE00F1614EE48795B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 161F8718770B35800B78A7BB /* Assets.xcassets */; };
 		FAF252699606004B6BD6F6E6 /* ContentCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA48BFF5A8982CFCA588AFC2 /* ContentCatalog.swift */; };
 		FE213B54751B4F99CFC4B611 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440346225C5D4962CEE3A260 /* Components.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		001E20CE02D0C101FD9D74EE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7DC86496DD5DE3E9111A0F72 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47F6D6878B52BA933C2BC5D8;
+			remoteInfo = SiteAnalyticsWidgets;
+		};
 		63D4DEB604081BB65AC36F77 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7DC86496DD5DE3E9111A0F72 /* Project object */;
@@ -40,11 +55,29 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		9E4FC4965C0CA8181E6F5DCA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				56EDA0F441CA6CA6D8DE4255 /* SiteAnalyticsWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		09DF3719E919240CCB86E186 /* SiteAnalyticsWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteAnalyticsWidgets.swift; sourceTree = "<group>"; };
+		0EE0E9CD6CA0B2AD64164452 /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
 		128BB37A7FC3D7CD01C13BE5 /* AcceptanceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcceptanceUITests.swift; sourceTree = "<group>"; };
+		161F8718770B35800B78A7BB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1C857056B2EF38ACCFCF7CFD /* VisitorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitorsView.swift; sourceTree = "<group>"; };
 		440346225C5D4962CEE3A260 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		507279B6358B8B5B0E90B83E /* PortfolioAnalyticsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PortfolioAnalyticsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		67D1660687EB322C5B91C345 /* WidgetCheckUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetCheckUITests.swift; sourceTree = "<group>"; };
 		6FF184C689228006DBA17B78 /* PortfolioAnalyticsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioAnalyticsApp.swift; sourceTree = "<group>"; };
 		75449CAD90B36829150F3C3F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		8F23B9E2AC3B4A6602505D29 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
@@ -56,6 +89,7 @@
 		E1005DA143E2E4FB22E2AD54 /* DayRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayRange.swift; sourceTree = "<group>"; };
 		E8453D33B399B948C9AC5A9D /* PortfolioAnalyticsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PortfolioAnalyticsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA48BFF5A8982CFCA588AFC2 /* ContentCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentCatalog.swift; sourceTree = "<group>"; };
+		EBAE1B344800FE461E357985 /* SiteAnalyticsWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SiteAnalyticsWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F18B7C7F5E54F143A57793A7 /* AnalyticsLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsLogicTests.swift; sourceTree = "<group>"; };
 		F192EBCD45C2BD9E9A9A208D /* PortfolioAnalytics.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PortfolioAnalytics.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -67,6 +101,7 @@
 				F192EBCD45C2BD9E9A9A208D /* PortfolioAnalytics.app */,
 				E8453D33B399B948C9AC5A9D /* PortfolioAnalyticsTests.xctest */,
 				507279B6358B8B5B0E90B83E /* PortfolioAnalyticsUITests.xctest */,
+				EBAE1B344800FE461E357985 /* SiteAnalyticsWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				128BB37A7FC3D7CD01C13BE5 /* AcceptanceUITests.swift */,
+				67D1660687EB322C5B91C345 /* WidgetCheckUITests.swift */,
 			);
 			path = UITests;
 			sourceTree = "<group>";
@@ -107,6 +143,16 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		9B79905A9D5DDC3A75F0FD5D /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				161F8718770B35800B78A7BB /* Assets.xcassets */,
+				09DF3719E919240CCB86E186 /* SiteAnalyticsWidgets.swift */,
+				0EE0E9CD6CA0B2AD64164452 /* WidgetData.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
 		C6575460332550B71F061760 = {
 			isa = PBXGroup;
 			children = (
@@ -114,6 +160,7 @@
 				E4F74654EA0E31BA38BFB4A6 /* Sources */,
 				990E3847E47B9C5D89C27FE2 /* Tests */,
 				8BB5BA9E3D56A8987701ED91 /* UITests */,
+				9B79905A9D5DDC3A75F0FD5D /* Widgets */,
 				4BF192F22B8D618DD8DB9639 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -143,6 +190,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		47F6D6878B52BA933C2BC5D8 /* SiteAnalyticsWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6D36C81356BFA85277517328 /* Build configuration list for PBXNativeTarget "SiteAnalyticsWidgets" */;
+			buildPhases = (
+				CAB43687D22728C8A0B6C628 /* Sources */,
+				A14681465670B62C3602B7FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SiteAnalyticsWidgets;
+			packageProductDependencies = (
+			);
+			productName = SiteAnalyticsWidgets;
+			productReference = EBAE1B344800FE461E357985 /* SiteAnalyticsWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		4D0CCCD23764AC0F999DD4A2 /* PortfolioAnalyticsUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B4C52DAF87D16DBDA59C07E8 /* Build configuration list for PBXNativeTarget "PortfolioAnalyticsUITests" */;
@@ -185,10 +250,12 @@
 			buildPhases = (
 				573E7A1129034A8CBC40BF69 /* Sources */,
 				9F0E800456253DF7C958860E /* Resources */,
+				9E4FC4965C0CA8181E6F5DCA /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D58F8B7D9CDFB5A52E1B1E8F /* PBXTargetDependency */,
 			);
 			name = PortfolioAnalytics;
 			packageProductDependencies = (
@@ -206,6 +273,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					47F6D6878B52BA933C2BC5D8 = {
+						DevelopmentTeam = MF8J7AY2X3;
+						ProvisioningStyle = Automatic;
+					};
 					4D0CCCD23764AC0F999DD4A2 = {
 						DevelopmentTeam = MF8J7AY2X3;
 						TestTargetID = E8EE605C4489110464D07065;
@@ -234,6 +305,7 @@
 			projectRoot = "";
 			targets = (
 				E8EE605C4489110464D07065 /* PortfolioAnalytics */,
+				47F6D6878B52BA933C2BC5D8 /* SiteAnalyticsWidgets */,
 				AB265342627CED0AD8980A54 /* PortfolioAnalyticsTests */,
 				4D0CCCD23764AC0F999DD4A2 /* PortfolioAnalyticsUITests */,
 			);
@@ -246,6 +318,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				41C908FDF5359791884FCA3A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A14681465670B62C3602B7FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1E54C0FE00F1614EE48795B /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,6 +345,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				712D15B573B4755AB1D716D6 /* AcceptanceUITests.swift in Sources */,
+				0480249B48C8FFD2EC69FC49 /* WidgetCheckUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +367,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CAB43687D22728C8A0B6C628 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D41CFA8698D315D6942E267E /* APIClient.swift in Sources */,
+				47C28AED5D3EFD9E219C2F5E /* DayRange.swift in Sources */,
+				63D16C4068D1D8CB0907DAFA /* Models.swift in Sources */,
+				223E1FB18338E0C449C36B11 /* SiteAnalyticsWidgets.swift in Sources */,
+				6E22D9A47C3E55AD9734A3DB /* WidgetData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -298,6 +391,11 @@
 			isa = PBXTargetDependency;
 			target = E8EE605C4489110464D07065 /* PortfolioAnalytics */;
 			targetProxy = 63D4DEB604081BB65AC36F77 /* PBXContainerItemProxy */;
+		};
+		D58F8B7D9CDFB5A52E1B1E8F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47F6D6878B52BA933C2BC5D8 /* SiteAnalyticsWidgets */;
+			targetProxy = 001E20CE02D0C101FD9D74EE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -408,9 +506,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Support/PortfolioAnalytics.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Site Analytics";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -424,6 +524,50 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.zacharysturman.portfolioanalytics;
 				PRODUCT_NAME = "Site Analytics";
 				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		553C9ADBDDCF98857B89C8A6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Support/SiteAnalyticsWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zacharysturman.portfolioanalytics.widgets;
+				PRODUCT_NAME = SiteAnalyticsWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		59EECE8B0DD3453C1FC84532 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Support/SiteAnalyticsWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zacharysturman.portfolioanalytics.widgets;
+				PRODUCT_NAME = SiteAnalyticsWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -510,9 +654,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Support/PortfolioAnalytics.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Site Analytics";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -566,6 +712,15 @@
 			buildConfigurations = (
 				C0B7F3C8224BDD67D9FB0A40 /* Debug */,
 				117B1D2DC57431AD7C50D80E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6D36C81356BFA85277517328 /* Build configuration list for PBXNativeTarget "SiteAnalyticsWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				553C9ADBDDCF98857B89C8A6 /* Debug */,
+				59EECE8B0DD3453C1FC84532 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

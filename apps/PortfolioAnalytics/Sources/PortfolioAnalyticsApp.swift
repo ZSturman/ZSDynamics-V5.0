@@ -12,21 +12,41 @@ struct PortfolioAnalyticsApp: App {
     }
 }
 
+enum AppTab: String {
+    case live, traffic, visitors, content
+}
+
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @State private var tab: AppTab = .live
 
     var body: some View {
-        if model.isSignedIn {
-            TabView {
-                Tab("Live", systemImage: "dot.radiowaves.left.and.right") { LiveView() }
-                Tab("Traffic", systemImage: "chart.xyaxis.line") { TrafficView() }
-                Tab("Visitors", systemImage: "person.2") { VisitorsView() }
-                Tab("Content", systemImage: "square.stack.3d.up") { ContentLibraryView() }
+        Group {
+            if model.isSignedIn {
+                TabView(selection: $tab) {
+                    Tab("Live", systemImage: "dot.radiowaves.left.and.right", value: .live) { LiveView() }
+                    Tab("Traffic", systemImage: "chart.xyaxis.line", value: .traffic) { TrafficView() }
+                    Tab("Visitors", systemImage: "person.2", value: .visitors) { VisitorsView() }
+                    Tab("Content", systemImage: "square.stack.3d.up", value: AppTab.content) { ContentLibraryView() }
+                }
+                .task { await model.loadCatalog() }
+            } else {
+                SignInView()
             }
-            .task { await model.loadCatalog() }
-        } else {
-            SignInView()
         }
+        .onOpenURL(perform: open)
+    }
+
+    /// Widget taps: `siteanalytics://live` and `siteanalytics://traffic?period=last7`.
+    private func open(_ url: URL) {
+        guard url.scheme == "siteanalytics", let target = url.host().flatMap(AppTab.init(rawValue:)) else { return }
+        if target == .traffic,
+           let period = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "period" })?.value,
+           RangePreset(rawValue: period) != nil {
+            // TrafficView keeps its period in this @AppStorage key, so it opens on the widget's period.
+            UserDefaults.standard.set(period, forKey: "traffic.range")
+        }
+        tab = target
     }
 }
 

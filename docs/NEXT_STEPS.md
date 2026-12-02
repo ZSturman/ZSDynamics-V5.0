@@ -83,6 +83,27 @@ The redesign is implemented on local branch `codex/portfolio-redesign` for the a
 
 ---
 
+## Site Analytics widgets — December 2, 2026
+
+Site Analytics now has a **Traffic** widget (small, medium, large and Lock Screen; period configurable as Today, Yesterday, 7 days or 30 days) and a **Live** widget (small and Lock Screen). See [Widgets](analytics/ios-app.md#widgets) in the app guide.
+
+- The password moved to a shared Keychain group so the widget extension can use it. The app migrates the existing item on its first launch, so no new sign-in is needed.
+- **Device check (December 2, about 3:20–3:45 a.m. Pacific), on both the iPhone and the iPad:**
+  - Acceptance tests 1–3 passed: sign-in and persistence, Live, and Traffic. Yesterday's Traffic figures matched production (41/41/41).
+  - Widget check passed. Both widgets drew production data, and the Today widget matched `/analytics/app/overview` exactly (11 users, 18 views, 14 sessions). Live matched `/analytics/app/live`. Tapping Traffic opened Traffic on Today, and tapping Live opened Live.
+  - The iPhone's first test 3 run failed because another session ran Better Workspace UI tests on the iPhone at the same time; it passed when rerun alone.
+- **Fixed during the check:**
+  - The widget extension crashed on launch because it implemented `recommendations()`, a watchOS-only API.
+  - The Today widget showed "↓73%" against all of yesterday early in the morning; it now shows yesterday's value.
+  - The Live widget said "1 sessions"; it now says "1 session".
+- **Installed:** the final Release build on both devices (no `UITEST_` strings). Both copies called `/analytics/app/live` with 200. The test runner app was removed from both.
+- **Widgets placed:** Traffic (medium, Today) and Live (small). On the iPad they are on the first Home Screen page; on the iPhone they are on the page that was showing (page 3).
+- Not rerun this time: acceptance tests 4–8 (Visitors, Content, network loss, Settings). These changes didn't touch them.
+
+**Try it:** glance at the Site Analytics widgets on either device and tap one. To change the Traffic widget's period, long-press it and choose Edit Widget. To add Lock Screen widgets, long-press the Lock Screen, tap Customize, and search for Site Analytics.
+
+---
+
 ## Site Analytics iOS app — December 1, 2026
 
 **Site Analytics** (`apps/PortfolioAnalytics/`) is a personal iPhone/iPad app for checking the portfolio at any time instead of waiting for the daily email. It is installed directly from Xcode with development signing; there is no App Store or TestFlight distribution. It has four tabs:

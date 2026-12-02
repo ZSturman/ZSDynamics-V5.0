@@ -2,42 +2,57 @@ import Foundation
 import Security
 
 /// Stores the administrator password in the Keychain (this device only, after first unlock).
+/// The item lives in a Keychain group shared with the widget extension, so widgets sign in with the app.
 enum CredentialStore {
     private static let service = "com.zacharysturman.portfolioanalytics"
     private static let account = "portfolio-admin"
+    /// Matches `keychain-access-groups` in both targets' entitlements; the team prefix is added at signing.
+    static let sharedGroupSuffix = "com.zacharysturman.portfolioanalytics.shared"
 
-    static func load() -> String? {
-        let query: [String: Any] = [
+    /// The full access group, read from the signed entitlements' team prefix (nil in unsigned simulator builds).
+    static var sharedGroup: String? {
+        guard let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String, !prefix.isEmpty else { return nil }
+        return prefix + sharedGroupSuffix
+    }
+
+    private static func baseQuery(group: String?) -> [String: Any] {
+        var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
-            kSecReturnData as String: true,
-            kSecMatchLimit as String: kSecMatchLimitOne,
         ]
+        if let group { query[kSecAttrAccessGroup as String] = group }
+        return query
+    }
+
+    private static func read(group: String?) -> String? {
+        var query = baseQuery(group: group)
+        query[kSecReturnData as String] = true
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
         guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess, let data = item as? Data else { return nil }
         return String(data: data, encoding: .utf8)
     }
 
+    static func load() -> String? {
+        if let group = sharedGroup, let password = read(group: group) { return password }
+        // Builds before widgets saved the password in the app's own group; move it so the widget can see it.
+        guard let password = read(group: nil) else { return nil }
+        if sharedGroup != nil { save(password) }
+        return password
+    }
+
     static func save(_ password: String) {
         delete()
-        let attributes: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-            kSecValueData as String: Data(password.utf8),
-        ]
+        var attributes = baseQuery(group: sharedGroup)
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        attributes[kSecValueData as String] = Data(password.utf8)
         SecItemAdd(attributes as CFDictionary, nil)
     }
 
+    /// Deletes the item from every group this process can reach (the shared one and the legacy app group).
     static func delete() {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-        ]
-        SecItemDelete(query as CFDictionary)
+        SecItemDelete(baseQuery(group: nil) as CFDictionary)
     }
 }
 

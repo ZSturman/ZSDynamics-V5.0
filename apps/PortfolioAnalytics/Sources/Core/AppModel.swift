@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// Loading state for one screen's data.
 enum Loadable<Value> {
@@ -52,6 +53,7 @@ final class AppModel {
         CredentialStore.save(candidate.password)
         signedOutReason = nil
         client = candidate
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     func signOut(reason: String? = nil) {
@@ -62,6 +64,7 @@ final class AppModel {
         catalogState = .idle
         releases = .idle
         ReleaseStore.clear()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Runs an authenticated request; a rejected password returns the app to sign-in.
