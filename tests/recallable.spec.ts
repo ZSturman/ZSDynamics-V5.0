@@ -29,7 +29,8 @@ for (const width of [1280, 390]) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
-    await expect(page.getByRole("link", { name: /Support/ }).first()).toHaveAttribute("href", /\/recallable\/support$/);
+    await page.getByText("Documentation and setup", { exact: true }).click();
+    await expect(page.getByTestId("project-readme").getByRole("link", { name: "Support", exact: true })).toHaveAttribute("href", "/recallable/support");
     // iOS 1.0 is public (October 24, 2026); the private source repository stays unlinked.
     await expect(page.locator('a[href*="github.com/ZSturman/Recallable"]')).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -53,14 +54,14 @@ for (const width of [1280, 390]) {
     await expect(page.getByTestId("get-recallable")).toHaveAttribute("href", "https://apps.apple.com/app/id6822919785");
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-    // The home page is the project listing; Recallable is featured and listed.
     await page.goto("/");
-    await expect(page.locator('[data-testid="selected-work-item"][data-project-slug="recallable"]')).toBeVisible();
-    const thumbnail = page.getByRole("img", { name: "Recallable thumbnail", exact: true }).first();
+    const card = page.locator('[data-testid="selected-work-item"][data-project-slug="recallable"]');
+    await expect(card).toBeVisible();
+    const thumbnail = card.locator("img").first();
     await thumbnail.scrollIntoViewIfNeeded();
     await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    await thumbnail.click();
-    await expect.poll(() => page.url()).toMatch(/projects\/recallable|[?&]project=recallable/); // desktop opens the project modal
+    await card.getByRole("link").click();
+    await expect(page).toHaveURL(/\/projects\/recallable$/);
 
     expect(missing).toEqual([]);
     expect(errors).toEqual([]);

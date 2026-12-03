@@ -26,7 +26,7 @@ function ProjectDetailsContent({ project, requestedProject }: ProjectDetailsClie
     const needsCanonicalPath = Boolean(requestedProject) && requestedProject !== getProjectSlug(project)
     if (hadLegacyQuery || needsCanonicalPath) {
       const newUrl = `${getProjectHref(project)}${params.toString() ? `?${params.toString()}` : ""}`
-      router.replace(newUrl, { scroll: false })
+      router.replace(`${newUrl}${window.location.hash}`, { scroll: false })
     }
   }, [project, requestedProject, router, searchParams])
 

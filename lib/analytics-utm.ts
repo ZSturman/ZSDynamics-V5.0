@@ -1,5 +1,7 @@
 "use client";
 
+import { safeCampaignValue } from "./analytics-page-location.mjs";
+
 /**
  * UTM capture & forwarding.
  *
@@ -8,8 +10,8 @@
  * getStoredUtm() and forward the params with every event.
  *
  * The params are deliberately left in the address bar: GA4 reads campaign
- * attribution from the landing page_view, which Firebase sends only after its
- * script loads. Stripping them first recorded campaign visits as Direct or
+ * attribution from the landing page_view, which the route tracker sends after the
+ * Google tag initializes. Stripping them first recorded campaign visits as Direct or
  * referral. Next.js navigation drops them on the next route anyway.
  *
  * `?zs_qa=<run-id>` marks a session as controlled QA traffic (see
@@ -71,10 +73,8 @@ function pickUtmFromSearch(search: string): UtmParams {
   const params = new URLSearchParams(search);
   const out: UtmParams = {};
   for (const key of UTM_KEYS) {
-    const value = params.get(key);
-    if (value) {
-      out[key] = value.slice(0, 200);
-    }
+    const value = safeCampaignValue(params.get(key));
+    if (value) out[key] = value;
   }
   return out;
 }
@@ -142,7 +142,13 @@ export function captureUtmOnLoad(): void {
 export function getStoredUtm(): UtmParams {
   if (!canUseBrowser()) return {};
   captureUtmOnLoad();
-  if (cachedUtm) return cachedUtm;
-  cachedUtm = readSession<UtmParams>(STORAGE_KEY) ?? {};
-  return cachedUtm;
+  const stored = cachedUtm ?? readSession<UtmParams>(STORAGE_KEY) ?? {};
+  const safe: UtmParams = {};
+  for (const key of UTM_KEYS) {
+    const value = safeCampaignValue(stored[key]);
+    if (value) safe[key] = value;
+  }
+  if (stored.utm_referrer && /^[a-z0-9.-]+$/i.test(stored.utm_referrer)) safe.utm_referrer = stored.utm_referrer;
+  cachedUtm = safe;
+  return safe;
 }

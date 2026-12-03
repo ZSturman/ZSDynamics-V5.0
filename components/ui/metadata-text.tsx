@@ -55,7 +55,7 @@ function MetadataText({
     </>
   );
 
-  const classes = cn(metadataTextVariants({ tone, size, emphasis }), className);
+  const classes = cn(metadataTextVariants({ tone, size, emphasis }), href && "min-h-7 min-w-6 rounded-sm focus-visible:ring-2 focus-visible:ring-ring", className);
 
   if (href) {
     const linkProps = props as React.ComponentPropsWithoutRef<"a">;

@@ -1,3 +1,13 @@
+## Portfolio redesign review — December 3, 2026
+
+The redesign is implemented on local branch `codex/portfolio-redesign` for the approved release. Use the release verification steps below to confirm the deployed version. [Review, screenshots, verification and rollback](portfolio-redesign.md) · [Measurement plan](analytics/portfolio-measurement.md).
+
+**Try it:** Open [the Firebase emulator](http://127.0.0.1:5033/). From the repository, run `npm run build && npm run validate:portfolio` and restart the emulator with `firebase emulators:start --only hosting --project demo-portfolio-redesign` if needed. The preview should open Home and expose Work, About, Writing and Contact. Work includes the complete 64-project archive.
+
+**Release follow-up:** The owner approved production deployment on December 3, 2026. Confirm GA4's history-based Enhanced Measurement is disabled, then verify account receipt in DebugView after release. The Worker taxonomy bundle needs to be released for first-party coverage of the two new interactions. A real contact/Turnstile/inbox check and device app installations require separate acceptance.
+
+---
+
 ## Site Analytics iOS app — December 1, 2026
 
 **Site Analytics** (`apps/PortfolioAnalytics/`) is a personal iPhone/iPad app for checking the portfolio at any time instead of waiting for the daily email. It is installed directly from Xcode with development signing; there is no App Store or TestFlight distribution. It has four tabs:

@@ -5,8 +5,10 @@ import type { Analytics } from "firebase/analytics";
 import type { FirebaseApp } from "firebase/app";
 
 import { getQaRun, getStoredUtm } from "./analytics-utm";
+import { analyticsPageLocation, analyticsReferrer, canonicalAnalyticsPath } from "./analytics-page-location.mjs";
 import { getAnalyticsSuppressionReason as evaluateAnalyticsSuppression } from "./analytics-suppression.mjs";
 import { destinationCategory } from "./analytics-taxonomy.mjs";
+import { isLegacyHomeArchive } from "./project-discovery";
 import { sessionEvent, sessionPageView, startSessionStream } from "./session-collector";
 
 type AnalyticsValue = string | number | undefined;
@@ -116,6 +118,8 @@ let analyticsPromise: Promise<Analytics | null> | null = null;
 let lastRouteViewKey = "";
 let routeStep = 0;
 let activePageContext: AnalyticsParams = {};
+let activeGaPage: AnalyticsParams = {};
+let previousGaPath = "";
 let missingConfigWarned = false;
 
 function canUseBrowser(): boolean {
@@ -216,7 +220,9 @@ function getRouteDetails({ pathname, search }: RouteViewInput): AnalyticsParams 
   const searchParams = new URLSearchParams(search);
   const segments = normalizedPath.split("/").filter(Boolean);
   const hasQuery = toStringFlag(searchParams.size > 0);
-  const modalProjectSlug = normalizedPath === "/" ? searchParams.get("project") || undefined : undefined;
+  const projectQuery = searchParams.get("project") || "";
+  const projectAlias = /^[a-z0-9-]{1,80}$/i.test(projectQuery) ? projectQuery : undefined;
+  const modalProjectSlug = normalizedPath === "/" || normalizedPath === "/projects" ? projectAlias : undefined;
   const baseDetails = {
     has_query: hasQuery,
     page_path: normalizedPath,
@@ -256,8 +262,8 @@ function getRouteDetails({ pathname, search }: RouteViewInput): AnalyticsParams 
     return {
       ...baseDetails,
       page_group: "work_logs",
-      page_slug: searchParams.get("project") || "work-logs",
-      project_slug: searchParams.get("project") || undefined,
+      page_slug: projectAlias || "work-logs",
+      project_slug: projectAlias,
     };
   }
 
@@ -291,10 +297,16 @@ async function getAnalyticsInstance(): Promise<Analytics | null> {
       }
 
       appInstance = getApps()[0] ?? initializeApp(firebaseConfig);
-      const analytics = analyticsModule.getAnalytics(appInstance);
+      const analytics = analyticsModule.initializeAnalytics(appInstance, {
+        config: {
+          send_page_view: false,
+          page_location: analyticsPageLocation(window.location.origin, window.location.pathname, window.location.search),
+          page_referrer: analyticsReferrer(document.referrer, window.location.origin),
+        },
+      });
       analyticsModule.setAnalyticsCollectionEnabled(analytics, true);
       // Controlled QA sessions carry GA4's internal-traffic marker on every
-      // hit, including automatic page views, so reports can exclude them.
+      // hit so reports can exclude them.
       const qaRun = getQaRun();
       if (qaRun) {
         analyticsModule.setDefaultEventParameters({ traffic_type: "internal", qa_run: qaRun });
@@ -319,6 +331,7 @@ async function logAnalyticsEvent(name: string, params: AnalyticsParams = {}): Pr
     ...utm,
     ...(qaRun ? { traffic_type: "internal", qa_run: qaRun } : {}),
     ...activePageContext,
+    ...activeGaPage,
     ...params,
   };
 
@@ -338,7 +351,9 @@ async function logAnalyticsEvent(name: string, params: AnalyticsParams = {}): Pr
   }
 
   // First-party session stream (allow-listed params only; own gate).
-  try { sessionEvent(name, merged); } catch { /* never break the page */ }
+  if (name !== "page_view") {
+    try { sessionEvent(name, merged); } catch { /* never break the page */ }
+  }
 
   const analytics = await getAnalyticsInstance();
   if (!analytics) {
@@ -346,7 +361,20 @@ async function logAnalyticsEvent(name: string, params: AnalyticsParams = {}): Pr
   }
 
   const analyticsModule = await import("firebase/analytics");
-  analyticsModule.logEvent(analytics, name, sanitizeParams(merged));
+  try {
+    if (name === "page_view") {
+      // Keep Google-tag engagement events on the same sanitized page context.
+      const tag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      tag?.("config", firebaseConfig.measurementId, {
+        update: true,
+        send_page_view: false,
+        page_location: merged.page_location,
+        page_referrer: merged.page_referrer,
+        page_title: merged.page_title,
+      });
+    }
+    analyticsModule.logEvent(analytics, name, sanitizeParams(merged));
+  } catch { /* analytics must not interfere with navigation or actions */ }
 }
 
 export function initializeAnalytics(): void {
@@ -372,17 +400,27 @@ export function clickContext(element?: Element | null): { surface: string; sourc
   return { surface, source_section: section };
 }
 
-export function trackRouteView(input: RouteViewInput): void {
-  const modal = input.pathname === "/" ? new URLSearchParams(input.search).get("project") || "" : "";
-  const routeKey = `${input.pathname}:${modal}`;
-  if (routeKey === lastRouteViewKey) {
+export function trackRouteView(input: RouteViewInput, restored = false): void {
+  const params = new URLSearchParams(input.search);
+  if (input.pathname === "/" && (isLegacyHomeArchive(params) || window.location.hash === "#projects")) return;
+  const preview = params.get("project") || "";
+  const modal = input.pathname === "/projects" && /^[a-z0-9-]{1,80}$/i.test(preview) ? preview : "";
+  if (modal && window.matchMedia("(max-width: 767px)").matches) return;
+
+  const rendered = document.querySelector<HTMLElement>("main[data-project-route]");
+  const canonical = rendered?.dataset.projectRoute;
+  const pathname = canonical && input.pathname === `/projects/${rendered.dataset.projectAlias}`
+    ? canonical
+    : canonicalAnalyticsPath(input.pathname);
+  const routeKey = `${pathname}:${modal}`;
+  if (routeKey === lastRouteViewKey && !restored) {
     return;
   }
 
   const previousPageGroup = activePageContext.page_group;
   const previousPageSlug = activePageContext.page_slug;
   const product = productForPath(products, input.pathname);
-  const routeDetails = { ...getRouteDetails(input), ...(product ? {
+  const routeDetails = { ...getRouteDetails({ ...input, pathname }), ...(product ? {
     page_group: "product", page_slug: product.slug, product_id: product.id, product_slug: product.slug,
   } : {}) };
   routeStep += 1;
@@ -392,8 +430,20 @@ export function trackRouteView(input: RouteViewInput): void {
   viewedArticles.clear();
 
   try {
-    sessionPageView({ path: input.pathname || "/", group: String(routeDetails.page_group || "other"), slug: String(routeDetails.page_slug || ""), modal: modal || undefined });
+    sessionPageView({ path: pathname || "/", group: String(routeDetails.page_group || "other"), slug: String(routeDetails.page_slug || ""), modal: modal || undefined }, restored);
   } catch { /* never break navigation */ }
+  if (pathname !== previousGaPath || restored) {
+    const origin = window.location.origin;
+    activeGaPage = {
+      page_location: analyticsPageLocation(origin, pathname, previousGaPath && !restored ? "" : input.search),
+      page_referrer: previousGaPath && !restored
+        ? analyticsPageLocation(origin, previousGaPath)
+        : analyticsReferrer(document.referrer, origin),
+      page_title: document.title,
+    };
+    previousGaPath = pathname;
+    void logAnalyticsEvent("page_view");
+  }
   if (product) void logAnalyticsEvent("product_view", { product_id: product.id, product_slug: product.slug, surface: input.pathname.endsWith("/demo") ? "demo_page" : "product_page" });
   void logAnalyticsEvent("portfolio_route_view", {
     ...routeDetails,
@@ -433,6 +483,22 @@ export function trackProjectResourceClick(input: ProjectResourceClickInput): voi
     resource_label: input.resourceLabel,
     destination_domain: normalizeDomain(input.resourceUrl),
     is_internal: toStringFlag(input.isInternal),
+  });
+}
+
+export function trackFeaturedProjectSelect(projectSlug: string, element: Element): void {
+  void logAnalyticsEvent("featured_project_select", {
+    project_slug: projectSlug,
+    ...clickContext(element),
+  });
+}
+
+export function trackProjectDetailsExpand(projectSlug: string, section: string, element: Element): void {
+  void logAnalyticsEvent("project_details_expand", {
+    project_slug: projectSlug,
+    ...clickContext(element),
+    source_section: section,
+    interaction_type: "expand",
   });
 }
 
@@ -499,7 +565,12 @@ type OutboundLinkInput = {
 
 export function trackOutboundLink(input: OutboundLinkInput): void {
   // Query strings and fragments can carry tokens; only origin + path is kept.
-  const safeUrl = (() => { try { const u = new URL(input.destinationUrl); return `${u.origin}${u.pathname}`; } catch { return undefined; } })();
+  const safeUrl = (() => {
+    try {
+      const url = new URL(input.destinationUrl);
+      return ["https:", "http:"].includes(url.protocol) ? `${url.origin}${url.pathname}` : undefined;
+    } catch { return undefined; }
+  })();
   void logAnalyticsEvent("outbound_click", {
     destination_domain: normalizeDomain(input.destinationUrl),
     destination_url: safeUrl?.slice(0, 300),
@@ -539,15 +610,9 @@ type ProjectFilterInput = {
   resultCount?: number;
 };
 
-/**
- * Archive search/filter use. Search terms are normalized and truncated to
- * short keywords (letters, digits, + . # -), never free-form text.
- */
+/** Archive search records usage and result count without collecting the query. */
 export function trackProjectFilter(input: ProjectFilterInput): void {
-  const value =
-    input.filterType === "search"
-      ? input.filterValue.toLowerCase().replace(/[^a-z0-9+.#\- ]/g, "").replace(/\s+/g, " ").trim().slice(0, 40)
-      : input.filterValue.slice(0, 60);
+  const value = input.filterType === "search" ? "provided" : sanitizeAnalyticsText(input.filterValue, 60);
   if (!value) return;
   void logAnalyticsEvent("portfolio_filter_change", {
     filter_type: input.filterType,

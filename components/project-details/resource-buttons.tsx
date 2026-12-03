@@ -1,10 +1,10 @@
-import { Project } from "@/types";
+import { Project, Resource } from "@/types";
 import ResourceButton from "./resource-button";
 import { getProjectResources } from "@/lib/project-resources";
 import { isSecondaryResource } from "@/lib/project-presentation";
 
-export default function ResourceButtons({ project, showMessage = true }: { project: Project, showMessage?: boolean }) {
-  const resources = getProjectResources(project.resources);
+export default function ResourceButtons({ project, showMessage = true, omit }: { project: Project; showMessage?: boolean; omit?: Resource }) {
+  const resources = getProjectResources(project.resources).filter((resource) => resource !== omit);
   // Install/demo/source stay primary; support, privacy and story links follow quietly.
   const primary = resources.filter((resource) => !isSecondaryResource(resource));
   const secondary = resources.filter(isSecondaryResource);

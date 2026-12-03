@@ -1,15 +1,17 @@
 import type { Project, ProjectCaseStudy as CaseStudy } from "@/types";
 import { MediaDisplay } from "@/components/ui/media-display";
 import { getOptimizedMediaPath } from "@/lib/utils";
+import { getProjectSlug } from "@/lib/project-paths";
+import { ProjectDisclosure } from "./project-disclosure";
 
 // Rendered in this order; any missing section is skipped.
-const SECTIONS: Array<{ key: keyof Omit<CaseStudy, "media">; title: string }> = [
+const SECTIONS: Array<{ key: keyof Omit<CaseStudy, "media">; title: string; technical?: boolean }> = [
   { key: "problem", title: "Problem" },
   { key: "role", title: "My role" },
-  { key: "architecture", title: "Architecture" },
-  { key: "decisions", title: "Technical decisions" },
-  { key: "challenges", title: "Challenges" },
-  { key: "validation", title: "Validation" },
+  { key: "architecture", technical: true, title: "Architecture" },
+  { key: "decisions", technical: true, title: "Technical decisions" },
+  { key: "challenges", technical: true, title: "Challenges" },
+  { key: "validation", technical: true, title: "Validation" },
   { key: "results", title: "Results" },
   { key: "limitations", title: "Limitations and next steps" },
 ];
@@ -35,40 +37,28 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
   const folderPath = `/projects/${project.folderName || project.id}`;
   const media = (caseStudy.media || []).filter((item) => item?.path && item?.alt);
 
-  return (
-    <section
-      id="case-study"
-      data-testid="project-case-study"
-      aria-labelledby="case-study-heading"
-      className="min-w-0 max-w-full scroll-mt-24 space-y-6"
-    >
-      <div>
-        <h2 id="case-study-heading" className="text-xl font-bold text-foreground md:text-2xl">
-          Engineering notes
-        </h2>
-        <nav aria-label="Engineering notes sections" className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-          {sections.map((section) => (
-            <a key={section.key} href={`#case-study-${section.key}`} className="text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
-              {section.title}
-            </a>
-          ))}
-        </nav>
-      </div>
+  const renderSection = (section: typeof sections[number]) => (
+    <div key={section.key} id={`case-study-${section.key}`} className="max-w-[72ch] scroll-mt-6">
+      <h3 className="mb-1.5 font-semibold">{section.title}</h3>
+      {section.items.length === 1 ? (
+        <p className="whitespace-pre-wrap leading-relaxed text-muted-foreground">{section.items[0]}</p>
+      ) : (
+        <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-muted-foreground">
+          {section.items.map((item, index) => <li key={index}>{item}</li>)}
+        </ul>
+      )}
+    </div>
+  );
 
-      {sections.map((section) => (
-        <div key={section.key} id={`case-study-${section.key}`} className="scroll-mt-24">
-          <h3 className="mb-2 text-base font-semibold text-foreground md:text-lg">{section.title}</h3>
-          {section.items.length === 1 ? (
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90 md:text-base">{section.items[0]}</p>
-          ) : (
-            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-foreground/90 md:text-base">
-              {section.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
+  return (
+    <section id="case-study" data-testid="project-case-study" aria-labelledby="case-study-heading" className="min-w-0 scroll-mt-6 space-y-4">
+      <h2 id="case-study-heading" className="text-2xl font-semibold tracking-tight">Engineering notes</h2>
+      {sections.filter((section) => !section.technical).map(renderSection)}
+      {sections.some((section) => section.technical) && (
+        <ProjectDisclosure id="engineering-details" label="Technical details" slug={getProjectSlug(project)}>
+          <div className="space-y-4">{sections.filter((section) => section.technical).map(renderSection)}</div>
+        </ProjectDisclosure>
+      )}
 
       {media.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/site-metadata";
 
 import { ArticlesClient } from "@/components/articles/articles-client";
@@ -9,7 +10,7 @@ import { loadPublicJsonRecursively } from "@/lib/load-public-json";
 import { getProjectHref } from "@/lib/project-paths";
 import type { Project } from "@/types";
 
-export const metadata = pageMetadata("Articles", "Technical writing, research, experiments, and the projects behind them.", "/articles");
+export const metadata = pageMetadata("Writing", "Technical writing, research, experiments, and the projects behind them.", "/articles");
 
 export const dynamic = "force-static";
 
@@ -36,11 +37,15 @@ export default async function ArticlesPage() {
     <div className="min-h-screen bg-background">
       <PageFrame as="main" data-testid="site-page-frame" className="py-8 md:py-12">
         <div className="space-y-2">
-          <BreadcrumbTrail items={[{ label: "Home", href: "/" }, { label: "Articles" }]} />
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Articles</h1>
+          <BreadcrumbTrail items={[{ label: "Home", href: "/" }, { label: "Writing" }]} />
+          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Writing</h1>
           <p className="max-w-2xl text-sm text-muted-foreground md:text-base">
-            Long-form writing pulled directly from the dedicated articles repository and published here as part of the portfolio.
+            Articles about engineering, research and the projects behind them.
           </p>
+          <nav aria-label="Writing collections" className="flex flex-wrap gap-x-5 text-sm">
+            <a href="#articles" className="inline-flex min-h-11 items-center text-link underline underline-offset-4">Articles</a>
+            <Link href="/work-logs" className="inline-flex min-h-11 items-center text-link underline underline-offset-4">Development logs</Link>
+          </nav>
         </div>
 
         {articles.length === 0 ? (
@@ -48,7 +53,7 @@ export default async function ArticlesPage() {
             No articles are published yet.
           </div>
         ) : (
-          <ArticlesClient articles={articleEntries} />
+          <section id="articles" aria-label="Articles"><ArticlesClient articles={articleEntries} /></section>
         )}
       </PageFrame>
     </div>

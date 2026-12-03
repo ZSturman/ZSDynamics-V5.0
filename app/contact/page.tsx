@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Mail, PenLine } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { ContactForm } from "@/components/contact/contact-form";
 import { PageFrame } from "@/components/layout/page-frame";
@@ -28,31 +28,19 @@ export default function ContactPage() {
       <BreadcrumbTrail
         items={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
-      <header className="mt-10 mb-10 max-w-3xl md:mt-14 md:mb-14">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#244468] dark:text-[#8fc6ff]">
-          Get in touch
-        </p>
-        <h1 className="text-4xl font-medium tracking-tight text-balance md:text-6xl">
-          Good work starts with
-          <br className="hidden sm:block" /> a conversation.
-        </h1>
-        <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
-          A project, an opportunity, a question, or just something worth
-          sharing. I&apos;d like to hear about it.
+      <header className="my-8 max-w-3xl md:my-12">
+        <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Contact</h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+          I&apos;d like to hear about your project, opportunity, or question.
         </p>
       </header>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-10">
         <section
           aria-labelledby="message-heading"
           data-analytics-section="contact_page_main"
-          className="rounded-2xl border border-border/70 bg-card/50 p-5 sm:p-8"
+          className="border-t border-border pt-5"
         >
-          <div className="mb-7 flex items-start gap-3">
-            <Mail
-              aria-hidden="true"
-              className="mt-1 size-5 text-[#244468] dark:text-[#8fc6ff]"
-            />
-            <div>
+          <div className="mb-5">
               <h2
                 id="message-heading"
                 className="text-xl font-semibold tracking-tight"
@@ -63,7 +51,6 @@ export default function ContactPage() {
                 Straight to my inbox. I&apos;ll reply to the email you leave
                 here.
               </p>
-            </div>
           </div>
           <ContactForm />
           <p className="mt-6 border-t border-border/60 pt-4 text-xs leading-5 text-muted-foreground">
@@ -77,23 +64,9 @@ export default function ContactPage() {
           <section
             aria-labelledby="writing-heading"
             data-analytics-section="contact_page_newsletter"
-            className="rounded-2xl border border-[#244468]/15 bg-[#244468]/[0.04] p-5 sm:p-8 dark:border-[#8fc6ff]/20 dark:bg-[#8fc6ff]/[0.05]"
+            className="border-t border-border pt-5"
           >
-            <PenLine
-              aria-hidden="true"
-              className="mb-5 size-6 text-[#244468] dark:text-[#8fc6ff]"
-            />
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Occasional writing
-            </p>
-            <h2
-              id="writing-heading"
-              className="text-2xl font-medium tracking-tight"
-            >
-              Something new,
-              <br />
-              when there&apos;s something to say.
-            </h2>
+            <h2 id="writing-heading" className="text-xl font-semibold tracking-tight">Writing updates</h2>
             <p className="mt-3 mb-6 text-sm leading-6 text-muted-foreground">
               Notes on design, engineering, and building things thoughtfully.
               Get an email when a new article goes live.

@@ -1,6 +1,6 @@
 # Zachary Sturman — Portfolio
 
-**A fast, content-rich portfolio for creative, scientific, and technical work.**
+**A personal portfolio of software, hardware, research, and creative work.**
 
 [Live site](https://zacharysturman.com) · [Run, build & publish guide](docs/development-and-deployment.md) · [Architecture](#architecture) · [Service setup](#service-setup)
 
@@ -10,9 +10,9 @@ This repository is the source for [zacharysturman.com](https://zacharysturman.co
 
 Contact messages are saved before delivery and organized in private Notion trackers. Writing subscriptions require email confirmation and receive new-article notifications with unsubscribe links. [Contact setup and daily use](docs/setup/contact-intake.md).
 
-![Apps discovery from the October 29 static export, before the October 31 native-app additions](docs/images/apps-desktop.png)
+![Portfolio redesign preview, showing the introduction and selected projects](docs/images/redesign/after-home-desktop.png)
 
-Work Logs opens recent sessions directly, with notes, attachments, project activity links, and session-type bars. Articles offers compact list rows or large visual grid cards. Historical pre-improvement captures are retained in `docs/images/`; they predate the shared navigation and URL-backed controls.
+Home introduces the portfolio and highlights selected projects. Work includes the full archive and the app directory. About connects background, experience and résumé access. Writing brings articles and development logs together. See the [presentation guide](docs/setup/portfolio-presentation.md), [measurement plan](docs/analytics/portfolio-measurement.md) and [redesign verification](docs/portfolio-redesign.md).
 
 
 ## At a glance

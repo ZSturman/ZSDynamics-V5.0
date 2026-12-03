@@ -66,11 +66,8 @@ test.describe("Project Details Page", () => {
   test("should load project details for the canonical slug route", async ({ page }) => {
     await gotoProjectReady(page, defaultProject.id, defaultProject.title, getProjectRoute(defaultProject));
     await expect(page).toHaveURL(new RegExp(`${getProjectRoute(defaultProject)}$`));
-    const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
-    await expect(breadcrumb.getByRole("link", { name: "Home" })).toBeVisible();
-    await expect(breadcrumb.getByRole("link", { name: "Projects" })).toBeVisible();
-    await expect(breadcrumb.getByText(defaultProject.title, { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Home" })).toHaveCount(0);
+    await expect(page.getByRole("main").getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/projects");
+    await expect(page.getByRole("heading", { level: 1, name: defaultProject.title })).toBeVisible();
   });
 
   test("should normalize a legacy UUID route to the canonical slug route", async ({ page }) => {
@@ -85,7 +82,6 @@ test.describe("Project Details Page", () => {
     test.skip(!projectWithHeroResources, "A project with both header resources and hero media is required for this regression.");
 
     const project = projectWithHeroResources!;
-    const firstResourceLabel = getProjectResources(project)[0]?.label;
     await gotoProjectReady(page, project.id, project.title, getProjectRoute(project));
 
     const header = page.getByTestId("project-header");
@@ -98,9 +94,9 @@ test.describe("Project Details Page", () => {
     await expect(resourceRow).toBeVisible();
     await expect(hero).toBeVisible();
 
-    if (firstResourceLabel) {
-      await expect(resourceRow.getByText(firstResourceLabel, { exact: true }).first()).toBeVisible();
-    }
+    await expect(resourceRow.getByRole("link")).toHaveCount(1);
+    const primaryHref = await resourceRow.getByRole("link").getAttribute("href");
+    expect((project.resources as Array<{ url: string }>).map(({ url }) => url)).toContain(primaryHref);
 
     const resourceBox = await resourceRow.boundingBox();
     const heroBox = await hero.boundingBox();
@@ -180,11 +176,10 @@ test.describe("Project Details Page", () => {
     await gotoProjectReady(page, project.id, project.title, getProjectRoute(project));
 
     const readmeSection = page.getByTestId("project-readme");
+    await expect(readmeSection).toBeAttached();
+    await expect(readmeSection).toBeHidden();
+    await page.getByText("Documentation and setup", { exact: true }).click();
     await expect(readmeSection).toBeVisible();
-    await expect(readmeSection.getByRole("heading", { name: "README", exact: true })).toHaveCount(0);
-    await expect(
-      page.getByRole("navigation", { name: "Project sections" }).getByRole("link", { name: "README" })
-    ).toHaveAttribute("href", "#readme");
 
     const firstLine = readme.content
       .split(/\r?\n/)
@@ -199,12 +194,10 @@ test.describe("Project Details Page", () => {
       await expect(readmeSection.getByTestId("project-readme-source")).toHaveAttribute("href", readme.sourceUrl);
     }
 
-    if (readme.content.length > 2200) {
-      const expandButton = readmeSection.getByRole("button", { name: "Expand" });
-      await expect(expandButton).toBeVisible();
-      await expandButton.click();
-      await expect(readmeSection.getByRole("button", { name: "Collapse" })).toBeVisible();
-    }
+    await page.getByText("Documentation and setup", { exact: true }).click();
+    await expect(readmeSection).toBeHidden();
+    await page.goto(`${getProjectRoute(project)}#readme`);
+    await expect(readmeSection).toBeVisible();
   });
 
   test("mobile project detail content stays within the viewport", async ({ page }) => {
@@ -217,6 +210,7 @@ test.describe("Project Details Page", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await gotoProjectReady(page, project.id, project.title, getProjectRoute(project));
 
+    await page.getByText("Documentation and setup", { exact: true }).click();
     const readmeText = page
       .getByTestId("project-readme")
       .locator(".article-markdown p, .article-markdown li")
@@ -258,13 +252,15 @@ test.describe("Project Details Page", () => {
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await gotoProjectReady(page, project.id, project.title, getProjectRoute(project));
+    await page.getByText("Documentation and setup", { exact: true }).click();
     const desktopReadmeFontSize = await page
       .getByTestId("project-readme")
       .locator(".article-markdown p, .article-markdown li")
       .first()
       .evaluate((element) => Number.parseFloat(window.getComputedStyle(element).fontSize));
 
-    expect(mobileReadmeFontSize).toBeLessThan(desktopReadmeFontSize);
+    expect(mobileReadmeFontSize).toBeGreaterThanOrEqual(16);
+    expect(desktopReadmeFontSize).toBeGreaterThanOrEqual(16);
   });
 
   test("should show error for invalid project ID", async () => {

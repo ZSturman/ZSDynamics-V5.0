@@ -1,0 +1,66 @@
+[
+  {
+    "route": "/",
+    "width": 390,
+    "theme": "light",
+    "violations": [],
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "route": "/projects",
+    "width": 390,
+    "theme": "dark",
+    "violations": [],
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "route": "/projects/better-workspace",
+    "width": 390,
+    "theme": "dark",
+    "violations": [],
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "route": "/projects/hue-light-control",
+    "width": 820,
+    "theme": "light",
+    "violations": [],
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "route": "/about",
+    "width": 1440,
+    "theme": "dark",
+    "violations": [],
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "route": "/articles",
+    "width": 820,
+    "theme": "light",
+    "violations": [],
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "route": "/articles",
+    "width": 390,
+    "theme": "dark",
+    "violations": [],
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "route": "/contact",
+    "width": 390,
+    "theme": "light",
+    "violations": [],
+    "viewport": 390,
+    "scrollWidth": 390
+  }
+]

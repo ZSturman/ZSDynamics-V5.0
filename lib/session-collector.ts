@@ -270,12 +270,12 @@ export function startSessionStream(options: { gate: () => string | null; qaRun: 
 }
 
 /** A page load or client-side route change. */
-export function sessionPageView(input: PageInput): void {
+export function sessionPageView(input: PageInput, restored = false): void {
   if (!started && !disabled && typeof window !== "undefined") { earlyPage = earlyPage ?? input; return; }
   if (!active()) return;
   if (page) snapshot(true);
   const now = Date.now();
-  const nav = pendingNav ?? "route";
+  const nav = restored ? "back_forward" : pendingNav ?? "route";
   pendingNav = null;
   const id = currentSession(now);
   openPage(input, nav, now, id, id !== sessionId && nav === "landing");

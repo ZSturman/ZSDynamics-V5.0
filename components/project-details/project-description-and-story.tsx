@@ -8,9 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Project } from "@/types";
 import { ArticleMarkdown } from "@/components/articles/article-markdown";
 import { formatTextWithNewlines } from "@/lib/utils";
-import { ExpandableCardContent } from "./expandable-card-content";
-
-const README_COLLAPSE_THRESHOLD = 2200;
 
 interface Props {
   project: Project;
@@ -101,9 +98,10 @@ export default function ProjectDescriptionAndStory({ project }: Props) {
 interface ProjectContentProps {
   project: Project;
   showReadme?: boolean;
+  showNarrative?: boolean;
 }
 
-export function ProjectContent({ project, showReadme = true }: ProjectContentProps) {
+export function ProjectContent({ project, showReadme = true, showNarrative = true }: ProjectContentProps) {
   const description =
     (project.description && String(project.description).trim()) || "";
   const story = (project.story && String(project.story).trim()) || "";
@@ -116,14 +114,14 @@ export function ProjectContent({ project, showReadme = true }: ProjectContentPro
       ? project.readme.sourceUrl
       : undefined;
 
-  const hasDescription = description.length > 0;
-  const hasStory = story.length > 0;
+  const hasDescription = showNarrative && description.length > 0;
+  const hasStory = showNarrative && story.length > 0;
   const hasReadme = readmeContent.length > 0;
 
   if (!hasDescription && !hasStory && !hasReadme) return null;
 
   return (
-    <article className="min-w-0 max-w-full space-y-7 overflow-x-clip md:space-y-8">
+    <article className="min-w-0 max-w-full space-y-6">
       {hasDescription && (
         <section
           id="description"
@@ -131,8 +129,8 @@ export function ProjectContent({ project, showReadme = true }: ProjectContentPro
           data-analytics-section="project_description"
           data-analytics-section-label="Project description"
         >
-          <h2 className="mb-3 text-xl font-bold text-foreground md:mb-4 md:text-3xl">Description</h2>
-          <div className="max-w-full whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90 md:text-lg">
+          <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground md:mb-4 md:text-2xl">What I built</h2>
+          <div className="max-w-[72ch] whitespace-pre-wrap break-words leading-relaxed text-foreground/90">
             {formatTextWithNewlines(description)}
           </div>
         </section>
@@ -145,8 +143,8 @@ export function ProjectContent({ project, showReadme = true }: ProjectContentPro
           data-analytics-section="project_story"
           data-analytics-section-label="Project story"
         >
-          <h2 className="mb-3 text-xl font-bold text-foreground md:mb-4 md:text-3xl">Story</h2>
-          <div className="max-w-full whitespace-pre-wrap border-l-2 border-primary/20 pl-4 text-sm leading-relaxed text-foreground/90 md:pl-6 md:text-lg">
+          <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground md:mb-4 md:text-2xl">Story</h2>
+          <div className="max-w-[72ch] whitespace-pre-wrap break-words leading-relaxed text-foreground/90">
             {formatTextWithNewlines(story)}
           </div>
         </section>
@@ -166,6 +164,7 @@ export function ProjectContent({ project, showReadme = true }: ProjectContentPro
                 <Button asChild variant="outline" size="sm">
                   <a
                     data-testid="project-readme-source"
+                    data-analytics-project-documentation={project.slug || project.id}
                     href={readmeSourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -177,22 +176,14 @@ export function ProjectContent({ project, showReadme = true }: ProjectContentPro
               </div>
             ) : null}
 
-            <ExpandableCardContent
-              contentLength={readmeContent.length}
-              threshold={README_COLLAPSE_THRESHOLD}
-              collapsedHeightClassName="max-h-[34rem]"
-              collapsedHeightPx={544}
-              minCollapsedOverflowPx={160}
-              testId="project-readme-expandable"
-            >
-              <div className="project-readme-markdown min-w-0 max-w-full overflow-x-auto">
-                <ArticleMarkdown
-                  content={readmeContent}
-                  slug={`${project.slug || project.id}-readme`}
-                  relativeLinkBaseUrl={readmeSourceUrl}
-                />
-              </div>
-            </ExpandableCardContent>
+            <div className="project-readme-markdown min-w-0 max-w-full overflow-x-auto">
+              <ArticleMarkdown
+                content={readmeContent}
+                slug={`${project.slug || project.id}-readme`}
+                relativeLinkBaseUrl={readmeSourceUrl}
+                embedded
+              />
+            </div>
           </div>
         </section>
       )}

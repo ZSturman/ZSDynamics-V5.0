@@ -1,147 +1,77 @@
-"use client";
+import Link from "next/link";
 
-import type React from "react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { PassiveChip } from "@/components/ui/passive-chip";
-import { MetadataTag, MetadataText } from "@/components/ui/metadata-text";
 import { MediaDisplay } from "@/components/ui/media-display";
-import { Project } from "@/types";
-import { getProjectStatusLabel, getProjectStatusToneClass } from "@/lib/project-discovery";
-import ProjectMediums from "../project-details/project-mediums";
-import { formatDate, getOptimizedMediaPath } from "@/lib/utils";
-import { ProjectResourceIconStrip } from "./project-resource-icon-strip";
+import { getProjectIdentityMedia } from "@/lib/project-identity";
+import { getProjectHref, getProjectSlug } from "@/lib/project-paths";
+import { getProjectCardSummary } from "@/lib/project-presentation";
+import { cn, getOptimizedMediaPath } from "@/lib/utils";
+import type { Project } from "@/types";
 
 interface ProjectCardProps {
   project: Project;
-  onClick?: () => void;
-  compact?: boolean;
+  variant?: "list" | "grid" | "featured";
+  heading?: "h2" | "h3" | "h4";
+  priority?: boolean;
+  articleContext?: boolean;
 }
 
-export function ProjectCard({
-  project,
-  onClick,
-}: ProjectCardProps) {
-
-  const folderName = project.folderName || project.id;
-  const folderPath = `/projects/${folderName}`;
-  
-  const thumb = getOptimizedMediaPath(project.images?.thumbnail, folderPath);
-  const thumbnailSettings = project.imageSettings?.thumbnail;
-  const updatedLabel = formatDate(project.updatedAt);
-
-  // Get status value and check if it should be displayed
-  const statusValue = project.status || "";
-  const showStatusBadge = statusValue && statusValue.trim() !== "";
+export function ProjectCard({ project, variant = "grid", heading: Heading = "h3", priority = false, articleContext = false }: ProjectCardProps) {
+  const featured = variant === "featured";
+  const list = variant === "list";
+  const slug = getProjectSlug(project);
+  const archiveMedia = featured
+    ? project.images?.featured || project.images?.thumbnail || project.images?.hero || project.images?.banner
+    : project.images?.thumbnail;
+  const media = articleContext
+    ? getProjectIdentityMedia(project).projectVisualSrc
+    : archiveMedia && getOptimizedMediaPath(archiveMedia, '/projects/' + (project.folderName || project.id));
+  const summary = getProjectCardSummary(project);
+  const surface = articleContext ? "article_related_project" : featured ? "selected_work" : list ? "project_list" : "project_grid";
 
   return (
-    <Card
-      data-testid="project-card-root"
+    <Link
+      href={getProjectHref(project)}
+      prefetch={false}
+      data-testid={articleContext ? "article-connected-project-card" : featured ? undefined : list ? "project-list-item-root" : "project-card-root"}
+      data-article-project={articleContext ? slug : undefined}
       data-project-id={project.id}
-      data-analytics-item="project_card"
-      data-analytics-item-id={project.slug || project.id}
+      data-analytics-item={articleContext ? "article_connected_project" : list ? "project_list_item" : "project_card"}
+      data-analytics-item-id={slug}
       data-analytics-item-type="project"
       data-analytics-item-label={project.title}
-      data-analytics-project-slug={project.slug || project.id}
+      data-analytics-project-slug={slug}
       data-analytics-project-title={project.title}
-      data-analytics-surface="project_grid"
-      className="group flex h-full max-w-full cursor-pointer flex-col overflow-hidden rounded-lg border-border/35 bg-card/35 p-0 shadow-none transition-colors duration-200 hover:border-primary/25"
-      onClick={onClick}
+      data-analytics-surface={surface}
+      data-analytics-featured-project={featured ? slug : undefined}
+      className={cn(
+        "group min-w-0 rounded-sm text-left",
+        list ? "grid grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-4 border-b border-border py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6" : "block h-full",
+      )}
     >
-
-
-      <CardHeader className="p-0">
-        {/* Thumbnail with aspect-video to match Collection Items */}
-        <div className="relative overflow-hidden">
-          <div
-            data-testid="project-card-media"
-            data-project-id={project.id}
-            data-media-role="thumbnail"
-            className="relative w-full aspect-video "
-          >
-            <MediaDisplay
-              src={thumb}
-              alt={`${project.title} thumbnail`}
-              fill
-              className="object-cover"
-              sizes="(min-width: 768px) 400px, 100vw"
-              priority={false}
-              loop={thumbnailSettings?.loop ?? true}
-              autoPlay={thumbnailSettings?.autoPlay ?? false}
-            />
-
-            {showStatusBadge && (
-              <div className="absolute top-1.5 md:top-2 left-1.5 md:left-2">
-                <PassiveChip
-                  tone="strong"
-                  className={`${getProjectStatusToneClass(project.status)} font-medium text-[10px] md:text-xs py-0 px-1.5 md:px-2`}
-                >
-                  {getProjectStatusLabel(project.status)}
-                </PassiveChip>
-              </div>
-            )}
-
-            <div className="absolute top-1.5 md:top-2 right-1.5 md:right-2">
-              <div className="flex items-center gap-0.5 md:gap-1">
-                <ProjectMediums project={project} />
-
-                {/* Starred badge */}
-                {Boolean(
-                  (project as unknown as { featured?: boolean }).featured
-                ) && (
-                  <div className="ml-0.5 rounded-full bg-yellow-300 text-yellow-900 text-[10px] md:text-xs px-1 md:px-1.5 py-0 font-semibold">
-                    ★
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </CardHeader>
-
-      <CardContent className="p-2  space-y-1.5 md:space-y-2 flex-1 flex flex-col max-w-full">
-     
-        <div className="flex flex-col gap-4">
-          <h3 className="font-semibold text-xs md:text-sm text-card-foreground leading-tight group-hover:text-primary transition-colors break-words">
-            {project.title}
-          </h3>
-
-          {/* One-liner / Summary */}
-          <p className="text-[10px] md:text-xs text-muted-foreground leading-relaxed line-clamp-2 break-words flex-1">
-            {project.oneLiner || project.summary}
-          </p>
-        </div>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-x-2 gap-y-1">
-          {project.tags?.slice(0, 3).map((tag) => (
-            <MetadataTag key={tag} tag={tag} size="sm" className="text-[10px] md:text-[11px]" />
-          ))}
-          {project.tags && project.tags.length > 3 && (
-            <MetadataText size="sm" className="text-[10px] md:text-[11px]">
-              +{project.tags.length - 3} more
-            </MetadataText>
-          )}
-        </div>
-
-        {/* Footer with date and resources */}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-          {updatedLabel ? (
-            <span className="text-[9px] md:text-[10px] text-muted-foreground truncate">
-              {updatedLabel}
-            </span>
-          ) : (
-            <span />
-          )}
-
-          <ProjectResourceIconStrip
-            project={project}
-            maxItems={2}
-            testId="project-card-resource-icons"
-            className="ml-auto justify-end"
-            buttonClassName="h-8 w-8"
+      {media ? (
+        <div
+          data-testid={articleContext ? "compact-content-card-media" : list ? "project-list-item-media" : "project-card-media"}
+          data-project-id={project.id}
+          data-media-role={featured && project.images?.featured ? "featured" : "thumbnail"}
+          className={cn("relative overflow-hidden rounded-md bg-muted", articleContext ? "aspect-square" : list ? "aspect-square sm:aspect-video" : "aspect-video")}
+        >
+          <MediaDisplay
+            src={media}
+            alt=""
+            fill
+            sizes={list ? "(min-width: 640px) 128px, 84px" : "(min-width: 640px) 50vw, 100vw"}
+            priority={priority}
+            autoPlay={false}
+            objectFit={articleContext ? "contain" : "cover"}
           />
         </div>
-      </CardContent>
-    </Card>
+      ) : null}
+      <div className={cn("min-w-0", !list && media && "pt-3", list && !media && "col-span-2 sm:pl-38", !list && !media && "border-t border-border pt-3")}>
+        <Heading className={cn("font-semibold tracking-tight underline-offset-4 group-hover:text-link group-hover:underline", featured ? "text-xl sm:text-2xl" : "text-base sm:text-lg")}>
+          {project.title}
+        </Heading>
+        {summary ? <p className={cn("mt-1 max-w-prose text-pretty leading-relaxed line-clamp-3 text-muted-foreground", featured ? "text-base" : "text-sm")}>{summary}</p> : null}
+      </div>
+    </Link>
   );
 }

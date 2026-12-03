@@ -16,6 +16,7 @@ interface ArticleMarkdownProps {
   linkPreviews?: ArticleLinkPreview[];
   /** Resolve relative links from an embedded project README against its source. */
   relativeLinkBaseUrl?: string;
+  embedded?: boolean;
 }
 
 function resolveMarkdownHref(
@@ -175,7 +176,7 @@ function ArticleStandaloneLinkPreview({ preview }: { preview: ArticleLinkPreview
   return <ArticleLinkPreviewCard preview={preview} />;
 }
 
-export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLinkBaseUrl }: ArticleMarkdownProps) {
+export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLinkBaseUrl, embedded = false }: ArticleMarkdownProps) {
   const headings = annotateHeadings(unified().use(remarkParse).use(remarkGfm).parse(content) as MarkdownNode);
   const headingAnchors = () => (tree: MarkdownNode) => { annotateHeadings(tree); };
   const previewsByUrl = new Map(linkPreviews.map((preview) => [preview.url, preview]));
@@ -194,8 +195,16 @@ export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLink
       <ReactMarkdown
         remarkPlugins={[remarkGfm, headingAnchors]}
         components={{
-          h2: ({ id, children }) => <h2 id={id} className="scroll-mt-6">{children} <a href={`#${id}`} aria-label={`Link to ${id}`} className="text-muted-foreground no-underline hover:underline">#</a></h2>,
-          h3: ({ id, children }) => <h3 id={id} className="scroll-mt-6">{children} <a href={`#${id}`} aria-label={`Link to ${id}`} className="text-muted-foreground no-underline hover:underline">#</a></h3>,
+          h1: ({ id, children }) => embedded ? <h3 id={id}>{children}</h3> : <h2 id={id}>{children}</h2>,
+          h2: ({ id, children }) => {
+            const Heading = embedded ? "h4" : "h2";
+            return <Heading id={id} className="scroll-mt-6">{children} <a href={`#${id}`} aria-label={`Link to ${id}`} className="text-muted-foreground no-underline hover:underline">#</a></Heading>;
+          },
+          h3: ({ id, children }) => {
+            const Heading = embedded ? "h5" : "h3";
+            return <Heading id={id} className="scroll-mt-6">{children} <a href={`#${id}`} aria-label={`Link to ${id}`} className="text-muted-foreground no-underline hover:underline">#</a></Heading>;
+          },
+          h4: ({ id, children }) => embedded ? <h6 id={id}>{children}</h6> : <h4 id={id}>{children}</h4>,
           p: ({ children, node }) => {
             const preview = getPreviewForParagraph(children, previewsByUrl);
             if (preview) {

@@ -37,11 +37,13 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
   }, [isOpen, project]);
   const goToProjectPage = () => {
     if (!project) return;
-    // Set breadcrumb to come back to home (not modal) when navigating to project page
-    setPreviousPath("/", "Home");
+    setPreviousPath("/projects", "Work");
+    const { search, hash } = window.location;
+    const params = new URLSearchParams(search);
+    params.delete("project");
+    const query = params.size ? `?${params}` : "";
     onClose();
-    // Use Next.js router for proper client-side navigation
-    router.push(getProjectHref(project));
+    router.push(`${getProjectHref(project)}${query}${hash === "#projects" ? "" : hash}`);
   };
 
   if (!project) return null;

@@ -99,8 +99,11 @@ export default async function RootLayout({
             <AnalyticsBootstrap products={products} />
           </Suspense>
           <div className="flex min-h-screen flex-col">
-            <header data-site-header className="py-6 md:py-8"><PageFrame><SiteNav /></PageFrame></header>
-            <div className="flex-1">{children}</div>
+            <a href="#main-content" className="site-skip-link">Skip to content</a>
+            <header data-site-header className="border-b border-border py-2 sm:py-3">
+              <PageFrame><SiteNav productPaths={products.map(({ path }) => path)} /></PageFrame>
+            </header>
+            <div id="main-content" tabIndex={-1} className="flex-1">{children}</div>
             <SiteFooter />
           </div>
         </BreadcrumbProvider>

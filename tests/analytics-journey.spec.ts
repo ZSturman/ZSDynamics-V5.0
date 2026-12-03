@@ -44,6 +44,7 @@ test("campaign visitor journey records attributed, non-duplicated conversions", 
   await page.goto("/?utm_source=email&utm_medium=outreach&utm_campaign=journey-test");
   await expect(page).toHaveURL(/utm_campaign=journey-test/);
   await expect(page.getByTestId("selected-work-item").first()).toBeVisible();
+  await expect.poll(async () => named(await events(page), "page_view").length).toBe(1);
 
   // 3. Open a featured project.
   const firstSlug = await page.getByTestId("selected-work-item").first().getAttribute("data-project-slug");
@@ -57,7 +58,7 @@ test("campaign visitor journey records attributed, non-duplicated conversions", 
   await expect(page).toHaveURL(new RegExp(`/projects/${secondSlug}$`));
 
   // 5. Download the résumé.
-  await page.getByTestId("site-nav").getByRole("link", { name: "Résumé" }).click();
+  await page.getByTestId("site-footer").getByRole("link", { name: "Résumé", exact: true }).click();
   const download = page.waitForEvent("download");
   await page.getByTestId("resume-page-download").click();
   expect((await download).suggestedFilename()).toBe("Zachary Sturman Resume.pdf");
@@ -79,6 +80,7 @@ test("campaign visitor journey records attributed, non-duplicated conversions", 
   for (const event of log) expect(event.params.utm_campaign, event.name).toBe("journey-test");
 
   // Each action is recorded exactly once.
+  expect(named(log, "featured_project_select").map((event) => event.params.project_slug)).toEqual([firstSlug, secondSlug]);
   expect(named(log, "project_open").map((event) => event.params.project_slug)).toEqual([firstSlug, secondSlug]);
   expect(named(log, "project_open").every((event) => event.params.open_surface === "project_page")).toBe(true);
   expect(named(log, "resume_download")).toHaveLength(1);
@@ -91,6 +93,7 @@ test("campaign visitor journey records attributed, non-duplicated conversions", 
   // Route views follow navigation without duplicates.
   const routes = named(log, "portfolio_route_view").map((event) => event.params.page_path);
   expect(routes).toEqual(["/", `/projects/${firstSlug}`, "/", `/projects/${secondSlug}`, "/resume", "/contact"]);
+  expect(named(log, "page_view").map((event) => event.params.page_path)).toEqual(routes);
 
   // No personal data leaves in event parameters.
   const serialized = JSON.stringify(log);
@@ -125,12 +128,16 @@ test("failed and rate-limited submissions are never recorded as sent", async ({ 
 test("archive filters record one event per change and a settled search keyword", async ({ page }) => {
   await page.goto("/projects");
   await page.getByTestId("project-focus-hardware").click();
+  await page.getByText("Filter by available evidence").click();
   await page.getByTestId("project-evidence-source").click();
-  await page.getByPlaceholder("Search projects or use tags:react").fill("esp32 controller");
+  await page.getByPlaceholder("Search projects or use tags:react").fill("visitor@example.invalid");
   await expect.poll(async () => named(await events(page), "portfolio_filter_change").length, { timeout: 8000 }).toBe(3);
   await page.waitForTimeout(1500);
   const filters = named(await events(page), "portfolio_filter_change").map((event) => `${event.params.filter_type}=${event.params.filter_value}`);
-  expect(filters).toEqual(["focus=hardware", "evidence=source:on", "search=esp32 controller"]);
+  expect(filters).toEqual(["focus=hardware", "evidence=source:on", "search=provided"]);
+  const log = await events(page);
+  expect(JSON.stringify(log)).not.toContain("visitor@example.invalid");
+  expect(named(log, "page_view")).toHaveLength(1);
 });
 
 test("QA sessions are marked as internal traffic", async ({ page }) => {

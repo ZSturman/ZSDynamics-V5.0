@@ -130,11 +130,11 @@ export async function gotoHomeReady(page: Page, route = "/"): Promise<void> {
     route,
     readinessDescription: "Home route did not become ready after retry.",
     ready: async () => {
-      await expect(page.locator("#projects h2")).toBeVisible({ timeout: 45_000 });
-      await expect(
-        page.locator('[data-testid="project-card-root"], [data-testid="project-list-item-root"]').first()
-      ).toBeVisible({ timeout: 45_000 });
-      await expect(page.getByText("Loading projects…")).toHaveCount(0);
+      if (route.startsWith("/projects")) {
+        await expect(page.getByTestId("project-archive-scope")).toBeVisible({ timeout: 45_000 });
+      } else {
+        await expect(page.getByRole("heading", { name: "Selected work", exact: true })).toBeVisible({ timeout: 45_000 });
+      }
     },
   });
 }

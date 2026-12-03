@@ -115,6 +115,22 @@ test("privacy relays are not treated as datacenter traffic", async () => {
   assert.equal((await db.prepare("SELECT network_class, network_org FROM analytics_sessions").first()).network_class, "consumer_or_unknown");
 });
 
+test("redesign engagement events survive ingestion without search or page URLs", async () => {
+  const res = await collect(batch([
+    ev("featured_project_select", { project_slug: "better-workspace", source_section: "selected_work", surface: "selected_work", page_location: ORIGIN }),
+    ev("project_details_expand", { project_slug: "better-workspace", source_section: "project-documentation", interaction_type: "expand", surface: "project_page" }),
+    ev("portfolio_filter_change", { filter_type: "search", filter_value: "example@example.invalid", result_count: 3 }),
+  ]));
+  assert.equal(res.status, 204);
+  const events = (await db.prepare("SELECT name, props FROM analytics_events ORDER BY seq").all()).results;
+  assert.deepEqual(events.map(({ name }) => name), ["featured_project_select", "project_details_expand", "portfolio_filter_change"]);
+  const [selected, details, search] = events.map(({ props }) => JSON.parse(props));
+  assert.equal(selected.project_slug, "better-workspace");
+  assert.equal(selected.page_location, undefined);
+  assert.equal(details.source_section, "project-documentation");
+  assert.deepEqual(search, { filter_type: "search", result_count: 3 });
+});
+
 test("collect rejects foreign origins, malformed batches and mismatched ids", async () => {
   assert.equal((await collect(batch([ev("page_view")]), { origin: "https://evil.example" })).status, 403);
   assert.equal((await collect("{not json")).status, 400);

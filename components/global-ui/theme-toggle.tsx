@@ -1,53 +1,61 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { Sun, Moon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react";
+import { Monitor, Moon, Sun } from "lucide-react";
 
-import { THEME_STORAGE_KEY as STORAGE_KEY } from "@/lib/theme"
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup,
+  DropdownMenuRadioItem, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
+
+type Appearance = "system" | "light" | "dark";
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState<boolean | null>(null)
+  const [appearance, setAppearance] = useState<Appearance | null>(null);
 
   useEffect(() => {
+    let preference: Appearance = "system";
     try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored === "dark") {
-        setIsDark(true)
-      } else if (stored === "light") {
-        setIsDark(false)
-      } else {
-        // fallback to prefers-color-scheme
-        const prefers = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-        setIsDark(Boolean(prefers))
-      }
-    } catch {
-      setIsDark(false)
-    }
-  }, [])
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored === "light" || stored === "dark") preference = stored;
+    } catch { /* follow the system when storage is unavailable */ }
+    setAppearance(preference);
+  }, []);
 
   useEffect(() => {
-    if (isDark === null) return
-    const doc = document.documentElement
-    if (isDark) doc.classList.add("dark")
-    else doc.classList.remove("dark")
-    try {
-      localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light")
-    } catch {
-      // ignore
-    }
-  }, [isDark])
+    if (!appearance) return;
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      document.documentElement.classList.toggle("dark", appearance === "dark" || (appearance === "system" && system.matches));
+    };
+    apply();
+    if (appearance !== "system") return;
+    system.addEventListener("change", apply);
+    return () => system.removeEventListener("change", apply);
+  }, [appearance]);
 
-  if (isDark === null) return null
+  const Icon = appearance === "light" ? Sun : appearance === "dark" ? Moon : Monitor;
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => setIsDark((v) => !v)}
-      aria-label="Toggle color theme"
-    >
-      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-    </Button>
-  )
+    <DropdownMenu>
+      <DropdownMenuTrigger aria-label="Appearance" className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
+        <Icon aria-hidden="true" className="size-4" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup value={appearance ?? "system"} onValueChange={(value) => {
+          const next = value as Appearance;
+          try {
+            if (next === "system") localStorage.removeItem(THEME_STORAGE_KEY);
+            else localStorage.setItem(THEME_STORAGE_KEY, next);
+          } catch { /* keep the current choice until the browser reloads */ }
+          setAppearance(next);
+        }}>
+          <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 }

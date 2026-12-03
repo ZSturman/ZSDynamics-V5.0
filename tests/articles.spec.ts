@@ -143,18 +143,19 @@ const projectLinkedFromArticle = articles
   .find((entry): entry is { article: ArticleFixture; project: ProjectFixture } => Boolean(entry));
 
 test.describe("Articles", () => {
-  test("home header exposes articles and work logs navigation", async ({ page }) => {
+  test("Writing links from Home to articles and development logs", async ({ page }) => {
     await page.goto("/");
 
     const header = page.locator("header").first();
     await expect(header.getByRole("link", { name: "Writing" })).toHaveAttribute("href", "/articles");
-    await expect(header.getByRole("link", { name: "Work Logs" })).toBeVisible();
+    await header.getByRole("link", { name: "Writing" }).click();
+    await expect(page.getByRole("link", { name: "Development logs" })).toHaveAttribute("href", "/work-logs");
   });
 
   test("articles index renders with either content or empty state", async ({ page }) => {
     await page.goto("/articles");
 
-    await expect(page.getByRole("heading", { name: "Articles" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Writing", exact: true })).toBeVisible();
     if (articles.length > 0) {
       await expect(page.getByRole("link", { name: articles[0].title })).toBeVisible();
     } else {
@@ -303,7 +304,7 @@ test.describe("Articles", () => {
     await expect(page.getByRole("link", { name: wolfArticle!.title })).toBeVisible();
   });
 
-  test("project resources prefer fetched favicons while github keeps the bundled icon", async ({ page }) => {
+  test("project sites and repository destinations remain reachable", async ({ page }) => {
     test.skip(!projectWithFetchedFavicon, "No project with both a fetched favicon and GitHub resource is available in this checkout.");
 
     const project = projectWithFetchedFavicon!;
@@ -319,14 +320,10 @@ test.describe("Articles", () => {
 
     await page.goto(getProjectRoute(project));
 
-    const resourceRow = page.getByTestId("project-header-resource-row");
-    const faviconButton = resourceRow.getByRole("button", { name: new RegExp(externalResource.label, "i") }).first();
-    await expect(faviconButton).toBeVisible();
-    await expect(faviconButton.locator("img").first()).toHaveAttribute("src", /\/icons\/favicons\//);
-
-    const githubButton = resourceRow.getByRole("button", { name: new RegExp(githubResource.label, "i") }).first();
-    await expect(githubButton).toBeVisible();
-    await expect(githubButton.locator("img").first()).toHaveAttribute("src", /\/icons\/github\.svg/);
+    await page.getByText("Links, downloads and resources", { exact: true }).click();
+    const links = page.locator('[data-analytics-item="project_resource"]');
+    await expect(links.filter({ hasText: externalResource.label }).first()).toHaveAttribute("href", externalResource.url);
+    await expect(links.filter({ hasText: githubResource.label }).first()).toHaveAttribute("href", githubResource.url);
   });
 
   test("article metadata lives below the prose and keeps passive tags as text", async ({ page }) => {

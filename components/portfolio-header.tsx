@@ -1,84 +1,31 @@
-"use client";
-
 import Link from "next/link";
 
 import { FooterAnalyticsLink } from "@/components/analytics/footer-analytics-link";
-import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/site-content";
 
-export interface ProfileLink {
-  key: string;
-  label: string;
-  href: string;
-}
-
-export function PortfolioHeader({ profileLinks = [] }: { profileLinks?: ProfileLink[] }) {
+export function PortfolioHeader() {
   return (
-    <header data-testid="portfolio-introduction" className="mb-12 max-w-full overflow-x-hidden md:mb-16">
-
-      <div className="max-w-3xl">
-        <h1 className="break-words text-3xl font-light uppercase tracking-wide text-[#244468] dark:text-[#4a9eff] md:text-4xl lg:text-5xl">
-          {profile.name}
-        </h1>
-
-        <p data-testid="profile-headline" className="mt-3 text-base font-medium text-foreground md:text-lg">
-          {profile.headline.join(" · ")}
-        </p>
-
-        <p className="mt-5 text-lg leading-relaxed text-foreground/90 text-pretty md:text-xl">{profile.intro}</p>
-        <p className="mt-3 leading-relaxed text-muted-foreground text-pretty">{profile.background}</p>
-        <p data-testid="profile-availability" className="mt-3 leading-relaxed text-muted-foreground">
-          {profile.location}. {profile.opportunities}
-        </p>
-
-        <div className="mt-7 flex flex-wrap gap-3" data-testid="profile-actions">
-          <Button asChild>
-            <a href="#selected-work">View selected work</a>
-          </Button>
-          <Button asChild variant="outline">
-            <FooterAnalyticsLink
-              href={profile.resumeUrl}
-              download={profile.resumeFileName}
-              data-testid="hero-resume-download"
-              data-analytics-skip="true"
-              data-analytics-surface="home_hero"
-              analytics={{ type: "resume_download", url: profile.resumeUrl }}
-            >
-              Download résumé (PDF)
-            </FooterAnalyticsLink>
-          </Button>
-          <Button asChild variant="outline"><Link href="/apps">Explore apps &amp; demos</Link></Button>
-          <Button asChild variant="outline">
-            <Link href="/contact" data-testid="hero-contact">Contact me</Link>
-          </Button>
-        </div>
-
-        {profileLinks.length > 0 ? (
-          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {profileLinks.map((link) => (
-              <FooterAnalyticsLink
-                key={link.key}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                data-testid={`hero-profile-link-${link.key}`}
-                data-analytics-skip="true"
-                data-analytics-surface="home_hero"
-                analytics={{ type: "social", network: link.key }}
-                className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-              >
-                {link.label}
-              </FooterAnalyticsLink>
-            ))}
-          </p>
-        ) : null}
-
-        <blockquote
-          data-testid="profile-statement"
-          className="mt-8 border-l-2 border-primary/30 pl-4 text-base italic text-muted-foreground md:text-lg"
+    <header data-testid="portfolio-introduction" data-analytics-section="home_hero" className="pb-10 pt-8 sm:pb-14 sm:pt-13 md:pt-17">
+      <h1 className="text-balance text-5xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-7xl">{profile.name}</h1>
+      <p data-testid="profile-headline" className="mt-5 max-w-3xl text-pretty text-xl leading-snug tracking-tight sm:text-2xl lg:text-[1.75rem]">
+        {profile.intro}
+      </p>
+      <p data-testid="profile-availability" className="mt-3 text-sm text-muted-foreground">{profile.location}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" data-testid="profile-actions">
+        <FooterAnalyticsLink
+          href={profile.resumeUrl}
+          download={profile.resumeFileName}
+          data-testid="hero-resume-download"
+          data-analytics-skip="true"
+          data-analytics-surface="home_hero"
+          analytics={{ type: "resume_download", url: profile.resumeUrl }}
+          className="inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4"
         >
-          {profile.statement}
-        </blockquote>
+          Download résumé (PDF)
+        </FooterAnalyticsLink>
+        <Link href="/contact" data-testid="hero-contact" className="inline-flex min-h-11 items-center underline decoration-border underline-offset-4 hover:text-link hover:decoration-current">
+          Contact
+        </Link>
       </div>
     </header>
   );

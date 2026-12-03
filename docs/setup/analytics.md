@@ -8,7 +8,7 @@ Google Analytics 4 (via Firebase Analytics SDK), first-party UTM capture, and an
 
 ## What gets captured
 
-- Standard GA4 page views and engagement.
+- Standard GA4 page views from the canonical route tracker and Google-tag engagement. See the [measurement plan and release checks](../analytics/portfolio-measurement.md).
 - UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`) on first visit, persisted in `sessionStorage` under `zs_utm_v1`. They are left in the URL so GA4's own landing page view records the campaign (see [UTM conventions](../utm-conventions.md)).
 - Referrer hostname (`utm_referrer`) when no UTM is present.
 - Custom events:

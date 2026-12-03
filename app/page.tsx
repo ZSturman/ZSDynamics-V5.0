@@ -1,12 +1,18 @@
-import { ExploreByFocus, HowIWork, RecentWriting } from "@/components/home/home-sections";
+import Link from "next/link";
+
+import { ExploreByFocus, RecentWriting } from "@/components/home/home-sections";
+import { HomeLegacyNavigation } from "@/components/home/home-legacy-navigation";
 import { SelectedWork } from "@/components/home/selected-work";
-import { PortfolioPageClient } from "@/components/portfolio-page-client";
+import { PageFrame } from "@/components/layout/page-frame";
+import { PortfolioHeader } from "@/components/portfolio-header";
 import { PersonJsonLd } from "@/components/seo/person-json-ld";
 import { loadArticles } from "@/lib/load-articles";
-import { loadPersonalLinks } from "@/lib/personal-links";
 import { loadProjectsManifest } from "@/lib/load-projects";
 import { loadSelectedWorkSlugs } from "@/lib/load-selected-work";
 import { getSelectedWork } from "@/lib/project-presentation";
+import { profile } from "@/lib/site-content";
+
+const textLink = "inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4";
 
 export default async function PortfolioPage() {
   const [projects, articles, selectedSlugs] = await Promise.all([
@@ -14,19 +20,39 @@ export default async function PortfolioPage() {
     loadArticles(),
     loadSelectedWorkSlugs(),
   ]);
-  const profileLinks = loadPersonalLinks()
-    .links.filter((link) => link.key === "github" || link.key === "linkedin")
-    .map(({ key, label, href }) => ({ key, label, href }));
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <PageFrame as="main" data-testid="site-page-frame" className="pb-14 md:pb-20">
       <PersonJsonLd />
-      <PortfolioPageClient projects={projects} profileLinks={profileLinks} archiveHeading="Complete project archive">
+      <HomeLegacyNavigation />
+      <PortfolioHeader />
+      <div className="space-y-12 sm:space-y-16">
         <SelectedWork projects={getSelectedWork(projects, undefined, selectedSlugs)} />
-        <ExploreByFocus projects={projects} />
-        <HowIWork />
+        <section id="projects" aria-labelledby="areas-heading" className="scroll-mt-6 border-t border-border pt-5">
+          <div className="sm:grid sm:grid-cols-[1fr_2fr] sm:gap-8">
+            <div>
+              <h2 id="areas-heading" className="text-2xl font-semibold tracking-tight md:text-3xl">Areas of work</h2>
+              <Link href="/projects#projects" className={textLink}>Browse the project archive</Link>
+            </div>
+            <ExploreByFocus />
+          </div>
+        </section>
+        <section aria-labelledby="background-heading" className="border-t border-border pt-5 sm:grid sm:grid-cols-[1fr_2fr] sm:gap-8">
+          <h2 id="background-heading" className="text-2xl font-semibold tracking-tight md:text-3xl">Background</h2>
+          <div>
+            <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground sm:mt-0">{profile.background}</p>
+            <Link href="/about" className={textLink}>About me and how I work</Link>
+          </div>
+        </section>
         <RecentWriting articles={articles} />
-      </PortfolioPageClient>
-    </div>
+        <section aria-labelledby="home-contact-heading" data-analytics-section="home_contact" className="border-t border-border pt-5 sm:grid sm:grid-cols-[1fr_2fr] sm:gap-8">
+          <h2 id="home-contact-heading" className="text-2xl font-semibold tracking-tight md:text-3xl">Contact</h2>
+          <div>
+            <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground sm:mt-0">{profile.opportunities}</p>
+            <Link href="/contact" className={textLink}>Send me a message</Link>
+          </div>
+        </section>
+      </div>
+    </PageFrame>
   );
 }

@@ -25,8 +25,8 @@ const cardSelectorForProject = (projectId: string) =>
 test.describe("@smoke @matrix media rendering", () => {
   test.describe.configure({ timeout: 60_000 });
 
-  test("home route renders representative card media", async ({ page }, testInfo) => {
-    await gotoHomeReady(page);
+  test("archive renders representative card media", async ({ page }, testInfo) => {
+    await gotoHomeReady(page, "/projects");
 
     const candidates = uniqueProjects([
       homeRepresentativeProjects.hero,
@@ -37,8 +37,8 @@ test.describe("@smoke @matrix media rendering", () => {
 
     for (const project of candidates) {
       const context = buildRuntimeContext(page, testInfo, {
-        scenario: "home-card-media",
-        route: "/",
+        scenario: "archive-card-media",
+        route: "/projects",
         projectId: project.id,
         projectTitle: project.title,
         environment: process.env.NODE_ENV || "test",
@@ -93,8 +93,6 @@ test.describe("@smoke @matrix media rendering", () => {
       homeRepresentativeProjects["thumbnail-only"] ||
       defaultHomeProject;
 
-    await gotoHomeReady(page);
-
     const context = buildRuntimeContext(page, testInfo, {
       scenario: "project-modal-media",
       route: `/?project=${project.id}`,
@@ -104,17 +102,9 @@ test.describe("@smoke @matrix media rendering", () => {
     });
 
     try {
-      const card = page.locator(cardSelectorForProject(project.id)).first();
-      await card.scrollIntoViewIfNeeded();
-      await card.click();
-
-      const modal = page.locator('[data-testid="project-modal-content"]').first();
-      try {
-        await expect(modal).toBeVisible({ timeout: 5_000 });
-      } catch {
-        await gotoHomeReady(page, `/?project=${project.id}`);
-        await expect(modal).toBeVisible({ timeout: 10_000 });
-      }
+      await page.goto(`/?project=${project.id}`);
+      const modal = page.getByTestId("project-modal-content");
+      await expect(modal).toBeVisible({ timeout: 10000 });
 
       if (hasAnyMedia(project, ["banner", "poster", "posterLandscape", "thumbnail"])) {
         const banner = modal.locator('[data-testid="project-modal-banner"]').first();
@@ -183,9 +173,7 @@ test.describe("@smoke @matrix media rendering", () => {
     });
 
     try {
-      const trigger = page
-        .locator(`[data-testid="project-header-media-trigger"][data-project-id="${project.id}"]`)
-        .first();
+      const trigger = page.getByTestId("project-header-media-trigger").filter({ visible: true }).first();
 
       await expect(trigger).toBeVisible();
       const headerMediaRoute = `${route}?headerMedia=${getHeaderPreviewQueryValue(project)}`;

@@ -1,0 +1,380 @@
+{
+  "tags": [
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    }
+  ],
+  "hits": [
+    {
+      "step": "landing",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/?utm_source=audit&utm_medium=test&utm_campaign=portfolio-redesign&token=synthetic-private",
+      "title": "Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "work",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "search",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "search",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "search",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "search",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "search",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "search",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "direct",
+      "event": "portfolio_filter_change",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects?q=(redacted)",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null,
+      "filter": "syntheticexample.test"
+    },
+    {
+      "step": "direct",
+      "event": "portfolio_filter_change",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects?q=(redacted)",
+      "title": "Projects | Zachary Sturman",
+      "referrer": null,
+      "filter": "syntheticexample.test"
+    },
+    {
+      "step": "direct",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_route_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "portfolio_section_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    },
+    {
+      "step": "reload",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": null
+    }
+  ]
+}

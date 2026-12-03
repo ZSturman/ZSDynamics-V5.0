@@ -158,7 +158,7 @@ test.describe("Site Footer", () => {
     await expect(page.getByTestId("site-footer")).toBeVisible();
 
     await page.goto("/articles");
-    await expect(page.getByRole("heading", { name: "Articles" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Writing", exact: true })).toBeVisible();
     await expect(page.getByTestId("site-footer")).toBeVisible();
 
     if (defaultArticle) {
@@ -182,16 +182,15 @@ test.describe("Site Footer", () => {
     await expect(footer).toBeVisible();
     await expect(footer.getByText("Hashnode", { exact: false })).toHaveCount(0);
 
-    await expect(footer.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    await expect(footer.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
-    await expect(footer.getByRole("link", { name: "Articles" })).toHaveAttribute("href", "/articles");
-    await expect(footer.getByRole("link", { name: "Work Logs" })).toHaveAttribute("href", "/work-logs");
+    await expect(footer.getByRole("navigation", { name: "Footer", exact: true }).getByRole("link")).toHaveCount(4);
+    await expect(footer.getByRole("link", { name: "Résumé" })).toHaveAttribute("href", "/resume");
+    await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
 
     for (const link of personalLinks) {
       const footerLink = footer.getByTestId(`site-footer-profile-link-${link.key}`);
       await expect(footerLink).toBeVisible();
       await expect(footerLink).toHaveAttribute("href", link.href);
-      await expect(footerLink.locator("img")).toHaveAttribute("src", link.iconPattern);
+      await expect(footerLink).toHaveAccessibleName(/.+/);
     }
 
     await expect(footer.getByTestId("site-footer-profile-link-email")).not.toHaveAttribute("target", "_blank");

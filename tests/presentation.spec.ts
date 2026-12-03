@@ -29,19 +29,18 @@ test.describe("Professional presentation", () => {
   test.describe.configure({ timeout: 90_000 });
 
   for (const viewport of VIEWPORTS) {
-    test(`key pages render without overflow on ${viewport.name}`, async ({ page }) => {
+    test(`key pages render without overflow on ${viewport.name}`, async ({ page, browserName }) => {
       const errors = trackErrors(page);
       await page.setViewportSize(viewport);
       for (const path of PAGES) {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-        if (viewport.width < 1024) await page.getByRole("button", { name: "Open menu", exact: true }).click();
         await expect(page.getByTestId("site-nav")).toBeVisible();
-        if (viewport.width < 1024) {
-          await page.keyboard.press("Escape");
-          await expect(page.getByRole("button", { name: "Open menu", exact: true })).toBeFocused();
-        }
+        await expect(page.getByTestId("site-nav").getByRole("link")).toHaveCount(4);
         await expectNoHorizontalOverflow(page);
+        // WebKit can surface canceled export prefetches as page errors if a
+        // test replaces the document immediately after checking its heading.
+        if (browserName === "webkit") await page.waitForLoadState("networkidle");
       }
       expect(errors).toEqual([]);
     });
@@ -52,10 +51,10 @@ test.describe("Professional presentation", () => {
     const nav = page.getByTestId("site-nav");
     await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
     for (const [name, path, heading] of [
-      ["Projects", "/projects", "Projects"],
-      ["Experience", "/experience", "Experience"],
-      ["Résumé", "/resume", "Résumé"],
-      ["Writing", "/articles", "Articles"],
+      ["Work", "/projects", "Work"],
+      ["About", "/about", "About"],
+      ["Writing", "/articles", "Writing"],
+      ["Contact", "/contact", "Contact"],
     ] as const) {
       await page.getByTestId("site-nav").getByRole("link", { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
@@ -63,16 +62,31 @@ test.describe("Professional presentation", () => {
     }
   });
 
-  test("keyboard users can reach the homepage actions", async ({ page }) => {
+  test("keyboard users can reach the homepage actions", async ({ page, browserName }) => {
     await page.goto("/");
-    const target = page.getByRole("link", { name: "View selected work" });
-    for (let i = 0; i < 25; i += 1) {
-      await page.keyboard.press("Tab");
-      if (await target.evaluate((el) => el === document.activeElement)) break;
-    }
-    await expect(target).toBeFocused();
+    const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
+    await page.keyboard.press(tab);
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/#selected-work$/);
+    await expect(page.locator("#main-content")).toBeFocused();
+    await page.keyboard.press(tab);
+    await expect(page.getByTestId("hero-resume-download")).toBeFocused();
+  });
+
+  test("appearance follows the system and persists an explicit choice", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Appearance" }).click();
+    await page.getByRole("menuitemradio", { name: "Light" }).click();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    await page.reload();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Appearance" }).click();
+    await page.getByRole("menuitemradio", { name: "System" }).click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
   });
 
   test("résumé is downloadable from the homepage, footer, and résumé page", async ({ page, request }) => {
@@ -112,6 +126,7 @@ test.describe("Professional presentation", () => {
 
     await page.getByTestId("project-focus-all").click();
     await expect(page).not.toHaveURL(/focus=/);
+    await page.getByText("Filter by available evidence").click();
     await page.getByTestId("project-evidence-download").click();
     await expect(page).toHaveURL(/has=download/);
     await expect(rows.first()).toBeVisible();
@@ -120,6 +135,7 @@ test.describe("Professional presentation", () => {
   test("case-study sections render only when provided; bare projects stay compatible", async ({ page }) => {
     await page.goto("/projects/hue-light-control");
     const caseStudy = page.getByTestId("project-case-study");
+    await caseStudy.getByText("Technical details", { exact: true }).click();
     await expect(caseStudy.getByRole("heading", { name: "Validation" })).toBeVisible();
     await expect(caseStudy.getByRole("heading", { name: "Results" })).toHaveCount(0);
     await expect(page.getByTestId("project-work-logs")).toBeVisible();
@@ -140,7 +156,9 @@ test.describe("Professional presentation", () => {
     test.skip(!project, "A project with primary and secondary resources is required.");
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`/projects/${project!.slug}`);
-    await expect(page.getByTestId("project-secondary-actions").first()).toBeVisible();
+    await expect(page.getByTestId("project-primary-actions").getByRole("link")).toHaveCount(1);
+    await page.getByText("Links, downloads and resources").click();
+    await expect(page.getByTestId("project-secondary-actions").getByRole("link").first()).toBeVisible();
   });
 
   test("internal links on new pages resolve", async ({ page, request }) => {

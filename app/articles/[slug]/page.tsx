@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, FolderOpen, Newspaper, type LucideIcon } from "lucide-react";
+import { ArrowRight, Newspaper, type LucideIcon } from "lucide-react";
 
 import { ArticleAnalyticsTracker } from "@/components/analytics/article-analytics-tracker";
 import { ArticleMarkdown } from "@/components/articles/article-markdown";
 import { PageColumn, PageFrame } from "@/components/layout/page-frame";
+import { ProjectCard } from "@/components/project-list/project-card";
 import { BreadcrumbTrail } from "@/components/ui/breadcrumb-trail";
 import { MetadataTag, MetadataText } from "@/components/ui/metadata-text";
 import { loadArticleBySlug, loadArticles } from "@/lib/load-articles";
 import { loadPublicJsonRecursively } from "@/lib/load-public-json";
-import { getProjectIdentityMedia } from "@/lib/project-identity";
-import { getProjectHref } from "@/lib/project-paths";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site-metadata";
 import { readingMinutes } from "@/lib/article-reading";
 import { formatDate } from "@/lib/utils";
@@ -44,10 +43,6 @@ function toTimestamp(value?: string | null): number {
 function getSeriesHref(series: string): string {
   const searchParams = new URLSearchParams({ q: `series:${series}` });
   return `/articles?${searchParams.toString()}`;
-}
-
-function getProjectCardMedia(project: Project) {
-  return getProjectIdentityMedia(project);
 }
 
 function CompactMediaSlot({
@@ -110,39 +105,6 @@ function ArticleRecommendationCard({
         <p className="font-medium leading-6 text-foreground transition-colors group-hover:text-primary">{title}</p>
         <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">{summary}</p>
         <p className="text-xs text-muted-foreground">{dateLabel}</p>
-      </div>
-    </Link>
-  );
-}
-
-function ConnectedProjectCard({ project }: { project: Project }) {
-  const projectCardMedia = getProjectCardMedia(project);
-
-  return (
-    <Link
-      href={getProjectHref(project)}
-      data-article-project={project.slug || project.id}
-      data-project-id={project.id}
-      data-testid="article-connected-project-card"
-      data-analytics-item="article_connected_project"
-      data-analytics-item-id={project.slug || project.id}
-      data-analytics-item-type="project"
-      data-analytics-item-label={project.title}
-      data-analytics-project-slug={project.slug || project.id}
-      data-analytics-project-title={project.title}
-      className="group flex items-start gap-4 rounded-[1.5rem] border border-border/70 bg-card/45 px-4 py-4 transition-colors hover:border-primary/40 hover:bg-card"
-    >
-      <CompactMediaSlot
-        src={projectCardMedia.projectVisualSrc}
-        alt={`${project.title} project visual`}
-        fallbackIcon={FolderOpen}
-      />
-      <div className="min-w-0 flex-1 space-y-1.5">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Project</p>
-        <p className="font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
-          {project.title}
-        </p>
-        <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">{project.oneLiner || project.summary}</p>
       </div>
     </Link>
   );
@@ -347,11 +309,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 )}
 
                 {relatedProjects.length > 0 && (
-                  <div className="grid gap-4 lg:grid-cols-2">
-                    {relatedProjects.map((project) => (
-                      <ConnectedProjectCard key={project.id} project={project} />
-                    ))}
-                  </div>
+                  <section aria-labelledby="related-projects-heading">
+                    <h2 id="related-projects-heading" className="mb-2 text-lg font-semibold">Related work</h2>
+                    <div className="grid gap-x-5 lg:grid-cols-2">
+                      {relatedProjects.map((project) => (
+                        <ProjectCard key={project.id} project={project} variant="list" articleContext />
+                      ))}
+                    </div>
+                  </section>
                 )}
               </section>
             )}

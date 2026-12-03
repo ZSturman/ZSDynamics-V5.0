@@ -8,6 +8,7 @@ import {
   clickContext,
   configureProducts,
   trackProjectResourceClick,
+  trackFeaturedProjectSelect,
   trackArticleProjectClick,
   trackContentFilter,
   trackContactClick,
@@ -119,7 +120,7 @@ export function AnalyticsBootstrap({ products }: { products: ProductContext[] })
   const searchParams = useSearchParams();
   const search = searchParams.toString();
   const previousFilters = useRef({ pathname, search });
-  const routeKey = `${pathname || "/"}:${pathname === "/" ? searchParams.get("project") || "" : ""}`;
+  const routeKey = `${pathname || "/"}:${pathname === "/" || pathname === "/projects" ? searchParams.get("project") || "" : ""}`;
 
   useEffect(() => {
     configureProducts(products);
@@ -134,9 +135,25 @@ export function AnalyticsBootstrap({ products }: { products: ProductContext[] })
       const anchor = target.closest<HTMLAnchorElement>("a[href]");
       if (!anchor) return;
       if (anchor.dataset.analyticsSkip === "true") return;
+      if (anchor.dataset.analyticsFeaturedProject) {
+        trackFeaturedProjectSelect(anchor.dataset.analyticsFeaturedProject, anchor);
+        return;
+      }
       if (isContactAnchor(anchor)) {
         // Intent only; a delivered message is recorded separately as contact_submit.
         trackContactClick(inferSurface(anchor), clickContext(anchor).source_section);
+        return;
+      }
+      const documentationProject = anchor.dataset.analyticsProjectDocumentation;
+      if (documentationProject) {
+        trackProjectResourceClick({
+          projectSlug: documentationProject,
+          resourceUrl: anchor.href,
+          resourceLabel: "View Source",
+          resourceType: "documentation",
+          isInternal: anchor.origin === window.location.origin,
+          element: anchor,
+        });
         return;
       }
       const articleProject = anchor.dataset.articleProject;
@@ -164,8 +181,15 @@ export function AnalyticsBootstrap({ products }: { products: ProductContext[] })
       });
     };
 
+    const onRestore = (event: PageTransitionEvent) => {
+      if (event.persisted) trackRouteView({ pathname: location.pathname, search: location.search }, true);
+    };
     document.addEventListener("click", onClick, { capture: true });
-    return () => document.removeEventListener("click", onClick, { capture: true } as EventListenerOptions);
+    window.addEventListener("pageshow", onRestore);
+    return () => {
+      document.removeEventListener("click", onClick, { capture: true });
+      window.removeEventListener("pageshow", onRestore);
+    };
   }, [products]);
 
   useEffect(() => {

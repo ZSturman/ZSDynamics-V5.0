@@ -188,6 +188,7 @@ export function MediaDisplay({
   const [hasError, setHasError] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const [candidateIndex, setCandidateIndex] = useState(0);
+  const [allowAutoplay, setAllowAutoplay] = useState(false);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const candidateSources = getFallbackCandidateSources(src);
   const activeSrc = candidateSources[candidateIndex] || src;
@@ -215,46 +216,19 @@ export function MediaDisplay({
   }, [src]);
 
   useEffect(() => {
-    if (isVideo || shouldRenderFallback) {
-      return;
-    }
+    // Hydration can occur after an eager image has loaded. Lazy images report
+    // their eventual state through onLoad/onError without a polling loop.
+    if (imageRef.current?.complete && imageRef.current.naturalWidth > 0) setIsImageLoaded(true);
+  }, [activeSrc]);
 
-    let frameId = 0;
-
-    const syncImageState = () => {
-      const currentImage = imageRef.current;
-      if (!currentImage) {
-        return;
-      }
-
-      if (!currentImage.complete) {
-        frameId = window.requestAnimationFrame(syncImageState);
-        return;
-      }
-
-      if (currentImage.naturalWidth > 0) {
-        setIsImageLoaded(true);
-        return;
-      }
-
-      setCandidateIndex((currentIndex) => {
-        const nextCandidateIndex = getNextCandidateIndex(currentIndex, candidateCount);
-        if (nextCandidateIndex !== null) {
-          setIsImageLoaded(false);
-          return nextCandidateIndex;
-        }
-
-        setHasError(true);
-        return currentIndex;
-      });
-    };
-
-    frameId = window.requestAnimationFrame(syncImageState);
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-    };
-  }, [activeSrc, candidateCount, isVideo, shouldRenderFallback]);
+  useEffect(() => {
+    if (!isVideo || !autoPlay) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setAllowAutoplay(!preference.matches);
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, [isVideo, autoPlay]);
 
   if (shouldRenderFallback) {
     return (
@@ -278,7 +252,8 @@ export function MediaDisplay({
         src={activeSrc}
         className={cn("w-full h-full", className)}
         style={{ objectFit }}
-        autoPlay={autoPlay}
+        autoPlay={autoPlay && allowAutoplay}
+        preload={autoPlay ? "metadata" : "none"}
         loop={loop}
         muted={muted}
         playsInline={playsInline}

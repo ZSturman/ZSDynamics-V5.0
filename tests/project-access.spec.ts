@@ -55,7 +55,7 @@ test("Store actions and public product resources lead visitors to the apps", asy
   const { data } = await response.json();
   expect(data.description).toContain("Expo/React Native");
   expect(data.resources.map((r: { url: string }) => r.url)).toContain("/transactions/demo");
-  expect(data.resources.some((r: { url: string }) => r.url.includes("6826151834"))).toBe(false);
+  expect(data.resources.some((r: { url: string }) => r.url === "https://apps.apple.com/app/id6826151834")).toBe(true);
 
   await page.goto("/projects/transactions");
   const nativeImages = page.getByRole("img", { name: /^Native (iphone|ipad) dashboard/ });

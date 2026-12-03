@@ -23,7 +23,7 @@ test("forms have unique labels, native validation, and clear mobile layout", asy
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    /Good work starts/,
+    "Contact",
   );
   await expect(
     page.getByRole("textbox", { name: "Email address", exact: true }),

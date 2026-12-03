@@ -13,10 +13,12 @@ for (const width of [1280, 390]) {
     await page.goto("/projects/better-workspace");
     await expect(page.getByTestId("project-header-title-row").getByRole("heading", { name: "Better Workspace", exact: true })).toBeVisible();
     const actions = page.getByTestId("project-header-resource-row");
+    await expect(actions.getByRole("link")).toHaveCount(1);
+    await expect(actions.getByRole("link", { name: "Install for iPhone & iPad" })).toHaveAttribute("href", /apps\.apple\.com.*6822519097/);
+    await page.getByText("Links, downloads and resources").click();
     for (const label of ["Download for Mac", "Try Demo", "View Source", "Visit"]) {
-      await expect(actions.getByRole("button", { name: new RegExp(`${label}$`) })).toBeVisible();
+      await expect(page.locator("#project-resources").getByRole("link", { name: label, exact: true })).toBeVisible();
     }
-    await expect(actions.getByRole("button", { name: /privacy|support/i })).toHaveCount(0);
     const hero = page.getByTestId("project-header-hero").locator("img").first();
     await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -26,7 +28,7 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("link", { name: "Download for Mac", exact: true }).first()).toHaveAttribute("href", "https://github.com/ZSturman/Better-Workspace-Public/releases/download/v1.0/BetterWorkspace-1.0-8-mac.zip");
     await expect(page.getByRole("link", { name: "View Source", exact: true }).first()).toHaveAttribute("href", "https://github.com/ZSturman/Better-Workspace-Public");
     await expect(page.getByTestId("store-status")).toContainText(/App Store/);
-    await expect(page.getByRole("link", { name: "Get on the App Store" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Install for iPhone & iPad", exact: true }).first()).toHaveAttribute("href", /apps\.apple\.com.*6822519097/);
     for (const image of await page.locator("main img").all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

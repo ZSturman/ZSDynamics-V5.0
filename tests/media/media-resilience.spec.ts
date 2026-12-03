@@ -33,7 +33,7 @@ test.describe("@smoke @matrix media resilience", () => {
     );
   });
 
-  test("home remains usable when a card thumbnail request fails", async ({ page }, testInfo) => {
+  test("archive remains usable when a card thumbnail request fails", async ({ page }, testInfo) => {
     const project = representativeProjects["thumbnail-only"] || defaultProject;
     const entry = findEntryForProject(project.id, ["thumbnail"]);
     test.skip(!entry, "No thumbnail media entry found for home resilience check.");
@@ -49,7 +49,7 @@ test.describe("@smoke @matrix media resilience", () => {
     const tracker = trackMediaRuntimeIssues(page);
     const context = buildRuntimeContext(page, testInfo, {
       scenario: "resilience-broken-home-thumbnail-request",
-      route: "/",
+      route: "/projects",
       projectId: project.id,
       projectTitle: project.title,
       mediaKey: "thumbnail",
@@ -58,7 +58,7 @@ test.describe("@smoke @matrix media resilience", () => {
     });
 
     try {
-      await gotoHomeReady(page);
+      await gotoHomeReady(page, "/projects");
 
       const card = page
         .locator(
@@ -126,6 +126,11 @@ test.describe("@smoke @matrix media resilience", () => {
     try {
       await gotoProjectReady(page, project.id, project.title);
 
+      const media = page.getByTestId("project-header-media-trigger").filter({
+        has: page.locator('[data-media-role="' + entry!.mediaKey + '"]'),
+      }).first();
+      if (!(await media.isVisible())) await page.getByText("More project media", { exact: true }).click();
+      await media.scrollIntoViewIfNeeded();
       await page.waitForTimeout(500);
       await expect(
         page
@@ -399,27 +404,12 @@ test.describe("@smoke @matrix media resilience", () => {
     });
 
     try {
-      await gotoHomeReady(page);
       await page.route((url) => standaloneAssetUrlMatches(url.toString(), asset.url), async (route) => {
         await route.fulfill(buildBlockedIframeResponse(503));
       });
-
-      const card = page
-        .locator(
-          `[data-testid="project-card-root"][data-project-id="${project.id}"], [data-testid="project-list-item-root"][data-project-id="${project.id}"]`
-        )
-        .first();
-      await card.scrollIntoViewIfNeeded();
-      await card.click({ position: { x: 40, y: 40 } });
-
-      const modal = page.locator('[data-testid="project-modal-content"]').first();
-      try {
-        await expect(page).toHaveURL(new RegExp(`\\/?(?:.*&)?project=${getProjectSlug(project)}(?:&.*)?$`));
-        await expect(modal).toBeVisible({ timeout: 5_000 });
-      } catch {
-        await gotoHomeReady(page, `/?project=${project.id}`);
-        await expect(modal).toBeVisible({ timeout: 10_000 });
-      }
+      await page.goto(`/?project=${project.id}`);
+      const modal = page.getByTestId("project-modal-content");
+      await expect(modal).toBeVisible({ timeout: 10000 });
 
       const assetCard = modal
         .locator(`[data-testid="project-standalone-asset"][data-asset-id="${asset.id}"]`)

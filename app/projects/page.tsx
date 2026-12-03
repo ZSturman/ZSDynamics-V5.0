@@ -1,34 +1,34 @@
-import { pageMetadata } from "@/lib/site-metadata";
-import type { Metadata } from "next";
+import Link from "next/link";
 
+import { SelectedWork } from "@/components/home/selected-work";
 import { PortfolioPageClient } from "@/components/portfolio-page-client";
 import { loadProjectsManifest } from "@/lib/load-projects";
+import { loadSelectedWorkSlugs } from "@/lib/load-selected-work";
+import { getSelectedWork } from "@/lib/project-presentation";
+import { pageMetadata } from "@/lib/site-metadata";
 
-const routeMetadata: Metadata = {
-  title: "Projects",
-  description:
-    "Every published project: software, AI and data, hardware and electronics, research experiments, and creative work, with search and filters.",
-  alternates: { canonical: "/projects" },
-};
-export const metadata: Metadata = { ...routeMetadata, ...pageMetadata('Projects', routeMetadata.description || "Portfolio information.", "/projects") };
+export const metadata = pageMetadata(
+  "Work",
+  "Selected work and the complete project archive, including software, AI and data, hardware, research, and creative projects.",
+  "/projects",
+);
 
 export default async function ProjectsPage() {
-  const projects = await loadProjectsManifest();
+  const [projects, selectedSlugs] = await Promise.all([loadProjectsManifest(), loadSelectedWorkSlugs()]);
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
-      <PortfolioPageClient
-        projects={projects}
-        header={
-          <header key="projects-header" className="mb-8">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Projects</h1>
-            <p className="mt-3 max-w-3xl text-muted-foreground">
-              The complete archive, including older and archived work. Filter by focus area, by whether a project has a
-              demo, download, or public source, or search by title and technology.
-            </p>
-          </header>
-        }
-      />
-    </div>
+    <PortfolioPageClient projects={projects}>
+      <header className="mb-9">
+        <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Work</h1>
+        <p className="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">
+          Software, hardware, research, and creative projects.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-x-5 text-sm text-link underline underline-offset-4">
+          <a href="#projects" className="inline-flex min-h-11 items-center font-medium">Browse the complete archive</a>
+          <Link href="/apps" className="inline-flex min-h-11 items-center">Apps and demos</Link>
+        </div>
+      </header>
+      <SelectedWork projects={getSelectedWork(projects, 3, selectedSlugs)} onWorkPage />
+    </PortfolioPageClient>
   );
 }

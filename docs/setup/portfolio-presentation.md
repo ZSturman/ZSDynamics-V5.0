@@ -1,9 +1,6 @@
 # Portfolio presentation controls
 
-How to manage the professional presentation added on October 27, 2026. Nothing here
-changes the publishing pipeline: Notion and the Workspace remain the source for projects
-and work logs, `lib/local_projects.py` still layers authored entries and reviewed
-overrides on top, and every new field is optional.
+The name links home. Work (`/projects`) contains selected projects and the complete archive. Its header links to Apps. About links to Experience and Résumé. Writing (`/articles`) links to development logs. Contact remains a primary destination. Notion and the Workspace supply projects and work logs. `lib/local_projects.py` layers authored entries and reviewed overrides over synced content.
 
 ## Where each thing lives
 
@@ -22,7 +19,7 @@ overrides on top, and every new field is optional.
 Ranking has exactly **one control**: the ordered slug list in `content/selected-work.json`.
 
 ```json
-{ "projects": ["better-workspace", "grounded-memory", "content-manager", "recallable", "hue-light-control", "screenshot-to-calendar"] }
+{ "projects": ["better-workspace", "grounded-memory", "hue-light-control", "recallable", "3d-models-collection"] }
 ```
 
 - Order in the file is the order on the homepage; the first six are shown.
@@ -32,9 +29,7 @@ Ranking has exactly **one control**: the ordered slug list in `content/selected-
 - If the list is empty or missing, Selected Work falls back to Notion **Featured** projects
   ranked by **Featured Order**, then most recent update.
 
-Notion's Featured / Featured Order are never overridden locally. They still drive the ★
-badge in the archive and the fallback above. To change the homepage, edit the list; to use
-Notion instead, empty the list (`"projects": []`).
+Work shows the first three selected projects. Use existing media and select projects that represent different kinds of work. An empty list (`"projects": []`) uses the Notion ranking.
 
 ## Focus areas and role-specific links
 
@@ -58,7 +53,7 @@ domain, status, tag, sort, group and view parameters.
 
 ## Stage labels
 
-Cards show an accurate stage from existing status/phase: Released, Complete,
+Project headers show an accurate stage from existing status/phase: Released, Complete,
 Released · maintained, In testing, Working prototype, Research experiment, Active
 development, Paused, Archived. Fix a wrong label at the source (Notion status/phase).
 
@@ -84,7 +79,11 @@ entry. Every section is optional; only filled sections render, under **Engineeri
 Only write what is verified. Do not add placeholder text: a project without `caseStudy`
 keeps its full existing page (description, story, README, media, logs, articles).
 `cardSummary` optionally shortens the Selected Work card text, and `images.featured`
-optionally replaces the thumbnail on Selected Work cards.
+optionally replaces the thumbnail on Selected Work cards. Cards use one link across Home, Work, focus and related project listings. Put installation, demos, source and documentation on the project or app page.
+
+Project pages lead with the title, stage, concise summary, one relevant action and existing media. Keep the narrative and case-study outcomes visible. Use disclosures for technical notes, secondary resources and the README. Preserve public fragments such as `#description`, `#story`, `#readme`, `#case-study-*` and collection item links. A direct documentation fragment expands its containing disclosure.
+
+Use `PageFrame`, shared foreground, background, muted, border, link and ring tokens, and readable prose widths. Keep media in its original colors. Check keyboard focus, forms and disclosures in both appearance modes.
 
 ## Media
 

@@ -453,6 +453,7 @@ export function ProjectFilters({
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               ref={searchInputRef}
+              aria-label="Search projects"
               placeholder="Search projects or use tags:react"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
@@ -462,8 +463,8 @@ export function ProjectFilters({
               <button
                 type="button"
                 onClick={handleSearchClear}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
-                title="Clear search"
+                className="absolute right-0 top-0 inline-flex size-11 items-center justify-center text-muted-foreground hover:text-foreground"
+                aria-label="Clear search"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -519,7 +520,7 @@ export function ProjectFilters({
             </div>
 
             {openMenu === "view" ? (
-              <MenuSurface widthClassName="right-0 left-auto w-80 space-y-1 p-2">
+              <MenuSurface widthClassName="right-0 left-auto w-[min(20rem,calc(100vw-2rem))] space-y-1 p-2">
                 <MenuSectionLabel>View options</MenuSectionLabel>
                 <MenuDivider />
 

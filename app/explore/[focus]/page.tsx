@@ -7,7 +7,7 @@ import { SelectedWork } from "@/components/home/selected-work";
 import { TagGroups } from "@/components/profile/profile-sections";
 import { loadProjectsManifest } from "@/lib/load-projects";
 import { loadSelectedWorkSlugs } from "@/lib/load-selected-work";
-import { getProjectHref } from "@/lib/project-paths";
+import { ProjectCard } from "@/components/project-list/project-card";
 import {
   FOCUS_AREAS,
   getFocusArea,
@@ -85,27 +85,21 @@ export default async function ExplorePage({ params }: { params: Promise<{ focus:
         </div>
       ) : null}
 
-      <SelectedWork projects={highlights} title="Highlights" />
+      <SelectedWork projects={highlights} title="Highlights" onWorkPage />
 
-      <section aria-labelledby="explore-all-heading" data-testid="explore-project-list">
+      <section className="mt-10" aria-labelledby="explore-all-heading" data-testid="explore-project-list">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
           <h2 id="explore-all-heading" className="text-xl font-semibold text-foreground md:text-2xl">
             {highlights.length > 0 ? "More projects" : "Projects"} ({rest.length})
           </h2>
-          <Link href={`/projects?focus=${area.key}`} className="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
+          <Link href={`/projects?focus=${area.key}#projects`} className="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
             Search and filter these →
           </Link>
         </div>
         <ul className="divide-y divide-border/50">
           {rest.map((project) => (
             <li key={project.id} data-testid="explore-project" className="py-3">
-              <Link href={getProjectHref(project)} className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <span className="font-medium text-foreground group-hover:text-primary">{project.title}</span>
-                <span className="ml-2 text-xs text-muted-foreground">{getProjectStage(project).label}</span>
-                <span className="mt-0.5 block line-clamp-2 text-sm text-muted-foreground">
-                  {project.oneLiner || project.summary}
-                </span>
-              </Link>
+              <ProjectCard project={project} variant="list" />
             </li>
           ))}
         </ul>

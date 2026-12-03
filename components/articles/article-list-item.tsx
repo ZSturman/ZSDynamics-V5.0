@@ -112,7 +112,7 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
                   href={project.href}
                   data-article-project={project.href.split("/").pop()}
                   data-project-id={project.id}
-                  className="relative z-20 inline-flex items-center gap-1 text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                  className="relative z-20 inline-flex min-h-7 items-center gap-1 text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
                 >
                   <FolderOpen className="size-3.5" />
                   {project.title}

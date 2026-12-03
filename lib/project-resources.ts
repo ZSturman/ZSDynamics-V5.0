@@ -1,4 +1,6 @@
-import type { Resource } from "@/types";
+import type { Project, Resource } from "@/types";
+import { resourceAction } from "./product-presentation";
+import { isSecondaryResource } from "./project-presentation";
 
 function resourcePriority(resource: Resource): number {
   const label = (resource.label || "").toLowerCase();
@@ -12,4 +14,18 @@ function resourcePriority(resource: Resource): number {
 /** Use the same order in cards and detail pages, before card truncation. */
 export function getProjectResources(resources: Resource[] = []): Resource[] {
   return resources.filter(resource => Boolean(resource.url)).slice().sort((a, b) => resourcePriority(a) - resourcePriority(b));
+}
+
+
+/** A project may have one prominent action and still expose every resource below. */
+export function getPrimaryProjectResource(project: Project): Resource | undefined {
+  const resources = getProjectResources(project.resources).filter((resource) => !isSecondaryResource(resource));
+  const order = project.application
+    ? ["store", "download", "demo"]
+    : ["demo", "source", "store", "download"];
+  for (const action of order) {
+    const match = resources.find((resource) => resourceAction(resource) === action);
+    if (match) return match;
+  }
+  return resources[0];
 }

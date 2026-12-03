@@ -48,7 +48,7 @@ test.describe("Work Logs Page", () => {
     const homeFrame = await page.getByTestId("site-page-frame").boundingBox();
     expect(homeFrame).not.toBeNull();
 
-    const articlesFrame = await getFrameBox(page, "/articles", "Articles");
+    const articlesFrame = await getFrameBox(page, "/articles", "Writing");
     const workLogsFrame = await getFrameBox(page, "/work-logs", /Work Logs/);
 
     expect(Math.abs(homeFrame!.x - articlesFrame.x)).toBeLessThan(3);

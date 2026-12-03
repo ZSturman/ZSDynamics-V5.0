@@ -1,6 +1,6 @@
 # Analytics event taxonomy
 
-Canonical source: [`lib/analytics-taxonomy.mjs`](../../lib/analytics-taxonomy.mjs) (version 2). The browser, the API Worker and the daily report all read it, and `tests/session-journeys.test.mjs` fails if an event in code is missing here.
+Canonical source: [`lib/analytics-taxonomy.mjs`](../../lib/analytics-taxonomy.mjs) (version 3). The browser, the API Worker and the daily report all read it, and `tests/session-journeys.test.mjs` fails if an event in code is missing here.
 
 There are two destinations:
 
@@ -27,10 +27,10 @@ There are two destinations:
 | `project_slug`, `article_slug`, `product_slug` | Existing content slugs | Content events and actions |
 | `surface` | Where the interaction happened: `project_page`, `project_modal`, `project_grid`, `project_list`, `selected_work`, `product_page`, `home`, `site_footer`, … (from the nearest `data-analytics-surface`, else the page type) | Actions, opens |
 | `source_section` | The tagged section that **contains the clicked element** (`project_resources`, `project_description_story`, …) | Actions (also written to the existing `section_key` dimension) |
-| `destination_category` | `repository`, `app_store`, `download`, `demo`, `website`, `email`, `social`, `resume`, `internal_project`, `internal`, `other` | Actions |
+| `destination_category` | `repository`, `documentation`, `app_store`, `download`, `demo`, `website`, `email`, `social`, `resume`, `internal_project`, `internal`, `other` | Actions |
 | `action_type` | `source`, `store`, `download`, `demo`, `external`, `internal` (existing product taxonomy) | `project_resource_click` |
 | `interaction_type`, `media_kind`, `item_type`, `collection_key` | Structured interaction detail | Engagement events |
-| `filter_type`, `filter_value` | Filter name and value; search text is reduced to keywords for GA4 and **omitted** from the session stream | `portfolio_filter_change` |
+| `filter_type`, `filter_value`, `result_count` | Filter name and value. Archive search sends the marker `provided` and a result count. The session stream drops the search marker. | `portfolio_filter_change` |
 | `engagement_bucket`, `visible_time_sec`, `scroll_percent` | 5/15/30/60 s; 25/50/75/90/100 % | Attention events |
 
 Session-stream page events add `path` (no query string), `group`, `slug`, `nav` (`landing`, `route`, `reload`, `back_forward`, `resume`), the landing `ref_host` and UTM values, and cumulative `fg_ms`, `active_ms` and input-activity tallies.
@@ -45,8 +45,8 @@ Before this change every event inherited the `section_key`/`section_label`/`proj
 
 | Event | GA4 | Session stream | Meaningful | Purpose | De-duplication |
 | --- | --- | --- | --- | --- | --- |
-| `page_view` | — | yes | — | A full page load or client-side route change in the session timeline. GA4 records its own page_view separately. | One per page instance (pv id); refreshes and back/forward are new instances labelled by nav type. |
-| `portfolio_filter_change` | yes | yes | — | Archive, article or work-log filters. Search text is reduced to keywords for GA4 and omitted from the session stream. | Settled changes only. |
+| `page_view` | yes | yes | — | A full load or client-side route change. GA4 sends a separate view per canonical pathname load or transition. A legacy modal change can add a page instance to the session timeline. | One per page instance in the session stream. Refresh and history visits register separately. |
+| `portfolio_filter_change` | yes | yes | — | Archive, article or work-log filters. Archive search records usage and result count. | Settled changes only. |
 | `product_view` | yes | — | — | Product landing or demo route visit (GA4 reporting by product_slug). The session stream uses page_view. | Once per route view. |
 
 ### Attention
@@ -63,6 +63,8 @@ Before this change every event inherited the `section_key`/`section_label`/`proj
 | Event | GA4 | Session stream | Meaningful | Purpose | De-duplication |
 | --- | --- | --- | --- | --- | --- |
 | `project_open` | yes | yes | — | A project detail page or home project modal mounted successfully (not a click on a card). | Once per project per route view. |
+| `featured_project_select` | yes | yes | — | Activated a curated project link. Includes the slug, surface, source section and page. | Per activation. |
+| `project_details_expand` | yes | yes | — | Opened engineering details, documentation or resources. Includes the disclosure id as `source_section` and `interaction_type=expand`. | Per deliberate closed-to-open activation. |
 | `article_open` | yes | yes | — | An article page mounted successfully. | Once per article per route view. |
 | `work_log_open` | yes | yes | — | A work-log session was expanded by its existing ID. | Per interaction. |
 | `project_item_open` | yes | yes | — | A collection item or fullscreen artifact was opened or navigated. | Per interaction. |

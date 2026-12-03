@@ -51,7 +51,11 @@ export function normalizeProjectAlias(value: string | null | undefined): string 
   candidate = candidate.replace(/^\/+/, "");
   candidate = candidate.split(/[?#]/, 1)[0] || candidate;
 
-  return decodeURIComponent(candidate).trim();
+  try {
+    return decodeURIComponent(candidate).trim();
+  } catch {
+    return "";
+  }
 }
 
 export function projectMatchesAlias(project: ProjectRouteLike, value: string | null | undefined): boolean {

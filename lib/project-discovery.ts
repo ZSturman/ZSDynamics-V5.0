@@ -1,6 +1,13 @@
 import type { Project } from "@/types";
 
-export const DEFAULT_HOME_DOMAIN = "technology";
+export const DEFAULT_HOME_DOMAIN = "all";
+export const PROJECT_ARCHIVE_QUERY_KEYS = [
+  "q", "domain", "medium", "status", "tags", "searchScope", "sort", "view", "group", "focus", "has",
+] as const;
+
+export function isLegacyHomeArchive(params: URLSearchParams) {
+  return params.has("project") || PROJECT_ARCHIVE_QUERY_KEYS.some((key) => params.has(key));
+}
 
 export type HomeProjectSortOption = "newest" | "oldest" | "title-asc" | "title-desc";
 export type HomeProjectGroupOption = "status" | "none";

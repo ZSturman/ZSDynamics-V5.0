@@ -1,13 +1,14 @@
 
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight } from "lucide-react";
 
 import { ProjectFilters } from "@/components/project-filters";
 import { ProjectList } from "@/components/project-list/project-list";
 import {
   DEFAULT_HOME_DOMAIN,
+  PROJECT_ARCHIVE_QUERY_KEYS,
   groupProjectsByStatus,
   normalizeDiscoveryValue,
   sortProjects,
@@ -15,7 +16,6 @@ import {
   type HomeProjectSortOption,
 } from "@/lib/project-discovery";
 import { trackProjectFilter } from "@/lib/firebase-analytics";
-import { getProjectHref } from "@/lib/project-paths";
 import {
   EVIDENCE_FILTERS,
   FOCUS_AREAS,
@@ -61,8 +61,6 @@ type ViewMode = "grid" | "list";
 
 interface PortfolioClientProps {
   projects: Project[];
-  onProjectSelect?: (project: Project) => void;
-  heading?: string;
 }
 
 interface PersistedHomeDiscoveryState {
@@ -95,7 +93,6 @@ const DEFAULT_HOME_STATE: PersistedHomeDiscoveryState = {
 
 const HOME_DISCOVERY_STORAGE_KEY = "portfolio.filters.v2";
 const LEGACY_HOME_DISCOVERY_STORAGE_KEY = "portfolio.filters.v1";
-const HOME_DISCOVERY_PARAM_KEYS = ["q", "domain", "medium", "status", "tags", "searchScope", "sort", "view", "group", "focus", "has"] as const;
 
 function readWindowSearchEntries(): Record<string, string> {
   if (typeof window === "undefined") {
@@ -113,7 +110,7 @@ function replaceHomeUrl(params: URLSearchParams): void {
   const pathname = window.location.pathname || "/";
   const mergedParams = new URLSearchParams(window.location.search);
 
-  for (const key of HOME_DISCOVERY_PARAM_KEYS) {
+  for (const key of PROJECT_ARCHIVE_QUERY_KEYS) {
     mergedParams.delete(key);
   }
 
@@ -122,14 +119,14 @@ function replaceHomeUrl(params: URLSearchParams): void {
   });
 
   const query = mergedParams.toString();
-  const nextUrl = query ? `${pathname}?${query}` : pathname;
-  const currentUrl = `${pathname}${window.location.search}`;
+  const nextUrl = `${pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+  const currentUrl = `${pathname}${window.location.search}${window.location.hash}`;
 
   if (currentUrl === nextUrl) {
     return;
   }
 
-  window.history.replaceState(window.history.state, "", nextUrl);
+  window.history.replaceState(null, "", nextUrl);
 }
 
 function normalizeSelection(values: string[] | undefined, fallback: string[]): string[] {
@@ -184,7 +181,7 @@ function parseEvidence(value: unknown): EvidenceFilter[] {
 }
 
 function buildHomeStateFromUrl(entries: Record<string, string>): PersistedHomeDiscoveryState | null {
-  const hasUrlState = HOME_DISCOVERY_PARAM_KEYS.some((key) => {
+  const hasUrlState = PROJECT_ARCHIVE_QUERY_KEYS.some((key) => {
     return typeof entries[key] === "string" && entries[key] !== "";
   });
 
@@ -281,7 +278,7 @@ function toStoredHomeState(value: unknown): PersistedHomeDiscoveryState | null {
   };
 }
 
-export function PortfolioClient({ projects, onProjectSelect, heading }: PortfolioClientProps) {
+export function PortfolioClient({ projects }: PortfolioClientProps) {
   const [filters, setFilters] = useState<HomeFilterState>({
     search: DEFAULT_HOME_STATE.search,
     domain: [...DEFAULT_HOME_STATE.domain],
@@ -432,23 +429,13 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
       ...nextFilters,
       searchScope: nextSearchScope,
     });
-  }, [filters, searchScope, syncHomeState]);
+  }, [filters, initialized, searchScope, syncHomeState]);
 
-  useEffect(() => {
-    if (!initialized) return;
-    syncHomeState({ sort, group, viewMode });
-  }, [group, initialized, sort, syncHomeState, viewMode]);
-
-  // Focus views span every domain, so a focus replaces the default
-  // technology-only domain selection.
   const handleFocusChange = useCallback((nextFocus: FocusKey | null) => {
-    const nextDomain =
-      nextFocus && areStringArraysEqual(filters.domain, DEFAULT_HOME_STATE.domain) ? ["all"] : filters.domain;
     setFocus(nextFocus);
     trackProjectFilter({ filterType: "focus", filterValue: nextFocus ?? "all" });
-    setFilters((current) => ({ ...current, domain: nextDomain }));
-    syncHomeState({ focus: nextFocus, domain: nextDomain });
-  }, [filters.domain, syncHomeState]);
+    syncHomeState({ focus: nextFocus });
+  }, [syncHomeState]);
 
   const handleEvidenceToggle = useCallback((key: EvidenceFilter) => {
     const nextEvidence = evidence.includes(key) ? evidence.filter((value) => value !== key) : [...evidence, key];
@@ -514,10 +501,13 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
 
   // One event per settled search, not per keystroke.
   const visibleProjectCount = sortedProjects.length;
+  const lastMeasuredSearch = useRef("");
   useEffect(() => {
     const term = filters.search.trim();
-    if (!initialized || !term) return undefined;
+    if (!term) lastMeasuredSearch.current = "";
+    if (!initialized || !term || term === lastMeasuredSearch.current) return undefined;
     const timer = window.setTimeout(() => {
+      lastMeasuredSearch.current = term;
       trackProjectFilter({ filterType: "search", filterValue: term, resultCount: visibleProjectCount });
     }, 1200);
     return () => window.clearTimeout(timer);
@@ -527,38 +517,47 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
     [group, sortedProjects]
   );
 
-  const handleProjectSelect = (project: Project) => {
-    if (onProjectSelect) {
-      onProjectSelect(project);
-      return;
-    }
-
-    if (typeof window !== "undefined") {
-      window.location.assign(getProjectHref(project));
-    }
-  };
-
-  const sortField =
-    sort === "title-asc" || sort === "title-desc"
-      ? "title"
-      : sort === "newest"
-      ? "updatedAt"
-      : "createdAt";
-
   return (
     <>
-      <div id="projects" className="mb-4 scroll-mt-24">
-        {heading ? (
-          <>
-            <h2 className="text-xl font-semibold text-foreground md:text-2xl">{heading}</h2>
-            <p data-testid="project-archive-scope" className="mb-4 mt-1 text-sm text-muted-foreground">
-              Showing {projectHeading.toLowerCase()} · {sortedProjects.length} of {publicProjects.length}
-            </p>
-          </>
-        ) : (
-          <h2 className="mb-4 text-lg font-semibold text-foreground md:text-xl">{projectHeading}</h2>
-        )}
+      <div id="projects" className="mb-4 scroll-mt-6">
+        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Complete project archive</h2>
+        <p data-testid="project-archive-scope" aria-live="polite" className="mt-1 text-sm text-muted-foreground">
+          {sortedProjects.length} of {publicProjects.length} projects{projectHeading === "All Projects" ? "" : ` · ${projectHeading}`}
+        </p>
       </div>
+
+      {initialized ? (
+        <ProjectFilters
+          key={focus ?? "all-focus"}
+          projects={projects}
+          onFilterChange={handleFilterChange}
+          viewMode={viewMode}
+          onViewModeChange={(next) => {
+            setViewMode(next);
+            syncHomeState({ viewMode: next });
+          }}
+          onSortChange={(next) => {
+            setSort(next);
+            syncHomeState({ sort: next });
+          }}
+          sort={sort}
+          group={group}
+          onGroupChange={(next) => {
+            setGroup(next);
+            syncHomeState({ group: next });
+          }}
+          totalCount={publicProjects.length}
+          visibleCount={sortedProjects.length}
+          initialSearch={filters.search}
+          initialDomain={filters.domain}
+          initialStatus={filters.status}
+          initialTags={filters.tags}
+          initialSearchScope={searchScope}
+          defaultDomainSelection={DEFAULT_HOME_STATE.domain}
+          defaultSort={DEFAULT_HOME_STATE.sort}
+          defaultGroup={DEFAULT_HOME_STATE.group}
+        />
+      ) : null}
 
       {initialized ? (
         <div className="mb-4 space-y-2" data-testid="project-focus-filters">
@@ -573,10 +572,10 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
                   data-testid={`project-focus-${area.key ?? "all"}`}
                   onClick={() => handleFocusChange(area.key as FocusKey | null)}
                   className={cn(
-                    "min-h-9 rounded-full border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "min-h-10 rounded-sm px-2 text-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     active
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      ? "font-semibold text-link underline"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {area.shortLabel}
@@ -584,7 +583,9 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
               );
             })}
           </div>
-          <div role="group" aria-label="Available evidence" className="flex flex-wrap gap-2">
+          <details className="mb-4 text-sm">
+            <summary className="w-fit py-2 text-muted-foreground">Filter by available evidence</summary>
+            <div role="group" aria-label="Available evidence" className="flex flex-wrap gap-2 pb-2">
             {EVIDENCE_FILTERS.map((filter) => {
               const active = evidence.includes(filter.key);
               return (
@@ -605,35 +606,14 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
                 </button>
               );
             })}
-          </div>
+            </div>
+          </details>
         </div>
       ) : null}
 
-      {initialized ? (
-        <ProjectFilters
-          key={focus ?? "all-focus"}
-          projects={projects}
-          onFilterChange={handleFilterChange}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
-          onSortChange={setSort}
-          sort={sort}
-          group={group}
-          onGroupChange={setGroup}
-          totalCount={publicProjects.length}
-          visibleCount={sortedProjects.length}
-          initialSearch={filters.search}
-          initialDomain={filters.domain}
-          initialStatus={filters.status}
-          initialTags={filters.tags}
-          initialSearchScope={searchScope}
-          defaultDomainSelection={DEFAULT_HOME_STATE.domain}
-          defaultSort={DEFAULT_HOME_STATE.sort}
-          defaultGroup={DEFAULT_HOME_STATE.group}
-        />
-      ) : null}
-
-      {group === "status" ? (
+      {sortedProjects.length === 0 ? (
+        <p className="border-t border-border py-5 text-sm text-muted-foreground">No projects match these filters.</p>
+      ) : group === "status" ? (
         <div data-testid="project-group-list" className="space-y-8">
           {groupedProjects.map((section) => (
             <section
@@ -669,8 +649,7 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
                 <ProjectList
                   viewMode={viewMode}
                   projects={section.projects}
-                  onProjectSelect={handleProjectSelect}
-                  sortField={sortField}
+                  grouped
                 />
               ) : null}
             </section>
@@ -680,8 +659,6 @@ export function PortfolioClient({ projects, onProjectSelect, heading }: Portfoli
         <ProjectList
           viewMode={viewMode}
           projects={sortedProjects}
-          onProjectSelect={handleProjectSelect}
-          sortField={sortField}
         />
       )}
     </>

@@ -105,20 +105,28 @@ test("background time is not counted as foreground or active time", async ({ pag
   expect(Number(attention.props.active_ms)).toBeLessThanOrEqual(Number(attention.props.fg_ms));
 });
 
-test("a project-card resource click records where it happened, not the last visible section", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/projects");
-  const card = page.locator('[data-analytics-surface="project_grid"], [data-analytics-surface="project_list"]').filter({ has: page.locator('[data-analytics-item="project_resource"]') }).first();
-  await expect(card).toBeVisible();
-  const cardSlug = await card.getAttribute("data-analytics-project-slug");
-  const surface = await card.getAttribute("data-analytics-surface");
-  await card.locator('[data-analytics-item="project_resource"]').first().click();
-  const clicks = (await gaEvents(page)).filter((e) => e.name === "project_resource_click");
+test("project media, documentation and source preserve deliberate actions and their context", async ({ page }) => {
+  await page.goto("/projects/better-workspace");
+  await streamReady(page, "/projects/better-workspace");
+  await page.getByTestId("project-header-media-trigger").filter({ visible: true }).first().click();
+  await expect(page.getByTestId("project-header-media-lightbox")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("project-header-media-trigger").filter({ visible: true }).first()).toBeFocused();
+  await page.getByText("Documentation and setup", { exact: true }).click();
+  const source = page.getByTestId("project-readme-source");
+  await source.evaluate((link) => link.addEventListener("click", (event) => event.preventDefault()));
+  await source.click();
+
+  const log = await gaEvents(page);
+  const clicks = log.filter((e) => e.name === "project_resource_click");
   expect(clicks).toHaveLength(1);
-  expect(clicks[0].params.project_slug).toBe(cardSlug);
-  expect(clicks[0].params.surface).toBe(surface);
-  expect(clicks[0].params.destination_category).toBeTruthy();
-  expect(clicks[0].params.section_label).toBeUndefined();
-  const streamClick = (await batches(page)).flatMap((b) => b.events).find((e) => e.name === "project_resource_click");
-  expect(streamClick?.props.surface).toBe(surface);
+  expect(clicks[0].params).toMatchObject({
+    project_slug: "better-workspace", surface: "project_page",
+    destination_category: "documentation", source_section: "project_readme",
+  });
+  expect(log.filter((e) => e.name === "outbound_click")).toHaveLength(0);
+  const stream = (await batches(page)).flatMap((b) => b.events);
+  expect(stream.filter((e) => e.name === "project_media_play")).toHaveLength(1);
+  expect(stream.filter((e) => e.name === "project_details_expand").map((e) => e.props.source_section)).toEqual(["project-documentation"]);
+  expect(stream.filter((e) => e.name === "project_resource_click")).toHaveLength(1);
 });

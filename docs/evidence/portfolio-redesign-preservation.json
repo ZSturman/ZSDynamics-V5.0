@@ -1,0 +1,51 @@
+{
+  "baselineCommit": "236cbad",
+  "files": [
+    {
+      "path": "public/projects/projects.json",
+      "before": "6572a9402d0b5958d32fd91c9a849a88ffa61a0fc9cc8d17551e24c16fec779d",
+      "after": "6572a9402d0b5958d32fd91c9a849a88ffa61a0fc9cc8d17551e24c16fec779d",
+      "identical": true
+    },
+    {
+      "path": "public/articles/articles.json",
+      "before": "0693fe34aca876e2b93073efea6ff6a696455ffdcb0e25518805e69e9b83dc31",
+      "after": "0693fe34aca876e2b93073efea6ff6a696455ffdcb0e25518805e69e9b83dc31",
+      "identical": true
+    },
+    {
+      "path": "public/media-urls.json",
+      "before": "de53c2633010be340997de5eb0ccc021379da715aeb9928a8d27353b85a9fe9f",
+      "after": "de53c2633010be340997de5eb0ccc021379da715aeb9928a8d27353b85a9fe9f",
+      "identical": true
+    },
+    {
+      "path": "public/apple-app-site-association.json",
+      "before": "4fe7ea1ad032d641ae96838b38314b0adbcafa0aaef91ffa7032ff744c80ac1e",
+      "after": "4fe7ea1ad032d641ae96838b38314b0adbcafa0aaef91ffa7032ff744c80ac1e",
+      "identical": true
+    },
+    {
+      "path": "public/Zachary Sturman Resume.pdf",
+      "before": "c9a213be3f3e00a469f020b5b1d2154b80da1253214045dcd5793aa9bac3f3b7",
+      "after": "c9a213be3f3e00a469f020b5b1d2154b80da1253214045dcd5793aa9bac3f3b7",
+      "identical": true
+    },
+    {
+      "path": "firebase.json",
+      "before": "8548a9f9189d95a8013ea1f489efd2525e398096c44521645b2dc135d6c06a0e",
+      "after": "8548a9f9189d95a8013ea1f489efd2525e398096c44521645b2dc135d6c06a0e",
+      "identical": true
+    }
+  ],
+  "contents": {
+    "projectRecords": 64,
+    "articleRecords": 9,
+    "projectResourceEntries": 87,
+    "projectImageReferences": 190,
+    "projectWorkLogReferences": 66,
+    "standaloneAssetReferences": 70
+  },
+  "publicUrlsChecked": 180,
+  "urlMetadataRegressions": []
+}

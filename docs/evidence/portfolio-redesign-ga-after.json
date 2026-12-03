@@ -1,0 +1,365 @@
+{
+  "tags": [
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    },
+    {
+      "path": "/gtag/js",
+      "tag": "G-DGWTLKCFD9"
+    }
+  ],
+  "hits": [
+    {
+      "step": "landing",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/?utm_source=audit&utm_medium=test&utm_campaign=portfolio-redesign",
+      "title": "Zachary Sturman",
+      "referrer": ""
+    },
+    {
+      "step": "featured",
+      "event": "featured_project_select",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/?utm_source=audit&utm_medium=test&utm_campaign=portfolio-redesign",
+      "title": "Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace",
+      "section": "selected_work"
+    },
+    {
+      "step": "featured",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/",
+      "project": "better-workspace"
+    },
+    {
+      "step": "featured",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/",
+      "project": "better-workspace"
+    },
+    {
+      "step": "back",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/",
+      "title": "Zachary Sturman",
+      "referrer": "https://zacharysturman.com/projects/better-workspace"
+    },
+    {
+      "step": "forward",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/",
+      "project": "better-workspace"
+    },
+    {
+      "step": "forward",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/",
+      "project": "better-workspace"
+    },
+    {
+      "step": "work",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Work | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/projects/better-workspace"
+    },
+    {
+      "step": "search",
+      "event": "portfolio_filter_change",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects",
+      "title": "Work | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/projects/better-workspace",
+      "filter": "provided"
+    },
+    {
+      "step": "direct",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "direct",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "reload",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "reload",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "media",
+      "event": "project_media_play",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "docs",
+      "event": "project_details_expand",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace",
+      "section": "project-documentation"
+    },
+    {
+      "step": "docs",
+      "event": "project_resource_click",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace",
+      "section": "project_readme",
+      "destinationCategory": "documentation"
+    },
+    {
+      "step": "repo",
+      "event": "project_details_expand",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace",
+      "section": "project-resources"
+    },
+    {
+      "step": "repo",
+      "event": "project_resource_click",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace",
+      "section": "project_resources",
+      "destinationCategory": "repository"
+    },
+    {
+      "step": "resume",
+      "event": "resume_download",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "contact",
+      "event": "contact_click",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman\r",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "contact",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/contact",
+      "title": "Contact — Zachary Sturman | Zachary Sturman",
+      "referrer": "https://zacharysturman.com/projects/better-workspace"
+    },
+    {
+      "step": "uuid",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace?utm_source=alias",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "uuid",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace?utm_source=alias",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "legacy-query",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace?utm_source=legacy&utm_medium=test",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "legacy-query",
+      "event": "project_open",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/projects/better-workspace?utm_source=legacy&utm_medium=test",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "referrer": "",
+      "project": "better-workspace"
+    },
+    {
+      "step": "deck",
+      "event": "page_view",
+      "measurement": "G-DGWTLKCFD9",
+      "location": "https://zacharysturman.com/recallable/deck",
+      "title": "A Recallable deck | Zachary Sturman",
+      "referrer": ""
+    }
+  ],
+  "generated": [
+    {
+      "step": "landing",
+      "path": "/",
+      "title": "Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "featured",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 4
+    },
+    {
+      "step": "back",
+      "path": "/",
+      "title": "Zachary Sturman",
+      "eventCount": 6
+    },
+    {
+      "step": "forward",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 8
+    },
+    {
+      "step": "work",
+      "path": "/projects",
+      "title": "Work | Zachary Sturman",
+      "eventCount": 10
+    },
+    {
+      "step": "search",
+      "path": "/projects",
+      "title": "Work | Zachary Sturman",
+      "eventCount": 11
+    },
+    {
+      "step": "direct",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "reload",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "media",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "docs",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "repo",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "resume",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "contact",
+      "path": "/contact",
+      "title": "Contact — Zachary Sturman | Zachary Sturman",
+      "eventCount": 4
+    },
+    {
+      "step": "uuid",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "legacy-query",
+      "path": "/projects/better-workspace",
+      "title": "Better Workspace — Project | Zachary Sturman",
+      "eventCount": 2
+    },
+    {
+      "step": "deck",
+      "path": "/recallable/deck/<synthetic-id>",
+      "title": "A Recallable deck | Zachary Sturman",
+      "eventCount": 2
+    }
+  ],
+  "transport": "Google tag requests intercepted and answered locally. No GA4 or first-party receipt."
+}

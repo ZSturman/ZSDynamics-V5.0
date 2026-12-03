@@ -40,3 +40,16 @@ test("QA runs are marked with a sanitized identifier", async () => {
   utm.captureUtmOnLoad();
   assert.equal(utm.getQaRun(), "release-2026script");
 });
+
+test("page views preserve allow-listed attribution and remove private query and referrer details", async () => {
+  const { analyticsPageLocation, analyticsReferrer } = await import("../lib/analytics-page-location.mjs");
+  const origin = "https://zacharysturman.com";
+  assert.equal(
+    analyticsPageLocation(origin, "/projects", "?q=person%40example.com&utm_source=newsletter&utm_term=person%40example.com&token=fixture&utm_campaign=spring&gclid=abc123"),
+    origin + "/projects?utm_source=newsletter&utm_campaign=spring&gclid=abc123",
+  );
+  assert.equal(analyticsReferrer("https://external.example/private-path?q=private", origin), "https://external.example/");
+  assert.equal(analyticsReferrer(origin + "/projects?q=private#foo", origin), origin + "/projects");
+  assert.equal(analyticsPageLocation(origin, "/recallable/deck/synthetic-deck-id"), origin + "/recallable/deck");
+  assert.equal(analyticsReferrer("mailto:person@example.com", origin), "");
+});

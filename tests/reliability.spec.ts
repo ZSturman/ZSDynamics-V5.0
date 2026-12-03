@@ -112,10 +112,8 @@ test("long-section attention pauses when hidden, discards removed elements, and 
   await page.clock.runFor(60000);
   attention = (await events(page, "portfolio_section_engaged")).filter((e) => e.params.section_key === "long_test");
   expect(attention).toHaveLength(1);
-  const menu = page.getByRole("button", { name: "Open menu", exact: true });
-  if (await menu.isVisible()) await menu.click();
-  await page.getByTestId("site-nav").getByRole("link", { name: "Apps", exact: true }).click();
-  await expect(page).toHaveURL(/\/apps$/);
+  await page.getByTestId("site-nav").getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects$/);
   await page.evaluate(() => {
     const section = document.createElement("section");
     section.dataset.analyticsSection = "long_test";
