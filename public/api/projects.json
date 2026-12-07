@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-11-20T10:03:38.973261+00:00",
+  "generated_at": "2026-12-07T23:34:29.071671+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -824,23 +824,26 @@
     {
       "id": "312aec94-4d3c-817e-9295-e018716cf990",
       "slug": "3d-models-collection",
-      "title": "3D Models Collection",
-      "summary": "A selection of functional objects, stylized characters, and ongoing Blender experiments. Interactive geometry previews sit alongside development studies, with unfinished work clearly separated.",
-      "oneLiner": "A curated collection of Blender design and character studies.",
+      "title": "Blender 3D Modeling",
+      "summary": "Six original characters with rigs, walk cycles and clean subdivision topology, plus hard-surface architecture and functional parts designed for 3D printing. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+      "oneLiner": "Original characters, environments and printable product designs modeled in Blender.",
       "tags": [
-        "3D Modeling",
         "Blender",
-        "3D Printing",
-        "Character Design",
-        "Prototyping"
+        "3D Modeling",
+        "Character Modeling",
+        "Rigging",
+        "Animation",
+        "Topology",
+        "Hard Surface",
+        "3D Printing"
       ],
       "status": "Maintained",
       "featured": false,
       "domain": "Artistic",
       "category": "3D Design",
       "href": "/projects/3d-models-collection",
-      "primaryImageUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/belt-holder-39078b78-optimized.webp",
-      "updatedAt": "2026-10-19"
+      "primaryImageUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-89d8bf46-optimized.webp",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "3fad34b4-d2bb-5b67-a13f-db9aa05923c2",

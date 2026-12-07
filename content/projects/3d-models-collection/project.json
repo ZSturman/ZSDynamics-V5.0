@@ -2,25 +2,28 @@
   "id": "312aec94-4d3c-817e-9295-e018716cf990",
   "slug": "3d-models-collection",
   "href": "/projects/3d-models-collection",
-  "title": "3D Models Collection",
-  "name": "3D Models Collection",
-  "subtitle": "Functional designs, characters, and works in progress.",
-  "summary": "A selection of functional objects, stylized characters, and ongoing Blender experiments. Interactive geometry previews sit alongside development studies, with unfinished work clearly separated.",
-  "oneLiner": "A curated collection of Blender design and character studies.",
+  "title": "Blender 3D Modeling",
+  "name": "Blender 3D Modeling",
+  "subtitle": "Character modeling, rigging, topology and product design in Blender.",
+  "summary": "Six original characters with rigs, walk cycles and clean subdivision topology, plus hard-surface architecture and functional parts designed for 3D printing. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+  "oneLiner": "Original characters, environments and printable product designs modeled in Blender.",
   "domain": "Artistic",
   "category": "3D Design",
   "status": "Maintained",
   "phase": "Maintenance",
   "featured": false,
   "createdAt": "2018-05-17",
-  "updatedAt": "2026-10-19",
+  "updatedAt": "2026-12-07",
   "isPublic": true,
   "tags": [
-    "3D Modeling",
     "Blender",
-    "3D Printing",
-    "Character Design",
-    "Prototyping"
+    "3D Modeling",
+    "Character Modeling",
+    "Rigging",
+    "Animation",
+    "Topology",
+    "Hard Surface",
+    "3D Printing"
   ],
   "mediums": [
     "3D"
@@ -28,27 +31,234 @@
   "genres": [],
   "topics": [],
   "subjects": [],
-  "description": "Explore the models by opening a preview. Functional objects are design studies; downloadable print releases will be added after dimensions, fit, and release details have been checked.",
-  "story": "This collection follows experiments with form across practical objects and imagined characters. Selected designs focus on storage and organization, while the character work explores silhouette and expression. The work-in-progress section records ideas still being developed.",
+  "description": "Start with Characters to orbit the rigged models (Robot and Main Character play their walk cycles), then open Breakdowns for turntables and topology. Product designs are shown as renders of the exact parts prepared for printing.",
+  "story": "I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned and animated characters, while Grumpy Old Man and Mantell are caricature sculpts. The product designs solve real problems around the house and are modeled as printable parts. Renders and topology passes are produced by a scripted Blender pipeline that isolates each final model from its working scene.",
   "images": {
-    "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/belt-holder-39078b78-optimized.webp",
-    "hero": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-5064bc39-optimized.webp"
+    "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-89d8bf46-optimized.webp",
+    "hero": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-hero-5a2c3ff0-optimized.webp"
   },
-  "resources": [],
+  "resources": [
+    {
+      "type": "website",
+      "label": "Explore 3D models",
+      "url": "/projects/3d-models-collection#collection"
+    }
+  ],
   "assets": [],
   "collection": {
-    "Selected designs": {
-      "label": "Selected designs",
-      "summary": "Functional design studies. Printing and fit validation are pending.",
+    "Characters": {
+      "label": "Characters",
+      "summary": "Original stylized characters, modeled, rigged and animated in Blender. Open any model to orbit it in 3D.",
+      "items": [
+        {
+          "id": "robot",
+          "label": "Robot",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-292bf916.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-467edba2-optimized.webp",
+          "oneLiner": "Rigged player character",
+          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature, shown with its 24-frame walk cycle. Open it to orbit the model while the walk plays. 28,948 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "order": 0
+        },
+        {
+          "id": "vic",
+          "label": "Vic",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/vic-03968f13.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-32c5bc45-optimized.webp",
+          "oneLiner": "Concept art → rigged model",
+          "summary": "An original character developed from hand-drawn concept sheets into a Blender model. The body uses a lattice for squash and stretch, the eyes have separate lids for expression, and the cap is a parented accessory. Its archive also holds a B-bone animation set (idle, walk, run, swim, out of breath) exported to FBX for Unity.",
+          "resources": [],
+          "autoPlay": false,
+          "loop": false,
+          "order": 1
+        },
+        {
+          "id": "main-character",
+          "label": "Main Character",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-647c265f.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-45c05f70-optimized.webp",
+          "oneLiner": "Rigged character · walk cycle",
+          "summary": "A stylized human character with a full armature and a walk cycle, modeled with clothing, hair and accessories as part of a single deforming mesh. 28,200 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "order": 2
+        },
+        {
+          "id": "alien",
+          "label": "Alien",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/alien-17738be0.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/alien-9d58615f-optimized.webp",
+          "oneLiner": "Subdivision modeling · control rig",
+          "summary": "A stylized alien modeled with a mirrored subdivision cage, separate eyelid geometry for expressive blinks and a control rig with custom bone widgets.",
+          "resources": [],
+          "autoPlay": false,
+          "loop": false,
+          "order": 3
+        },
+        {
+          "id": "grumpy-old-man",
+          "label": "Grumpy Old Man",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-render-18ed6be7-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-3c3fce91-optimized.webp",
+          "oneLiner": "Character sculpt",
+          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth over a clean, evenly distributed mesh. Shown in clay because the original texture images are missing.",
+          "resources": [],
+          "autoPlay": false,
+          "loop": false,
+          "order": 4
+        },
+        {
+          "id": "mantell",
+          "label": "Mantell",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mantell-0f0429e1.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mantell-42ea7b71-optimized.webp",
+          "oneLiner": "Caricature modeling",
+          "summary": "A tall caricature combining a detailed sculpted head with a light, mirrored body, plus separate hair, sideburn, brow and eye pieces.",
+          "resources": [],
+          "autoPlay": false,
+          "loop": false,
+          "order": 5
+        }
+      ]
+    },
+    "Breakdowns": {
+      "label": "Breakdowns",
+      "summary": "Turntables and topology. Each sheet pairs the final render with a clay wireframe pass.",
+      "items": [
+        {
+          "id": "character-turntables",
+          "label": "Character turntables",
+          "type": "video",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-8149f049-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/alien-9d58615f-optimized.webp",
+          "oneLiner": "Turntable reel",
+          "summary": "Studio turntables of Robot, Vic, Main Character, Alien, Grumpy Old Man and Mantell, rendered in Blender EEVEE.",
+          "autoPlay": true,
+          "loop": true,
+          "resources": [],
+          "order": 0
+        },
+        {
+          "id": "robot-breakdown",
+          "label": "Robot breakdown",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-d86b9dc0-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-d86b9dc0-optimized.webp",
+          "oneLiner": "Render & topology",
+          "summary": "Robot: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
+          "resources": [],
+          "order": 1
+        },
+        {
+          "id": "vic-breakdown",
+          "label": "Vic breakdown",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-breakdown-cc14053f-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-breakdown-cc14053f-optimized.webp",
+          "oneLiner": "Render & topology",
+          "summary": "Vic: final render, topology, concept art and back view, with the wireframe drawn over the modeling cage before subdivision.",
+          "resources": [],
+          "order": 2
+        },
+        {
+          "id": "main-character-breakdown",
+          "label": "Main Character breakdown",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-6d866b78-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-6d866b78-optimized.webp",
+          "oneLiner": "Render & topology",
+          "summary": "Main Character: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
+          "resources": [],
+          "order": 3
+        },
+        {
+          "id": "alien-breakdown",
+          "label": "Alien breakdown",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/alien-breakdown-dacea323-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/alien-breakdown-dacea323-optimized.webp",
+          "oneLiner": "Render & topology",
+          "summary": "Alien: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
+          "resources": [],
+          "order": 4
+        },
+        {
+          "id": "grumpy-old-man-breakdown",
+          "label": "Grumpy Old Man breakdown",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-f49a1fb5-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-f49a1fb5-optimized.webp",
+          "oneLiner": "Render & topology",
+          "summary": "Grumpy Old Man: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
+          "resources": [],
+          "order": 5
+        },
+        {
+          "id": "mantell-breakdown",
+          "label": "Mantell breakdown",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mantell-breakdown-04055925-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mantell-breakdown-04055925-optimized.webp",
+          "oneLiner": "Render & topology",
+          "summary": "Mantell: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
+          "resources": [],
+          "order": 6
+        }
+      ]
+    },
+    "Environments & props": {
+      "label": "Environments & props",
+      "summary": "Hard-surface architecture and organic studies.",
+      "items": [
+        {
+          "id": "mansion",
+          "label": "Mansion Study",
+          "type": "image",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-render-ab817d1f-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-ef7ae398-optimized.webp",
+          "oneLiner": "Hard-surface architecture",
+          "summary": "A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts.",
+          "resources": [],
+          "autoPlay": false,
+          "loop": false,
+          "order": 0
+        },
+        {
+          "id": "mushrooms",
+          "label": "Mushroom Study",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-e52ee4e3.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mushrooms-00c8e5c8-optimized.webp",
+          "oneLiner": "Organic sculpt",
+          "summary": "A small organic study of a mushroom cluster on a sculpted base. 4,836 triangles.",
+          "resources": [],
+          "autoPlay": false,
+          "loop": false,
+          "order": 1
+        }
+      ]
+    },
+    "Product design": {
+      "label": "Product design",
+      "summary": "Functional objects designed in Blender for FDM 3D printing, shown as product renders.",
       "items": [
         {
           "id": "belt-holder",
           "label": "Belt Holder",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-7e4896e4.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/belt-holder-39078b78-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "A compact organizer design for hanging belts.",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/belt-holder-298c9a42-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A wall-mounted organizer for hanging belts, modeled as a single printable part. 4,024 triangles.",
           "resources": [],
           "autoPlay": false,
           "loop": false,
@@ -59,9 +269,9 @@
           "label": "Purse Holder",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-f10ed95e.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/purse-holder-9eff2e00-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "A hanging storage design with a curved support and compact mounting geometry.",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/purse-holder-9b655abb-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. 3,418 triangles.",
           "resources": [],
           "autoPlay": false,
           "loop": false,
@@ -72,9 +282,9 @@
           "label": "Microscope Holder",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/microscope-holder-70cc9eb7.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/microscope-holder-a42d6b45-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "A custom holder design exploring a stable fit for a microscope.",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/microscope-holder-92662d3a-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A clamp-style mount that holds a microscope by its barrel and attaches through a single bolt hole. 14,713 triangles.",
           "resources": [],
           "autoPlay": false,
           "loop": false,
@@ -85,166 +295,28 @@
           "label": "Under Desk Drawer — Small",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-9d5791f8.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-82664a2e-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "The October 14 small drawer, top and matching rails, shown partly open to reveal the assembly.",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-091410d1-optimized.webp",
+          "oneLiner": "Multi-part printable assembly",
+          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open. 3,368 triangles.",
           "resources": [],
           "autoPlay": false,
           "loop": false,
-          "order": 3
-        },
-        {
-          "id": "keyboard-riser",
-          "label": "Keyboard Riser",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-e87a9bf0.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/keyboard-riser-ff4b1222-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "A low-profile perforated riser for a keyboard.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 4
-        },
-        {
-          "id": "ipad-wall-mount",
-          "label": "iPad Wall Mount — Remix",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/ipad-wall-mount-34d1d4d4.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ipad-wall-mount-9abb0fd1-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "The second full-width revision of a wall-mount design.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 5
-        }
-      ]
-    },
-    "Characters": {
-      "label": "Characters",
-      "summary": "Selected character and creature studies, including neutral geometry previews.",
-      "items": [
-        {
-          "id": "robot",
-          "label": "Robot",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-292bf916.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-5064bc39-optimized.webp",
-          "oneLiner": "Character study",
-          "summary": "A single rigged robot, shown with its isolated 24-frame walking cycle.",
-          "resources": [],
-          "autoPlay": true,
-          "loop": true,
-          "order": 0
-        },
-        {
-          "id": "grumpy-old-man",
-          "label": "Grumpy Old Man",
-          "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-ede6fbe7-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-ede6fbe7-optimized.webp",
-          "oneLiner": "Character study",
-          "summary": "An expressive character sculpt exploring exaggerated facial features. Neutral geometry preview; original textures need restoration.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 1
-        }
-      ]
-    },
-    "Scenes & studies": {
-      "label": "Scenes & studies",
-      "summary": "Coherent architectural and object studies selected from the source archive.",
-      "items": [
-        {
-          "id": "mushrooms",
-          "label": "Mushroom Study",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-e52ee4e3.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mushrooms-eebaea74-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "A stylized mushroom modeling study.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 0
-        },
-        {
-          "id": "mansion",
-          "label": "Mansion Study",
-          "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-9a8b4190-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-9a8b4190-optimized.webp",
-          "oneLiner": "Functional design study",
-          "summary": "A multi-level architectural study with exterior stairs and a covered entrance. Neutral geometry preview; original textures need restoration.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 1
-        }
-      ]
-    },
-    "Work in progress": {
-      "label": "Work in progress",
-      "summary": "Unfinished designs and character experiments, shown as development studies.",
-      "items": [
-        {
-          "id": "terror-bird",
-          "label": "Terror Bird",
-          "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/terror-bird-75cd8b93-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/terror-bird-75cd8b93-optimized.webp",
-          "oneLiner": "Work in progress",
-          "summary": "A creature modeling study built around a long neck, heavy beak, and compact body. Neutral geometry preview; original textures need restoration.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 0
-        },
-        {
-          "id": "arduino-case",
-          "label": "Arduino Case",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/arduino-case-c4130cc2.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/arduino-case-ab72ec49-optimized.webp",
-          "oneLiner": "Work in progress",
-          "summary": "An enclosure concept for an Arduino, a small breadboard, and a joystick.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 1
-        },
-        {
-          "id": "sensor-holder",
-          "label": "Sensor Drawer",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sensor-holder-d37363d5.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/sensor-holder-668bda20-optimized.webp",
-          "oneLiner": "Work in progress",
-          "summary": "The latest exported drawer variant with a label slot and a longer handle.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 2
-        },
-        {
-          "id": "main-character",
-          "label": "Main Character",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-647c265f.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-903375ce-optimized.webp",
-          "oneLiner": "Work in progress",
-          "summary": "A character development study exploring a human silhouette and pose.",
-          "resources": [],
-          "autoPlay": true,
-          "loop": true,
           "order": 3
         }
       ]
     }
   },
   "workLogs": [
+    {
+      "id": "198b1406-e4a9-5e68-b1b0-42d0591b12a4",
+      "title": "Published the curated interactive collection",
+      "entry": "Published the curated interactive collection",
+      "date": "2026-10-19",
+      "sessionType": [
+        "Build"
+      ],
+      "whatHappened": "Published 14 curated models, including 11 interactive previews and three still entries, part/assembly selection and two walking clips. Original Blender/STL source and personal photos were excluded."
+    },
     {
       "id": "339aec94-4d3c-800e-8737-fa7c70fe859b",
       "title": "Created new project entry for 3D Models Collection",
@@ -269,7 +341,7 @@
   "folderName": "3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990",
   "collections": [],
   "readme": {
-    "content": "# 3D Models Collection\n\nFunctional objects, character studies, and works in progress made with Blender.\n\n## Selected designs\n\nBelt Holder, the shorter Purse Holder, Microscope Holder, the small Under Desk\nDrawer assembly, Keyboard Riser and iPad Wall Mount remix are shown as individual\nparts or coherent assemblies. Recent STL export dates help select revisions;\nthey do not establish that a part was printed. Dimensions and fit remain unverified.\n\n## Characters\n\nRobot uses one rigged mesh and only its walking cycle. Grumpy Old Man is a neutral\nsculpt render. Extra bodies, alternate rigs and construction geometry are excluded.\n\n## Scenes and studies\n\nMansion Study and Mushroom Study present coherent subjects from the scene archive.\n\n## Work in progress\n\nArduino Case, Sensor Drawer, Main Character and Terror Bird remain development\nstudies. Main Character uses one rig and its isolated walking clip. Their forms\nand assembly details may change. Where source textures are missing, previews use\nneutral geometry renders.\n\n## Photographs\n\nReal-world photographs appear in an In use tab after they are added. The upload\nworkflow keeps original photos locally and publishes optimized copies without EXIF.\n\n## Print releases\n\nModel downloads and external listings will be linked here as each release is\nreviewed and prepared. Display models use normalized preview scale and are not\nprintable files with verified dimensions.\n",
+    "content": "# Blender 3D Modeling\n\nOriginal characters, environments and printable product designs modeled in Blender.\n\n## Characters\n\nRobot, Vic, Main Character, Alien, Grumpy Old Man and Mantell. Robot and Main Character\nare skinned to armatures and play their walk cycles in the viewer. Vic was developed\nfrom hand-drawn concept art; its archive includes an animation set exported\nto FBX for Unity. Grumpy Old Man is shown in clay because its texture images are missing.\n\n## Breakdowns\n\nA turntable reel and, for each character, a sheet pairing the final render with a clay\nwireframe pass drawn over the modeling cage (before subdivision).\n\n## Environments & props\n\nMansion (hard-surface architecture) and a mushroom study.\n\n## Product design\n\nBelt Holder, Purse Holder, Microscope Holder and a four-part Under Desk Drawer, modeled\nfor FDM printing and shown as product renders. Display models use normalized preview\nscale and are not dimension-verified print files.\n",
     "sourceUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/README.md"
   }
 }

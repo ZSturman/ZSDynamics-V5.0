@@ -22,7 +22,10 @@ sources = spec.get('sources', [spec['source']])
 if sources[0].lower().endswith('.blend'):
     if len(sources) != 1 or not spec.get('objects'):
         raise ValueError('Blender exports require an explicit object allowlist')
-    bpy.ops.wm.open_mainfile(filepath=str(ROOT/sources[0]), load_ui=False, use_scripts=False)
+    try:
+        bpy.ops.wm.open_mainfile(filepath=str(ROOT/sources[0]), load_ui=False, use_scripts=False)
+    except RuntimeError as exc:  # legacy files report repaired shape keys but still load
+        print('LOAD_WARNING', exc)
     missing = set(spec['objects'])-set(bpy.data.objects.keys())
     if missing:
         raise ValueError(f'Selected objects missing: {missing}')
@@ -43,6 +46,14 @@ scene = bpy.context.scene
 for obj in chosen:
     if obj.name in spec.get('display_offsets', {}):
         obj.location += Vector(spec['display_offsets'][obj.name])
+# Objects bone-parented to a bone that no longer exists are dropped by the glTF
+# exporter; keep them where they appear in the scene by parenting to the object.
+for obj in chosen:
+    if (obj.parent and obj.parent_type == 'BONE' and obj.parent.type == 'ARMATURE'
+            and obj.parent_bone not in obj.parent.data.bones):
+        world = obj.matrix_world.copy()
+        obj.parent_type = 'OBJECT'
+        obj.matrix_world = world
 # Include only necessary ancestors for transforms and skeletal deformation.
 for obj in list(chosen):
     parent = obj.parent
@@ -69,6 +80,11 @@ def isolate():
         obj.select_set(keep)
 isolate()
 geometry = [obj for obj in chosen if obj.type in {'MESH','CURVE','FONT','SURFACE','META'}]
+if spec.get('smooth_shading'):  # in memory only; the source file is never saved
+    for obj in geometry:
+        if obj.type == 'MESH':
+            obj.data.polygons.foreach_set('use_smooth', [True] * len(obj.data.polygons))
+
 if not geometry:
     raise ValueError('Selection has no geometry')
 for obj in chosen:
@@ -132,6 +148,8 @@ scene.render.resolution_x=scene.render.resolution_y=960
 scene.render.resolution_percentage=100
 scene.render.film_transparent=False
 scene.render.use_compositing=scene.render.use_sequencer=False
+if hasattr(scene.render.image_settings,'media_type'):
+    scene.render.image_settings.media_type='IMAGE'
 scene.render.image_settings.file_format='PNG'
 scene.display.shading.light='STUDIO'
 scene.display.shading.color_type='MATERIAL'
@@ -198,7 +216,7 @@ if not spec.get('image_only'):
     bpy.context.view_layer.objects.active=geometry[0]
     bpy.ops.export_scene.gltf(filepath=str(out/'model.glb'),export_format='GLB',
                               use_selection=True,use_visible=False,use_renderable=False,use_active_scene=True,
-                              export_cameras=False,export_lights=False,export_animations=bool(action_spec),
+                              export_cameras=False,export_lights=False,export_apply=bool(spec.get('export_apply')),export_animations=bool(action_spec),
                               export_animation_mode='ACTIVE_ACTIONS',export_frame_range=True,
                               export_anim_scene_split_object=False,export_anim_slide_to_zero=True,
                               export_nla_strips_merged_animation_name=action_spec['name'] if action_spec else 'Static')

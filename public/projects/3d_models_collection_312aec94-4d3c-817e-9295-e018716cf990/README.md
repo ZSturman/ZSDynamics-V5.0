@@ -1,37 +1,25 @@
-# 3D Models Collection
+# Blender 3D Modeling
 
-Functional objects, character studies, and works in progress made with Blender.
-
-## Selected designs
-
-Belt Holder, the shorter Purse Holder, Microscope Holder, the small Under Desk
-Drawer assembly, Keyboard Riser and iPad Wall Mount remix are shown as individual
-parts or coherent assemblies. Recent STL export dates help select revisions;
-they do not establish that a part was printed. Dimensions and fit remain unverified.
+Original characters, environments and printable product designs modeled in Blender.
 
 ## Characters
 
-Robot uses one rigged mesh and only its walking cycle. Grumpy Old Man is a neutral
-sculpt render. Extra bodies, alternate rigs and construction geometry are excluded.
+Robot, Vic, Main Character, Alien, Grumpy Old Man and Mantell. Robot and Main Character
+are skinned to armatures and play their walk cycles in the viewer. Vic was developed
+from hand-drawn concept art; its archive includes an animation set exported
+to FBX for Unity. Grumpy Old Man is shown in clay because its texture images are missing.
 
-## Scenes and studies
+## Breakdowns
 
-Mansion Study and Mushroom Study present coherent subjects from the scene archive.
+A turntable reel and, for each character, a sheet pairing the final render with a clay
+wireframe pass drawn over the modeling cage (before subdivision).
 
-## Work in progress
+## Environments & props
 
-Arduino Case, Sensor Drawer, Main Character and Terror Bird remain development
-studies. Main Character uses one rig and its isolated walking clip. Their forms
-and assembly details may change. Where source textures are missing, previews use
-neutral geometry renders.
+Mansion (hard-surface architecture) and a mushroom study.
 
-## Photographs
+## Product design
 
-Real-world photographs appear in an In use tab after they are added. The upload
-workflow keeps original photos locally and publishes optimized copies without EXIF.
-
-## Print releases
-
-Model downloads and external listings will be linked here as each release is
-reviewed and prepared. Display models use normalized preview scale and are not
-printable files with verified dimensions.
+Belt Holder, Purse Holder, Microscope Holder and a four-part Under Desk Drawer, modeled
+for FDM printing and shown as product renders. Display models use normalized preview
+scale and are not dimension-verified print files.
