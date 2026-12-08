@@ -1,3 +1,12 @@
+## 3D modeling page: paced animation, new clips and remakes — December 8, 2026 (second pass)
+
+- Clips no longer loop back to back. Cycles (walk, run, idle, dance) run for about three seconds and rest; one-shot moves play once (very short ones at reduced speed), hold, then repeat. Card videos pause at the end of each move.
+- Short game sub-clips are joined into whole moves (Robot Jump/Duck/Stretch, Main Character Jump). New clips credited to Claude with Zachary Sturman: Robot Idle/Wave/Dance, Main Character Wave/Look Around, low-poly player Wave, a dinosaur walk, the under-desk drawer opening and the Mega case assembly.
+- Robot Remake and the Arduino Mega Controller Case (both Claude × Zachary Sturman) are now on the page. Grumpy Old Man is painted by region, and the tall alien and head study show their original materials. 71 published models in total.
+- `npm run build`, `npm run test:unit` (103 passed) and the 3D release suite (8 passed) passed locally. Download buttons use an inline icon because a lazily loaded SVG icon never loaded in long tabs.
+
+---
+
 ## 3D modeling page expansion — December 8, 2026
 
 - The Blender 3D Modeling page grew from 12 to 59 published models in six tabs: Characters, Breakdowns, Motion & simulation, Environments & props, Science visualization and Product design. Robot (6 clips), Main Character (7 clips, now from the game-ready `Player.blend`), Vic's Unity animation set (5 clips baked to morph targets), two more game characters, a dinosaur idle and three motion/physics studies animate in the viewer. Animated models show looping video cards.

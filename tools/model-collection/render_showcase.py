@@ -60,8 +60,15 @@ for extra in spec.get('append_actions', []):
     with bpy.data.libraries.load(str(ROOT / extra['source']), link=False) as (src, dst):
         dst.actions = [a for a in src.actions if a in extra['actions']]
 apply_look(spec, chosen)
+import look as _look
+_look.apply_slots(spec)
+_look.apply_zones(spec)
+if spec.get('authored_clips') or spec.get('explode'):
+    import authored
+    authored.build(spec)
+    authored.build_explode(spec, chosen)
 for o in chosen:
-    if o.name in spec.get('display_offsets', {}):
+    if o.name in spec.get('display_offsets', {}) and not spec.get('explode'):
         o.location += Vector(spec['display_offsets'][o.name])
 for o in list(chosen):
     p = o.parent
@@ -92,7 +99,8 @@ for o in chosen:
         o.animation_data.action = None
 act = spec.get('action')
 if not act and spec.get('clips'):
-    act = {'object': spec['clip_owner'], 'name': spec['clips'][0]['action']}
+    first = spec['clips'][0]
+    act = {'object': spec['clip_owner'], 'name': (first.get('sequence') or [first])[0]['action']}
 if not act and spec.get('bake_morph'):
     act = {'object': spec['bake_morph']['owner'], 'name': spec['bake_morph']['clips'][0]['action']}
 if act:
@@ -160,7 +168,9 @@ def parse_sequence(text, shot=0):
         name, rng = chunk.split(':')
         rng, _, rep = rng.partition('x')
         a, b = (int(v) for v in rng.split('-'))
-        seq.append((name.rstrip('!'), a, b, int(rep or 1), name.endswith('!'), shot))  # '!' = camera follows, not framed
+        hold = not name.endswith('+')  # '+' = flows straight into the next chunk (no pause in the card loop)
+        name = name.rstrip('+')
+        seq.append((name.rstrip('!'), a, b, int(rep or 1), name.endswith('!'), shot, hold))  # '!' = camera follows, not framed
     return seq
 sequence = [s for i, group in enumerate(args.sequence.split('|')) for s in parse_sequence(group, i)]  # '|' starts a new shot
 def use_action(name):
@@ -171,7 +181,7 @@ def use_action(name):
         owner.animation_data.action_slot = a.slots[0]
 pts = world_points(geometry)
 if sequence:  # frame the whole performance, not one pose
-    for name, a, b, _, follow, shot in sequence:
+    for name, a, b, _, follow, shot, _h in sequence:
         if follow or shot:  # the stills use the first shot's framing
             continue
         use_action(name)
@@ -356,11 +366,12 @@ if sequence:
         zs = [q.z for q in world_points(geometry)]
         return (min(zs) + max(zs)) / 2
     current_shot = None
-    for name, a, b, rep, follow, shot in sequence:
+    holds = []
+    for name, a, b, rep, follow, shot, hold in sequence:
         if shot != current_shot:  # refit the camera for each shot
             current_shot = shot
             shot_pts = []
-            for n2, a2, b2, _, f2, s2 in sequence:
+            for n2, a2, b2, _, f2, s2, _h2 in sequence:
                 if s2 == shot and not f2:
                     use_action(n2)
                     for fr in range(a2, b2 + 1, 2):
@@ -380,6 +391,9 @@ if sequence:
                 cam.location = cam_home + Vector((0, 0, max(0.0, mid_z() - z_home) if follow else 0.0))
                 render(sdir / f'{n:04d}.png')
                 n += 1
+        if hold:
+            holds.append(n - 1)
+    (sdir / 'holds.json').write_text(json.dumps(holds))
     cam.location = cam_home
     use_action(act['name'])
     scene.frame_set(frame)

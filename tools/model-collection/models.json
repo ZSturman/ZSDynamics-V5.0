@@ -37,35 +37,87 @@
           ]
         },
         {
+          "action": "Robot Idle",
+          "label": "Idle"
+        },
+        {
+          "action": "Robot Wave",
+          "label": "Wave"
+        },
+        {
+          "action": "Robot Dance",
+          "label": "Dance"
+        },
+        {
+          "label": "Jump",
+          "sequence": [
+            {
+              "action": "StandingJumpPrep",
+              "frames": [
+                1,
+                3
+              ]
+            },
+            {
+              "action": "StandingJumpUp",
+              "frames": [
+                1,
+                10
+              ]
+            },
+            {
+              "action": "StandingJumpDown",
+              "frames": [
+                0,
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Duck",
+          "sequence": [
+            {
+              "action": "DuckDown",
+              "frames": [
+                1,
+                7
+              ]
+            },
+            {
+              "action": "DuckUp",
+              "frames": [
+                1,
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Stretch",
+          "sequence": [
+            {
+              "action": "StretchUp",
+              "frames": [
+                1,
+                8
+              ]
+            },
+            {
+              "action": "StretchDown",
+              "frames": [
+                1,
+                9
+              ]
+            }
+          ]
+        },
+        {
           "action": "Everything",
           "label": "All moves",
           "frames": [
             1,
             230
-          ]
-        },
-        {
-          "action": "StandingJumpUp",
-          "label": "Jump",
-          "frames": [
-            1,
-            10
-          ]
-        },
-        {
-          "action": "DuckDown",
-          "label": "Duck",
-          "frames": [
-            1,
-            7
-          ]
-        },
-        {
-          "action": "StretchUp",
-          "label": "Stretch",
-          "frames": [
-            1,
-            8
           ]
         },
         {
@@ -80,13 +132,1212 @@
       "page": {
         "section": "characters",
         "order": 0,
-        "one_liner": "Rigged game character · 6 animations",
-        "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature. Its animation set includes a walk cycle, a stretch, a duck, a standing jump, a death and the full combined move reel.",
+        "one_liner": "Rigged game character · 9 animations",
+        "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature driven by bendy bones. Its game animations (walk, jump, duck, stretch, death and the full move reel) are joined into complete moves; the Idle, Wave and Dance cycles were added in December 2026 by Claude with Zachary Sturman.",
         "downloads": [
           "glb"
         ],
-        "card_loop": "seq:Walking:1-25x3"
-      }
+        "card_loop": "seq:Walking:1-25x2,Robot Wave:1-62,Robot Dance:1-49"
+      },
+      "authored_clips": [
+        {
+          "name": "Robot Idle",
+          "rig": "Armature",
+          "frames": 64,
+          "keys": {
+            "Torso": [
+              [
+                1,
+                {}
+              ],
+              [
+                32,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.03
+                  ]
+                }
+              ],
+              [
+                64,
+                {}
+              ]
+            ],
+            "Pelvis": [
+              [
+                1,
+                {}
+              ],
+              [
+                32,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.015
+                  ]
+                }
+              ],
+              [
+                64,
+                {}
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {}
+              ],
+              [
+                20,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.02
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              [
+                44,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.04
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -4
+                  ]
+                }
+              ],
+              [
+                64,
+                {}
+              ]
+            ],
+            "Elbow.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Elbow.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                32,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.2
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                64,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                34,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.2
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                64,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Robot Wave",
+          "rig": "Armature",
+          "frames": 62,
+          "keys": {
+            "Elbow.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Elbow.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                12,
+                {
+                  "at": [
+                    0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    -45,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "at": [
+                    0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    -45,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                12,
+                {
+                  "at": [
+                    1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                20,
+                {
+                  "at": [
+                    0.78,
+                    -0.1,
+                    1.4
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                28,
+                {
+                  "at": [
+                    1.2,
+                    -0.1,
+                    1.38
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                36,
+                {
+                  "at": [
+                    0.78,
+                    -0.1,
+                    1.4
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                44,
+                {
+                  "at": [
+                    1.2,
+                    -0.1,
+                    1.38
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "at": [
+                    1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {}
+              ],
+              [
+                14,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    10
+                  ]
+                }
+              ],
+              [
+                50,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    10
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ],
+            "Torso": [
+              [
+                1,
+                {}
+              ],
+              [
+                14,
+                {
+                  "rot": [
+                    0,
+                    -5,
+                    0
+                  ]
+                }
+              ],
+              [
+                50,
+                {
+                  "rot": [
+                    0,
+                    -5,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Robot Dance",
+          "rig": "Armature",
+          "frames": 49,
+          "keys": {
+            "Pelvis": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Torso": [
+              [
+                1,
+                {}
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    12
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                25,
+                {}
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -12
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                49,
+                {}
+              ]
+            ],
+            "Elbow.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "at": [
+                    0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    -45,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "at": [
+                    1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Elbow.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "at": [
+                    -0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    45,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "at": [
+                    -1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Knee.R": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Knee.L": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "vic",
@@ -202,12 +1453,31 @@
           ]
         },
         {
-          "action": "JumpStanding",
           "label": "Jump",
-          "frames": [
-            1,
-            9
+          "sequence": [
+            {
+              "action": "Jump",
+              "frames": [
+                1,
+                13
+              ]
+            },
+            {
+              "action": "JumpEnd",
+              "frames": [
+                1,
+                7
+              ]
+            }
           ]
+        },
+        {
+          "action": "MC Wave",
+          "label": "Wave"
+        },
+        {
+          "action": "MC Look Around",
+          "label": "Look around"
         },
         {
           "action": "DeathBack",
@@ -216,19 +1486,289 @@
             1,
             26
           ]
+        },
+        {
+          "action": "DeathForward",
+          "label": "Fall forward",
+          "frames": [
+            1,
+            23
+          ]
         }
       ],
       "page": {
         "section": "characters",
         "order": 1,
-        "one_liner": "Game character · 7 animations",
-        "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips.",
+        "one_liner": "Game character · 10 animations",
+        "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips. The Wave and Look Around clips were added in December 2026 by Claude with Zachary Sturman.",
         "downloads": [
           "glb"
         ],
-        "card_loop": "seq:Walk:1-25x2,Run:1-14x2,Sneak:1-25"
+        "card_loop": "seq:Walk:1-25x2,MC Wave:1-62,Run:1-14x2"
       },
-      "clean_scene": true
+      "clean_scene": true,
+      "authored_clips": [
+        {
+          "name": "MC Wave",
+          "rig": "Player",
+          "frames": 62,
+          "base": {
+            "action": "Idle",
+            "frame": 1
+          },
+          "keys": {
+            "upper_arm.R": [
+              [
+                1,
+                {}
+              ],
+              [
+                12,
+                {
+                  "rot": [
+                    0,
+                    150,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "rot": [
+                    0,
+                    150,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ],
+            "forearm.R": [
+              [
+                1,
+                {}
+              ],
+              [
+                12,
+                {
+                  "rot": [
+                    0,
+                    20,
+                    0
+                  ]
+                }
+              ],
+              [
+                20,
+                {
+                  "rot": [
+                    0,
+                    50,
+                    0
+                  ]
+                }
+              ],
+              [
+                28,
+                {
+                  "rot": [
+                    0,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              [
+                36,
+                {
+                  "rot": [
+                    0,
+                    50,
+                    0
+                  ]
+                }
+              ],
+              [
+                44,
+                {
+                  "rot": [
+                    0,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "rot": [
+                    0,
+                    20,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ],
+            "spine.006": [
+              [
+                1,
+                {}
+              ],
+              [
+                14,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -10
+                  ]
+                }
+              ],
+              [
+                50,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -10
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ]
+          }
+        },
+        {
+          "name": "MC Look Around",
+          "rig": "Player",
+          "frames": 80,
+          "base": {
+            "action": "Idle",
+            "frame": 1
+          },
+          "keys": {
+            "spine.006": [
+              [
+                1,
+                {}
+              ],
+              [
+                16,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    35
+                  ]
+                }
+              ],
+              [
+                30,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    35
+                  ]
+                }
+              ],
+              [
+                44,
+                {}
+              ],
+              [
+                58,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -35
+                  ]
+                }
+              ],
+              [
+                70,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -35
+                  ]
+                }
+              ],
+              [
+                80,
+                {}
+              ]
+            ],
+            "spine.004": [
+              [
+                1,
+                {}
+              ],
+              [
+                16,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    10
+                  ]
+                }
+              ],
+              [
+                30,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    10
+                  ]
+                }
+              ],
+              [
+                44,
+                {}
+              ],
+              [
+                58,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -10
+                  ]
+                }
+              ],
+              [
+                70,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -10
+                  ]
+                }
+              ],
+              [
+                80,
+                {}
+              ]
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "alien",
@@ -293,14 +1833,6 @@
       },
       "decimate": 0.2,
       "look": {
-        "Character": {
-          "color": [
-            0.8,
-            0.55,
-            0.42
-          ],
-          "rough": 0.55
-        },
         "InnerEye": {
           "color": [
             0.9,
@@ -314,11 +1846,74 @@
         "section": "characters",
         "order": 6,
         "one_liner": "Character sculpt",
-        "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so it is shown with a simple skin material; the web model is decimated from about 213,000 triangles.",
+        "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so skin, sweater, trousers and shoes are painted as flat colors by region; the web model is decimated from about 213,000 triangles.",
         "downloads": [
           "glb"
         ],
         "card_loop": false
+      },
+      "look_zones": {
+        "Character": [
+          {
+            "z": [
+              0,
+              0.07
+            ],
+            "color": [
+              0.12,
+              0.08,
+              0.06
+            ]
+          },
+          {
+            "z": [
+              0.07,
+              0.37
+            ],
+            "color": [
+              0.22,
+              0.26,
+              0.33
+            ]
+          },
+          {
+            "z": [
+              0.37,
+              0.75
+            ],
+            "ax": [
+              0.82,
+              1
+            ],
+            "color": [
+              0.8,
+              0.55,
+              0.42
+            ]
+          },
+          {
+            "z": [
+              0.37,
+              0.64
+            ],
+            "color": [
+              0.3,
+              0.12,
+              0.1
+            ]
+          },
+          {
+            "z": [
+              0.64,
+              1
+            ],
+            "color": [
+              0.8,
+              0.55,
+              0.42
+            ]
+          }
+        ]
       }
     },
     {
@@ -587,7 +2182,7 @@
       "display_offsets": {
         "Drawer": [
           0,
-          -8,
+          -20,
           0
         ]
       },
@@ -599,18 +2194,29 @@
           0.82
         ],
         "azimuth": 35,
-        "elevation": 28
+        "elevation": 28,
+        "frame": 50
       },
       "page": {
         "section": "products",
         "order": 3,
-        "one_liner": "Multi-part printable assembly",
-        "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open. The download contains all four STL files.",
+        "one_liner": "Multi-part printable assembly · animated",
+        "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer. The open-and-close animation was added in December 2026 by Claude with Zachary Sturman. The download contains all four STL files.",
         "downloads": [
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": "scene:1-96:2"
+      },
+      "explode": {
+        "frames": 96
+      },
+      "scene_animation": {
+        "frames": [
+          1,
+          96
+        ],
+        "label": "Open & close"
       }
     },
     {
@@ -879,9 +2485,9 @@
     },
     {
       "id": "robot-remake",
-      "title": "Robot (remake by Claude)",
+      "title": "Robot Remake",
       "source": "07 Remakes by Claude/Robot (Remake)/Robot Remake.blend",
-      "section": "remake",
+      "section": "selected",
       "kind": "character",
       "summary": "Hard-surface rebuild of Robot by Claude, skinned to the original armature.",
       "ownership": "remake-by-claude",
@@ -892,21 +2498,1334 @@
         "RobotRig",
         "RobotRemakeMesh"
       ],
-      "action": {
-        "object": "RobotRig",
-        "name": "Walking",
-        "frames": [
-          1,
-          25
-        ]
-      },
       "render_frame": 7,
       "selection_reason": "Single joined remake mesh and the original rig.",
       "curation_version": 3,
       "showcase": {
         "wire": true,
         "azimuth": 30
-      }
+      },
+      "authored_clips": [
+        {
+          "name": "Robot Idle",
+          "rig": "RobotRig",
+          "frames": 64,
+          "keys": {
+            "Torso": [
+              [
+                1,
+                {}
+              ],
+              [
+                32,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.03
+                  ]
+                }
+              ],
+              [
+                64,
+                {}
+              ]
+            ],
+            "Pelvis": [
+              [
+                1,
+                {}
+              ],
+              [
+                32,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.015
+                  ]
+                }
+              ],
+              [
+                64,
+                {}
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {}
+              ],
+              [
+                20,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.02
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              [
+                44,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.04
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -4
+                  ]
+                }
+              ],
+              [
+                64,
+                {}
+              ]
+            ],
+            "Elbow.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Elbow.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                32,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.2
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                64,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                34,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.2
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                64,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Robot Wave",
+          "rig": "RobotRig",
+          "frames": 62,
+          "keys": {
+            "Elbow.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Elbow.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                12,
+                {
+                  "at": [
+                    0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    -45,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "at": [
+                    0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    -45,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                12,
+                {
+                  "at": [
+                    1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                20,
+                {
+                  "at": [
+                    0.78,
+                    -0.1,
+                    1.4
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                28,
+                {
+                  "at": [
+                    1.2,
+                    -0.1,
+                    1.38
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                36,
+                {
+                  "at": [
+                    0.78,
+                    -0.1,
+                    1.4
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                44,
+                {
+                  "at": [
+                    1.2,
+                    -0.1,
+                    1.38
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "at": [
+                    1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {}
+              ],
+              [
+                14,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    10
+                  ]
+                }
+              ],
+              [
+                50,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    10
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ],
+            "Torso": [
+              [
+                1,
+                {}
+              ],
+              [
+                14,
+                {
+                  "rot": [
+                    0,
+                    -5,
+                    0
+                  ]
+                }
+              ],
+              [
+                50,
+                {
+                  "rot": [
+                    0,
+                    -5,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Robot Dance",
+          "rig": "RobotRig",
+          "frames": 49,
+          "keys": {
+            "Pelvis": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Torso": [
+              [
+                1,
+                {}
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    12
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                25,
+                {}
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -12
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.1
+                  ]
+                }
+              ],
+              [
+                49,
+                {}
+              ]
+            ],
+            "Elbow.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "at": [
+                    0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    -45,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    0.5,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.R": [
+              [
+                1,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "at": [
+                    1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    0.44,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Elbow.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "at": [
+                    -0.95,
+                    -0.05,
+                    0.95
+                  ],
+                  "rot": [
+                    0,
+                    45,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    -0.52,
+                    -0.05,
+                    0.25
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Hand.L": [
+              [
+                1,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "at": [
+                    -1.0,
+                    -0.1,
+                    1.45
+                  ],
+                  "rot": [
+                    0,
+                    90,
+                    0
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "at": [
+                    -0.46,
+                    -0.12,
+                    -0.17
+                  ],
+                  "rot": [
+                    0,
+                    -90,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Knee.R": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Knee.L": [
+              [
+                1,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                7,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                13,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                19,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                31,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                37,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              [
+                43,
+                {
+                  "loc": [
+                    0,
+                    -0.06,
+                    -0.05
+                  ]
+                }
+              ],
+              [
+                49,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      ],
+      "clips": [
+        {
+          "action": "Walking",
+          "label": "Walk",
+          "frames": [
+            1,
+            25
+          ]
+        },
+        {
+          "action": "Robot Idle",
+          "label": "Idle"
+        },
+        {
+          "action": "Robot Wave",
+          "label": "Wave"
+        },
+        {
+          "action": "Robot Dance",
+          "label": "Dance"
+        },
+        {
+          "label": "Jump",
+          "sequence": [
+            {
+              "action": "StandingJumpPrep",
+              "frames": [
+                1,
+                3
+              ]
+            },
+            {
+              "action": "StandingJumpUp",
+              "frames": [
+                1,
+                10
+              ]
+            },
+            {
+              "action": "StandingJumpDown",
+              "frames": [
+                0,
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Duck",
+          "sequence": [
+            {
+              "action": "DuckDown",
+              "frames": [
+                1,
+                7
+              ]
+            },
+            {
+              "action": "DuckUp",
+              "frames": [
+                1,
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Stretch",
+          "sequence": [
+            {
+              "action": "StretchUp",
+              "frames": [
+                1,
+                8
+              ]
+            },
+            {
+              "action": "StretchDown",
+              "frames": [
+                1,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "action": "Everything",
+          "label": "All moves",
+          "frames": [
+            1,
+            230
+          ]
+        },
+        {
+          "action": "Death",
+          "label": "Death",
+          "frames": [
+            1,
+            49
+          ]
+        }
+      ],
+      "clip_owner": "RobotRig",
+      "page": {
+        "section": "characters",
+        "order": 1,
+        "one_liner": "Hard-surface rebuild · 9 animations",
+        "summary": "A hard-surface rebuild of Robot made by Claude with Zachary Sturman in December 2026: the same design rebuilt as clean bevelled parts, skinned to the original armature so every one of the robot's animations plays on it.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Walking:1-25x2,Robot Dance:1-49",
+        "status": "Claude × Zachary Sturman"
+      },
+      "append_actions": [
+        {
+          "source": "01 Characters/Robot/Robot.blend",
+          "actions": [
+            "Everything"
+          ]
+        }
+      ]
     },
     {
       "source": "07 Remakes by Claude/Arduino Mega Controller Case (Remake)/Mega Controller Case.blend",
@@ -960,7 +3879,7 @@
     },
     {
       "source": "07 Remakes by Claude/Arduino Mega Controller Case (Remake)/Mega Controller Case.blend",
-      "section": "remake",
+      "section": "selected",
       "kind": "functional",
       "ownership": "remake-by-claude",
       "license": null,
@@ -1000,7 +3919,7 @@
       "selection_reason": "Printable base and lid with non-printed reference parts for context.",
       "curation_version": 3,
       "id": "mega-case-remake-exploded",
-      "title": "Arduino Mega Controller Case, exploded",
+      "title": "Arduino Mega Controller Case",
       "summary": "Exploded view.",
       "display_offsets": {
         "Breadboard channel": [
@@ -1105,9 +4024,36 @@
         ]
       },
       "showcase": {
-        "azimuth": 32,
-        "elevation": 24,
-        "fill": 0.78
+        "azimuth": -38,
+        "elevation": 30,
+        "fill": 0.8,
+        "frame": 40
+      },
+      "explode": {
+        "frames": 96
+      },
+      "scene_animation": {
+        "frames": [
+          1,
+          96
+        ],
+        "label": "Assemble"
+      },
+      "sources_stl": [
+        "07 Remakes by Claude/Arduino Mega Controller Case (Remake)/STL/mega-case-base.stl",
+        "07 Remakes by Claude/Arduino Mega Controller Case (Remake)/STL/mega-case-lid.stl"
+      ],
+      "page": {
+        "section": "products",
+        "order": 2,
+        "one_liner": "Two-part printable enclosure · assembly animation",
+        "summary": "A finished two-part enclosure for an Arduino Mega with joystick and four arcade buttons, developed by Claude with Zachary Sturman in December 2026 from the unfinished Arduino Case. Modeled in millimetres; the animation shows the parts coming apart and back together. The download holds the base and lid STL files.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": "scene:1-96:2",
+        "status": "Claude × Zachary Sturman"
       }
     },
     {
@@ -1242,7 +4188,7 @@
     },
     {
       "id": "grey-alien",
-      "title": "Grey Alien",
+      "title": "Tall Alien",
       "source": "01 Characters/Alien/AlienNEW.blend",
       "section": "selected",
       "kind": "character",
@@ -1256,7 +4202,7 @@
         "section": "characters",
         "order": 5,
         "one_liner": "Anatomy study · Rigify metarig",
-        "summary": "A tall, thin grey alien modeled as a single subdivided mesh and prepared for a Rigify metarig. Shown in clay.",
+        "summary": "A tall, thin alien modeled as a single subdivided mesh with painted eye and skin materials, prepared for a Rigify metarig.",
         "downloads": [
           "glb"
         ],
@@ -1265,16 +4211,6 @@
       "objects": [
         "Body"
       ],
-      "look": {
-        "Body": {
-          "color": [
-            0.55,
-            0.6,
-            0.62
-          ],
-          "rough": 0.5
-        }
-      },
       "showcase": {
         "azimuth": 25,
         "elevation": 10
@@ -1340,12 +4276,12 @@
       "page": {
         "section": "characters",
         "order": 9,
-        "one_liner": "Low-poly game character · 3 animations",
-        "summary": "A blocky low-poly player character with vertex-colored clothing, rigged for a game prototype with walk, run and crouch clips.",
+        "one_liner": "Low-poly game character · 5 animations",
+        "summary": "A blocky low-poly player character with vertex-colored clothing, rigged for a game prototype with idle, walk, run and crouch clips. The Wave was added in December 2026 by Claude with Zachary Sturman.",
         "downloads": [
           "glb"
         ],
-        "card_loop": "seq:Walking:1-25x2,Running:1-14x2"
+        "card_loop": "seq:Walking:1-25x2,LP Wave:1-62"
       },
       "objects": [
         "Armature.001",
@@ -1353,6 +4289,14 @@
       ],
       "clip_owner": "Armature.001",
       "clips": [
+        {
+          "action": "Idle",
+          "label": "Idle",
+          "frames": [
+            1,
+            120
+          ]
+        },
         {
           "action": "Walking",
           "label": "Walk",
@@ -1370,6 +4314,10 @@
           ]
         },
         {
+          "action": "LP Wave",
+          "label": "Wave"
+        },
+        {
           "action": "Crouch",
           "label": "Crouch",
           "frames": [
@@ -1382,7 +4330,150 @@
         "azimuth": 30,
         "elevation": 10
       },
-      "render_frame": 7
+      "render_frame": 7,
+      "authored_clips": [
+        {
+          "name": "LP Wave",
+          "rig": "Armature.001",
+          "frames": 62,
+          "base": {
+            "action": "Idle",
+            "frame": 1
+          },
+          "keys": {
+            "Bicep.R": [
+              [
+                1,
+                {}
+              ],
+              [
+                12,
+                {
+                  "rot": [
+                    0,
+                    130,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "rot": [
+                    0,
+                    130,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ],
+            "Forearm.R": [
+              [
+                1,
+                {}
+              ],
+              [
+                12,
+                {
+                  "rot": [
+                    0,
+                    20,
+                    0
+                  ]
+                }
+              ],
+              [
+                20,
+                {
+                  "rot": [
+                    0,
+                    50,
+                    0
+                  ]
+                }
+              ],
+              [
+                28,
+                {
+                  "rot": [
+                    0,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              [
+                36,
+                {
+                  "rot": [
+                    0,
+                    50,
+                    0
+                  ]
+                }
+              ],
+              [
+                44,
+                {
+                  "rot": [
+                    0,
+                    5,
+                    0
+                  ]
+                }
+              ],
+              [
+                52,
+                {
+                  "rot": [
+                    0,
+                    20,
+                    0
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ],
+            "Head": [
+              [
+                1,
+                {}
+              ],
+              [
+                14,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -10
+                  ]
+                }
+              ],
+              [
+                50,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -10
+                  ]
+                }
+              ],
+              [
+                62,
+                {}
+              ]
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "head-study",
@@ -1411,35 +4502,27 @@
         "Quad Sphere.001"
       ],
       "decimate": 0.05,
-      "look": {
-        "Quad Sphere": {
-          "color": [
-            0.8,
-            0.58,
-            0.46
-          ],
-          "rough": 0.55
-        },
-        "Quad Sphere.001": {
-          "color": [
-            0.18,
-            0.12,
-            0.08
-          ],
-          "rough": 0.7
-        },
-        "eye": {
-          "color": [
-            0.92,
-            0.92,
-            0.9
-          ],
-          "rough": 0.25
-        }
-      },
       "showcase": {
         "azimuth": 25,
         "elevation": 8
+      },
+      "look_slots": {
+        "Material": {
+          "color": [
+            0.8,
+            0.56,
+            0.44
+          ],
+          "rough": 0.5
+        },
+        "Material.001": {
+          "color": [
+            0.1,
+            0.07,
+            0.05
+          ],
+          "rough": 0.7
+        }
       }
     },
     {
@@ -1847,12 +4930,12 @@
       "page": {
         "section": "science",
         "order": 6,
-        "one_liner": "Rigged dinosaur · idle animation",
-        "summary": "A low-poly sauropod rigged with a simple armature and animated with a slow idle loop.",
+        "one_liner": "Rigged dinosaur · idle and walk",
+        "summary": "A low-poly sauropod rigged with a simple armature, with its original slow idle. The four-legged walk cycle was added in December 2026 by Claude with Zachary Sturman.",
         "downloads": [
           "glb"
         ],
-        "card_loop": "seq:Idle:1-120"
+        "card_loop": "seq:Long Neck Walk:1-32x3"
       },
       "objects": [
         "Armature",
@@ -1867,23 +4950,356 @@
             1,
             250
           ]
+        },
+        {
+          "action": "Long Neck Walk",
+          "label": "Walk"
         }
       ],
-      "look": {
-        "Plane": {
-          "color": [
-            0.42,
-            0.5,
-            0.3
-          ],
-          "rough": 0.6
-        }
-      },
       "showcase": {
         "azimuth": 35,
         "elevation": 12
       },
-      "render_frame": 60
+      "render_frame": 60,
+      "authored_clips": [
+        {
+          "name": "Long Neck Walk",
+          "rig": "Armature",
+          "frames": 33,
+          "keys": {
+            "Bone.013": [
+              [
+                1,
+                {
+                  "rot": [
+                    0,
+                    -25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                17,
+                {
+                  "rot": [
+                    0,
+                    25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                33,
+                {
+                  "rot": [
+                    0,
+                    -25.0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Bone.016": [
+              [
+                1,
+                {
+                  "rot": [
+                    0,
+                    -25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                17,
+                {
+                  "rot": [
+                    0,
+                    25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                33,
+                {
+                  "rot": [
+                    0,
+                    -25.0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Bone.019": [
+              [
+                1,
+                {
+                  "rot": [
+                    0,
+                    25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                17,
+                {
+                  "rot": [
+                    0,
+                    -25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                33,
+                {
+                  "rot": [
+                    0,
+                    25.0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Bone.010": [
+              [
+                1,
+                {
+                  "rot": [
+                    0,
+                    25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                17,
+                {
+                  "rot": [
+                    0,
+                    -25.0,
+                    0
+                  ]
+                }
+              ],
+              [
+                33,
+                {
+                  "rot": [
+                    0,
+                    25.0,
+                    0
+                  ]
+                }
+              ]
+            ],
+            "Bone.014": [
+              [
+                1,
+                {}
+              ],
+              [
+                17,
+                {}
+              ],
+              [
+                25,
+                {
+                  "rot": [
+                    0,
+                    32,
+                    0
+                  ]
+                }
+              ],
+              [
+                33,
+                {}
+              ],
+              [
+                33,
+                {}
+              ]
+            ],
+            "Bone.017": [
+              [
+                1,
+                {}
+              ],
+              [
+                17,
+                {}
+              ],
+              [
+                25,
+                {
+                  "rot": [
+                    0,
+                    32,
+                    0
+                  ]
+                }
+              ],
+              [
+                33,
+                {}
+              ],
+              [
+                33,
+                {}
+              ]
+            ],
+            "Bone.020": [
+              [
+                1,
+                {}
+              ],
+              [
+                9,
+                {
+                  "rot": [
+                    0,
+                    32,
+                    0
+                  ]
+                }
+              ],
+              [
+                17,
+                {}
+              ],
+              [
+                33,
+                {}
+              ]
+            ],
+            "Bone.011": [
+              [
+                1,
+                {}
+              ],
+              [
+                9,
+                {
+                  "rot": [
+                    0,
+                    32,
+                    0
+                  ]
+                }
+              ],
+              [
+                17,
+                {}
+              ],
+              [
+                33,
+                {}
+              ]
+            ],
+            "Bone": [
+              [
+                1,
+                {}
+              ],
+              [
+                9,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.02
+                  ]
+                }
+              ],
+              [
+                17,
+                {}
+              ],
+              [
+                25,
+                {
+                  "loc": [
+                    0,
+                    0,
+                    -0.02
+                  ]
+                }
+              ],
+              [
+                33,
+                {}
+              ]
+            ],
+            "Bone.003": [
+              [
+                1,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -3
+                  ]
+                }
+              ],
+              [
+                17,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    3
+                  ]
+                }
+              ],
+              [
+                33,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -3
+                  ]
+                }
+              ]
+            ],
+            "Bone.008": [
+              [
+                1,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ],
+              [
+                17,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    -6
+                  ]
+                }
+              ],
+              [
+                33,
+                {
+                  "rot": [
+                    0,
+                    0,
+                    6
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "triceratops-token",
@@ -2981,6 +6397,606 @@
         "card_loop": false
       },
       "video": true
+    },
+    {
+      "id": "dome-pod",
+      "title": "Dome Pod",
+      "source": "02 Environments & Props/Buildings/Dome thing.blend",
+      "section": "selected",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "environments",
+        "order": 5,
+        "one_liner": "Architectural form study",
+        "summary": "A split dome shelter with a raised floor: an early study in curved architectural shells.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Top",
+        "Bottom",
+        "Floor"
+      ],
+      "look": {
+        "Top": {
+          "color": [
+            0.85,
+            0.85,
+            0.83
+          ],
+          "rough": 0.35
+        },
+        "Bottom": {
+          "color": [
+            0.55,
+            0.57,
+            0.6
+          ],
+          "rough": 0.4
+        },
+        "Floor": {
+          "color": [
+            0.45,
+            0.33,
+            0.22
+          ],
+          "rough": 0.7
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 22
+      }
+    },
+    {
+      "id": "sword",
+      "title": "Longsword",
+      "source": "06 Experiments & Learning/Tutorials/Sword tutorial.blend",
+      "section": "selected",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "environments",
+        "order": 6,
+        "one_liner": "Tutorial exercise",
+        "summary": "A longsword modeled while following a hard-surface tutorial: blade, guard, grip and pommel.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false,
+        "status": "Tutorial"
+      },
+      "objects": [
+        "Cube",
+        "Cylinder",
+        "Cylinder.001",
+        "Cylinder.002",
+        "Cylinder.003"
+      ],
+      "look": {
+        "*": {
+          "color": [
+            0.72,
+            0.73,
+            0.75
+          ],
+          "rough": 0.3,
+          "metal": 1.0
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 15
+      }
+    },
+    {
+      "id": "pebble-scatter",
+      "title": "Pebble Scatter",
+      "source": "06 Experiments & Learning/Geometry Nodes Practice/pebble_scattering.blend",
+      "section": "archive",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "objects": [
+        "GEO-ground",
+        "GEO-pebble.003",
+        "GEO-pebble.002",
+        "GEO-pebble.005",
+        "GEO-pebble.006",
+        "GEO-pebble",
+        "GEO-pebble.001",
+        "GEO-pebble.004"
+      ],
+      "export_apply": true,
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 35
+      }
+    },
+    {
+      "id": "particle-zoo",
+      "title": "Particle Zoo",
+      "source": "04 Motion & Simulation/Physics Tests/Particles.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "science",
+        "order": 10,
+        "one_liner": "Quarks and leptons as color-coded spheres",
+        "summary": "Every quark, antiquark and lepton as a sphere, sized and colored by family, laid out for a particle-physics animation.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "showcase": {
+        "azimuth": 20,
+        "elevation": 30
+      },
+      "objects": [
+        "001.Up Quark",
+        "003.Down Quark",
+        "002.Anti Up Quark",
+        "004. Anti Down Quark",
+        "006.Anti Strange Quark",
+        "007. Charm Quark",
+        "008. Anti Charm Quark",
+        "009. Top Quark",
+        "010. Anti- Top Quark",
+        "011. Bottom Quark",
+        "012. Anti Bottom Quark",
+        "014.Positron",
+        "015.Muon",
+        "016.Anit-Muon",
+        "017.Tau",
+        "018.Anti-Tau",
+        "019.Electron Neutrino",
+        "020.Anti-Electron Neutrino",
+        "021.Muon Neutrino",
+        "022.Anti-Muon Neutrino",
+        "023.Tau Neutrino",
+        "024.Anti-Tau Neutrino",
+        "025. Higgs Boson",
+        "026. Gluon",
+        "027.Photon",
+        "028. Z Boson",
+        "029. W+ Boson",
+        "030. W- Boson",
+        "005.Strange Quark.001",
+        "013.Electron"
+      ]
+    },
+    {
+      "id": "quark-set",
+      "title": "Quark Token Set",
+      "source": "03 Science Visualization/Particle Physics/QUARKS.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "science",
+        "order": 3,
+        "one_liner": "Full printable set",
+        "summary": "The complete set of half-size quark tokens with its title plate, laid out as printed.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "QuarksHALFSIZEDTITLE",
+        "QuarksHALFSIZEDFULL"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.55,
+          0.35,
+          0.7
+        ],
+        "azimuth": 20,
+        "elevation": 40
+      }
+    },
+    {
+      "id": "bosons",
+      "title": "Boson Plaque",
+      "source": "03 Science Visualization/Particle Physics/Bosons.blend",
+      "section": "archive",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "look": {
+        "*": {
+          "color": [
+            0.85,
+            0.65,
+            0.25
+          ],
+          "rough": 0.4
+        }
+      },
+      "showcase": {
+        "azimuth": 15,
+        "elevation": 45
+      },
+      "objects": [
+        "Circle",
+        "Circle.001",
+        "Circle.002",
+        "Circle.003",
+        "Sphere",
+        "Higgs",
+        "Photon",
+        "Gluon",
+        "W+-Z"
+      ]
+    },
+    {
+      "id": "mitochondria-token",
+      "title": "Mitochondria Ancestor Token",
+      "source": "03 Science Visualization/Printed Science Tokens/Models (1).blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "science",
+        "order": 12,
+        "one_liner": "Printed science token",
+        "summary": "A round token for the bacterial ancestor of mitochondria, with relief lettering, from the printed tree-of-life series.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Ancestor of Mitochondria?.001"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.35,
+          0.6,
+          0.55
+        ],
+        "azimuth": 20,
+        "elevation": 40
+      }
+    },
+    {
+      "id": "hex-tokens",
+      "title": "Hexagon Science Tokens",
+      "source": "03 Science Visualization/Printed Science Tokens/NEWblend.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "science",
+        "order": 13,
+        "one_liner": "Printed token tray",
+        "summary": "A tray of hexagonal tokens, each with a raised sphere, designed to tile together.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Circle"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.25,
+          0.45,
+          0.75
+        ],
+        "azimuth": 20,
+        "elevation": 40
+      }
+    },
+    {
+      "id": "evolution-mold",
+      "title": "Evolution Circle Mold",
+      "source": "03 Science Visualization/Cosmos & Earth History/Evolution Circles.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "science",
+        "order": 14,
+        "one_liner": "Casting mold",
+        "summary": "A 5 cm mold for casting the evolution-of-life circles.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Molds-3 5cm"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.85,
+          0.85,
+          0.83
+        ],
+        "azimuth": 20,
+        "elevation": 40
+      }
+    },
+    {
+      "id": "science-pyramid",
+      "title": "Science History Pyramid",
+      "source": "03 Science Visualization/Science Pyramids/Science pyramid.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "science",
+        "order": 15,
+        "one_liner": "Stepped timeline sculpture",
+        "summary": "A stepped pyramid of the history of science, rising through concentric terraces.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false,
+        "status": "Work in progress"
+      },
+      "objects": [
+        "Circle"
+      ],
+      "decimate": 0.15,
+      "look": {
+        "Circle": {
+          "color": [
+            0.8,
+            0.7,
+            0.55
+          ],
+          "rough": 0.6
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 25
+      }
+    },
+    {
+      "id": "big-bang",
+      "title": "Big Bang Sequence",
+      "source": "03 Science Visualization/Cosmos & Earth History/01_BigBang.blend",
+      "section": "selected",
+      "kind": "motion",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "motion",
+        "order": 4,
+        "one_liner": "Keyframed opening sequence",
+        "summary": "The opening shot of a cosmic-history animation: the first light expands and the early universe takes shape.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "scene:1-150:2"
+      },
+      "scene_animation": {
+        "frames": [
+          1,
+          150
+        ],
+        "label": "Expand"
+      },
+      "showcase": {
+        "azimuth": 20,
+        "elevation": 15,
+        "frame": 60
+      },
+      "objects": [
+        "PlaneExplosion",
+        "FirstLight",
+        "Sphere",
+        "Sphere.001",
+        "Sphere.002",
+        "Torus.001",
+        "Torus.002",
+        "Torus.003"
+      ]
+    },
+    {
+      "id": "displaced-planet",
+      "title": "Displaced Planet",
+      "source": "03 Science Visualization/Daily Spiral Recorder/Rollercoaster around sphere.blend",
+      "section": "archive",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "objects": [
+        "Sphere"
+      ],
+      "export_apply": true,
+      "look": {
+        "Sphere": {
+          "color": [
+            0.55,
+            0.42,
+            0.32
+          ],
+          "rough": 0.8
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 20
+      }
+    },
+    {
+      "id": "plinko",
+      "title": "Plinko Board",
+      "source": "04 Motion & Simulation/Plinko/Plinko 1st draft.blend",
+      "section": "archive",
+      "kind": "motion",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "objects": [
+        "Plane"
+      ],
+      "look": {
+        "Plane": {
+          "color": [
+            0.3,
+            0.45,
+            0.7
+          ],
+          "rough": 0.4
+        }
+      },
+      "showcase": {
+        "azimuth": 25,
+        "elevation": 25
+      }
+    },
+    {
+      "id": "adapter-ring",
+      "title": "3/8\" Adapter Ring",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/RINGS.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "products",
+        "order": 29,
+        "one_liner": "Designed for 3D printing",
+        "summary": "An adapter ring that steps a 3/8-inch fitting up to a larger mount.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "3/8 adapter.003"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.3,
+          0.31,
+          0.34
+        ],
+        "azimuth": 30,
+        "elevation": 35
+      }
+    },
+    {
+      "id": "riser-feet",
+      "title": "Riser Feet",
+      "source": "05 Functional Design (3D Printing)/Household Fixes/Behind Toilet Risers.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 5,
+      "page": {
+        "section": "products",
+        "order": 30,
+        "one_liner": "Household fix",
+        "summary": "Short round riser feet that lift a shelf or cabinet off the floor.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Circle"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.92,
+          0.92,
+          0.92
+        ],
+        "azimuth": 30,
+        "elevation": 30
+      }
     }
   ]
 }

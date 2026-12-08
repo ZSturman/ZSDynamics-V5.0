@@ -56,7 +56,7 @@ def copy_download(src: Path, stem: str, suffix: str) -> str:
 
 def stl_download(m: dict) -> Path | None:
     """The exact print file: the source STL(s), or an STL exported from the Blender source."""
-    sources = m.get('sources', [m['source']])
+    sources = m.get('sources_stl') or m.get('sources', [m['source']])
     if all(s.lower().endswith('.stl') for s in sources):
         if len(sources) == 1:
             return ROOT / sources[0]
@@ -86,8 +86,14 @@ def card_loop(mid: str, fps: int) -> str | None:
     if not frames:
         return None
     with tempfile.TemporaryDirectory() as tmp:
-        for i, f in enumerate(frames):
-            os.symlink(f, Path(tmp) / f'{i:05d}.png')
+        holds_file = SHOW / mid / 'sequence' / 'holds.json'
+        holds = set(json.loads(holds_file.read_text())) if holds_file.exists() else {len(frames) - 1}
+        holds.add(len(frames) - 1)
+        n = 0
+        for i, f in enumerate(frames):  # hold the pose at the end of each move so the card loop breathes
+            for _ in range(1 + (round(fps * 0.7) if i in holds else 0)):
+                os.symlink(f, Path(tmp) / f'{n:05d}.png')
+                n += 1
         out = Path(tmp) / 'loop.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', f'{tmp}/%05d.png',
                         '-vf', 'scale=960:-2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow',
@@ -250,7 +256,7 @@ for m in models:
                 raise ValueError(f'No print file for {mid}')
             suffix = '.zip' if stl.suffix == '.zip' else '.stl'
             resources.append({'type': 'download', 'category': 'download',
-                              'label': ('Download STL files (zip)' if len(m.get('sources', [])) > 1 else 'Download STL (zip)') if suffix == '.zip' else 'Download STL',
+                              'label': ('Download STL files (zip)' if len(m.get('sources_stl') or m.get('sources', [])) > 1 else 'Download STL (zip)') if suffix == '.zip' else 'Download STL',
                               'url': copy_download(stl, f'{mid}-stl', suffix)})
         if 'glb' in pg.get('downloads', []):
             resources.append({'type': 'download', 'category': 'download',
@@ -317,8 +323,8 @@ project.update({
     'subtitle': 'Characters, animation, science models and printable product design in Blender.',
     'oneLiner': 'Original characters, animations, science models and printable designs, all viewable in 3D.',
     'summary': f'{n_models} interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and {n_print} printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.',
-    'description': 'Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.',
-    'story': 'I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene.',
+    'description': 'Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model; each clip plays, pauses, then repeats. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.',
+    'story': 'I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene. In December 2026 I added new animation cycles and two remakes together with Claude; those pieces are credited on each model.',
     'updatedAt': '2026-12-08', 'category': '3D Design',
     'tags': ['Blender', '3D Modeling', 'Character Modeling', 'Rigging', 'Animation', 'Topology', 'Hard Surface', '3D Printing', 'Science Visualization'],
     'mediums': ['3D'], 'images': {'thumbnail': card, 'hero': hero},

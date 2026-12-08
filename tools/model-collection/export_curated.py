@@ -56,8 +56,15 @@ for extra in spec.get('append_actions', []):  # same-rig clips saved in sibling 
         if action is not None:
             action.name = extra.get('rename', {}).get(action.name.split('.')[0], action.name)
 apply_look(spec, chosen)
+import look as _look
+_look.apply_slots(spec)
+_look.apply_zones(spec)
+if spec.get('authored_clips') or spec.get('explode'):
+    import authored
+    authored.build(spec)
+    authored.build_explode(spec, chosen)
 for obj in chosen:
-    if obj.name in spec.get('display_offsets', {}):
+    if obj.name in spec.get('display_offsets', {}) and not spec.get('explode'):
         obj.location += Vector(spec['display_offsets'][obj.name])
 # Objects bone-parented to a bone that no longer exists are dropped by the glTF
 # exporter; keep them where they appear in the scene by parenting to the object.
@@ -111,8 +118,12 @@ for obj in chosen:
 clips = spec.get('clips', [])
 scene_anim = spec.get('scene_animation')
 morph = spec.get('bake_morph')
-action_spec = spec.get('action') or (clips and {'object': spec['clip_owner'], 'name': clips[0]['action'],
-                                                'frames': clips[0].get('frames')})
+def clip_parts(clip):
+    """A clip is one action or a 'sequence' of actions played back to back."""
+    return clip.get('sequence') or [{'action': clip['action'], 'frames': clip.get('frames')}]
+first_part = clips and clip_parts(clips[0])[0]
+action_spec = spec.get('action') or (clips and {'object': spec['clip_owner'], 'name': first_part['action'],
+                                                'frames': first_part.get('frames')})
 if scene_anim:
     for obj in chosen:  # keep the objects' own keyed actions
         pass
@@ -152,11 +163,12 @@ if clips:
     owner = bpy.data.objects[spec['clip_owner']]
     points = []
     for clip in clips:
-        use_action(owner, clip['action'])
-        a, b = clip_frames(clip)
-        points += [p for frame in range(a, b + 1, max(1, (b - a) // 12 or 1)) for p in points_at(frame)]
-    use_action(owner, clips[0]['action'])
-    scene.frame_start, scene.frame_end = clip_frames(clips[0])
+        for part in clip_parts(clip):
+            use_action(owner, part['action'])
+            a, b = clip_frames(part)
+            points += [p for frame in range(a, b + 1, max(1, (b - a) // 12 or 1)) for p in points_at(frame)]
+    use_action(owner, first_part['action'])
+    scene.frame_start, scene.frame_end = clip_frames(first_part)
 else:
     frames = list(range(scene.frame_start, scene.frame_end+1, max(1, (scene.frame_end-scene.frame_start)//24 or 1))) if (action_spec or scene_anim) else [scene.frame_start]
     points = [point for frame in frames for point in points_at(frame)]
@@ -283,12 +295,16 @@ if not spec.get('image_only'):
             owner.animation_data.nla_tracks.remove(track)
         owner.animation_data.action = None
         for clip in clips:
-            a, b = clip_frames(clip)
             track = owner.animation_data.nla_tracks.new()
             track.name = clip['label']
-            strip = track.strips.new(clip['label'], 1, bpy.data.actions[clip['action']])
-            strip.action_frame_start, strip.action_frame_end = a, b
-            strip.frame_start, strip.frame_end = 1, 1 + b - a
+            start = 1
+            for i, part in enumerate(clip_parts(clip)):
+                a, b = clip_frames(part)
+                strip = track.strips.new(f"{clip['label']}{i}", start, bpy.data.actions[part['action']])
+                strip.action_frame_start, strip.action_frame_end = a, b
+                strip.frame_start, strip.frame_end = start, start + b - a
+                strip.extrapolation = 'HOLD_FORWARD'
+                start += b - a + 1
             track.mute = False
     if morph:  # bake non-glTF deformation (lattice, mesh deform, B-bones) into morph targets
         body = bpy.data.objects[morph['object']]

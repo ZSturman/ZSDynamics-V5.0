@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-08T13:03:52.227929+00:00",
+  "generated_at": "2026-12-08T15:08:03.899630+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -825,7 +825,7 @@
       "id": "312aec94-4d3c-817e-9295-e018716cf990",
       "slug": "3d-models-collection",
       "title": "Blender 3D Modeling",
-      "summary": "57 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 28 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+      "summary": "70 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 35 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
       "oneLiner": "Original characters, animations, science models and printable designs, all viewable in 3D.",
       "tags": [
         "Blender",
@@ -843,7 +843,7 @@
       "domain": "Artistic",
       "category": "3D Design",
       "href": "/projects/3d-models-collection",
-      "primaryImageUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-d43d4825-optimized.webp",
+      "primaryImageUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-1d76eee0-optimized.webp",
       "updatedAt": "2026-12-08"
     },
     {

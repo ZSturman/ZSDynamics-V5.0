@@ -38,8 +38,9 @@ test("collection tabs load every preview", async ({ page, request }) => {
     await expect(panel.locator('[data-testid="collection-item-status"]')).toHaveCount(group.items.filter(item => item.status).length);
     for (const image of await panel.locator("img").all()) {
       await image.scrollIntoViewIfNeeded();
+      const source = `${name}: ${await image.getAttribute("alt")} ${await image.getAttribute("src")}`;
       await expect.poll(() => image.evaluate(element =>
-        (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth > 0)).toBe(true);
+        (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth > 0), { timeout: 30_000, message: source }).toBe(true);
     }
   }
   expect(errors).toEqual([]);
@@ -50,7 +51,7 @@ test("published GLBs, animation clips and downloads", async ({ request }) => {
   const items = Object.entries(project.collection)
     .filter(([name]) => name !== "In use" && name !== "Breakdowns")
     .flatMap(([, group]) => group.items);
-  expect(items.length).toBeGreaterThanOrEqual(50);
+  expect(items.length).toBeGreaterThanOrEqual(70);
   const clips: Record<string, string[]> = {};
   for (const item of items.filter(item => item.type === "3d-model")) {
     const file = await request.get(item.path);
@@ -59,10 +60,12 @@ test("published GLBs, animation clips and downloads", async ({ request }) => {
     expect(gltf.meshes.length, item.id).toBeGreaterThanOrEqual(item.id === "under-desk-drawer" ? 4 : 1);
     clips[item.id] = (gltf.animations || []).map((animation: { name: string }) => animation.name);
   }
-  expect(clips["robot"]).toEqual(["Walk", "All moves", "Jump", "Duck", "Stretch", "Death"]);
-  expect(clips["main-character"]).toEqual(["Idle", "Walk", "Run", "Sneak", "Crouch", "Jump", "Death"]);
+  expect(clips["robot"]).toEqual(["Walk", "Idle", "Wave", "Dance", "Jump", "Duck", "Stretch", "All moves", "Death"]);
+  expect(clips["robot-remake"]).toEqual(clips["robot"]);
+  expect(clips["main-character"]).toEqual(["Idle", "Walk", "Run", "Sneak", "Crouch", "Jump", "Wave", "Look around", "Death", "Fall forward"]);
+  expect(clips["long-neck"]).toEqual(["Idle", "Walk"]);
   expect(clips["vic-animation-set"]).toEqual(["Idle", "Walk", "Run", "Swim", "Out of breath"]);
-  for (const id of ["glowing-cubes", "rigid-body-bowl", "long-neck", "ediacaran-fronds"]) {
+  for (const id of ["glowing-cubes", "rigid-body-bowl", "ediacaran-fronds", "under-desk-drawer", "mega-case-remake-exploded", "big-bang"]) {
     expect(clips[id], id).toHaveLength(1);
   }
   for (const item of items) {

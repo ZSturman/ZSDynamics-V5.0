@@ -5,7 +5,7 @@
   "title": "Blender 3D Modeling",
   "name": "Blender 3D Modeling",
   "subtitle": "Characters, animation, science models and printable product design in Blender.",
-  "summary": "57 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 28 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+  "summary": "70 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 35 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
   "oneLiner": "Original characters, animations, science models and printable designs, all viewable in 3D.",
   "domain": "Artistic",
   "category": "3D Design",
@@ -32,11 +32,11 @@
   "genres": [],
   "topics": [],
   "subjects": [],
-  "description": "Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.",
-  "story": "I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene.",
+  "description": "Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model; each clip plays, pauses, then repeats. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.",
+  "story": "I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene. In December 2026 I added new animation cycles and two remakes together with Claude; those pieces are credited on each model.",
   "images": {
-    "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-d43d4825-optimized.webp",
-    "hero": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-hero-36fd98c0-optimized.webp"
+    "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-1d76eee0-optimized.webp",
+    "hero": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-hero-1c44f704-optimized.webp"
   },
   "resources": [
     {
@@ -55,16 +55,16 @@
           "id": "robot",
           "label": "Robot",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-7b787b39.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-loop-dad08d7a-optimized.mp4",
-          "oneLiner": "Rigged game character · 6 animations",
-          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature. Its animation set includes a walk cycle, a stretch, a duck, a standing jump, a death and the full combined move reel. Animations: Walk, All moves, Jump, Duck, Stretch, Death. 28,948 triangles.",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-08886602.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-loop-bd48d409-optimized.mp4",
+          "oneLiner": "Rigged game character · 9 animations",
+          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature driven by bendy bones. Its game animations (walk, jump, duck, stretch, death and the full move reel) are joined into complete moves; the Idle, Wave and Dance cycles were added in December 2026 by Claude with Zachary Sturman. Animations: Walk, Idle, Wave, Dance, Jump, Duck, Stretch, All moves, Death. 28,948 triangles.",
           "resources": [
             {
               "type": "download",
               "category": "download",
               "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-7b787b39.glb"
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-08886602.glb"
             }
           ],
           "autoPlay": true,
@@ -75,21 +75,42 @@
           "id": "main-character",
           "label": "Main Character",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-8d5e49fc.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-loop-fc8adba4-optimized.mp4",
-          "oneLiner": "Game character · 7 animations",
-          "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips. Animations: Idle, Walk, Run, Sneak, Crouch, Jump, Death. 18,462 triangles.",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-73a7f9b6.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-loop-a2bc2afd-optimized.mp4",
+          "oneLiner": "Game character · 10 animations",
+          "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips. The Wave and Look Around clips were added in December 2026 by Claude with Zachary Sturman. Animations: Idle, Walk, Run, Sneak, Crouch, Jump, Wave, Look around, Death, Fall forward. 18,462 triangles.",
           "resources": [
             {
               "type": "download",
               "category": "download",
               "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-8d5e49fc.glb"
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-73a7f9b6.glb"
             }
           ],
           "autoPlay": true,
           "loop": true,
           "order": 1
+        },
+        {
+          "id": "robot-remake",
+          "label": "Robot Remake",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-remake-5ae49691.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-remake-loop-0b93b9a1-optimized.mp4",
+          "oneLiner": "Hard-surface rebuild · 9 animations",
+          "summary": "A hard-surface rebuild of Robot made by Claude with Zachary Sturman in December 2026: the same design rebuilt as clean bevelled parts, skinned to the original armature so every one of the robot's animations plays on it. Animations: Walk, Idle, Wave, Dance, Jump, Duck, Stretch, All moves, Death. 43,616 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-remake-5ae49691.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Claude × Zachary Sturman",
+          "order": 2
         },
         {
           "id": "vic",
@@ -109,14 +130,14 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 2
+          "order": 3
         },
         {
           "id": "vic-animation-set",
           "label": "Vic — Animation Set",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/vic-animation-set-bdb13229.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-animation-set-loop-16df5b3c-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-animation-set-loop-2d748703-optimized.mp4",
           "oneLiner": "Squash-and-stretch animation · 5 clips",
           "summary": "Vic's Unity build: the body is deformed by a lattice and a mesh-deform cage driven by a bendy-bone rig, which gives the squash and stretch in every clip. For the browser, that deformation is baked into morph targets. Animations: Idle, Walk, Run, Swim, Out of breath. 2,586 triangles.",
           "resources": [
@@ -129,7 +150,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 3
+          "order": 4
         },
         {
           "id": "alien",
@@ -149,47 +170,47 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 4
-        },
-        {
-          "id": "grey-alien",
-          "label": "Grey Alien",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grey-alien-9c3a80dc.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grey-alien-7d1ac718-optimized.webp",
-          "oneLiner": "Anatomy study · Rigify metarig",
-          "summary": "A tall, thin grey alien modeled as a single subdivided mesh and prepared for a Rigify metarig. Shown in clay.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grey-alien-9c3a80dc.glb"
-            }
-          ],
-          "autoPlay": true,
-          "loop": true,
           "order": 5
         },
         {
-          "id": "grumpy-old-man",
-          "label": "Grumpy Old Man",
+          "id": "grey-alien",
+          "label": "Tall Alien",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-e0356fce.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-ee69bc0e-optimized.webp",
-          "oneLiner": "Character sculpt",
-          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so it is shown with a simple skin material; the web model is decimated from about 213,000 triangles. 45,154 triangles.",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grey-alien-81404bd7.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grey-alien-ab030a4f-optimized.webp",
+          "oneLiner": "Anatomy study · Rigify metarig",
+          "summary": "A tall, thin alien modeled as a single subdivided mesh with painted eye and skin materials, prepared for a Rigify metarig.",
           "resources": [
             {
               "type": "download",
               "category": "download",
               "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-e0356fce.glb"
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grey-alien-81404bd7.glb"
             }
           ],
           "autoPlay": true,
           "loop": true,
           "order": 6
+        },
+        {
+          "id": "grumpy-old-man",
+          "label": "Grumpy Old Man",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-252fdda7.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-bd07c904-optimized.webp",
+          "oneLiner": "Character sculpt",
+          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so skin, sweater, trousers and shoes are painted as flat colors by region; the web model is decimated from about 213,000 triangles. 45,154 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-252fdda7.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 7
         },
         {
           "id": "mantell",
@@ -209,14 +230,14 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 7
+          "order": 8
         },
         {
           "id": "unity-character",
           "label": "Capped Game Character",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/unity-character-23ed7640.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/unity-character-loop-248091f6-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/unity-character-loop-96c16f78-optimized.mp4",
           "oneLiner": "Rigify rig · walk cycle",
           "summary": "A cartoon character with a cap, built with mirror modifiers and rigged with Rigify for Unity, shown with its walk cycle. Animations: Walk.",
           "resources": [
@@ -229,41 +250,41 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 8
+          "order": 9
         },
         {
           "id": "low-poly-player",
           "label": "Low-Poly Player",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/low-poly-player-6e9dd93a.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/low-poly-player-loop-3d14d57a-optimized.mp4",
-          "oneLiner": "Low-poly game character · 3 animations",
-          "summary": "A blocky low-poly player character with vertex-colored clothing, rigged for a game prototype with walk, run and crouch clips. Animations: Walk, Run, Crouch. 4,892 triangles.",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/low-poly-player-033b0fdb.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/low-poly-player-loop-8c8732e8-optimized.mp4",
+          "oneLiner": "Low-poly game character · 5 animations",
+          "summary": "A blocky low-poly player character with vertex-colored clothing, rigged for a game prototype with idle, walk, run and crouch clips. The Wave was added in December 2026 by Claude with Zachary Sturman. Animations: Idle, Walk, Run, Wave, Crouch. 4,892 triangles.",
           "resources": [
             {
               "type": "download",
               "category": "download",
               "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/low-poly-player-6e9dd93a.glb"
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/low-poly-player-033b0fdb.glb"
             }
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 9
+          "order": 10
         },
         {
           "id": "head-study",
           "label": "Head Sculpt Study",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/head-study-06fa9adf.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/head-study-0e474242-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/head-study-ac6fedcf.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/head-study-7a214efa-optimized.webp",
           "oneLiner": "Sculpting study",
           "summary": "A digital-sculpting exercise: a stylized head with oversized eyes and particle-hair spikes. The web model is decimated from about 800,000 triangles. 56,662 triangles.",
           "resources": [],
           "autoPlay": true,
           "loop": true,
           "status": "Work in progress",
-          "order": 10
+          "order": 11
         },
         {
           "id": "terror-bird",
@@ -277,7 +298,7 @@
           "autoPlay": true,
           "loop": true,
           "status": "Work in progress",
-          "order": 11
+          "order": 12
         }
       ]
     },
@@ -311,8 +332,8 @@
           "id": "robot-breakdown",
           "label": "Robot breakdown",
           "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-8d13f1ef-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-8d13f1ef-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-d26a3f95-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-d26a3f95-optimized.webp",
           "oneLiner": "Render & topology",
           "summary": "Robot: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
           "resources": [],
@@ -333,8 +354,8 @@
           "id": "main-character-breakdown",
           "label": "Main Character breakdown",
           "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-da8ca606-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-da8ca606-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-13cb60bf-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-13cb60bf-optimized.webp",
           "oneLiner": "Render & topology",
           "summary": "Main Character: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
           "resources": [],
@@ -355,8 +376,8 @@
           "id": "grumpy-old-man-breakdown",
           "label": "Grumpy Old Man breakdown",
           "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-5ea001a4-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-5ea001a4-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-0b48780a-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-0b48780a-optimized.webp",
           "oneLiner": "Render & topology",
           "summary": "Grumpy Old Man: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
           "resources": [],
@@ -384,7 +405,7 @@
           "label": "Growing Glowing Cubes",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/glowing-cubes-1b50dd7c.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/glowing-cubes-loop-d5bd7174-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/glowing-cubes-loop-9960a8fa-optimized.mp4",
           "oneLiner": "Keyframed motion study",
           "summary": "A grid of a hundred cubes that grow in sequence, each keyframed with a one-frame offset to create a wave. Animations: Grow.",
           "resources": [
@@ -404,7 +425,7 @@
           "label": "Rigid-Body Bowl",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/rigid-body-bowl-751d1595.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/rigid-body-bowl-loop-2467ba77-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/rigid-body-bowl-loop-bfaea2a0-optimized.mp4",
           "oneLiner": "Baked rigid-body simulation",
           "summary": "Two dozen spheres dropped into a bowl with rigid-body physics, baked to keyframes so the simulation plays back in the browser. Animations: Drop. 23,520 triangles.",
           "resources": [
@@ -424,7 +445,7 @@
           "label": "Collision Test",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/collision-test-37e193c4.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/collision-test-loop-991dfaea-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/collision-test-loop-e02df656-optimized.mp4",
           "oneLiner": "Keyframed collision study",
           "summary": "A timing study: spheres keyframed to strike a block and rebound. Animations: Collide. 2,892 triangles.",
           "resources": [
@@ -460,6 +481,26 @@
           ],
           "previewIntervalMs": 400,
           "order": 3
+        },
+        {
+          "id": "big-bang",
+          "label": "Big Bang Sequence",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/big-bang-74507b5d.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-loop-58040cdf-optimized.mp4",
+          "oneLiner": "Keyframed opening sequence",
+          "summary": "The opening shot of a cosmic-history animation: the first light expands and the early universe takes shape. Animations: Expand. 7,296 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/big-bang-74507b5d.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 4
         }
       ]
     },
@@ -566,6 +607,47 @@
           "autoPlay": true,
           "loop": true,
           "order": 4
+        },
+        {
+          "id": "dome-pod",
+          "label": "Dome Pod",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/dome-pod-b0226ceb.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/dome-pod-d553adb3-optimized.webp",
+          "oneLiner": "Architectural form study",
+          "summary": "A split dome shelter with a raised floor: an early study in curved architectural shells. 2,640 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/dome-pod-b0226ceb.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 5
+        },
+        {
+          "id": "sword",
+          "label": "Longsword",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sword-ae2f9440.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/sword-64b279f3-optimized.webp",
+          "oneLiner": "Tutorial exercise",
+          "summary": "A longsword modeled while following a hard-surface tutorial: blade, guard, grip and pommel. 5,632 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sword-ae2f9440.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Tutorial",
+          "order": 6
         }
       ]
     },
@@ -672,6 +754,32 @@
           "order": 3
         },
         {
+          "id": "quark-set",
+          "label": "Quark Token Set",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/quark-set-cc90b6e8.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/quark-set-03e4a42a-optimized.webp",
+          "oneLiner": "Full printable set",
+          "summary": "The complete set of half-size quark tokens with its title plate, laid out as printed. 37,686 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/quark-set-stl-af7b69c2.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/quark-set-cc90b6e8.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 4
+        },
+        {
           "id": "hadean-tile",
           "label": "Hadean Eon Tile",
           "type": "3d-model",
@@ -695,7 +803,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 4
+          "order": 5
         },
         {
           "id": "earth-history-pyramid",
@@ -715,27 +823,27 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 5
+          "order": 6
         },
         {
           "id": "long-neck",
           "label": "Long-Neck Dinosaur",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/long-neck-87be7c24.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/long-neck-loop-a3647910-optimized.mp4",
-          "oneLiner": "Rigged dinosaur · idle animation",
-          "summary": "A low-poly sauropod rigged with a simple armature and animated with a slow idle loop. Animations: Idle. 1,002 triangles.",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/long-neck-9faadc8d.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/long-neck-loop-1a0c2aff-optimized.mp4",
+          "oneLiner": "Rigged dinosaur · idle and walk",
+          "summary": "A low-poly sauropod rigged with a simple armature, with its original slow idle. The four-legged walk cycle was added in December 2026 by Claude with Zachary Sturman. Animations: Idle, Walk. 1,002 triangles.",
           "resources": [
             {
               "type": "download",
               "category": "download",
               "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/long-neck-87be7c24.glb"
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/long-neck-9faadc8d.glb"
             }
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 6
+          "order": 7
         },
         {
           "id": "triceratops-token",
@@ -761,14 +869,14 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 7
+          "order": 8
         },
         {
           "id": "ediacaran-fronds",
           "label": "Ediacaran Fronds",
           "type": "3d-model",
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/ediacaran-fronds-ee3b8feb.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ediacaran-fronds-loop-0e049395-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ediacaran-fronds-loop-03f88fc4-optimized.mp4",
           "oneLiner": "Shape-key animation",
           "summary": "Frond-like Ediacaran organisms from the late Proterozoic, animated with shape keys so they sway in the current. Animations: Sway. 2,016 triangles.",
           "resources": [
@@ -781,7 +889,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 8
+          "order": 9
         },
         {
           "id": "richard-owen",
@@ -795,7 +903,126 @@
           "autoPlay": true,
           "loop": true,
           "status": "Work in progress",
-          "order": 9
+          "order": 10
+        },
+        {
+          "id": "particle-zoo",
+          "label": "Particle Zoo",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/particle-zoo-c3b7a9e0.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/particle-zoo-45823e1e-optimized.webp",
+          "oneLiner": "Quarks and leptons as color-coded spheres",
+          "summary": "Every quark, antiquark and lepton as a sphere, sized and colored by family, laid out for a particle-physics animation. 78,672 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/particle-zoo-c3b7a9e0.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 11
+        },
+        {
+          "id": "mitochondria-token",
+          "label": "Mitochondria Ancestor Token",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mitochondria-token-a31a0e5e.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mitochondria-token-ac77f25c-optimized.webp",
+          "oneLiner": "Printed science token",
+          "summary": "A round token for the bacterial ancestor of mitochondria, with relief lettering, from the printed tree-of-life series. 46,170 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mitochondria-token-stl-1a5cfe24.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mitochondria-token-a31a0e5e.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 12
+        },
+        {
+          "id": "hex-tokens",
+          "label": "Hexagon Science Tokens",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hex-tokens-c1f78b18.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/hex-tokens-c0a8ebb9-optimized.webp",
+          "oneLiner": "Printed token tray",
+          "summary": "A tray of hexagonal tokens, each with a raised sphere, designed to tile together. 8,040 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hex-tokens-stl-0abc6d93.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hex-tokens-c1f78b18.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 13
+        },
+        {
+          "id": "evolution-mold",
+          "label": "Evolution Circle Mold",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/evolution-mold-ceb6d278.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/evolution-mold-665b8290-optimized.webp",
+          "oneLiner": "Casting mold",
+          "summary": "A 5 cm mold for casting the evolution-of-life circles. 15,596 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/evolution-mold-stl-400a6abc.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/evolution-mold-ceb6d278.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 14
+        },
+        {
+          "id": "science-pyramid",
+          "label": "Science History Pyramid",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/science-pyramid-c5bf066a.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/science-pyramid-a096e8ba-optimized.webp",
+          "oneLiner": "Stepped timeline sculpture",
+          "summary": "A stepped pyramid of the history of science, rising through concentric terraces. 39,976 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/science-pyramid-c5bf066a.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Work in progress",
+          "order": 15
         }
       ]
     },
@@ -869,13 +1096,40 @@
           "order": 2
         },
         {
+          "id": "mega-case-remake-exploded",
+          "label": "Arduino Mega Controller Case",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mega-case-remake-exploded-abbde8af.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mega-case-remake-exploded-loop-fb622a09-optimized.mp4",
+          "oneLiner": "Two-part printable enclosure · assembly animation",
+          "summary": "A finished two-part enclosure for an Arduino Mega with joystick and four arcade buttons, developed by Claude with Zachary Sturman in December 2026 from the unfinished Arduino Case. Modeled in millimetres; the animation shows the parts coming apart and back together. The download holds the base and lid STL files. Animations: Assemble. 23,102 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL files (zip)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mega-case-remake-exploded-stl-75432634.zip"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mega-case-remake-exploded-abbde8af.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Claude × Zachary Sturman",
+          "order": 3
+        },
+        {
           "id": "under-desk-drawer",
           "label": "Under Desk Drawer — Small",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-d1a7776e.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-091410d1-optimized.webp",
-          "oneLiner": "Multi-part printable assembly",
-          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open. The download contains all four STL files. 3,368 triangles.",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-70ea3dd9.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-loop-46dc455a-optimized.mp4",
+          "oneLiner": "Multi-part printable assembly · animated",
+          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer. The open-and-close animation was added in December 2026 by Claude with Zachary Sturman. The download contains all four STL files. Animations: Open & close. 3,368 triangles.",
           "resources": [
             {
               "type": "download",
@@ -886,13 +1140,13 @@
             {
               "type": "download",
               "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-d1a7776e.glb"
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-70ea3dd9.glb"
             }
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 3
+          "order": 4
         },
         {
           "id": "keyboard-riser",
@@ -918,7 +1172,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 4
+          "order": 5
         },
         {
           "id": "monitor-hook",
@@ -944,7 +1198,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 5
+          "order": 6
         },
         {
           "id": "marble-holder",
@@ -970,7 +1224,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 6
+          "order": 7
         },
         {
           "id": "honeycomb-cup",
@@ -996,7 +1250,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 7
+          "order": 8
         },
         {
           "id": "chapstick-holder",
@@ -1022,7 +1276,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 8
+          "order": 9
         },
         {
           "id": "desk-hook",
@@ -1048,7 +1302,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 9
+          "order": 10
         },
         {
           "id": "clothes-hanger",
@@ -1074,7 +1328,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 10
+          "order": 11
         },
         {
           "id": "wall-hooks",
@@ -1100,7 +1354,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 11
+          "order": 12
         },
         {
           "id": "postit-holder",
@@ -1126,7 +1380,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 12
+          "order": 13
         },
         {
           "id": "can-holder",
@@ -1152,7 +1406,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 13
+          "order": 14
         },
         {
           "id": "corkboard-holder",
@@ -1178,7 +1432,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 14
+          "order": 15
         },
         {
           "id": "canvas-corner",
@@ -1204,7 +1458,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 15
+          "order": 16
         },
         {
           "id": "pen-organizer",
@@ -1230,7 +1484,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 16
+          "order": 17
         },
         {
           "id": "locker-cubbies",
@@ -1256,7 +1510,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 17
+          "order": 18
         },
         {
           "id": "arduino-case",
@@ -1277,7 +1531,7 @@
           "autoPlay": true,
           "loop": true,
           "status": "Work in progress",
-          "order": 18
+          "order": 19
         },
         {
           "id": "whiteboard-easel",
@@ -1291,7 +1545,7 @@
           "autoPlay": true,
           "loop": true,
           "status": "Work in progress",
-          "order": 19
+          "order": 20
         },
         {
           "id": "sensor-holder",
@@ -1305,7 +1559,7 @@
           "autoPlay": true,
           "loop": true,
           "status": "Remix · in progress",
-          "order": 20
+          "order": 21
         },
         {
           "id": "drawer-divider",
@@ -1331,7 +1585,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 21
+          "order": 22
         },
         {
           "id": "toilet-seat-riser",
@@ -1357,7 +1611,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 22
+          "order": 23
         },
         {
           "id": "picture-back",
@@ -1383,7 +1637,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 23
+          "order": 24
         },
         {
           "id": "table-leg-extender",
@@ -1409,7 +1663,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 24
+          "order": 25
         },
         {
           "id": "triangle-brace",
@@ -1435,7 +1689,7 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 25
+          "order": 26
         },
         {
           "id": "ipad-wall-mount",
@@ -1449,7 +1703,59 @@
           "autoPlay": true,
           "loop": true,
           "status": "Remix",
-          "order": 26
+          "order": 27
+        },
+        {
+          "id": "adapter-ring",
+          "label": "3/8\" Adapter Ring",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/adapter-ring-1d71bcab.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/adapter-ring-2faf2828-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "An adapter ring that steps a 3/8-inch fitting up to a larger mount. 14,916 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/adapter-ring-stl-cdbba47d.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/adapter-ring-1d71bcab.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 28
+        },
+        {
+          "id": "riser-feet",
+          "label": "Riser Feet",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/riser-feet-bb7a83f6.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/riser-feet-4c96b525-optimized.webp",
+          "oneLiner": "Household fix",
+          "summary": "Short round riser feet that lift a shelf or cabinet off the floor. 908 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/riser-feet-stl-53d73116.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/riser-feet-bb7a83f6.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 29
         }
       ]
     }

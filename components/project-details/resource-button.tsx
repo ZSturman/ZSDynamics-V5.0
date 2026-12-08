@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useBreadcrumb } from "@/lib/breadcrumb-context";
 import { trackProjectResourceClick } from "@/lib/firebase-analytics";
 import { cn } from "@/lib/utils";
+import { Download } from "lucide-react";
 
 export default function ResourceButton({
   resource,
@@ -86,13 +87,17 @@ export default function ResourceButton({
         title={resource.label}
         aria-label={resource.label}
       >
-        <Image
-          className={shouldInvertIcon ? "dark:invert" : undefined}
-          src={icon}
-          alt={resource.type}
-          width={iconSize}
-          height={iconSize}
-        />
+        {isDownload ? (
+          <Download aria-hidden="true" style={{ width: iconSize, height: iconSize }} />
+        ) : (
+          <Image
+            className={shouldInvertIcon ? "dark:invert" : undefined}
+            src={icon}
+            alt={resource.type}
+            width={iconSize}
+            height={iconSize}
+          />
+        )}
       </Button>
     );
   }
@@ -146,7 +151,7 @@ export default function ResourceButton({
           data-analytics-skip="true"
           onClick={handleClick}
         >
-          <Image className="shrink-0 dark:invert" src={icon} alt="" width={iconSize} height={iconSize} />
+          <Download aria-hidden="true" className="shrink-0" style={{ width: iconSize, height: iconSize }} />
           {resource.label}
         </a>
       </Button>

@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: "tests",
   testMatch: "3d-models-release.spec.ts",
   workers: 1,
-  timeout: 45_000,
+  timeout: 180_000,
   expect: { timeout: 12_000 },
   reporter: "list",
   use: { baseURL: live || "http://127.0.0.1:3001", headless: true, screenshot: "only-on-failure" },

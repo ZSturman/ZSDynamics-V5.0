@@ -437,6 +437,20 @@ function AutoFrame({ children }: { children: React.ReactNode }) {
   )
 }
 
+const CYCLE_CLIP = /walk|run|sneak|swim|idle|breath|sway|cycle|grow|drop|collide|loop|hover|float|bounce|dance/i
+
+/** How a clip repeats in the viewer: loop count, playback speed and the pause before it repeats. */
+function playbackPlan(clip: THREE.AnimationClip, loop: boolean) {
+  const duration = Math.max(clip.duration, 1 / 30)
+  if (!loop) return { repetitions: 1, timeScale: 1, restMs: 60_000_000 }
+  if (CYCLE_CLIP.test(clip.name)) {
+    // Run a cycle for about three seconds, then rest briefly.
+    return { repetitions: Math.max(1, Math.round(3 / duration)), timeScale: 1, restMs: 900 }
+  }
+  // One-shot moves: very short game clips are slowed so they read, then hold the final pose.
+  return { repetitions: 1, timeScale: Math.min(1, Math.max(0.5, duration / 0.8)), restMs: 1600 }
+}
+
 function formatClipName(name: string) {
   return name.replace(/[_.]+/g, " ").replace(/\s*\d{2,}$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim() || name
 }
@@ -475,7 +489,9 @@ function Model3D({ path, isPlaying, loop, clip, onClipsDetected }: Model3DProps)
 function GLTFModel({ path, isPlaying, loop, clip, onClipsDetected }: Model3DProps) {
   const group = useRef<THREE.Group>(null)
   const { scene, animations } = useGLTF(path)
-  const { actions, names } = useAnimations(animations, group)
+  const { actions, names, mixer } = useAnimations(animations, group)
+  const isPlayingRef = useRef(isPlaying)
+  const pendingRestart = useRef(false)
 
   useEffect(() => {
     scene.traverse((object) => {
@@ -491,20 +507,42 @@ function GLTFModel({ path, isPlaying, loop, clip, onClipsDetected }: Model3DProp
     onClipsDetected(names)
   }, [names, onClipsDetected])
 
+  // Paced playback: cycles run for a few seconds, one-shot moves play once (slowed
+  // down when they are only a few frames long); then the pose holds before repeating.
   useEffect(() => {
     const action = clip ? actions[clip] : undefined
     if (!action) return
-    action.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity)
-    action.clampWhenFinished = !loop
+    const plan = playbackPlan(action.getClip(), loop)
+    action.setLoop(THREE.LoopRepeat, plan.repetitions)
+    action.clampWhenFinished = true
+    action.timeScale = plan.timeScale
     action.reset().fadeIn(0.25).play()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const onFinished = (event: { action: THREE.AnimationAction }) => {
+      if (event.action !== action) return
+      timer = setTimeout(() => {
+        if (isPlayingRef.current) action.reset().play()
+        else pendingRestart.current = true
+      }, plan.restMs)
+    }
+    mixer.addEventListener("finished", onFinished as never)
     return () => {
+      if (timer) clearTimeout(timer)
+      mixer.removeEventListener("finished", onFinished as never)
+      pendingRestart.current = false
       action.fadeOut(0.25)
     }
-  }, [actions, clip, loop])
+  }, [actions, clip, loop, mixer])
 
   useEffect(() => {
+    isPlayingRef.current = isPlaying
     const action = clip ? actions[clip] : undefined
-    if (action) action.paused = !isPlaying
+    if (!action) return
+    action.paused = !isPlaying
+    if (isPlaying && pendingRestart.current) {
+      pendingRestart.current = false
+      action.reset().play()
+    }
   }, [actions, clip, isPlaying])
 
   return <primitive ref={group} object={scene} />
