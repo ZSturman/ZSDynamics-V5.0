@@ -127,6 +127,9 @@ secrets/
 *.temp
 .cache/
 *.zip
+# Zipped STL downloads published on the 3D modeling page
+!content/projects/*/models/*.zip
+!public/projects/*/models/*.zip
 *.tar
 *.tar.gz
 *.tgz
