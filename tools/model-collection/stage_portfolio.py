@@ -193,6 +193,21 @@ def reel(ids) -> str:
     return f'{base_url}/images/{name}'
 
 
+def preview_frames(video_url: str, stem: str, count: int = 6) -> list[str]:
+    """Evenly spaced stills for the site's hover previews of collection videos."""
+    src = dest / 'images' / video_url.rsplit('/', 1)[1]
+    duration = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(src)],
+                                    capture_output=True, text=True, check=True).stdout.strip())
+    frames = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(count):
+            still = Path(tmp) / f'{i}.png'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{duration * (i + 0.5) / count:.3f}', '-i', str(src),
+                            '-frames:v', '1', str(still)], check=True)
+            frames.append(publish_image(Image.open(still), f'{stem}-frame{i}', width=640))
+    return frames
+
+
 items, thumbs = {}, {}
 for m in models:
     mid, pg = m['id'], m['page']
@@ -211,7 +226,8 @@ for m in models:
             thumb = publish_image(Image.open(poster), mid, width=1280)
         items[mid] = {'id': mid, 'label': m['title'], 'type': 'video', 'path': f'{base_url}/images/{name}',
                       'thumbnail': thumb, 'oneLiner': pg['one_liner'], 'summary': summary,
-                      'resources': [], 'autoPlay': True, 'loop': True}
+                      'resources': [], 'autoPlay': True, 'loop': True,
+                      'previewFrames': preview_frames(f'{base_url}/images/{name}', mid), 'previewIntervalMs': 400}
         thumbs[mid] = thumb
         continue
     thumb = publish_image(Image.open(SHOW / mid / 'beauty.png'), mid, width=1600)
@@ -255,6 +271,7 @@ breakdowns = [{
     'path': reel(CHARACTERS), 'thumbnail': thumbs['alien'],
     'oneLiner': 'Turntable reel', 'summary': 'Studio turntables of Robot, Vic, Main Character, Alien, Grumpy Old Man and Mantell, rendered in Blender EEVEE.',
     'autoPlay': True, 'loop': True, 'resources': []}]
+breakdowns[0].update(previewFrames=preview_frames(breakdowns[0]['path'], 'character-turntables'), previewIntervalMs=400)
 for mid in CHARACTERS:
     sheet = publish_image(breakdown(mid), f'{mid}-breakdown')
     extra = 'final render, topology, concept art and back view' if by_id[mid].get('concept_art') else 'final render, topology, side and back views'

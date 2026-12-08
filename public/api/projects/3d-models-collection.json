@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-08T12:51:46.762251+00:00",
+  "generated_at": "2026-12-08T12:55:06.970342+00:00",
   "data": {
     "id": "312aec94-4d3c-817e-9295-e018716cf990",
     "slug": "3d-models-collection",
@@ -300,6 +300,15 @@
             "autoPlay": true,
             "loop": true,
             "resources": [],
+            "previewFrames": [
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-frame0-7d087d14-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-frame1-121620ac-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-frame2-2b309ce5-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-frame3-8588e876-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-frame4-b3e39819-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-frame5-e1dcd75f-optimized.webp"
+            ],
+            "previewIntervalMs": 400,
             "order": 0
           },
           {
@@ -445,6 +454,15 @@
             "resources": [],
             "autoPlay": true,
             "loop": true,
+            "previewFrames": [
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-frame0-c9f8b4c8-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-frame1-7190c802-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-frame2-56924e41-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-frame3-92a2ab64-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-frame4-5106c80b-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-frame5-cecd2573-optimized.webp"
+            ],
+            "previewIntervalMs": 400,
             "order": 3
           }
         ]
