@@ -516,6 +516,271 @@
       ],
       "selection_reason": "Latest numbered back support is a coherent single component. Excludes overlapping back.001, separate bracket studies, rods and test cylinders.",
       "curation_version": 2
+    },
+    {
+      "id": "robot-remake",
+      "title": "Robot (remake by Claude)",
+      "source": "07 Remakes by Claude/Robot (Remake)/Robot Remake.blend",
+      "section": "remake",
+      "kind": "character",
+      "summary": "Hard-surface rebuild of Robot by Claude, skinned to the original armature.",
+      "ownership": "remake-by-claude",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "not-published",
+      "objects": [
+        "RobotRig",
+        "RobotRemakeMesh"
+      ],
+      "action": {
+        "object": "RobotRig",
+        "name": "Walking",
+        "frames": [
+          1,
+          25
+        ]
+      },
+      "render_frame": 7,
+      "selection_reason": "Single joined remake mesh and the original rig.",
+      "curation_version": 3,
+      "showcase": {
+        "wire": true,
+        "azimuth": 30
+      }
+    },
+    {
+      "source": "07 Remakes by Claude/Arduino Mega Controller Case (Remake)/Mega Controller Case.blend",
+      "section": "remake",
+      "kind": "functional",
+      "ownership": "remake-by-claude",
+      "license": null,
+      "print_status": "needs-test",
+      "publication": "not-published",
+      "objects": [
+        "Arduino Mega (reference)",
+        "ATmega2560",
+        "Breadboard channel",
+        "Breadboard holes",
+        "Button bezel Blue",
+        "Button bezel Green",
+        "Button bezel Red",
+        "Button bezel Yellow",
+        "Button body Blue",
+        "Button body Green",
+        "Button body Red",
+        "Button body Yellow",
+        "Button cap Blue",
+        "Button cap Green",
+        "Button cap Red",
+        "Button cap Yellow",
+        "Case Base",
+        "Case Lid",
+        "DC jack",
+        "Header analog",
+        "Header digital",
+        "Header double row",
+        "Header power",
+        "Joystick cap",
+        "Joystick gimbal",
+        "Joystick PCB (reference)",
+        "Joystick shaft",
+        "Mini breadboard (reference)",
+        "USB-B jack"
+      ],
+      "selection_reason": "Printable base and lid with non-printed reference parts for context.",
+      "curation_version": 3,
+      "id": "mega-case-remake",
+      "title": "Arduino Mega Controller Case (remake by Claude)",
+      "summary": "Two-part printable enclosure, assembled.",
+      "showcase": {
+        "azimuth": -38,
+        "elevation": 30,
+        "fill": 0.8
+      }
+    },
+    {
+      "source": "07 Remakes by Claude/Arduino Mega Controller Case (Remake)/Mega Controller Case.blend",
+      "section": "remake",
+      "kind": "functional",
+      "ownership": "remake-by-claude",
+      "license": null,
+      "print_status": "needs-test",
+      "publication": "not-published",
+      "objects": [
+        "Arduino Mega (reference)",
+        "ATmega2560",
+        "Breadboard channel",
+        "Breadboard holes",
+        "Button bezel Blue",
+        "Button bezel Green",
+        "Button bezel Red",
+        "Button bezel Yellow",
+        "Button body Blue",
+        "Button body Green",
+        "Button body Red",
+        "Button body Yellow",
+        "Button cap Blue",
+        "Button cap Green",
+        "Button cap Red",
+        "Button cap Yellow",
+        "Case Base",
+        "Case Lid",
+        "DC jack",
+        "Header analog",
+        "Header digital",
+        "Header double row",
+        "Header power",
+        "Joystick cap",
+        "Joystick gimbal",
+        "Joystick PCB (reference)",
+        "Joystick shaft",
+        "Mini breadboard (reference)",
+        "USB-B jack"
+      ],
+      "selection_reason": "Printable base and lid with non-printed reference parts for context.",
+      "curation_version": 3,
+      "id": "mega-case-remake-exploded",
+      "title": "Arduino Mega Controller Case, exploded",
+      "summary": "Exploded view.",
+      "display_offsets": {
+        "Breadboard channel": [
+          0,
+          0,
+          42
+        ],
+        "Breadboard holes": [
+          0,
+          0,
+          42
+        ],
+        "Button bezel Blue": [
+          0,
+          0,
+          42
+        ],
+        "Button bezel Green": [
+          0,
+          0,
+          42
+        ],
+        "Button bezel Red": [
+          0,
+          0,
+          42
+        ],
+        "Button bezel Yellow": [
+          0,
+          0,
+          42
+        ],
+        "Button body Blue": [
+          0,
+          0,
+          42
+        ],
+        "Button body Green": [
+          0,
+          0,
+          42
+        ],
+        "Button body Red": [
+          0,
+          0,
+          42
+        ],
+        "Button body Yellow": [
+          0,
+          0,
+          42
+        ],
+        "Button cap Blue": [
+          0,
+          0,
+          42
+        ],
+        "Button cap Green": [
+          0,
+          0,
+          42
+        ],
+        "Button cap Red": [
+          0,
+          0,
+          42
+        ],
+        "Button cap Yellow": [
+          0,
+          0,
+          42
+        ],
+        "Case Lid": [
+          0,
+          0,
+          42
+        ],
+        "Joystick cap": [
+          0,
+          0,
+          42
+        ],
+        "Joystick gimbal": [
+          0,
+          0,
+          42
+        ],
+        "Joystick PCB (reference)": [
+          0,
+          0,
+          42
+        ],
+        "Joystick shaft": [
+          0,
+          0,
+          42
+        ],
+        "Mini breadboard (reference)": [
+          0,
+          0,
+          42
+        ]
+      },
+      "showcase": {
+        "azimuth": 32,
+        "elevation": 24,
+        "fill": 0.78
+      }
+    },
+    {
+      "id": "robot-remake-anim",
+      "title": "Robot remake, animation clip",
+      "source": "07 Remakes by Claude/Robot (Remake)/Robot Remake.blend",
+      "section": "remake",
+      "kind": "character",
+      "summary": "Hard-surface rebuild of Robot by Claude, skinned to the original armature.",
+      "ownership": "remake-by-claude",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "not-published",
+      "objects": [
+        "RobotRig",
+        "RobotRemakeMesh"
+      ],
+      "action": {
+        "object": "RobotRig",
+        "name": "Walking",
+        "frames": [
+          1,
+          25
+        ]
+      },
+      "render_frame": 7,
+      "selection_reason": "Single joined remake mesh and the original rig.",
+      "curation_version": 3,
+      "showcase": {
+        "azimuth": 28,
+        "elevation": 10,
+        "fill": 0.85
+      }
     }
   ]
 }

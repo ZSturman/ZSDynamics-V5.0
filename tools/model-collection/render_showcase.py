@@ -21,6 +21,7 @@ ap.add_argument('--id', required=True)
 ap.add_argument('--turntable', type=int, default=0, help='frames for a 360-degree turntable (0 = none)')
 ap.add_argument('--res', type=int, default=1920)
 ap.add_argument('--samples', type=int, default=64)
+ap.add_argument('--sequence', default='', help='actions to play in order, e.g. "Walking:1-25x2,StretchUp:1-8" (armature = spec action owner)')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 spec = next(m for m in json.loads((ROOT / 'catalog/models.json').read_text())['models'] if m['id'] == args.id)
 show = spec.get('showcase', {})
@@ -135,7 +136,32 @@ def world_points(objs):
         else:
             pts += [ev.matrix_world @ Vector(c) for c in ev.bound_box]
     return pts
+def parse_sequence(text, shot=0):
+    seq = []
+    for chunk in filter(None, (c.strip() for c in text.split(','))):
+        name, rng = chunk.split(':')
+        rng, _, rep = rng.partition('x')
+        a, b = (int(v) for v in rng.split('-'))
+        seq.append((name.rstrip('!'), a, b, int(rep or 1), name.endswith('!'), shot))  # '!' = camera follows, not framed
+    return seq
+sequence = [s for i, group in enumerate(args.sequence.split('|')) for s in parse_sequence(group, i)]  # '|' starts a new shot
+def use_action(name):
+    owner = bpy.data.objects[act['object']]
+    a = bpy.data.actions[name]
+    owner.animation_data.action = a
+    if a.slots:
+        owner.animation_data.action_slot = a.slots[0]
 pts = world_points(geometry)
+if sequence:  # frame the whole performance, not one pose
+    for name, a, b, _, follow, shot in sequence:
+        if follow or shot:  # the stills use the first shot's framing
+            continue
+        use_action(name)
+        for fr in range(a, b + 1, 2):
+            scene.frame_set(fr)
+            pts += world_points(geometry)
+    use_action(act['name'])
+    scene.frame_set(frame)
 lo = Vector([min(p[i] for p in pts) for i in range(3)])
 hi = Vector([max(p[i] for p in pts) for i in range(3)])
 center = (lo + hi) / 2
@@ -279,6 +305,49 @@ if args.turntable:
         loc, rot3 = base[o.name]
         o.location = loc
         o.rotation_euler = rot3.to_euler()
+    r.resolution_x, r.resolution_y = args.res, round(args.res * 9 / 16)
+    ee.taa_render_samples = args.samples
+
+# ---------- action sequence (fixed camera) ----------
+if sequence:
+    sdir = out / 'sequence'
+    sdir.mkdir(exist_ok=True)
+    for f in sdir.glob('*.png'):
+        f.unlink()
+    r.resolution_x, r.resolution_y = 1280, 720
+    ee.taa_render_samples = max(16, args.samples // 2)
+    n = 0
+    def mid_z():
+        zs = [q.z for q in world_points(geometry)]
+        return (min(zs) + max(zs)) / 2
+    current_shot = None
+    for name, a, b, rep, follow, shot in sequence:
+        if shot != current_shot:  # refit the camera for each shot
+            current_shot = shot
+            shot_pts = []
+            for n2, a2, b2, _, f2, s2 in sequence:
+                if s2 == shot and not f2:
+                    use_action(n2)
+                    for fr in range(a2, b2 + 1, 2):
+                        scene.frame_set(fr)
+                        shot_pts += world_points(geometry)
+            sample = shot_pts[:: max(1, len(shot_pts) // 20000)]
+            center = (Vector([min(q[i] for q in shot_pts) for i in range(3)]) + Vector([max(q[i] for q in shot_pts) for i in range(3)])) / 2
+            use_action(name)
+            scene.frame_set(a)
+            fit()
+            cam_home = cam.location.copy()
+            z_home = mid_z()
+        use_action(name)
+        for _ in range(rep):
+            for fr in range(a, b + 1):
+                scene.frame_set(fr)
+                cam.location = cam_home + Vector((0, 0, max(0.0, mid_z() - z_home) if follow else 0.0))
+                render(sdir / f'{n:04d}.png')
+                n += 1
+    cam.location = cam_home
+    use_action(act['name'])
+    scene.frame_set(frame)
     r.resolution_x, r.resolution_y = args.res, round(args.res * 9 / 16)
     ee.taa_render_samples = args.samples
 
