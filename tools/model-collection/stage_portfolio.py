@@ -251,7 +251,7 @@ for m in models:
             suffix = '.zip' if stl.suffix == '.zip' else '.stl'
             resources.append({'type': 'download', 'category': 'download',
                               'label': ('Download STL files (zip)' if len(m.get('sources', [])) > 1 else 'Download STL (zip)') if suffix == '.zip' else 'Download STL',
-                              'url': copy_download(stl, f'{mid}-print', suffix)})
+                              'url': copy_download(stl, f'{mid}-stl', suffix)})
         if 'glb' in pg.get('downloads', []):
             resources.append({'type': 'download', 'category': 'download',
                               'label': 'Download GLB (animated)' if clips else 'Download GLB', 'url': path})
