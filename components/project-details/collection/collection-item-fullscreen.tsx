@@ -212,6 +212,9 @@ export function CollectionFullscreen({
           )}
 
           <Badge variant="secondary" className="hidden sm:inline-flex">{item.type}</Badge>
+          {item.status ? (
+            <Badge className="shrink-0 bg-amber-400 text-black hover:bg-amber-400">{item.status}</Badge>
+          ) : null}
         </div>
 
         {/* Navigation controls */}

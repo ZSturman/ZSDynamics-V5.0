@@ -15,6 +15,7 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -26,7 +27,7 @@ args = parser.parse_args()
 portfolio = args.portfolio.resolve()
 project = next(p for p in json.loads((portfolio / 'public/projects/projects.json').read_text()) if p['slug'] == '3d-models-collection')
 catalog = json.loads((ROOT / 'catalog/models.json').read_text())['models']
-models = sorted([m for m in catalog if m['section'] == 'selected'], key=lambda m: m.get('order', 99))
+models = [m for m in catalog if m.get('page')]
 by_id = {m['id']: m for m in models}
 dest = portfolio / 'content/projects/3d-models-collection'
 (dest / 'images').mkdir(parents=True, exist_ok=True)
@@ -35,24 +36,65 @@ base_url = f"/projects/{project['folderName']}"
 SHOW = ROOT / 'docs/showcase'
 FONT = '/System/Library/Fonts/Helvetica.ttc'
 
-# Portfolio copy. Technique claims are limited to what the source files show.
-COPY = {
-    'robot': ('Rigged player character', 'A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature, shown with its 24-frame walk cycle. Open it to orbit the model while the walk plays.'),
-    'vic': ('Concept art → rigged model', 'An original character developed from hand-drawn concept sheets into a Blender model. The body uses a lattice for squash and stretch, the eyes have separate lids for expression, and the cap is a parented accessory. Its archive also holds a B-bone animation set (idle, walk, run, swim, out of breath) exported to FBX for Unity.'),
-    'main-character': ('Rigged character · walk cycle', 'A stylized human character with a full armature and a walk cycle, modeled with clothing, hair and accessories as part of a single deforming mesh.'),
-    'alien': ('Subdivision modeling · control rig', 'A stylized alien modeled with a mirrored subdivision cage, separate eyelid geometry for expressive blinks and a control rig with custom bone widgets.'),
-    'grumpy-old-man': ('Character sculpt', 'An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth over a clean, evenly distributed mesh. Shown in clay because the original texture images are missing.'),
-    'mantell': ('Caricature modeling', 'A tall caricature combining a detailed sculpted head with a light, mirrored body, plus separate hair, sideburn, brow and eye pieces.'),
-    'mansion': ('Hard-surface architecture', 'A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts.'),
-    'mushrooms': ('Organic sculpt', 'A small organic study of a mushroom cluster on a sculpted base.'),
-    'belt-holder': ('Designed for 3D printing', 'A wall-mounted organizer for hanging belts, modeled as a single printable part.'),
-    'purse-holder': ('Designed for 3D printing', 'A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part.'),
-    'microscope-holder': ('Designed for 3D printing', 'A clamp-style mount that holds a microscope by its barrel and attaches through a single bolt hole.'),
-    'under-desk-drawer': ('Multi-part printable assembly', 'A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open.'),
-}
-CHARACTERS = ['robot', 'vic', 'main-character', 'alien', 'grumpy-old-man', 'mantell']
-ENVIRONMENTS = ['mansion', 'mushrooms']
-PRODUCTS = ['belt-holder', 'purse-holder', 'microscope-holder', 'under-desk-drawer']
+SECTIONS = [  # tab key, label, summary
+    ('characters', 'Characters', 'Original characters modeled, rigged and animated in Blender. Animated models play in the viewer; pick a clip above the model.'),
+    ('breakdowns', 'Breakdowns', 'Turntables and topology. Each sheet pairs the final render with a clay wireframe pass.'),
+    ('motion', 'Motion & simulation', 'Keyframed motion studies and physics simulations, playable in the viewer.'),
+    ('environments', 'Environments & props', 'Hard-surface architecture, props and lettering studies.'),
+    ('science', 'Science visualization', 'Particle physics and Earth-history models, many designed as printed teaching tokens.'),
+    ('products', 'Product design', 'Functional objects designed in Blender for FDM 3D printing. Download the STL to print one.'),
+]
+CHARACTERS = ['robot', 'vic', 'main-character', 'alien', 'grumpy-old-man', 'mantell']  # turntable reel + breakdowns
+DOWNLOAD_NOTE = 'Display GLBs are normalized to a common preview scale.'
+
+
+def copy_download(src: Path, stem: str, suffix: str) -> str:
+    name = f'{stem}-{digest(src)}{suffix}'
+    shutil.copy2(src, dest / 'models' / name)
+    return f'{base_url}/models/{name}'
+
+
+def stl_download(m: dict) -> Path | None:
+    """The exact print file: the source STL(s), or an STL exported from the Blender source."""
+    sources = m.get('sources', [m['source']])
+    if all(s.lower().endswith('.stl') for s in sources):
+        if len(sources) == 1:
+            return ROOT / sources[0]
+        bundle = Path(tempfile.mkdtemp()) / f"{m['id']}.zip"
+        with zipfile.ZipFile(bundle, 'w', zipfile.ZIP_DEFLATED) as z:
+            for s in sources:
+                z.write(ROOT / s, Path(s).name)
+        return bundle
+    exported = ROOT / 'docs/inspection' / m['id'] / 'print.stl'
+    if exported.exists() and exported.stat().st_size > 4_000_000:  # large meshes ship zipped
+        bundle = Path(tempfile.mkdtemp()) / f"{m['id']}.zip"
+        with zipfile.ZipFile(bundle, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.write(exported, f"{m['id']}.stl")
+        return bundle
+    return exported if exported.exists() else None
+
+
+def glb_info(glb: Path) -> tuple[int, list[str]]:
+    data = glb.read_bytes()
+    length = struct.unpack_from('<I', data, 12)[0]
+    gltf = json.loads(data[20:20 + length])
+    return triangles(glb), [a.get('name', '') for a in gltf.get('animations', [])]
+
+
+def card_loop(mid: str, fps: int) -> str | None:
+    frames = sorted((SHOW / mid / 'sequence').glob('*.png'))
+    if not frames:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, f in enumerate(frames):
+            os.symlink(f, Path(tmp) / f'{i:05d}.png')
+        out = Path(tmp) / 'loop.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', f'{tmp}/%05d.png',
+                        '-vf', 'scale=960:-2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow',
+                        '-movflags', '+faststart', '-an', str(out)], check=True)
+        name = f'{mid}-loop-{digest(out)}-optimized.mp4'
+        shutil.copy2(out, dest / 'images' / name)
+    return f'{base_url}/images/{name}'
 
 
 def digest(path: Path) -> str:
@@ -152,29 +194,61 @@ def reel(ids) -> str:
 
 
 items, thumbs = {}, {}
-for mid in CHARACTERS + ENVIRONMENTS + PRODUCTS:
-    m = by_id[mid]
-    one_liner, summary = COPY[mid]
+for m in models:
+    mid, pg = m['id'], m['page']
+    summary = pg.get('summary', '')
+    resources = []
+    if m.get('video'):  # simulations that cannot be exported, shown as their original render
+        clip = ROOT / m['source']
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'clip.mp4'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(clip), '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+                            '-crf', '23', '-movflags', '+faststart', '-an', str(out)], check=True)
+            poster = Path(tmp) / 'poster.png'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1.2', '-i', str(out), '-frames:v', '1', str(poster)], check=True)
+            name = f'{mid}-{digest(out)}-optimized.mp4'
+            shutil.copy2(out, dest / 'images' / name)
+            thumb = publish_image(Image.open(poster), mid, width=1280)
+        items[mid] = {'id': mid, 'label': m['title'], 'type': 'video', 'path': f'{base_url}/images/{name}',
+                      'thumbnail': thumb, 'oneLiner': pg['one_liner'], 'summary': summary,
+                      'resources': [], 'autoPlay': True, 'loop': True}
+        thumbs[mid] = thumb
+        continue
     thumb = publish_image(Image.open(SHOW / mid / 'beauty.png'), mid, width=1600)
     thumbs[mid] = thumb
-    inspected = ROOT / 'docs/inspection' / mid
-    report = json.loads((inspected / 'inspection.json').read_text())
-    image_only = m.get('image_only') or bool(report['missing_images'])
-    if image_only:
-        path, kind = publish_image(Image.open(SHOW / mid / 'beauty.png'), f'{mid}-render'), 'image'
+    glb = ROOT / 'docs/inspection' / mid / 'model.glb'
+    if m.get('image_only') or not glb.exists():
+        path, kind, clips = publish_image(Image.open(SHOW / mid / 'beauty.png'), f'{mid}-render'), 'image', []
     else:
-        glb = inspected / 'model.glb'
         if glb.stat().st_size > 15_000_000:
             raise ValueError(f'Display model exceeds 15 MB budget: {mid}')
-        tris = triangles(glb)
+        tris, clips = glb_info(glb)
+        if clips:
+            summary += f" Animations: {', '.join(clips)}."
         if not m.get('export_apply'):  # subdivided previews would overstate the base mesh
             summary += f' {tris:,} triangles.'
-        name = f'{mid}-{digest(glb)}.glb'
-        shutil.copy2(glb, dest / 'models' / name)
-        path, kind = f'{base_url}/models/{name}', '3d-model'
-    items[mid] = {'id': mid, 'label': m['title'], 'type': kind, 'path': path, 'thumbnail': thumb,
-                  'oneLiner': one_liner, 'summary': summary, 'resources': [],
-                  'autoPlay': bool(m.get('action')), 'loop': bool(m.get('action'))}
+        path, kind = copy_download(glb, mid, '.glb'), '3d-model'
+        if 'stl' in pg.get('downloads', []):
+            stl = stl_download(m)
+            if stl is None:
+                raise ValueError(f'No print file for {mid}')
+            suffix = '.zip' if stl.suffix == '.zip' else '.stl'
+            resources.append({'type': 'download', 'category': 'download',
+                              'label': ('Download STL files (zip)' if len(m.get('sources', [])) > 1 else 'Download STL (zip)') if suffix == '.zip' else 'Download STL',
+                              'url': copy_download(stl, f'{mid}-print', suffix)})
+        if 'glb' in pg.get('downloads', []):
+            resources.append({'type': 'download', 'category': 'download',
+                              'label': 'Download GLB (animated)' if clips else 'Download GLB', 'url': path})
+    loop = pg.get('card_loop')
+    if isinstance(loop, str):
+        step = int(loop.rsplit(':', 1)[1]) if loop.startswith('scene:') else 1
+        thumb = card_loop(mid, max(8, 24 // step)) or thumb
+    item = {'id': mid, 'label': m['title'], 'type': kind, 'path': path, 'thumbnail': thumb,
+            'oneLiner': pg['one_liner'], 'summary': summary.strip(), 'resources': resources,
+            'autoPlay': True, 'loop': True}
+    if pg.get('status'):
+        item['status'] = pg['status']
+    items[mid] = item
 
 breakdowns = [{
     'id': 'character-turntables', 'label': 'Character turntables', 'type': 'video',
@@ -194,12 +268,14 @@ def group(label_, summary, entries):
         e['order'] = i
     return {'label': label_, 'summary': summary, 'items': entries}
 
-collections = {
-    'Characters': group('Characters', 'Original stylized characters, modeled, rigged and animated in Blender. Open any model to orbit it in 3D.', [items[i] for i in CHARACTERS]),
-    'Breakdowns': group('Breakdowns', 'Turntables and topology. Each sheet pairs the final render with a clay wireframe pass.', breakdowns),
-    'Environments & props': group('Environments & props', 'Hard-surface architecture and organic studies.', [items[i] for i in ENVIRONMENTS]),
-    'Product design': group('Product design', 'Functional objects designed in Blender for FDM 3D printing, shown as product renders.', [items[i] for i in PRODUCTS]),
-}
+collections = {}
+for key, label_, summary in SECTIONS:
+    if key == 'breakdowns':
+        entries = breakdowns
+    else:
+        entries = [items[m['id']] for m in sorted((m for m in models if m['page']['section'] == key),
+                                                  key=lambda m: m['page']['order'])]
+    collections[label_] = group(label_, summary, entries)
 photo_manifest = ROOT / 'catalog/photos.json'
 if photo_manifest.exists():
     in_use = []
@@ -216,15 +292,18 @@ if photo_manifest.exists():
 
 hero = publish_image(lineup(['robot', 'vic', 'alien', 'main-character'], (2400, 1350)), 'character-lineup-hero')
 card = publish_image(lineup(['robot', 'vic', 'alien', 'main-character'], (1920, 1080)), 'character-lineup-card')
+n_models = sum(1 for i in items.values() if i['type'] == '3d-model')
+n_anim = sum(1 for m in models if m['page'].get('card_loop'))
+n_print = sum(1 for i in items.values() if any(r['url'].endswith(('.stl', '.zip')) for r in i['resources']))
 project.update({
     'title': 'Blender 3D Modeling', 'name': 'Blender 3D Modeling',
-    'subtitle': 'Character modeling, rigging, topology and product design in Blender.',
-    'oneLiner': 'Original characters, environments and printable product designs modeled in Blender.',
-    'summary': 'Six original characters with rigs, walk cycles and clean subdivision topology, plus hard-surface architecture and functional parts designed for 3D printing. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.',
-    'description': 'Start with Characters to orbit the rigged models (Robot and Main Character play their walk cycles), then open Breakdowns for turntables and topology. Product designs are shown as renders of the exact parts prepared for printing.',
-    'story': 'I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned and animated characters, while Grumpy Old Man and Mantell are caricature sculpts. The product designs solve real problems around the house and are modeled as printable parts. Renders and topology passes are produced by a scripted Blender pipeline that isolates each final model from its working scene.',
-    'updatedAt': '2026-12-07', 'category': '3D Design',
-    'tags': ['Blender', '3D Modeling', 'Character Modeling', 'Rigging', 'Animation', 'Topology', 'Hard Surface', '3D Printing'],
+    'subtitle': 'Characters, animation, science models and printable product design in Blender.',
+    'oneLiner': 'Original characters, animations, science models and printable designs, all viewable in 3D.',
+    'summary': f'{n_models} interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and {n_print} printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.',
+    'description': 'Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.',
+    'story': 'I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene.',
+    'updatedAt': '2026-12-08', 'category': '3D Design',
+    'tags': ['Blender', '3D Modeling', 'Character Modeling', 'Rigging', 'Animation', 'Topology', 'Hard Surface', '3D Printing', 'Science Visualization'],
     'mediums': ['3D'], 'images': {'thumbnail': card, 'hero': hero},
     'collection': collections, 'collections': [], 'assets': [],
 })
@@ -245,33 +324,15 @@ collect(project)
 for root in (dest, portfolio / 'public/projects' / project['folderName']):
     for sub in ('images', 'models'):
         for media in (root / sub).glob('*'):
-            if media.is_file() and media.suffix in {'.webp', '.glb', '.mp4'} and f'{sub}/{media.name}' not in used:
+            if media.is_file() and media.suffix in {'.webp', '.glb', '.mp4', '.stl', '.zip'} and f'{sub}/{media.name}' not in used:
                 media.unlink()
 
-(dest / 'README.md').write_text('''# Blender 3D Modeling
-
-Original characters, environments and printable product designs modeled in Blender.
-
-## Characters
-
-Robot, Vic, Main Character, Alien, Grumpy Old Man and Mantell. Robot and Main Character
-are skinned to armatures and play their walk cycles in the viewer. Vic was developed
-from hand-drawn concept art; its archive includes an animation set exported
-to FBX for Unity. Grumpy Old Man is shown in clay because its texture images are missing.
-
-## Breakdowns
-
-A turntable reel and, for each character, a sheet pairing the final render with a clay
-wireframe pass drawn over the modeling cage (before subdivision).
-
-## Environments & props
-
-Mansion (hard-surface architecture) and a mushroom study.
-
-## Product design
-
-Belt Holder, Purse Holder, Microscope Holder and a four-part Under Desk Drawer, modeled
-for FDM printing and shown as product renders. Display models use normalized preview
-scale and are not dimension-verified print files.
-''')
+sections_md = []
+for key, label_, summary in SECTIONS:
+    names = [i['label'] + (f" ({i['status']})" if i.get('status') else '') for i in collections[label_]['items']]
+    sections_md.append(f'## {label_}\n\n{summary}\n\n' + ', '.join(names) + '.\n')
+(dest / 'README.md').write_text('# Blender 3D Modeling\n\nOriginal characters, animations, science models and printable designs modeled in Blender.\n\n'
+                                + '\n'.join(sections_md)
+                                + '\n## Downloads\n\nPrintable designs link the STL used for printing (or exported from the Blender source); '
+                                'dimensions have not been re-verified for every part. ' + DOWNLOAD_NOTE + '\n')
 print(f'Prepared {sum(len(c["items"]) for c in collections.values())} items in {dest}. No deployment was performed.')

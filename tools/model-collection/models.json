@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Provisional visual shortlist. Ownership, finished status, and print validation remain for the owner to confirm. No redistribution license selected.",
+  "notes": "Portfolio selections. Entries with a \"page\" block are published by stage_portfolio.py; ownership/licensing remain for the owner to confirm. Updated 2026-12-08.",
   "models": [
     {
       "id": "robot",
@@ -17,23 +17,76 @@
         "Armature",
         "RobotPlayerMesh"
       ],
-      "action": {
-        "object": "Armature",
-        "name": "Walking",
-        "frames": [
-          1,
-          25
-        ]
-      },
       "render_frame": 7,
-      "selection_reason": "Only the rigged RobotPlayerMesh and its 27-bone armature; isolate Walking frames 1\u201325 rather than the combined Everything timeline or older rigid variants.",
+      "selection_reason": "Only the rigged RobotPlayerMesh and its 27-bone armature; isolate Walking frames 1–25 rather than the combined Everything timeline or older rigid variants.",
       "curation_version": 2,
       "showcase": {
         "wire": true,
         "azimuth": 30,
         "turntable": true
       },
-      "order": 0
+      "order": 0,
+      "clip_owner": "Armature",
+      "clips": [
+        {
+          "action": "Walking",
+          "label": "Walk",
+          "frames": [
+            1,
+            25
+          ]
+        },
+        {
+          "action": "Everything",
+          "label": "All moves",
+          "frames": [
+            1,
+            230
+          ]
+        },
+        {
+          "action": "StandingJumpUp",
+          "label": "Jump",
+          "frames": [
+            1,
+            10
+          ]
+        },
+        {
+          "action": "DuckDown",
+          "label": "Duck",
+          "frames": [
+            1,
+            7
+          ]
+        },
+        {
+          "action": "StretchUp",
+          "label": "Stretch",
+          "frames": [
+            1,
+            8
+          ]
+        },
+        {
+          "action": "Death",
+          "label": "Death",
+          "frames": [
+            1,
+            49
+          ]
+        }
+      ],
+      "page": {
+        "section": "characters",
+        "order": 0,
+        "one_liner": "Rigged game character · 6 animations",
+        "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature. Its animation set includes a walk cycle, a stretch, a duck, a standing jump, a death and the full combined move reel.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Walking:1-25x3"
+      }
     },
     {
       "id": "vic",
@@ -69,12 +122,22 @@
         "turntable": true
       },
       "export_apply": true,
-      "smooth_shading": true
+      "smooth_shading": true,
+      "page": {
+        "section": "characters",
+        "order": 2,
+        "one_liner": "Concept art → rigged model",
+        "summary": "An original character developed from hand-drawn concept sheets into a Blender model. The body uses a lattice for squash and stretch, the eyes have separate lids for expression, and the cap is a parented accessory.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      }
     },
     {
       "id": "main-character",
       "title": "Main Character",
-      "source": "01 Characters/Main Character/Unnamed Main Character.blend",
+      "source": "01 Characters/Game Player Character/Player.blend",
       "section": "selected",
       "kind": "character",
       "summary": "A character development study exploring a human silhouette and pose.",
@@ -83,26 +146,89 @@
       "print_status": "not-applicable",
       "publication": "preview-only-pending-review",
       "objects": [
-        "Armature",
-        "Character"
+        "Player",
+        "PlayerMesh"
       ],
-      "action": {
-        "object": "Armature",
-        "name": "Walking.001",
-        "frames": [
-          1,
-          25
-        ]
-      },
       "render_frame": 7,
-      "selection_reason": "Only one skinned Character and its matching armature with Walking.001; excludes the second rig and every loose modeling-part alternative.",
+      "selection_reason": "Player.blend is the game-ready Main Character: the same 15-material mesh on a 40-bone rig with the full Unity animation set. The older Walking-only file stays in the archive.",
       "curation_version": 2,
       "order": 2,
       "showcase": {
         "wire": true,
         "azimuth": 30,
         "turntable": true
-      }
+      },
+      "clip_owner": "Player",
+      "export_apply": false,
+      "clips": [
+        {
+          "action": "Idle",
+          "label": "Idle",
+          "frames": [
+            1,
+            120
+          ]
+        },
+        {
+          "action": "Walk",
+          "label": "Walk",
+          "frames": [
+            1,
+            25
+          ]
+        },
+        {
+          "action": "Run",
+          "label": "Run",
+          "frames": [
+            1,
+            14
+          ]
+        },
+        {
+          "action": "Sneak",
+          "label": "Sneak",
+          "frames": [
+            1,
+            25
+          ]
+        },
+        {
+          "action": "Crouch",
+          "label": "Crouch",
+          "frames": [
+            1,
+            60
+          ]
+        },
+        {
+          "action": "JumpStanding",
+          "label": "Jump",
+          "frames": [
+            1,
+            9
+          ]
+        },
+        {
+          "action": "DeathBack",
+          "label": "Death",
+          "frames": [
+            1,
+            26
+          ]
+        }
+      ],
+      "page": {
+        "section": "characters",
+        "order": 1,
+        "one_liner": "Game character · 7 animations",
+        "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Walk:1-25x2,Run:1-14x2,Sneak:1-25"
+      },
+      "clean_scene": true
     },
     {
       "id": "alien",
@@ -130,7 +256,17 @@
         "azimuth": 25,
         "turntable": true
       },
-      "export_apply": true
+      "export_apply": true,
+      "page": {
+        "section": "characters",
+        "order": 4,
+        "one_liner": "Subdivision modeling · control rig",
+        "summary": "A stylized alien modeled with a mirrored subdivision cage, separate eyelid geometry for expressive blinks and a control rig with custom bone widgets.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      }
     },
     {
       "id": "grumpy-old-man",
@@ -147,7 +283,6 @@
         "Character",
         "InnerEye"
       ],
-      "image_only": true,
       "selection_reason": "Primary Character mesh with matching InnerEye. Exclude older Character.002 and the alternative eye shells.",
       "curation_version": 2,
       "order": 4,
@@ -155,6 +290,35 @@
         "wire": true,
         "azimuth": 30,
         "turntable": true
+      },
+      "decimate": 0.2,
+      "look": {
+        "Character": {
+          "color": [
+            0.8,
+            0.55,
+            0.42
+          ],
+          "rough": 0.55
+        },
+        "InnerEye": {
+          "color": [
+            0.9,
+            0.9,
+            0.88
+          ],
+          "rough": 0.3
+        }
+      },
+      "page": {
+        "section": "characters",
+        "order": 6,
+        "one_liner": "Character sculpt",
+        "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so it is shown with a simple skin material; the web model is decimated from about 213,000 triangles.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
       }
     },
     {
@@ -185,7 +349,17 @@
         "azimuth": 25,
         "turntable": true
       },
-      "export_apply": true
+      "export_apply": true,
+      "page": {
+        "section": "characters",
+        "order": 7,
+        "one_liner": "Caricature modeling",
+        "summary": "A tall caricature combining a detailed sculpted head with a light, mirrored body, plus separate hair, sideburn, brow and eye pieces.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      }
     },
     {
       "id": "mansion",
@@ -229,6 +403,16 @@
         "azimuth": 35,
         "elevation": 20,
         "wire": false
+      },
+      "page": {
+        "section": "environments",
+        "order": 0,
+        "one_liner": "Hard-surface architecture",
+        "summary": "A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
       }
     },
     {
@@ -250,12 +434,27 @@
       "order": 7,
       "showcase": {
         "azimuth": 30,
-        "elevation": 18,
-        "finish": [
-          0.78,
-          0.66,
-          0.52
-        ]
+        "elevation": 18
+      },
+      "look": {
+        "Mushrooms": {
+          "color": [
+            0.78,
+            0.66,
+            0.52
+          ],
+          "rough": 0.6
+        }
+      },
+      "page": {
+        "section": "environments",
+        "order": 1,
+        "one_liner": "Organic sculpt",
+        "summary": "A small organic study of a mushroom cluster on a sculpted base.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
       }
     },
     {
@@ -280,7 +479,18 @@
         "azimuth": 40,
         "elevation": 22
       },
-      "order": 8
+      "order": 8,
+      "page": {
+        "section": "products",
+        "order": 0,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A wall-mounted organizer for hanging belts, modeled as a single printable part.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      }
     },
     {
       "id": "purse-holder",
@@ -305,6 +515,17 @@
         ],
         "azimuth": 35,
         "elevation": 18
+      },
+      "page": {
+        "section": "products",
+        "order": 1,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
       }
     },
     {
@@ -333,11 +554,19 @@
         ],
         "azimuth": 40,
         "elevation": 22
+      },
+      "page": {
+        "section": "products",
+        "order": 2,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A clamp-style mount that holds a microscope by its barrel and attaches through a single bolt hole. Not offered as a download because it builds on a third-party FlexFrame mount.",
+        "downloads": [],
+        "card_loop": false
       }
     },
     {
       "id": "under-desk-drawer",
-      "title": "Under Desk Drawer \u2014 Small",
+      "title": "Under Desk Drawer — Small",
       "source": "05 Functional Design (3D Printing)/Under Desk Drawer/Small Drawer/Drawer.stl",
       "section": "selected",
       "kind": "functional",
@@ -371,13 +600,24 @@
         ],
         "azimuth": 35,
         "elevation": 28
+      },
+      "page": {
+        "section": "products",
+        "order": 3,
+        "one_liner": "Multi-part printable assembly",
+        "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open. The download contains all four STL files.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
       }
     },
     {
       "id": "arduino-case",
       "title": "Arduino Case",
       "source": "05 Functional Design (3D Printing)/Arduino Case/Ardunio Base.blend",
-      "section": "archive",
+      "section": "selected",
       "kind": "functional",
       "summary": "An enclosure concept for an Arduino, a small breadboard, and a joystick.",
       "ownership": "unreviewed",
@@ -389,22 +629,60 @@
       ],
       "selection_reason": "Saved selected/active final combined enclosure mesh; all earlier base, joystick, peg, and switch studies are hidden in the source and excluded.",
       "curation_version": 2,
-      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality."
+      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality.",
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.12,
+          0.13,
+          0.15
+        ],
+        "azimuth": 35,
+        "elevation": 26
+      },
+      "page": {
+        "section": "products",
+        "order": 20,
+        "one_liner": "Electronics enclosure",
+        "summary": "A base frame with standoffs for mounting an Arduino board and channels around the edge. The lid and final fit are still in progress.",
+        "downloads": [
+          "stl"
+        ],
+        "card_loop": false,
+        "status": "Work in progress"
+      }
     },
     {
       "id": "ipad-wall-mount",
-      "title": "iPad Wall Mount \u2014 Remix",
+      "title": "iPad Wall Mount — Remix",
       "source": "05 Functional Design (3D Printing)/iPad Wall Mount (Remix)/Full Bottom Remix v2.stl",
+      "section": "selected",
       "kind": "functional",
-      "summary": "The second full-width revision of a wall-mount design.",
-      "selection_reason": "Latest full bottom STL, October 14 at 17:05. v2 retains the same topology while widening the full support from 283.86 to 287.87 raw STL units. Exclude the earlier bottom and tiny corner test.",
-      "section": "archive",
       "ownership": "unreviewed",
       "license": null,
       "print_status": "unknown",
-      "publication": "preview-only-pending-review",
-      "curation_version": 2,
-      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality."
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 28,
+        "one_liner": "Remix of a published mount",
+        "summary": "A wall mount for an iPad, remixed from a published design. Not offered as a download because it is a remix.",
+        "downloads": [],
+        "card_loop": false,
+        "status": "Remix"
+      },
+      "stl_export": false,
+      "showcase": {
+        "finish": [
+          0.88,
+          0.88,
+          0.86
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
     },
     {
       "id": "keyboard-riser",
@@ -413,19 +691,39 @@
       "kind": "functional",
       "summary": "A low-profile perforated riser for a keyboard.",
       "selection_reason": "The project has one complete 620-triangle STL export dated May 12; use this coherent single part rather than reconstructing a source scene.",
-      "section": "archive",
+      "section": "selected",
       "ownership": "unreviewed",
       "license": null,
       "print_status": "unknown",
       "publication": "preview-only-pending-review",
       "curation_version": 2,
-      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality."
+      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality.",
+      "showcase": {
+        "finish": [
+          0.3,
+          0.31,
+          0.34
+        ],
+        "azimuth": 30,
+        "elevation": 24
+      },
+      "page": {
+        "section": "products",
+        "order": 5,
+        "one_liner": "Keyboard / laptop riser top",
+        "summary": "A flat riser plate with mounting holes that lifts a keyboard or laptop to a better height.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      }
     },
     {
       "id": "sensor-holder",
       "title": "Sensor Drawer",
       "source": "05 Functional Design (3D Printing)/Sensor Storage/Lonely Binary Sensors/Drawer_with_label_slot_and_longer_handle.stl",
-      "section": "archive",
+      "section": "selected",
       "kind": "functional",
       "summary": "The latest exported drawer variant with a label slot and a longer handle.",
       "ownership": "unreviewed",
@@ -433,9 +731,27 @@
       "print_status": "unknown",
       "publication": "preview-only-pending-review",
       "review_notes": "Scene includes Stackable Drawer Open Concept and holder variants. Check relation to downloaded drawer designs.",
-      "selection_reason": "Latest complete drawer STL export on September 25 at 02:09, later than the stackable-shell and v1\u2013v4 sensor tests. Export only this component, not two overlaid storage-box variants.",
+      "selection_reason": "Latest complete drawer STL export on September 25 at 02:09, later than the stackable-shell and v1–v4 sensor tests. Export only this component, not two overlaid storage-box variants.",
       "curation_version": 2,
-      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality."
+      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality.",
+      "showcase": {
+        "finish": [
+          0.95,
+          0.75,
+          0.15
+        ],
+        "azimuth": 30,
+        "elevation": 24
+      },
+      "page": {
+        "section": "products",
+        "order": 22,
+        "one_liner": "Stackable sensor drawer (remix)",
+        "summary": "A stackable drawer with a label slot and longer handle for storing small sensors, remixed from a published stackable storage box.",
+        "downloads": [],
+        "card_loop": false,
+        "status": "Remix · in progress"
+      }
     },
     {
       "id": "standard-model",
@@ -468,7 +784,7 @@
       "id": "terror-bird",
       "title": "Terror Bird",
       "source": "01 Characters/Terror Bird/Terror bird.blend",
-      "section": "archive",
+      "section": "selected",
       "kind": "character",
       "summary": "A creature modeling study built around a long neck, heavy beak, and compact body.",
       "ownership": "unreviewed",
@@ -478,10 +794,32 @@
       "objects": [
         "Cube"
       ],
-      "image_only": true,
       "selection_reason": "Single coherent creature mesh; no complete rig or animation is present. Use as a clay study.",
       "curation_version": 2,
-      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality."
+      "archive_reason": "Removed from the public page on 2026-12-07: does not read as finished work at portfolio quality.",
+      "look": {
+        "Cube": {
+          "color": [
+            0.45,
+            0.32,
+            0.22
+          ],
+          "rough": 0.7
+        }
+      },
+      "showcase": {
+        "azimuth": 35,
+        "elevation": 12
+      },
+      "page": {
+        "section": "characters",
+        "order": 11,
+        "one_liner": "Low-poly blockout",
+        "summary": "A low-poly blockout of a prehistoric terror bird (Phorusrhacidae), the first pass before sculpting. Its texture is missing.",
+        "downloads": [],
+        "card_loop": false,
+        "status": "Work in progress"
+      }
     },
     {
       "id": "triceratops",
@@ -504,7 +842,7 @@
       "id": "whiteboard-easel",
       "title": "Whiteboard Easel Support",
       "source": "05 Functional Design (3D Printing)/Whiteboard Easel/File.blend",
-      "section": "deferred",
+      "section": "selected",
       "kind": "functional",
       "summary": "One back-support component from the easel development scene.",
       "ownership": "unreviewed",
@@ -512,10 +850,32 @@
       "print_status": "unknown",
       "publication": "preview-only-pending-review",
       "objects": [
+        "Cube",
+        "Cube.001",
+        "back.001",
         "back.002"
       ],
       "selection_reason": "Latest numbered back support is a coherent single component. Excludes overlapping back.001, separate bracket studies, rods and test cylinders.",
-      "curation_version": 2
+      "curation_version": 2,
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.85,
+          0.85,
+          0.83
+        ],
+        "azimuth": 35,
+        "elevation": 20
+      },
+      "page": {
+        "section": "products",
+        "order": 21,
+        "one_liner": "Easel support parts",
+        "summary": "Support pieces for a tabletop whiteboard easel. The parts are still being fitted.",
+        "downloads": [],
+        "card_loop": false,
+        "status": "Work in progress"
+      }
     },
     {
       "id": "robot-remake",
@@ -781,6 +1141,1846 @@
         "elevation": 10,
         "fill": 0.85
       }
+    },
+    {
+      "id": "vic-animation-set",
+      "title": "Vic — Animation Set",
+      "source": "01 Characters/Vic/Animations/Running.blend",
+      "section": "selected",
+      "kind": "character",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "The Unity build of Vic: body deformed by a lattice and mesh-deform cage driven by a B-bone rig. Deformation is baked to morph targets for the web; Out of Breath comes from its sibling file on the same rig.",
+      "curation_version": 4,
+      "page": {
+        "section": "characters",
+        "order": 3,
+        "one_liner": "Squash-and-stretch animation · 5 clips",
+        "summary": "Vic's Unity build: the body is deformed by a lattice and a mesh-deform cage driven by a bendy-bone rig, which gives the squash and stretch in every clip. For the browser, that deformation is baked into morph targets.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Walk:1-25x2,Running:1-21x2,Swimming:1-25"
+      },
+      "objects": [
+        "Icosphere.003",
+        "B-Bone_Up and Down"
+      ],
+      "append_actions": [
+        {
+          "source": "01 Characters/Vic/Animations/Out of Breath_03.blend",
+          "actions": [
+            "Out of breath"
+          ]
+        }
+      ],
+      "bake_morph": {
+        "object": "Icosphere.003",
+        "owner": "B-Bone_Up and Down",
+        "step": 2,
+        "clips": [
+          {
+            "action": "Idle",
+            "label": "Idle",
+            "frames": [
+              1,
+              48
+            ]
+          },
+          {
+            "action": "Walk",
+            "label": "Walk",
+            "frames": [
+              1,
+              25
+            ]
+          },
+          {
+            "action": "Running",
+            "label": "Run",
+            "frames": [
+              1,
+              21
+            ]
+          },
+          {
+            "action": "Swimming",
+            "label": "Swim",
+            "frames": [
+              1,
+              25
+            ]
+          },
+          {
+            "action": "Out of breath",
+            "label": "Out of breath",
+            "frames": [
+              1,
+              25
+            ]
+          }
+        ]
+      },
+      "look": {
+        "Icosphere.003": {
+          "color": [
+            0.05,
+            0.45,
+            0.04
+          ],
+          "rough": 0.45
+        }
+      },
+      "showcase": {
+        "azimuth": 25,
+        "elevation": 12,
+        "frame": 12
+      },
+      "render_frame": 12
+    },
+    {
+      "id": "grey-alien",
+      "title": "Grey Alien",
+      "source": "01 Characters/Alien/AlienNEW.blend",
+      "section": "selected",
+      "kind": "character",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "characters",
+        "order": 5,
+        "one_liner": "Anatomy study · Rigify metarig",
+        "summary": "A tall, thin grey alien modeled as a single subdivided mesh and prepared for a Rigify metarig. Shown in clay.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Body"
+      ],
+      "look": {
+        "Body": {
+          "color": [
+            0.55,
+            0.6,
+            0.62
+          ],
+          "rough": 0.5
+        }
+      },
+      "showcase": {
+        "azimuth": 25,
+        "elevation": 10
+      },
+      "export_apply": true
+    },
+    {
+      "id": "unity-character",
+      "title": "Capped Game Character",
+      "source": "01 Characters/Game Player Character/Unity Character.blend",
+      "section": "selected",
+      "kind": "character",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "characters",
+        "order": 8,
+        "one_liner": "Rigify rig · walk cycle",
+        "summary": "A cartoon character with a cap, built with mirror modifiers and rigged with Rigify for Unity, shown with its walk cycle.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Walk:1-25x3"
+      },
+      "objects": [
+        "rig",
+        "Unity Character Form"
+      ],
+      "clip_owner": "rig",
+      "clips": [
+        {
+          "action": "Walk",
+          "label": "Walk",
+          "frames": [
+            1,
+            25
+          ]
+        }
+      ],
+      "export_apply": true,
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 10
+      },
+      "render_frame": 7
+    },
+    {
+      "id": "low-poly-player",
+      "title": "Low-Poly Player",
+      "source": "01 Characters/Game Player Character/PlayerNew.blend",
+      "section": "selected",
+      "kind": "character",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "characters",
+        "order": 9,
+        "one_liner": "Low-poly game character · 3 animations",
+        "summary": "A blocky low-poly player character with vertex-colored clothing, rigged for a game prototype with walk, run and crouch clips.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Walking:1-25x2,Running:1-14x2"
+      },
+      "objects": [
+        "Armature.001",
+        "Player"
+      ],
+      "clip_owner": "Armature.001",
+      "clips": [
+        {
+          "action": "Walking",
+          "label": "Walk",
+          "frames": [
+            1,
+            25
+          ]
+        },
+        {
+          "action": "Running",
+          "label": "Run",
+          "frames": [
+            1,
+            14
+          ]
+        },
+        {
+          "action": "Crouch",
+          "label": "Crouch",
+          "frames": [
+            1,
+            4
+          ]
+        }
+      ],
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 10
+      },
+      "render_frame": 7
+    },
+    {
+      "id": "head-study",
+      "title": "Head Sculpt Study",
+      "source": "01 Characters/Head Studies/Guy.blend",
+      "section": "selected",
+      "kind": "character",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "characters",
+        "order": 10,
+        "one_liner": "Sculpting study",
+        "summary": "A digital-sculpting exercise: a stylized head with oversized eyes and particle-hair spikes. The web model is decimated from about 800,000 triangles.",
+        "downloads": [],
+        "card_loop": false,
+        "status": "Work in progress"
+      },
+      "objects": [
+        "eye",
+        "Quad Sphere",
+        "Quad Sphere.001"
+      ],
+      "decimate": 0.05,
+      "look": {
+        "Quad Sphere": {
+          "color": [
+            0.8,
+            0.58,
+            0.46
+          ],
+          "rough": 0.55
+        },
+        "Quad Sphere.001": {
+          "color": [
+            0.18,
+            0.12,
+            0.08
+          ],
+          "rough": 0.7
+        },
+        "eye": {
+          "color": [
+            0.92,
+            0.92,
+            0.9
+          ],
+          "rough": 0.25
+        }
+      },
+      "showcase": {
+        "azimuth": 25,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "pawn",
+      "title": "Knight Game Piece",
+      "source": "02 Environments & Props/Props/Pawn.blend",
+      "section": "selected",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "environments",
+        "order": 2,
+        "one_liner": "Tabletop game piece",
+        "summary": "A tabletop game piece: a knight with a helmet, shield and sword, built from simple primitives.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Circle",
+        "Sphere",
+        "Sphere.001"
+      ],
+      "look": {
+        "*": {
+          "color": [
+            0.72,
+            0.62,
+            0.48
+          ],
+          "rough": 0.45
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 15
+      }
+    },
+    {
+      "id": "slingshot",
+      "title": "Slingshot",
+      "source": "02 Environments & Props/Props/Slingshot.blend",
+      "section": "selected",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "environments",
+        "order": 3,
+        "one_liner": "Low-poly prop",
+        "summary": "A low-poly slingshot prop with a carved, segmented handle.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Cylinder",
+        "Cylinder.001"
+      ],
+      "look": {
+        "Cylinder": {
+          "color": [
+            0.45,
+            0.28,
+            0.14
+          ],
+          "rough": 0.7
+        },
+        "Cylinder.001": {
+          "color": [
+            0.2,
+            0.14,
+            0.1
+          ],
+          "rough": 0.6
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 15
+      }
+    },
+    {
+      "id": "name-marquee",
+      "title": "Theater Name Marquee",
+      "source": "02 Environments & Props/Theater Marquee/theater.blend",
+      "section": "selected",
+      "kind": "study",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "environments",
+        "order": 4,
+        "one_liner": "Lettering and lighting study",
+        "summary": "A theater-style marquee sign with hanging lights and raised name lettering prepared for printing.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "showcase": {
+        "azimuth": 20,
+        "elevation": 10
+      },
+      "objects": [
+        "BG",
+        "Circle.002",
+        "Hanging Light",
+        "Hanging Light.001",
+        "Hanging Light.002",
+        "ffName_for_print_first_Text.003",
+        "ffName_for_print_last_Text.004"
+      ]
+    },
+    {
+      "id": "standard-model-disc",
+      "title": "Standard Model Disc",
+      "source": "03 Science Visualization/Particle Physics/SM new.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 0,
+        "one_liner": "Printed particle-physics model",
+        "summary": "The Standard Model of particle physics as a printable disc, with concentric rings divided into compartments for the particle families.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Circle",
+        "Sphere"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.2,
+          0.32,
+          0.62
+        ],
+        "azimuth": 25,
+        "elevation": 40
+      }
+    },
+    {
+      "id": "up-down-quarks",
+      "title": "Up & Down Quark Tokens",
+      "source": "03 Science Visualization/Particle Physics/Up and Down Quarks.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 1,
+        "one_liner": "Printed science tokens",
+        "summary": "Printable tokens for the up and down quarks, each with a lettered particle sphere and its name around the base.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "DownQuarkFinal"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.8,
+          0.25,
+          0.22
+        ],
+        "azimuth": 20,
+        "elevation": 22
+      }
+    },
+    {
+      "id": "heavy-quarks",
+      "title": "Strange & Charm Quark Tokens",
+      "source": "03 Science Visualization/Particle Physics/StrangeCharmTopBottomQuarks.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 2,
+        "one_liner": "Printed science tokens",
+        "summary": "Printable tokens for the strange and charm quarks, matching the up and down set.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "CharmQuark"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.25,
+          0.55,
+          0.35
+        ],
+        "azimuth": 20,
+        "elevation": 22
+      }
+    },
+    {
+      "id": "atom",
+      "title": "Carbon Atom",
+      "source": "03 Science Visualization/Particle Physics/atoms.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 3,
+        "one_liner": "Protons, neutrons and electrons",
+        "summary": "A carbon-12 atom with six protons, six neutrons and six electrons, color-coded by particle.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "showcase": {
+        "azimuth": 25,
+        "elevation": 20
+      },
+      "objects": [
+        "Proton_1",
+        "Proton_2",
+        "Proton_3",
+        "Proton_4",
+        "Proton_5",
+        "Proton_6",
+        "Neutron_1",
+        "Neutron_2",
+        "Neutron_3",
+        "Neutron_4",
+        "Neutron_5",
+        "Neutron_6",
+        "Electron_1",
+        "Electron_2",
+        "Electron_3",
+        "Electron_4",
+        "Electron_5",
+        "Electron_6"
+      ]
+    },
+    {
+      "id": "hadean-tile",
+      "title": "Hadean Eon Tile",
+      "source": "03 Science Visualization/Cosmos & Earth History/Hadeon_Square.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 4,
+        "one_liner": "Earth-history relief tile",
+        "summary": "A relief tile for the Hadean eon, the first chapter of an Earth-history series, with rugged terrain and a raised peak.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "001. Base",
+        "002. Top"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.55,
+          0.3,
+          0.2
+        ],
+        "azimuth": 25,
+        "elevation": 35
+      }
+    },
+    {
+      "id": "earth-history-pyramid",
+      "title": "Earth History Pyramid",
+      "source": "03 Science Visualization/Science Pyramids/Pyramid Stepsblend.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 5,
+        "one_liner": "Timeline as a spiral staircase",
+        "summary": "Earth's history as a stepped dome cut away to show its layers: each colored step is an eon, period or extinction event.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 20
+      },
+      "objects": [
+        "Bottom",
+        "0012. 1914 - Present",
+        "010. 1095 - 1760",
+        "008. 9000 BCE - 550 BCE",
+        "006.4 Eocene",
+        "004.2 Carboniferous",
+        "002.3 Cambrian",
+        "011. 1776 - 1905",
+        "009. 509 BCE - 400",
+        "007.3Early Humans",
+        "005.3 Jurassic",
+        "003.4 Devonian",
+        "001.2 Archean",
+        "Front Foundation",
+        "Front Back Separation Plane",
+        "002.4 Water",
+        "000. Creation of the Earth",
+        "001. Hadean",
+        "002. Proterozoic",
+        "002.2 Snowball Earth",
+        "003. C-O Ext.",
+        "003.2 Ordovician/",
+        "003.3 Silurian",
+        "004. Late D. Ext.",
+        "004.3 Permian",
+        "005. PT Ext./",
+        "005.2 Triassic",
+        "006. Creataceous",
+        "006.2 CT Ext.",
+        "006.3 Paleogene",
+        "007. Oligocene",
+        "007.2 Miocene",
+        "001. Hadean.001",
+        "Leaf Plant",
+        "Leaf Plant.002",
+        "Leaf Plant.003",
+        "Leaf Plant.001"
+      ]
+    },
+    {
+      "id": "long-neck",
+      "title": "Long-Neck Dinosaur",
+      "source": "03 Science Visualization/Cosmos & Earth History/Long Neck.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 6,
+        "one_liner": "Rigged dinosaur · idle animation",
+        "summary": "A low-poly sauropod rigged with a simple armature and animated with a slow idle loop.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "seq:Idle:1-120"
+      },
+      "objects": [
+        "Armature",
+        "Plane"
+      ],
+      "clip_owner": "Armature",
+      "clips": [
+        {
+          "action": "Idle",
+          "label": "Idle",
+          "frames": [
+            1,
+            250
+          ]
+        }
+      ],
+      "look": {
+        "Plane": {
+          "color": [
+            0.42,
+            0.5,
+            0.3
+          ],
+          "rough": 0.6
+        }
+      },
+      "showcase": {
+        "azimuth": 35,
+        "elevation": 12
+      },
+      "render_frame": 60
+    },
+    {
+      "id": "triceratops-token",
+      "title": "Triceratops Token",
+      "source": "03 Science Visualization/Cosmos & Earth History/Triceratops.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 7,
+        "one_liner": "Printed science token",
+        "summary": "A round printable token with a triceratops relief and lettering, part of the Earth-history series.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Circle"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.62,
+          0.52,
+          0.38
+        ],
+        "azimuth": 20,
+        "elevation": 35
+      }
+    },
+    {
+      "id": "ediacaran-fronds",
+      "title": "Ediacaran Fronds",
+      "source": "03 Science Visualization/Cosmos & Earth History/Proterozoic Life.blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 8,
+        "one_liner": "Shape-key animation",
+        "summary": "Frond-like Ediacaran organisms from the late Proterozoic, animated with shape keys so they sway in the current.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "scene:1-240:3"
+      },
+      "objects": [
+        "Leaf Plant",
+        "Leaf Plant.001",
+        "Leaf Plant.002",
+        "Leaf Plant.003"
+      ],
+      "scene_animation": {
+        "frames": [
+          1,
+          240
+        ],
+        "label": "Sway"
+      },
+      "look": {
+        "*": {
+          "color": [
+            0.35,
+            0.55,
+            0.28
+          ],
+          "rough": 0.5
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 12,
+        "frame": 60
+      }
+    },
+    {
+      "id": "richard-owen",
+      "title": "Richard Owen Caricature",
+      "source": "03 Science Visualization/Cosmos & Earth History/Richard Owen .blend",
+      "section": "selected",
+      "kind": "science",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "science",
+        "order": 9,
+        "one_liner": "Historical caricature sculpt",
+        "summary": "A caricature sculpt of Richard Owen, the anatomist who coined the word \"dinosaur\". The web model is decimated from about 2 million triangles; the sculpt is unfinished.",
+        "downloads": [],
+        "card_loop": false,
+        "status": "Work in progress"
+      },
+      "decimate": 0.03,
+      "look": {
+        "*": {
+          "color": [
+            0.78,
+            0.62,
+            0.52
+          ],
+          "rough": 0.55
+        }
+      },
+      "showcase": {
+        "azimuth": 25,
+        "elevation": 8
+      },
+      "objects": [
+        "Sphere UV",
+        "Nose",
+        "Box"
+      ]
+    },
+    {
+      "id": "glowing-cubes",
+      "title": "Growing Glowing Cubes",
+      "source": "04 Motion & Simulation/Growing Glowing Cubes/glowing-growing-cubes.blend",
+      "section": "selected",
+      "kind": "motion",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "motion",
+        "order": 0,
+        "one_liner": "Keyframed motion study",
+        "summary": "A grid of a hundred cubes that grow in sequence, each keyframed with a one-frame offset to create a wave.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "scene:1-167:2"
+      },
+      "export_apply": true,
+      "scene_animation": {
+        "frames": [
+          1,
+          167
+        ],
+        "label": "Grow"
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 30,
+        "frame": 120
+      },
+      "objects": [
+        "Cube",
+        "Cube.001",
+        "Cube.002",
+        "Cube.003",
+        "Cube.004",
+        "Cube.005",
+        "Cube.006",
+        "Cube.007",
+        "Cube.008",
+        "Cube.009",
+        "Cube.010",
+        "Cube.011",
+        "Cube.012",
+        "Cube.013",
+        "Cube.014",
+        "Cube.015",
+        "Cube.016",
+        "Cube.017",
+        "Cube.018",
+        "Cube.019",
+        "Cube.020",
+        "Cube.021",
+        "Cube.022",
+        "Cube.023",
+        "Cube.024",
+        "Cube.025",
+        "Cube.026",
+        "Cube.027",
+        "Cube.028",
+        "Cube.029",
+        "Cube.030",
+        "Cube.031",
+        "Cube.032",
+        "Cube.033",
+        "Cube.034",
+        "Cube.035",
+        "Cube.036",
+        "Cube.037",
+        "Cube.038",
+        "Cube.039",
+        "Cube.040",
+        "Cube.041",
+        "Cube.042",
+        "Cube.043",
+        "Cube.044",
+        "Cube.045",
+        "Cube.046",
+        "Cube.047",
+        "Cube.048",
+        "Cube.049",
+        "Cube.050",
+        "Cube.051",
+        "Cube.052",
+        "Cube.053",
+        "Cube.054",
+        "Cube.055",
+        "Cube.056",
+        "Cube.057",
+        "Cube.058",
+        "Cube.059",
+        "Cube.060",
+        "Cube.061",
+        "Cube.062",
+        "Cube.063",
+        "Cube.064",
+        "Cube.065",
+        "Cube.066",
+        "Cube.067",
+        "Cube.068",
+        "Cube.069",
+        "Cube.070",
+        "Cube.071",
+        "Cube.072",
+        "Cube.073",
+        "Cube.074",
+        "Cube.075",
+        "Cube.076",
+        "Cube.077",
+        "Cube.078",
+        "Cube.079",
+        "Cube.080",
+        "Cube.081",
+        "Cube.082",
+        "Cube.083",
+        "Cube.084",
+        "Cube.085",
+        "Cube.086",
+        "Cube.087",
+        "Cube.088",
+        "Cube.089",
+        "Cube.090",
+        "Cube.091",
+        "Cube.092",
+        "Cube.093",
+        "Cube.094",
+        "Cube.095",
+        "Cube.096",
+        "Cube.097",
+        "Cube.098",
+        "Cube.099"
+      ]
+    },
+    {
+      "id": "rigid-body-bowl",
+      "title": "Rigid-Body Bowl",
+      "source": "04 Motion & Simulation/Physics Tests/rigid_body_test.blend",
+      "section": "selected",
+      "kind": "motion",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "motion",
+        "order": 1,
+        "one_liner": "Baked rigid-body simulation",
+        "summary": "Two dozen spheres dropped into a bowl with rigid-body physics, baked to keyframes so the simulation plays back in the browser.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "scene:1-160:2"
+      },
+      "scene_animation": {
+        "frames": [
+          1,
+          160
+        ],
+        "label": "Drop"
+      },
+      "look": {
+        "Sphere": {
+          "color": [
+            0.8,
+            0.8,
+            0.82
+          ],
+          "rough": 0.3
+        },
+        "*": {
+          "color": [
+            0.85,
+            0.35,
+            0.15
+          ],
+          "rough": 0.35
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 25,
+        "frame": 45
+      },
+      "objects": [
+        "Sphere",
+        "Sphere.001",
+        "Sphere.002",
+        "Sphere.003",
+        "Sphere.004",
+        "Sphere.005",
+        "Sphere.006",
+        "Sphere.007",
+        "Sphere.008",
+        "Sphere.009",
+        "Sphere.010",
+        "Sphere.011",
+        "Sphere.012",
+        "Sphere.013",
+        "Sphere.014",
+        "Sphere.015",
+        "Sphere.016",
+        "Sphere.017",
+        "Sphere.018",
+        "Sphere.019",
+        "Sphere.020",
+        "Sphere.021",
+        "Sphere.022",
+        "Sphere.023",
+        "Sphere.024"
+      ]
+    },
+    {
+      "id": "collision-test",
+      "title": "Collision Test",
+      "source": "04 Motion & Simulation/Physics Tests/collisions_test.blend",
+      "section": "selected",
+      "kind": "motion",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "motion",
+        "order": 2,
+        "one_liner": "Keyframed collision study",
+        "summary": "A timing study: spheres keyframed to strike a block and rebound.",
+        "downloads": [
+          "glb"
+        ],
+        "card_loop": "scene:1-240:3"
+      },
+      "scene_animation": {
+        "frames": [
+          1,
+          240
+        ],
+        "label": "Collide"
+      },
+      "look": {
+        "Cube": {
+          "color": [
+            0.3,
+            0.45,
+            0.7
+          ],
+          "rough": 0.4
+        },
+        "*": {
+          "color": [
+            0.95,
+            0.75,
+            0.2
+          ],
+          "rough": 0.35
+        }
+      },
+      "showcase": {
+        "azimuth": 30,
+        "elevation": 20,
+        "frame": 1
+      },
+      "objects": [
+        "Sphere",
+        "Sphere.001",
+        "Sphere.002",
+        "Cube"
+      ]
+    },
+    {
+      "id": "monitor-hook",
+      "title": "Monitor Accessory Hook",
+      "source": "05 Functional Design (3D Printing)/Monitor Accessory Hook/Monitor Accessory hook with dowel hole.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 7,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A hook that clips onto a monitor to hang headphones or cables, with a hole for a wooden dowel.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Cube"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.9,
+          0.55,
+          0.12
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "marble-holder",
+      "title": "Marble Run Holder",
+      "source": "05 Functional Design (3D Printing)/Marble Holders/MarbleHolder03 (1).blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 8,
+        "one_liner": "Wall-mounted marble storage",
+        "summary": "A wall-mounted rack of tubes that stores and displays marbles.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "NeeeewTuuuubes"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.3,
+          0.5,
+          0.8
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "honeycomb-cup",
+      "title": "Honeycomb Pen Cup",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/Honeycomb.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 9,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A pen cup with a honeycomb lattice wall and a solid base.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "FULL_Honey_Body_separate_atomic_symbol"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.95,
+          0.7,
+          0.12
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      },
+      "decimate": 0.12
+    },
+    {
+      "id": "chapstick-holder",
+      "title": "Lip Balm & Pushpin Holder",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/chaptick_pushpin_holder.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 10,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A small wall holder sized for lip balm, with a flange for pushpins.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Chapstick_holder_smaller"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.85,
+          0.35,
+          0.45
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "desk-hook",
+      "title": "Under-Desk Hook",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/desk_hook.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 11,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A J-hook that screws under a desk to hang a bag or headphones.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Desk_hook"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.18,
+          0.55,
+          0.5
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "clothes-hanger",
+      "title": "Clothes Hanger Hook",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/hanger.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 12,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A door-top hook for hanging clothes.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "clothers_hanger"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.55,
+          0.4,
+          0.75
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "wall-hooks",
+      "title": "Wall Hook Set",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/Hooks.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 13,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A set of curved wall hooks in four sizes, exported as separate parts.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Export1.001",
+        "Export 2.001",
+        "Export 3.001",
+        "Export 4.001"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.2,
+          0.42,
+          0.7
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "postit-holder",
+      "title": "Sticky Note Holder",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/postit_holder.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 14,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A wall-mounted holder for a pad of sticky notes, with a carry handle.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "holder"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.95,
+          0.82,
+          0.25
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "can-holder",
+      "title": "Wall Can Holder",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/can holder wall.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 15,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A wall-mounted can holder on a slotted base plate.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "3x3 Spacer blank flush.001"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.75,
+          0.22,
+          0.2
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "corkboard-holder",
+      "title": "Corkboard Shelf Bracket",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/Hold Up Corkboard.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 16,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A beveled bracket that holds a corkboard shelf against the wall.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Side Beveled"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.6,
+          0.45,
+          0.3
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "canvas-corner",
+      "title": "Canvas Corner Bracket",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/canvas corner.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 17,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A corner bracket that stiffens and hangs a stretched canvas.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Full"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.88,
+          0.88,
+          0.86
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "pen-organizer",
+      "title": "Desk Pen Organizer",
+      "source": "05 Functional Design (3D Printing)/Desk & Wall Organizers/pen holder.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 18,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A desk caddy with angled pen slots, a tray and divided compartments.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Printable/new"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.25,
+          0.6,
+          0.45
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      },
+      "decimate": 0.3
+    },
+    {
+      "id": "locker-cubbies",
+      "title": "Locker Cubby Insert",
+      "source": "05 Functional Design (3D Printing)/Locker Cubbies/Cubby Holes for Snoqualmie Locker.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 19,
+        "one_liner": "Designed for 3D printing",
+        "summary": "An insert that divides a locker into cubby holes, with a rail for hanging.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Structure"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.3,
+          0.32,
+          0.36
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "drawer-divider",
+      "title": "Stackable Drawer Divider",
+      "source": "05 Functional Design (3D Printing)/Stackable Drawer Divider/Horizontal Divider.stl",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 23,
+        "one_liner": "Designed for 3D printing",
+        "summary": "A horizontal divider that slots into a stackable drawer.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "stl_export": false,
+      "showcase": {
+        "finish": [
+          0.88,
+          0.88,
+          0.86
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "toilet-seat-riser",
+      "title": "Toilet Seat Riser",
+      "source": "05 Functional Design (3D Printing)/Household Fixes/Toilet seat riser.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 24,
+        "one_liner": "Household fix",
+        "summary": "A riser block that lifts a toilet seat to a more comfortable height.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "toilet riser"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.92,
+          0.92,
+          0.92
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "picture-back",
+      "title": "Picture Frame Back",
+      "source": "05 Functional Design (3D Printing)/Household Fixes/picture_back.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 25,
+        "one_liner": "Household fix",
+        "summary": "A replacement back panel for a picture frame.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "pb_v4"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.25,
+          0.25,
+          0.27
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "table-leg-extender",
+      "title": "Table Leg Extender",
+      "source": "05 Functional Design (3D Printing)/Household Fixes/tablelegthing.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 26,
+        "one_liner": "Household fix",
+        "summary": "A sleeve that extends a table leg to level a wobbly table.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "untitled-Circle"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.15,
+          0.15,
+          0.16
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "triangle-brace",
+      "title": "Triangle Brace",
+      "source": "05 Functional Design (3D Printing)/Household Fixes/triangle_brace.blend",
+      "section": "selected",
+      "kind": "functional",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "unknown",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "products",
+        "order": 27,
+        "one_liner": "Household fix",
+        "summary": "A triangular corner brace for reinforcing shelves and frames.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false
+      },
+      "objects": [
+        "Cube"
+      ],
+      "stl_export": true,
+      "showcase": {
+        "finish": [
+          0.85,
+          0.42,
+          0.18
+        ],
+        "azimuth": 35,
+        "elevation": 24
+      }
+    },
+    {
+      "id": "bouncy-balls",
+      "title": "Bouncy Balls",
+      "source": "04 Motion & Simulation/Bouncy Balls/0001-0070.mov",
+      "section": "selected",
+      "kind": "motion",
+      "ownership": "unreviewed",
+      "license": null,
+      "print_status": "not-applicable",
+      "publication": "preview",
+      "selection_reason": "Visible final geometry only; cameras, lights and helpers excluded.",
+      "curation_version": 4,
+      "page": {
+        "section": "motion",
+        "order": 3,
+        "one_liner": "Soft-body simulation render",
+        "summary": "Soft-body spheres falling onto a floor and squashing on impact, simulated and rendered in Blender. Shown as the original 70-frame render because soft-body deformation cannot be exported to the web.",
+        "downloads": [],
+        "card_loop": false
+      },
+      "video": true
     }
   ]
 }

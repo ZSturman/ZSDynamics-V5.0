@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-07T23:34:29.071671+00:00",
+  "generated_at": "2026-12-08T12:51:46.755436+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -825,8 +825,8 @@
       "id": "312aec94-4d3c-817e-9295-e018716cf990",
       "slug": "3d-models-collection",
       "title": "Blender 3D Modeling",
-      "summary": "Six original characters with rigs, walk cycles and clean subdivision topology, plus hard-surface architecture and functional parts designed for 3D printing. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
-      "oneLiner": "Original characters, environments and printable product designs modeled in Blender.",
+      "summary": "57 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 28 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+      "oneLiner": "Original characters, animations, science models and printable designs, all viewable in 3D.",
       "tags": [
         "Blender",
         "3D Modeling",
@@ -835,15 +835,16 @@
         "Animation",
         "Topology",
         "Hard Surface",
-        "3D Printing"
+        "3D Printing",
+        "Science Visualization"
       ],
       "status": "Maintained",
       "featured": false,
       "domain": "Artistic",
       "category": "3D Design",
       "href": "/projects/3d-models-collection",
-      "primaryImageUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-89d8bf46-optimized.webp",
-      "updatedAt": "2026-12-07"
+      "primaryImageUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-d43d4825-optimized.webp",
+      "updatedAt": "2026-12-08"
     },
     {
       "id": "3fad34b4-d2bb-5b67-a13f-db9aa05923c2",

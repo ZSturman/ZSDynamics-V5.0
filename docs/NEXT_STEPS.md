@@ -1,3 +1,30 @@
+## 3D modeling page expansion — December 8, 2026
+
+- The Blender 3D Modeling page grew from 12 to 59 published models in six tabs: Characters, Breakdowns, Motion & simulation, Environments & props, Science visualization and Product design. Robot (6 clips), Main Character (7 clips, now from the game-ready `Player.blend`), Vic's Unity animation set (5 clips baked to morph targets), two more game characters, a dinosaur idle and three motion/physics studies animate in the viewer. Animated models show looping video cards.
+- The viewer frames the posed model (skinning and morphs included), adds a clip picker and download buttons, and shows status badges such as "Work in progress" and "Remix". Printable designs link their STL. Large STLs are zipped. Microscope Holder, iPad mount and the sensor drawer have no download because of third-party or remix provenance.
+- `npm run build`, `npm run test:unit` (103 passed) and `npx playwright test -c playwright.3d-models.config.ts` (8 passed, desktop and mobile) passed locally.
+- Try it: open /projects/3d-models-collection, open Robot, switch to Death, then download the GLB. Open Product design and download an STL.
+- Owner decisions still open: a license for downloads (none is stated), dimensions of STLs exported from `.blend` files (scene units, not re-measured), and ownership of characters marked "unreviewed" in the catalog.
+
+---
+
+## Production contact intake — December 6, 2026
+
+- Matched the owner's live contact test and writing signup from 11:27 p.m. Pacific on December 5 to both Gmail inbox deliveries at 11:30 p.m. and the corresponding Notion rows in Website Messages and Writing Subscribers. The writing signup was Pending. It appears in the confirmed-reader view and sends a separate owner alert after the recipient confirms.
+- `npm run test:contact` passed all 11 browser checks. `cd worker && node --test tests/intake.test.mjs` passed all 12 intake checks. The fresh automated production browser checks did not complete Turnstile and sent no additional submissions. The owner's submissions provided the live verification.
+
+---
+
+## Portfolio analytics after the redesign — December 3, 2026
+
+- Production is serving `6557cff`. The read-only GA4 reporting run and the app's live Swift client independently returned 37 page views for the day at the time of the check. The Google tag on the live site generated the expected page views, featured selection and documentation expansion. Those browser test requests were intercepted before delivery. The two new event names had not appeared in the GA4 report at the time of the check.
+- The production Worker stored the tagged page view, featured selection and documentation expansion. Site Analytics' Swift client authenticated and decoded Live, Traffic, Visitors, the Better Workspace page report, all 64 projects and nine articles, and the live build marker. Release history used the direct GitHub fallback and confirmed the current deployment after the Worker served a cached list. The widget's Live request returned HTTP 200.
+- Open the installed Site Analytics app on an unlocked device to check its rendered tabs. This verification exercised the real mobile data client and widget request. The physical devices were locked when a fresh foreground app run was attempted.
+
+[GA4 verification run](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/47076511802)
+
+---
+
 ## Portfolio redesign review — December 3, 2026
 
 The redesign is implemented on local branch `codex/portfolio-redesign` for the approved release. Use the release verification steps below to confirm the deployed version. [Review, screenshots, verification and rollback](portfolio-redesign.md) · [Measurement plan](analytics/portfolio-measurement.md).

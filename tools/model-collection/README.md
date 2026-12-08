@@ -24,7 +24,11 @@ the tool retains originals in the archive, strips EXIF from optimized WebPs, and
 syncs a captioned **In use** collection. It never commits or deploys. HEIC/HEIF uses
 macOS `sips`. See `CURATION.md` for remaining print-release checks.
 
+`render_showcase.py` takes `--sequence` (action clips) or `--scene-frames` (timeline) to render
+the frames that `stage_portfolio.py` encodes into animated card loops. Page sections, copy,
+status badges and downloads come from each catalog entry's `page` block; see the archive README.
+
 Source scenes are never saved. Curated Blender exports require explicit object
 allowlists, and static print previews use explicit STL sets. Animation exports use
-only the chosen action and frame range. Display GLBs have normalized scale and
+only the chosen actions and frame ranges, one glTF animation per clip. Display GLBs have normalized scale and
 must not be used as dimensionally verified print files.

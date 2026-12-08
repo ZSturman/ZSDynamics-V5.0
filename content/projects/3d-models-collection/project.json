@@ -4,16 +4,16 @@
   "href": "/projects/3d-models-collection",
   "title": "Blender 3D Modeling",
   "name": "Blender 3D Modeling",
-  "subtitle": "Character modeling, rigging, topology and product design in Blender.",
-  "summary": "Six original characters with rigs, walk cycles and clean subdivision topology, plus hard-surface architecture and functional parts designed for 3D printing. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
-  "oneLiner": "Original characters, environments and printable product designs modeled in Blender.",
+  "subtitle": "Characters, animation, science models and printable product design in Blender.",
+  "summary": "57 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 28 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+  "oneLiner": "Original characters, animations, science models and printable designs, all viewable in 3D.",
   "domain": "Artistic",
   "category": "3D Design",
   "status": "Maintained",
   "phase": "Maintenance",
   "featured": false,
   "createdAt": "2018-05-17",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "isPublic": true,
   "tags": [
     "Blender",
@@ -23,7 +23,8 @@
     "Animation",
     "Topology",
     "Hard Surface",
-    "3D Printing"
+    "3D Printing",
+    "Science Visualization"
   ],
   "mediums": [
     "3D"
@@ -31,11 +32,11 @@
   "genres": [],
   "topics": [],
   "subjects": [],
-  "description": "Start with Characters to orbit the rigged models (Robot and Main Character play their walk cycles), then open Breakdowns for turntables and topology. Product designs are shown as renders of the exact parts prepared for printing.",
-  "story": "I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned and animated characters, while Grumpy Old Man and Mantell are caricature sculpts. The product designs solve real problems around the house and are modeled as printable parts. Renders and topology passes are produced by a scripted Blender pipeline that isolates each final model from its working scene.",
+  "description": "Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.",
+  "story": "I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene.",
   "images": {
-    "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-89d8bf46-optimized.webp",
-    "hero": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-hero-5a2c3ff0-optimized.webp"
+    "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-card-d43d4825-optimized.webp",
+    "hero": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-lineup-hero-36fd98c0-optimized.webp"
   },
   "resources": [
     {
@@ -48,20 +49,47 @@
   "collection": {
     "Characters": {
       "label": "Characters",
-      "summary": "Original stylized characters, modeled, rigged and animated in Blender. Open any model to orbit it in 3D.",
+      "summary": "Original characters modeled, rigged and animated in Blender. Animated models play in the viewer; pick a clip above the model.",
       "items": [
         {
           "id": "robot",
           "label": "Robot",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-292bf916.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-467edba2-optimized.webp",
-          "oneLiner": "Rigged player character",
-          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature, shown with its 24-frame walk cycle. Open it to orbit the model while the walk plays. 28,948 triangles.",
-          "resources": [],
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-7b787b39.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-loop-dad08d7a-optimized.mp4",
+          "oneLiner": "Rigged game character · 6 animations",
+          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature. Its animation set includes a walk cycle, a stretch, a duck, a standing jump, a death and the full combined move reel. Animations: Walk, All moves, Jump, Duck, Stretch, Death. 28,948 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-7b787b39.glb"
+            }
+          ],
           "autoPlay": true,
           "loop": true,
           "order": 0
+        },
+        {
+          "id": "main-character",
+          "label": "Main Character",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-8d5e49fc.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-loop-fc8adba4-optimized.mp4",
+          "oneLiner": "Game character · 7 animations",
+          "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips. Animations: Idle, Walk, Run, Sneak, Crouch, Jump, Death. 18,462 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-8d5e49fc.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 1
         },
         {
           "id": "vic",
@@ -70,50 +98,98 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/vic-03968f13.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-32c5bc45-optimized.webp",
           "oneLiner": "Concept art → rigged model",
-          "summary": "An original character developed from hand-drawn concept sheets into a Blender model. The body uses a lattice for squash and stretch, the eyes have separate lids for expression, and the cap is a parented accessory. Its archive also holds a B-bone animation set (idle, walk, run, swim, out of breath) exported to FBX for Unity.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 1
-        },
-        {
-          "id": "main-character",
-          "label": "Main Character",
-          "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-647c265f.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-45c05f70-optimized.webp",
-          "oneLiner": "Rigged character · walk cycle",
-          "summary": "A stylized human character with a full armature and a walk cycle, modeled with clothing, hair and accessories as part of a single deforming mesh. 28,200 triangles.",
-          "resources": [],
+          "summary": "An original character developed from hand-drawn concept sheets into a Blender model. The body uses a lattice for squash and stretch, the eyes have separate lids for expression, and the cap is a parented accessory.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/vic-03968f13.glb"
+            }
+          ],
           "autoPlay": true,
           "loop": true,
           "order": 2
         },
         {
+          "id": "vic-animation-set",
+          "label": "Vic — Animation Set",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/vic-animation-set-bdb13229.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-animation-set-loop-16df5b3c-optimized.mp4",
+          "oneLiner": "Squash-and-stretch animation · 5 clips",
+          "summary": "Vic's Unity build: the body is deformed by a lattice and a mesh-deform cage driven by a bendy-bone rig, which gives the squash and stretch in every clip. For the browser, that deformation is baked into morph targets. Animations: Idle, Walk, Run, Swim, Out of breath. 2,586 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/vic-animation-set-bdb13229.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 3
+        },
+        {
           "id": "alien",
           "label": "Alien",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/alien-17738be0.glb",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/alien-3cd3ab13.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/alien-9d58615f-optimized.webp",
           "oneLiner": "Subdivision modeling · control rig",
           "summary": "A stylized alien modeled with a mirrored subdivision cage, separate eyelid geometry for expressive blinks and a control rig with custom bone widgets.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 3
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/alien-3cd3ab13.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 4
+        },
+        {
+          "id": "grey-alien",
+          "label": "Grey Alien",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grey-alien-9c3a80dc.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grey-alien-7d1ac718-optimized.webp",
+          "oneLiner": "Anatomy study · Rigify metarig",
+          "summary": "A tall, thin grey alien modeled as a single subdivided mesh and prepared for a Rigify metarig. Shown in clay.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grey-alien-9c3a80dc.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 5
         },
         {
           "id": "grumpy-old-man",
           "label": "Grumpy Old Man",
-          "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-render-18ed6be7-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-3c3fce91-optimized.webp",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-e0356fce.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-ee69bc0e-optimized.webp",
           "oneLiner": "Character sculpt",
-          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth over a clean, evenly distributed mesh. Shown in clay because the original texture images are missing.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 4
+          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so it is shown with a simple skin material; the web model is decimated from about 213,000 triangles. 45,154 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-e0356fce.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 6
         },
         {
           "id": "mantell",
@@ -123,10 +199,85 @@
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mantell-42ea7b71-optimized.webp",
           "oneLiner": "Caricature modeling",
           "summary": "A tall caricature combining a detailed sculpted head with a light, mirrored body, plus separate hair, sideburn, brow and eye pieces.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mantell-0f0429e1.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 7
+        },
+        {
+          "id": "unity-character",
+          "label": "Capped Game Character",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/unity-character-23ed7640.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/unity-character-loop-248091f6-optimized.mp4",
+          "oneLiner": "Rigify rig · walk cycle",
+          "summary": "A cartoon character with a cap, built with mirror modifiers and rigged with Rigify for Unity, shown with its walk cycle. Animations: Walk.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/unity-character-23ed7640.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 8
+        },
+        {
+          "id": "low-poly-player",
+          "label": "Low-Poly Player",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/low-poly-player-6e9dd93a.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/low-poly-player-loop-3d14d57a-optimized.mp4",
+          "oneLiner": "Low-poly game character · 3 animations",
+          "summary": "A blocky low-poly player character with vertex-colored clothing, rigged for a game prototype with walk, run and crouch clips. Animations: Walk, Run, Crouch. 4,892 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/low-poly-player-6e9dd93a.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 9
+        },
+        {
+          "id": "head-study",
+          "label": "Head Sculpt Study",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/head-study-06fa9adf.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/head-study-0e474242-optimized.webp",
+          "oneLiner": "Sculpting study",
+          "summary": "A digital-sculpting exercise: a stylized head with oversized eyes and particle-hair spikes. The web model is decimated from about 800,000 triangles. 56,662 triangles.",
           "resources": [],
-          "autoPlay": false,
-          "loop": false,
-          "order": 5
+          "autoPlay": true,
+          "loop": true,
+          "status": "Work in progress",
+          "order": 10
+        },
+        {
+          "id": "terror-bird",
+          "label": "Terror Bird",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/terror-bird-18532325.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/terror-bird-9c2e8639-optimized.webp",
+          "oneLiner": "Low-poly blockout",
+          "summary": "A low-poly blockout of a prehistoric terror bird (Phorusrhacidae), the first pass before sculpting. Its texture is missing. 564 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Work in progress",
+          "order": 11
         }
       ]
     },
@@ -138,7 +289,7 @@
           "id": "character-turntables",
           "label": "Character turntables",
           "type": "video",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-8149f049-optimized.mp4",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/character-turntables-7b950ef2-optimized.mp4",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/alien-9d58615f-optimized.webp",
           "oneLiner": "Turntable reel",
           "summary": "Studio turntables of Robot, Vic, Main Character, Alien, Grumpy Old Man and Mantell, rendered in Blender EEVEE.",
@@ -151,8 +302,8 @@
           "id": "robot-breakdown",
           "label": "Robot breakdown",
           "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-d86b9dc0-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-d86b9dc0-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-8d13f1ef-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-breakdown-8d13f1ef-optimized.webp",
           "oneLiner": "Render & topology",
           "summary": "Robot: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
           "resources": [],
@@ -173,8 +324,8 @@
           "id": "main-character-breakdown",
           "label": "Main Character breakdown",
           "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-6d866b78-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-6d866b78-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-da8ca606-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-breakdown-da8ca606-optimized.webp",
           "oneLiner": "Render & topology",
           "summary": "Main Character: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
           "resources": [],
@@ -195,8 +346,8 @@
           "id": "grumpy-old-man-breakdown",
           "label": "Grumpy Old Man breakdown",
           "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-f49a1fb5-optimized.webp",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-f49a1fb5-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-5ea001a4-optimized.webp",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-breakdown-5ea001a4-optimized.webp",
           "oneLiner": "Render & topology",
           "summary": "Grumpy Old Man: final render, topology, side and back views, with the wireframe drawn over the modeling cage before subdivision.",
           "resources": [],
@@ -215,93 +366,1072 @@
         }
       ]
     },
+    "Motion & simulation": {
+      "label": "Motion & simulation",
+      "summary": "Keyframed motion studies and physics simulations, playable in the viewer.",
+      "items": [
+        {
+          "id": "glowing-cubes",
+          "label": "Growing Glowing Cubes",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/glowing-cubes-1b50dd7c.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/glowing-cubes-loop-d5bd7174-optimized.mp4",
+          "oneLiner": "Keyframed motion study",
+          "summary": "A grid of a hundred cubes that grow in sequence, each keyframed with a one-frame offset to create a wave. Animations: Grow.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/glowing-cubes-1b50dd7c.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 0
+        },
+        {
+          "id": "rigid-body-bowl",
+          "label": "Rigid-Body Bowl",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/rigid-body-bowl-751d1595.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/rigid-body-bowl-loop-2467ba77-optimized.mp4",
+          "oneLiner": "Baked rigid-body simulation",
+          "summary": "Two dozen spheres dropped into a bowl with rigid-body physics, baked to keyframes so the simulation plays back in the browser. Animations: Drop. 23,520 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/rigid-body-bowl-751d1595.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 1
+        },
+        {
+          "id": "collision-test",
+          "label": "Collision Test",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/collision-test-37e193c4.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/collision-test-loop-991dfaea-optimized.mp4",
+          "oneLiner": "Keyframed collision study",
+          "summary": "A timing study: spheres keyframed to strike a block and rebound. Animations: Collide. 2,892 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/collision-test-37e193c4.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 2
+        },
+        {
+          "id": "bouncy-balls",
+          "label": "Bouncy Balls",
+          "type": "video",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-788aab3a-optimized.mp4",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/bouncy-balls-259b1ef3-optimized.webp",
+          "oneLiner": "Soft-body simulation render",
+          "summary": "Soft-body spheres falling onto a floor and squashing on impact, simulated and rendered in Blender. Shown as the original 70-frame render because soft-body deformation cannot be exported to the web.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "order": 3
+        }
+      ]
+    },
     "Environments & props": {
       "label": "Environments & props",
-      "summary": "Hard-surface architecture and organic studies.",
+      "summary": "Hard-surface architecture, props and lettering studies.",
       "items": [
         {
           "id": "mansion",
           "label": "Mansion Study",
-          "type": "image",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-render-ab817d1f-optimized.webp",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mansion-fc5a1770.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-ef7ae398-optimized.webp",
           "oneLiner": "Hard-surface architecture",
-          "summary": "A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
+          "summary": "A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts. 37,827 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mansion-fc5a1770.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
           "order": 0
         },
         {
           "id": "mushrooms",
           "label": "Mushroom Study",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-e52ee4e3.glb",
-          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mushrooms-00c8e5c8-optimized.webp",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-ec9afa91.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mushrooms-407050c5-optimized.webp",
           "oneLiner": "Organic sculpt",
           "summary": "A small organic study of a mushroom cluster on a sculpted base. 4,836 triangles.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-ec9afa91.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
           "order": 1
+        },
+        {
+          "id": "pawn",
+          "label": "Knight Game Piece",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pawn-eec296ca.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/pawn-9bbdeeab-optimized.webp",
+          "oneLiner": "Tabletop game piece",
+          "summary": "A tabletop game piece: a knight with a helmet, shield and sword, built from simple primitives. 6,420 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pawn-eec296ca.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 2
+        },
+        {
+          "id": "slingshot",
+          "label": "Slingshot",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/slingshot-896462ec.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/slingshot-8fb526bc-optimized.webp",
+          "oneLiner": "Low-poly prop",
+          "summary": "A low-poly slingshot prop with a carved, segmented handle. 1,080 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/slingshot-896462ec.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 3
+        },
+        {
+          "id": "name-marquee",
+          "label": "Theater Name Marquee",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/name-marquee-3f9bcf22.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/name-marquee-44b6c3bf-optimized.webp",
+          "oneLiner": "Lettering and lighting study",
+          "summary": "A theater-style marquee sign with hanging lights and raised name lettering prepared for printing. 96,564 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/name-marquee-3f9bcf22.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 4
+        }
+      ]
+    },
+    "Science visualization": {
+      "label": "Science visualization",
+      "summary": "Particle physics and Earth-history models, many designed as printed teaching tokens.",
+      "items": [
+        {
+          "id": "standard-model-disc",
+          "label": "Standard Model Disc",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/standard-model-disc-384194a3.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/standard-model-disc-b8747a59-optimized.webp",
+          "oneLiner": "Printed particle-physics model",
+          "summary": "The Standard Model of particle physics as a printable disc, with concentric rings divided into compartments for the particle families. 32,188 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/standard-model-disc-print-b421252d.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/standard-model-disc-384194a3.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 0
+        },
+        {
+          "id": "up-down-quarks",
+          "label": "Up & Down Quark Tokens",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/up-down-quarks-e47a9ed4.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/up-down-quarks-2473b6d0-optimized.webp",
+          "oneLiner": "Printed science tokens",
+          "summary": "Printable tokens for the up and down quarks, each with a lettered particle sphere and its name around the base. 9,294 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/up-down-quarks-print-3299cd29.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/up-down-quarks-e47a9ed4.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 1
+        },
+        {
+          "id": "heavy-quarks",
+          "label": "Strange & Charm Quark Tokens",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/heavy-quarks-7b4038a6.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/heavy-quarks-472b0bd9-optimized.webp",
+          "oneLiner": "Printed science tokens",
+          "summary": "Printable tokens for the strange and charm quarks, matching the up and down set. 10,965 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/heavy-quarks-print-b76dc183.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/heavy-quarks-7b4038a6.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 2
+        },
+        {
+          "id": "atom",
+          "label": "Carbon Atom",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/atom-3d25327b.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/atom-9358a531-optimized.webp",
+          "oneLiner": "Protons, neutrons and electrons",
+          "summary": "A carbon-12 atom with six protons, six neutrons and six electrons, color-coded by particle. 17,280 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/atom-3d25327b.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 3
+        },
+        {
+          "id": "hadean-tile",
+          "label": "Hadean Eon Tile",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hadean-tile-2e76c892.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/hadean-tile-c274e6f8-optimized.webp",
+          "oneLiner": "Earth-history relief tile",
+          "summary": "A relief tile for the Hadean eon, the first chapter of an Earth-history series, with rugged terrain and a raised peak. 1,774 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hadean-tile-print-861d3f2c.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hadean-tile-2e76c892.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 4
+        },
+        {
+          "id": "earth-history-pyramid",
+          "label": "Earth History Pyramid",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/earth-history-pyramid-bc18d4bb.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/earth-history-pyramid-afdfcd25-optimized.webp",
+          "oneLiner": "Timeline as a spiral staircase",
+          "summary": "Earth's history as a stepped dome cut away to show its layers: each colored step is an eon, period or extinction event. 10,955 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/earth-history-pyramid-bc18d4bb.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 5
+        },
+        {
+          "id": "long-neck",
+          "label": "Long-Neck Dinosaur",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/long-neck-87be7c24.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/long-neck-loop-a3647910-optimized.mp4",
+          "oneLiner": "Rigged dinosaur · idle animation",
+          "summary": "A low-poly sauropod rigged with a simple armature and animated with a slow idle loop. Animations: Idle. 1,002 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/long-neck-87be7c24.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 6
+        },
+        {
+          "id": "triceratops-token",
+          "label": "Triceratops Token",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triceratops-token-3d4078de.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/triceratops-token-cefc9df6-optimized.webp",
+          "oneLiner": "Printed science token",
+          "summary": "A round printable token with a triceratops relief and lettering, part of the Earth-history series. 6,528 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triceratops-token-print-25afc01b.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triceratops-token-3d4078de.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 7
+        },
+        {
+          "id": "ediacaran-fronds",
+          "label": "Ediacaran Fronds",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/ediacaran-fronds-ee3b8feb.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ediacaran-fronds-loop-0e049395-optimized.mp4",
+          "oneLiner": "Shape-key animation",
+          "summary": "Frond-like Ediacaran organisms from the late Proterozoic, animated with shape keys so they sway in the current. Animations: Sway. 2,016 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB (animated)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/ediacaran-fronds-ee3b8feb.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 8
+        },
+        {
+          "id": "richard-owen",
+          "label": "Richard Owen Caricature",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/richard-owen-342a8fcd.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/richard-owen-dcb8e862-optimized.webp",
+          "oneLiner": "Historical caricature sculpt",
+          "summary": "A caricature sculpt of Richard Owen, the anatomist who coined the word \"dinosaur\". The web model is decimated from about 2 million triangles; the sculpt is unfinished. 64,100 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Work in progress",
+          "order": 9
         }
       ]
     },
     "Product design": {
       "label": "Product design",
-      "summary": "Functional objects designed in Blender for FDM 3D printing, shown as product renders.",
+      "summary": "Functional objects designed in Blender for FDM 3D printing. Download the STL to print one.",
       "items": [
         {
           "id": "belt-holder",
           "label": "Belt Holder",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-7e4896e4.glb",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-22c2b631.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/belt-holder-298c9a42-optimized.webp",
           "oneLiner": "Designed for 3D printing",
           "summary": "A wall-mounted organizer for hanging belts, modeled as a single printable part. 4,024 triangles.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-print-7466dde6.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-22c2b631.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
           "order": 0
         },
         {
           "id": "purse-holder",
           "label": "Purse Holder",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-f10ed95e.glb",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-e7fe28f0.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/purse-holder-9b655abb-optimized.webp",
           "oneLiner": "Designed for 3D printing",
           "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. 3,418 triangles.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-print-34ff65d3.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-e7fe28f0.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
           "order": 1
         },
         {
           "id": "microscope-holder",
           "label": "Microscope Holder",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/microscope-holder-70cc9eb7.glb",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/microscope-holder-90509bb7.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/microscope-holder-92662d3a-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A clamp-style mount that holds a microscope by its barrel and attaches through a single bolt hole. 14,713 triangles.",
+          "summary": "A clamp-style mount that holds a microscope by its barrel and attaches through a single bolt hole. Not offered as a download because it builds on a third-party FlexFrame mount. 14,713 triangles.",
           "resources": [],
-          "autoPlay": false,
-          "loop": false,
+          "autoPlay": true,
+          "loop": true,
           "order": 2
         },
         {
           "id": "under-desk-drawer",
           "label": "Under Desk Drawer — Small",
           "type": "3d-model",
-          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-9d5791f8.glb",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-d1a7776e.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-091410d1-optimized.webp",
           "oneLiner": "Multi-part printable assembly",
-          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open. 3,368 triangles.",
-          "resources": [],
-          "autoPlay": false,
-          "loop": false,
+          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer, shown partly open. The download contains all four STL files. 3,368 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL files (zip)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-print-d48b6770.zip"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-d1a7776e.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
           "order": 3
+        },
+        {
+          "id": "keyboard-riser",
+          "label": "Keyboard Riser",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-c4b9744f.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/keyboard-riser-267886be-optimized.webp",
+          "oneLiner": "Keyboard / laptop riser top",
+          "summary": "A flat riser plate with mounting holes that lifts a keyboard or laptop to a better height. 620 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-print-ea580b7d.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-c4b9744f.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 4
+        },
+        {
+          "id": "monitor-hook",
+          "label": "Monitor Accessory Hook",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/monitor-hook-6d6d76c1.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/monitor-hook-8d8d3553-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A hook that clips onto a monitor to hang headphones or cables, with a hole for a wooden dowel. 508 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/monitor-hook-print-91ec0456.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/monitor-hook-6d6d76c1.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 5
+        },
+        {
+          "id": "marble-holder",
+          "label": "Marble Run Holder",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/marble-holder-076ef645.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/marble-holder-946b6e98-optimized.webp",
+          "oneLiner": "Wall-mounted marble storage",
+          "summary": "A wall-mounted rack of tubes that stores and displays marbles. 37,657 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/marble-holder-print-20334c7d.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/marble-holder-076ef645.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 6
+        },
+        {
+          "id": "honeycomb-cup",
+          "label": "Honeycomb Pen Cup",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/honeycomb-cup-6d666463.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/honeycomb-cup-55a4835f-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A pen cup with a honeycomb lattice wall and a solid base. 44,112 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL (zip)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/honeycomb-cup-print-c601f10c.zip"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/honeycomb-cup-6d666463.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 7
+        },
+        {
+          "id": "chapstick-holder",
+          "label": "Lip Balm & Pushpin Holder",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/chapstick-holder-a97a3a3b.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/chapstick-holder-04d92978-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A small wall holder sized for lip balm, with a flange for pushpins. 6,740 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/chapstick-holder-print-d499d990.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/chapstick-holder-a97a3a3b.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 8
+        },
+        {
+          "id": "desk-hook",
+          "label": "Under-Desk Hook",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/desk-hook-3c4f19b0.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/desk-hook-add7c971-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A J-hook that screws under a desk to hang a bag or headphones. 1,164 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/desk-hook-print-f451d31d.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/desk-hook-3c4f19b0.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 9
+        },
+        {
+          "id": "clothes-hanger",
+          "label": "Clothes Hanger Hook",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/clothes-hanger-82357a50.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/clothes-hanger-a7aafb6f-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A door-top hook for hanging clothes. 1,108 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/clothes-hanger-print-cede6195.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/clothes-hanger-82357a50.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 10
+        },
+        {
+          "id": "wall-hooks",
+          "label": "Wall Hook Set",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/wall-hooks-2ea6cf36.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/wall-hooks-ce8dd4fb-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A set of curved wall hooks in four sizes, exported as separate parts. 27,952 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/wall-hooks-print-47c6dad4.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/wall-hooks-2ea6cf36.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 11
+        },
+        {
+          "id": "postit-holder",
+          "label": "Sticky Note Holder",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/postit-holder-fdc044b5.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/postit-holder-7b7180ad-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A wall-mounted holder for a pad of sticky notes, with a carry handle. 2,772 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/postit-holder-print-5a654e5c.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/postit-holder-fdc044b5.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 12
+        },
+        {
+          "id": "can-holder",
+          "label": "Wall Can Holder",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/can-holder-99ac9752.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/can-holder-6a7e52a1-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A wall-mounted can holder on a slotted base plate. 9,202 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/can-holder-print-f7e8eb0e.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/can-holder-99ac9752.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 13
+        },
+        {
+          "id": "corkboard-holder",
+          "label": "Corkboard Shelf Bracket",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/corkboard-holder-03f6d273.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/corkboard-holder-42a159fa-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A beveled bracket that holds a corkboard shelf against the wall. 8,706 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/corkboard-holder-print-ff759d80.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/corkboard-holder-03f6d273.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 14
+        },
+        {
+          "id": "canvas-corner",
+          "label": "Canvas Corner Bracket",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/canvas-corner-043d91bf.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/canvas-corner-6c043f3d-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A corner bracket that stiffens and hangs a stretched canvas. 3,900 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/canvas-corner-print-584f79f4.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/canvas-corner-043d91bf.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 15
+        },
+        {
+          "id": "pen-organizer",
+          "label": "Desk Pen Organizer",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pen-organizer-0ccca0af.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/pen-organizer-cf4208c9-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A desk caddy with angled pen slots, a tray and divided compartments. 32,014 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL (zip)",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pen-organizer-print-68c204ab.zip"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pen-organizer-0ccca0af.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 16
+        },
+        {
+          "id": "locker-cubbies",
+          "label": "Locker Cubby Insert",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/locker-cubbies-95e6e485.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/locker-cubbies-01b55bcb-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "An insert that divides a locker into cubby holes, with a rail for hanging. 428 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/locker-cubbies-print-1015eb31.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/locker-cubbies-95e6e485.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 17
+        },
+        {
+          "id": "arduino-case",
+          "label": "Arduino Case",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/arduino-case-741aed4c.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/arduino-case-8d61e958-optimized.webp",
+          "oneLiner": "Electronics enclosure",
+          "summary": "A base frame with standoffs for mounting an Arduino board and channels around the edge. The lid and final fit are still in progress. 4,740 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/arduino-case-print-a26438c7.stl"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Work in progress",
+          "order": 18
+        },
+        {
+          "id": "whiteboard-easel",
+          "label": "Whiteboard Easel Support",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/whiteboard-easel-1ff3cf86.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/whiteboard-easel-b3c77fa4-optimized.webp",
+          "oneLiner": "Easel support parts",
+          "summary": "Support pieces for a tabletop whiteboard easel. The parts are still being fitted. 1,972 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Work in progress",
+          "order": 19
+        },
+        {
+          "id": "sensor-holder",
+          "label": "Sensor Drawer",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sensor-holder-e4d11ffd.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/sensor-holder-130e8c01-optimized.webp",
+          "oneLiner": "Stackable sensor drawer (remix)",
+          "summary": "A stackable drawer with a label slot and longer handle for storing small sensors, remixed from a published stackable storage box. 392 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Remix · in progress",
+          "order": 20
+        },
+        {
+          "id": "drawer-divider",
+          "label": "Stackable Drawer Divider",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/drawer-divider-025a6107.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/drawer-divider-5e8e4c8b-optimized.webp",
+          "oneLiner": "Designed for 3D printing",
+          "summary": "A horizontal divider that slots into a stackable drawer. 64 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/drawer-divider-print-50ae24bf.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/drawer-divider-025a6107.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 21
+        },
+        {
+          "id": "toilet-seat-riser",
+          "label": "Toilet Seat Riser",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/toilet-seat-riser-b3faca6c.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/toilet-seat-riser-71eccb83-optimized.webp",
+          "oneLiner": "Household fix",
+          "summary": "A riser block that lifts a toilet seat to a more comfortable height. 12,492 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/toilet-seat-riser-print-65ffcf81.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/toilet-seat-riser-b3faca6c.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 22
+        },
+        {
+          "id": "picture-back",
+          "label": "Picture Frame Back",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/picture-back-c292fda2.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/picture-back-95d8ebf7-optimized.webp",
+          "oneLiner": "Household fix",
+          "summary": "A replacement back panel for a picture frame. 1,752 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/picture-back-print-a94a806c.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/picture-back-c292fda2.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 23
+        },
+        {
+          "id": "table-leg-extender",
+          "label": "Table Leg Extender",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/table-leg-extender-522daea6.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/table-leg-extender-818ab4ff-optimized.webp",
+          "oneLiner": "Household fix",
+          "summary": "A sleeve that extends a table leg to level a wobbly table. 2,048 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/table-leg-extender-print-02085ebd.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/table-leg-extender-522daea6.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 24
+        },
+        {
+          "id": "triangle-brace",
+          "label": "Triangle Brace",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triangle-brace-44afa7c3.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/triangle-brace-2d464056-optimized.webp",
+          "oneLiner": "Household fix",
+          "summary": "A triangular corner brace for reinforcing shelves and frames. 42 triangles.",
+          "resources": [
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download STL",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triangle-brace-print-93a8bda6.stl"
+            },
+            {
+              "type": "download",
+              "category": "download",
+              "label": "Download GLB",
+              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triangle-brace-44afa7c3.glb"
+            }
+          ],
+          "autoPlay": true,
+          "loop": true,
+          "order": 25
+        },
+        {
+          "id": "ipad-wall-mount",
+          "label": "iPad Wall Mount — Remix",
+          "type": "3d-model",
+          "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/ipad-wall-mount-f0caa2e4.glb",
+          "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ipad-wall-mount-f9e24780-optimized.webp",
+          "oneLiner": "Remix of a published mount",
+          "summary": "A wall mount for an iPad, remixed from a published design. Not offered as a download because it is a remix. 1,562 triangles.",
+          "resources": [],
+          "autoPlay": true,
+          "loop": true,
+          "status": "Remix",
+          "order": 26
         }
       ]
     }
@@ -341,7 +1471,7 @@
   "folderName": "3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990",
   "collections": [],
   "readme": {
-    "content": "# Blender 3D Modeling\n\nOriginal characters, environments and printable product designs modeled in Blender.\n\n## Characters\n\nRobot, Vic, Main Character, Alien, Grumpy Old Man and Mantell. Robot and Main Character\nare skinned to armatures and play their walk cycles in the viewer. Vic was developed\nfrom hand-drawn concept art; its archive includes an animation set exported\nto FBX for Unity. Grumpy Old Man is shown in clay because its texture images are missing.\n\n## Breakdowns\n\nA turntable reel and, for each character, a sheet pairing the final render with a clay\nwireframe pass drawn over the modeling cage (before subdivision).\n\n## Environments & props\n\nMansion (hard-surface architecture) and a mushroom study.\n\n## Product design\n\nBelt Holder, Purse Holder, Microscope Holder and a four-part Under Desk Drawer, modeled\nfor FDM printing and shown as product renders. Display models use normalized preview\nscale and are not dimension-verified print files.\n",
+    "content": "# Blender 3D Modeling\n\nOriginal characters, animations, science models and printable designs modeled in Blender.\n\n## Characters\n\nOriginal characters modeled, rigged and animated in Blender. Animated models play in the viewer; pick a clip above the model.\n\nRobot, Main Character, Vic, Vic — Animation Set, Alien, Grey Alien, Grumpy Old Man, Mantell, Capped Game Character, Low-Poly Player, Head Sculpt Study (Work in progress), Terror Bird (Work in progress).\n\n## Breakdowns\n\nTurntables and topology. Each sheet pairs the final render with a clay wireframe pass.\n\nCharacter turntables, Robot breakdown, Vic breakdown, Main Character breakdown, Alien breakdown, Grumpy Old Man breakdown, Mantell breakdown.\n\n## Motion & simulation\n\nKeyframed motion studies and physics simulations, playable in the viewer.\n\nGrowing Glowing Cubes, Rigid-Body Bowl, Collision Test, Bouncy Balls.\n\n## Environments & props\n\nHard-surface architecture, props and lettering studies.\n\nMansion Study, Mushroom Study, Knight Game Piece, Slingshot, Theater Name Marquee.\n\n## Science visualization\n\nParticle physics and Earth-history models, many designed as printed teaching tokens.\n\nStandard Model Disc, Up & Down Quark Tokens, Strange & Charm Quark Tokens, Carbon Atom, Hadean Eon Tile, Earth History Pyramid, Long-Neck Dinosaur, Triceratops Token, Ediacaran Fronds, Richard Owen Caricature (Work in progress).\n\n## Product design\n\nFunctional objects designed in Blender for FDM 3D printing. Download the STL to print one.\n\nBelt Holder, Purse Holder, Microscope Holder, Under Desk Drawer — Small, Keyboard Riser, Monitor Accessory Hook, Marble Run Holder, Honeycomb Pen Cup, Lip Balm & Pushpin Holder, Under-Desk Hook, Clothes Hanger Hook, Wall Hook Set, Sticky Note Holder, Wall Can Holder, Corkboard Shelf Bracket, Canvas Corner Bracket, Desk Pen Organizer, Locker Cubby Insert, Arduino Case (Work in progress), Whiteboard Easel Support (Work in progress), Sensor Drawer (Remix · in progress), Stackable Drawer Divider, Toilet Seat Riser, Picture Frame Back, Table Leg Extender, Triangle Brace, iPad Wall Mount — Remix (Remix).\n\n## Downloads\n\nPrintable designs link the STL used for printing (or exported from the Blender source); dimensions have not been re-verified for every part. Display GLBs are normalized to a common preview scale.\n",
     "sourceUrl": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/README.md"
   }
 }

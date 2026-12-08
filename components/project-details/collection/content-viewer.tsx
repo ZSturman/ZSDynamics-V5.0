@@ -2,13 +2,13 @@
 
 import type React from "react"
 
-import { useState, useRef, useEffect, Suspense } from "react"
+import { useState, useRef, useEffect, useCallback, Suspense } from "react"
 
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Play, Pause, Volume2, VolumeX } from "lucide-react"
-import { Canvas } from "@react-three/fiber"
-import { OrbitControls, useGLTF, useAnimations } from "@react-three/drei"
+import { Play, Pause, Volume2, VolumeX, Download } from "lucide-react"
+import { Canvas, useFrame, useThree } from "@react-three/fiber"
+import { OrbitControls, useGLTF, useAnimations, ContactShadows, Html } from "@react-three/drei"
 import * as THREE from "three"
 import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js"
 import { CollectionItem, Project } from "@/types"
@@ -17,6 +17,7 @@ import {
   getCollectionItemOptimizedPath,
   getCollectionItemPosterPath,
   getCollectionItemResolvedPath,
+  getCollectionItemResources,
 } from "@/lib/collection-item-media"
 import { LinkPreviewSurface } from "../link-preview-surface"
 import { trackProjectMediaProgress } from "@/lib/firebase-analytics"
@@ -269,13 +270,18 @@ function VideoContent({ item, project, folderName, collectionName }: { item: Col
 }
 
 function ModelContent({ item, project, folderName, collectionName }: { item: CollectionItem; project: Project; folderName?: string; collectionName?: string }) {
-  const shouldAutoPlay = item.autoPlay === true
-  const shouldLoop = item.loop === true
-  const [isPlaying, setIsPlaying] = useState(shouldAutoPlay)
-  const [hasAnimations, setHasAnimations] = useState(false)
-  
+  // Animated models play by default; an item can opt out with autoPlay: false.
+  const [isPlaying, setIsPlaying] = useState(item.autoPlay !== false)
+  const [clips, setClips] = useState<string[]>([])
+  const [clip, setClip] = useState<string | null>(null)
+  const [autoRotate, setAutoRotate] = useState(true)
+  const shouldLoop = item.loop !== false
+
   const pathOptions = { folderName, collectionName };
   const itemPath = getCollectionItemOptimizedPath(item, pathOptions);
+  const downloads = getCollectionItemResources(item).filter(
+    (resource) => resource.category === "download" || resource.type === "download",
+  );
 
   useEffect(() => {
     trackProjectMediaProgress({
@@ -291,36 +297,155 @@ function ModelContent({ item, project, folderName, collectionName }: { item: Col
     });
   }, [collectionName, item.id, item.type, itemPath, project.id, project.slug, project.title]);
 
+  const handleClipsDetected = useCallback((names: string[]) => {
+    setClips(names)
+    setClip((current) => (current && names.includes(current) ? current : names[0] ?? null))
+    // Animated models stay still so the motion reads clearly; static ones slowly turn.
+    setAutoRotate(names.length === 0)
+  }, [])
+
   return (
-    <div className="w-full max-w-4xl aspect-square relative border-2 border-white">
-      <Canvas camera={{ position: [3, 2, 4.5], fov: 50 }} className="rounded-lg">
-        <ambientLight intensity={1.25} />
-        <directionalLight position={[10, 10, 5]} intensity={2.5} />
-        <directionalLight position={[-10, -10, -5]} intensity={1} />
-        <Suspense fallback={null}>
-          <Model3D 
-            path={itemPath || ""} 
-            isPlaying={isPlaying} 
-            loop={shouldLoop}
-            onAnimationsDetected={(hasAnims) => setHasAnimations(hasAnims)} 
-          />
-        </Suspense>
-        <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
-      </Canvas>
-      {hasAnimations && (
-        <Button
-          size="icon"
-          variant="secondary"
-          className="absolute top-4 right-4"
-          onClick={() => setIsPlaying(!isPlaying)}
+    <div className="w-full max-w-4xl" data-testid="collection-model-viewer">
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border/60 bg-[radial-gradient(ellipse_at_top,_#3a3f4a_0%,_#1b1e24_55%,_#0f1114_100%)] sm:aspect-[4/3]">
+        <Canvas
+          shadows
+          dpr={[1, 2]}
+          camera={{ position: [3, 2, 4.5], fov: 40, near: 0.01, far: 200 }}
+          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }}
         >
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </Button>
-      )}
-      <p className="text-xs text-muted-foreground text-center mt-2">
-        Drag to rotate • Scroll to zoom • Right-click to pan
-      </p>
+          <hemisphereLight args={["#f4f1ea", "#2a2d33", 1.1]} />
+          <directionalLight position={[4, 6, 4]} intensity={2.6} castShadow shadow-mapSize={[1024, 1024]} />
+          <directionalLight position={[-5, 3, -2]} intensity={0.8} color="#cfe0ff" />
+          <directionalLight position={[0, 4, -6]} intensity={1.4} />
+          <Suspense fallback={<LoadingIndicator />}>
+            <AutoFrame>
+              <Model3D
+                path={itemPath || ""}
+                isPlaying={isPlaying}
+                loop={shouldLoop}
+                clip={clip}
+                onClipsDetected={handleClipsDetected}
+              />
+            </AutoFrame>
+            <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={12} blur={2.4} far={6} resolution={512} color="#000000" />
+          </Suspense>
+          <OrbitControls
+            makeDefault
+            enablePan
+            enableZoom
+            enableRotate
+            autoRotate={autoRotate}
+            autoRotateSpeed={0.9}
+            onStart={() => setAutoRotate(false)}
+          />
+        </Canvas>
+        {clips.length > 0 && (
+          <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center gap-2">
+            <Button
+              size="icon"
+              variant="secondary"
+              aria-label={isPlaying ? "Pause animation" : "Play animation"}
+              onClick={() => setIsPlaying(!isPlaying)}
+            >
+              {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </Button>
+            {clips.length > 1 &&
+              clips.map((name) => (
+                <Button
+                  key={name}
+                  size="sm"
+                  variant={name === clip ? "default" : "secondary"}
+                  className="h-8 rounded-full px-3 text-xs"
+                  aria-pressed={name === clip}
+                  onClick={() => {
+                    setClip(name)
+                    setIsPlaying(true)
+                  }}
+                >
+                  {formatClipName(name)}
+                </Button>
+              ))}
+          </div>
+        )}
+      </div>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan</p>
+        {downloads.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {downloads.map((resource) => (
+              <a
+                key={resource.url}
+                href={resource.url}
+                download
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {resource.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
+  )
+}
+
+/**
+ * Stands the model on the floor and frames the camera around it. Waits a few frames so
+ * the first animation pose is applied, then measures the posed mesh precisely (skinning
+ * and morph targets included); bind-pose bounds can be far from what is on screen.
+ */
+function AutoFrame({ children }: { children: React.ReactNode }) {
+  const inner = useRef<THREE.Group>(null)
+  const frames = useRef(0)
+  const [fitted, setFitted] = useState(false)
+  const { camera, controls } = useThree() as unknown as {
+    camera: THREE.PerspectiveCamera
+    controls: { target: THREE.Vector3; update: () => void } | null
+  }
+
+  useFrame(() => {
+    const group = inner.current
+    if (fitted || !group) return
+    frames.current += 1
+    if (frames.current < 4) return
+    group.position.set(0, 0, 0)
+    group.updateWorldMatrix(true, true)
+    const box = new THREE.Box3().setFromObject(group, true)
+    if (box.isEmpty()) return
+    const size = box.getSize(new THREE.Vector3())
+    const center = box.getCenter(new THREE.Vector3())
+    group.position.set(-center.x, -box.min.y, -center.z)
+    const radius = Math.max(size.length() / 2, 1e-3)
+    const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.02
+    const target = new THREE.Vector3(0, size.y / 2, 0)
+    camera.position.copy(target).addScaledVector(new THREE.Vector3(0.55, 0.32, 1).normalize(), distance)
+    camera.near = distance / 200
+    camera.far = distance * 50
+    camera.updateProjectionMatrix()
+    if (controls) {
+      controls.target.copy(target)
+      controls.update()
+    }
+    setFitted(true)
+  })
+
+  return (
+    <group ref={inner} visible={fitted}>
+      {children}
+    </group>
+  )
+}
+
+function formatClipName(name: string) {
+  return name.replace(/[_.]+/g, " ").replace(/\s*\d{2,}$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim() || name
+}
+
+function LoadingIndicator() {
+  return (
+    <Html center>
+      <div className="whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs text-white">Loading model…</div>
+    </Html>
   )
 }
 
@@ -328,53 +453,64 @@ interface Model3DProps {
   path: string
   isPlaying: boolean
   loop: boolean
-  onAnimationsDetected: (hasAnimations: boolean) => void
+  clip: string | null
+  onClipsDetected: (names: string[]) => void
 }
 
-function Model3D({ path, isPlaying, loop, onAnimationsDetected }: Model3DProps) {
-  // Determine file type
+function Model3D({ path, isPlaying, loop, clip, onClipsDetected }: Model3DProps) {
   const isOBJ = path.toLowerCase().endsWith('.obj')
   const isGLTF = path.toLowerCase().endsWith('.gltf') || path.toLowerCase().endsWith('.glb')
-  
-  // Render the appropriate model component based on file type
+
   if (isGLTF) {
-    return <GLTFModel path={path} isPlaying={isPlaying} loop={loop} onAnimationsDetected={onAnimationsDetected} />
+    return <GLTFModel path={path} isPlaying={isPlaying} loop={loop} clip={clip} onClipsDetected={onClipsDetected} />
   }
-  
+
   if (isOBJ) {
-    return <OBJModel path={path} onAnimationsDetected={onAnimationsDetected} />
+    return <OBJModel path={path} onClipsDetected={onClipsDetected} />
   }
-  
+
   return null
 }
 
-function GLTFModel({ path, isPlaying, loop, onAnimationsDetected }: Model3DProps) {
+function GLTFModel({ path, isPlaying, loop, clip, onClipsDetected }: Model3DProps) {
   const group = useRef<THREE.Group>(null)
   const { scene, animations } = useGLTF(path)
   const { actions, names } = useAnimations(animations, group)
 
   useEffect(() => {
-    onAnimationsDetected(animations.length > 0)
-  }, [animations, onAnimationsDetected])
+    scene.traverse((object) => {
+      const mesh = object as THREE.Mesh
+      if (mesh.isMesh) {
+        mesh.castShadow = true
+        mesh.receiveShadow = true
+      }
+    })
+  }, [scene])
 
   useEffect(() => {
-    if (names.length > 0 && actions[names[0]]) {
-      const action = actions[names[0]]
-      if (action) {
-        action.setLoop(loop ? 2201 : 2200, Infinity) // LoopRepeat : LoopOnce
-        if (isPlaying) {
-          action.play()
-        } else {
-          action.stop()
-        }
-      }
+    onClipsDetected(names)
+  }, [names, onClipsDetected])
+
+  useEffect(() => {
+    const action = clip ? actions[clip] : undefined
+    if (!action) return
+    action.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity)
+    action.clampWhenFinished = !loop
+    action.reset().fadeIn(0.25).play()
+    return () => {
+      action.fadeOut(0.25)
     }
-  }, [isPlaying, loop, actions, names])
+  }, [actions, clip, loop])
+
+  useEffect(() => {
+    const action = clip ? actions[clip] : undefined
+    if (action) action.paused = !isPlaying
+  }, [actions, clip, isPlaying])
 
   return <primitive ref={group} object={scene} />
 }
 
-function OBJModel({ path, onAnimationsDetected }: Omit<Model3DProps, 'isPlaying' | 'loop'>) {
+function OBJModel({ path, onClipsDetected }: Pick<Model3DProps, 'path' | 'onClipsDetected'>) {
   const group = useRef<THREE.Group>(null)
   const [model, setModel] = useState<THREE.Group | null>(null)
   
@@ -395,14 +531,14 @@ function OBJModel({ path, onAnimationsDetected }: Omit<Model3DProps, 'isPlaying'
         object.scale.multiplyScalar(scale)
         
         setModel(object)
-        onAnimationsDetected(false)
+        onClipsDetected([])
       },
       undefined,
       (error) => {
         console.error('Error loading OBJ:', error)
       }
     )
-  }, [path, onAnimationsDetected])
+  }, [path, onClipsDetected])
 
   if (!model) {
     return null

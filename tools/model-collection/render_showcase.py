@@ -15,12 +15,16 @@ import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from look import apply_look  # noqa: E402
+
 ROOT = Path(os.environ.get('MODEL_COLLECTION_ROOT', Path(__file__).resolve().parents[3] / '_Collections' / '3D Models Collection')).expanduser().resolve()
 ap = argparse.ArgumentParser()
 ap.add_argument('--id', required=True)
 ap.add_argument('--turntable', type=int, default=0, help='frames for a 360-degree turntable (0 = none)')
 ap.add_argument('--res', type=int, default=1920)
 ap.add_argument('--samples', type=int, default=64)
+ap.add_argument('--scene-frames', default='', help='render a fixed-camera loop of the scene timeline, e.g. "1-120:2"')
 ap.add_argument('--sequence', default='', help='actions to play in order, e.g. "Walking:1-25x2,StretchUp:1-8" (armature = spec action owner)')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 spec = next(m for m in json.loads((ROOT / 'catalog/models.json').read_text())['models'] if m['id'] == args.id)
@@ -31,10 +35,16 @@ out.mkdir(parents=True, exist_ok=True)
 # ---------- load and isolate the reviewed selection ----------
 sources = spec.get('sources', [spec['source']])
 if sources[0].lower().endswith('.blend'):
-    try:
-        bpy.ops.wm.open_mainfile(filepath=str(ROOT / sources[0]), load_ui=False, use_scripts=False)
-    except RuntimeError as exc:  # legacy files report repaired shape keys but still load
-        print('LOAD_WARNING', exc)
+    if spec.get('clean_scene'):
+        from look import append_clean
+        append_clean(ROOT / sources[0], spec['objects'])
+    else:
+        try:
+            bpy.ops.wm.open_mainfile(filepath=str(ROOT / sources[0]), load_ui=False, use_scripts=False)
+        except RuntimeError as exc:  # legacy files report repaired shape keys but still load
+            print('LOAD_WARNING', exc)
+    if bpy.context.object and bpy.context.object.mode != 'OBJECT':  # files saved in edit mode
+        bpy.ops.object.mode_set(mode='OBJECT')
     chosen = [bpy.data.objects[n] for n in spec['objects']]
 else:
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -46,6 +56,10 @@ else:
         new[0].name = Path(f).stem
         chosen += new
 scene = bpy.context.scene
+for extra in spec.get('append_actions', []):
+    with bpy.data.libraries.load(str(ROOT / extra['source']), link=False) as (src, dst):
+        dst.actions = [a for a in src.actions if a in extra['actions']]
+apply_look(spec, chosen)
 for o in chosen:
     if o.name in spec.get('display_offsets', {}):
         o.location += Vector(spec['display_offsets'][o.name])
@@ -72,11 +86,15 @@ for o in list(scene.objects):
 geometry = [o for o in chosen if o.type in {'MESH', 'CURVE', 'FONT', 'SURFACE', 'META'}]
 for o in chosen:
     o.hide_set(False)
-    if o.animation_data:
+    if o.animation_data and not spec.get('scene_animation'):
         for t in o.animation_data.nla_tracks:
             t.mute = True
         o.animation_data.action = None
 act = spec.get('action')
+if not act and spec.get('clips'):
+    act = {'object': spec['clip_owner'], 'name': spec['clips'][0]['action']}
+if not act and spec.get('bake_morph'):
+    act = {'object': spec['bake_morph']['owner'], 'name': spec['bake_morph']['clips'][0]['action']}
 if act:
     owner = bpy.data.objects[act['object']]
     a = bpy.data.actions[act['name']]
@@ -305,6 +323,23 @@ if args.turntable:
         loc, rot3 = base[o.name]
         o.location = loc
         o.rotation_euler = rot3.to_euler()
+    r.resolution_x, r.resolution_y = args.res, round(args.res * 9 / 16)
+    ee.taa_render_samples = args.samples
+
+# ---------- scene timeline loop (fixed camera) ----------
+if args.scene_frames:
+    rng, _, step = args.scene_frames.partition(':')
+    a, b = (int(v) for v in rng.split('-'))
+    sdir = out / 'sequence'
+    sdir.mkdir(exist_ok=True)
+    for f in sdir.glob('*.png'):
+        f.unlink()
+    r.resolution_x, r.resolution_y = 1280, 720
+    ee.taa_render_samples = max(16, args.samples // 2)
+    for n, fr in enumerate(range(a, b + 1, int(step or 1))):
+        scene.frame_set(fr)
+        render(sdir / f'{n:04d}.png')
+    scene.frame_set(frame)
     r.resolution_x, r.resolution_y = args.res, round(args.res * 9 / 16)
     ee.taa_render_samples = args.samples
 

@@ -37,10 +37,10 @@ for model in models:
            '--', '--id', model['id']]
     try:
         with (out / 'blender.log').open('w') as log:
-            result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=90)
+            result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=420)
         status = 'ok' if result.returncode == 0 else f'error:{result.returncode}'
     except subprocess.TimeoutExpired:
-        status = 'timeout:90s'
+        status = 'timeout:420s'
     results.append({'id': model['id'], 'status': status})
     print(model['id'], status, flush=True)
 (ROOT / 'catalog/preview-run.json').write_text(json.dumps(results, indent=2) + '\n')

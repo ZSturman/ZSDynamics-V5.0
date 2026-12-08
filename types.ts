@@ -101,6 +101,7 @@ export type CollectionItem = {
   type: CollectionItemType;
   loop?: boolean; // Whether video/animation should loop
   autoPlay?: boolean; // Whether video should autoplay (defaults to true for thumbnails/banners/posters)
+  status?: string; // Short state label shown as a badge, e.g. "Work in progress"
 };
 
 export interface WorkLog {

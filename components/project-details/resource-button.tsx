@@ -29,7 +29,8 @@ export default function ResourceButton({
   const { setPreviousPath } = useBreadcrumb();
 
   // Check if this is a folio resource (local project link)
-  const isFolio = resource.type === "folio" || resource.type === "Folio" || (typeof resource.url === "string" && resource.url.startsWith("/projects/") && resource.category !== "download");
+  const isDownload = resource.category === "download" || resource.type === "download";
+  const isFolio = !isDownload && (resource.type === "folio" || resource.type === "Folio" || (typeof resource.url === "string" && resource.url.startsWith("/projects/") && resource.category !== "download"));
 
   const icon = bestIconPath(isFolio ? "folio" : resource.type, undefined, resource);
   const shouldInvertIcon = icon.startsWith("/icons/") && !icon.startsWith("/icons/favicons/");
@@ -55,6 +56,13 @@ export default function ResourceButton({
   // The legacy icon controls still open their original destinations.
   const handleLegacyClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     handleClick(event);
+    if (isDownload) {
+      const link = document.createElement("a");
+      link.href = resource.url;
+      link.download = "";
+      link.click();
+      return;
+    }
     if (isFolio) window.location.assign(resource.url);
     else window.open(resource.url, "_blank", "noopener,noreferrer");
   };
@@ -119,6 +127,31 @@ export default function ResourceButton({
   }
   
   const internal = resource.url.startsWith("/") && !resource.url.startsWith("//");
+  if (isDownload) {
+    return (
+      <Button
+        asChild
+        variant={prominent ? "default" : "outline"}
+        className={cn("min-h-11 max-w-full justify-start gap-2 whitespace-normal text-left", className)}
+      >
+        <a
+          href={resource.url}
+          download
+          data-analytics-item="project_resource"
+          data-analytics-item-id={resource.id || resource.url}
+          data-analytics-item-type={resource.type}
+          data-analytics-item-label={resource.label}
+          data-analytics-project-slug={currentProject?.slug || currentProject?.id}
+          data-analytics-project-title={currentProject?.title || currentProject?.name}
+          data-analytics-skip="true"
+          onClick={handleClick}
+        >
+          <Image className="shrink-0 dark:invert" src={icon} alt="" width={iconSize} height={iconSize} />
+          {resource.label}
+        </a>
+      </Button>
+    );
+  }
   return (
     <Button
       asChild

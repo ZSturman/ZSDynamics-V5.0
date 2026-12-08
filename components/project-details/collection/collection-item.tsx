@@ -185,6 +185,14 @@ function CollectionItemWrapper({ item, onRequestFullscreen, children, className,
       {/* Content Area */}
       <div className="relative group aspect-video max-w-full bg-muted/60">
         {children}
+        {item.status && (
+          <span
+            data-testid="collection-item-status"
+            className="pointer-events-none absolute left-2 top-2 rounded-full bg-amber-400/95 px-2 py-0.5 text-[11px] font-semibold text-black shadow-sm"
+          >
+            {item.status}
+          </span>
+        )}
       </div>
 
             {item.label && (
@@ -668,14 +676,28 @@ function ModelViewer({ item, onRequestFullscreen, folderName, collectionName, pr
     
     const optimizedThumbnailPath = getOptimizedThumbnail();
     
+    const isVideoThumbnail = /\.(mp4|webm)$/i.test(optimizedThumbnailPath);
     return (
       <CollectionItemWrapper item={item} onRequestFullscreen={onRequestFullscreen} project={project}>
-        <Image 
-          src={optimizedThumbnailPath} 
-          alt={item.label || "3D Model preview"} 
-          fill
-          className="object-cover" 
-        />
+        {isVideoThumbnail ? (
+          <video
+            src={optimizedThumbnailPath}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={item.label || "3D Model preview"}
+          />
+        ) : (
+          <Image
+            src={optimizedThumbnailPath}
+            alt={item.label || "3D Model preview"}
+            fill
+            className="object-cover"
+          />
+        )}
       </CollectionItemWrapper>
     );
   }

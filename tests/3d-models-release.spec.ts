@@ -9,15 +9,33 @@ test.beforeEach(async ({ context, page }) => {
   await context.route(/https:\/\/[^/]*(google-analytics\.com|googletagmanager\.com)\//, route => route.abort());
 });
 
-test("curated collection tabs load every preview", async ({ page }) => {
+type Item = { id: string; type: string; path: string; thumbnail?: string; status?: string; resources?: Array<{ url: string; category?: string; label: string }> };
+type Group = { label: string; items: Item[] };
+
+async function loadProject(request: import("@playwright/test").APIRequestContext) {
+  const response = await request.get("/api/projects/3d-models-collection.json");
+  expect(response.ok()).toBe(true);
+  const { data } = await response.json();
+  return data as { collection: Record<string, Group> };
+}
+
+function readGlb(bytes: Buffer) {
+  expect(bytes.toString("ascii", 0, 4)).toBe("glTF");
+  const length = bytes.readUInt32LE(12);
+  return JSON.parse(bytes.toString("utf8", 20, 20 + length));
+}
+
+test("collection tabs load every preview", async ({ page, request }) => {
+  const project = await loadProject(request);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/projects/3d-models-collection");
   await expect(page.getByRole("heading", { name: "Blender 3D Modeling", exact: true }).first()).toBeVisible();
-  for (const [name, count] of [["Characters", 6], ["Breakdowns", 7], ["Environments & props", 2], ["Product design", 4]] as const) {
+  for (const [name, group] of Object.entries(project.collection)) {
     await page.getByRole("tab", { name, exact: true }).click();
     const panel = page.getByRole("tabpanel").filter({ has: page.getByRole("heading", { name, exact: true }) });
-    await expect(panel.locator('[data-testid="collection-item-card"]')).toHaveCount(count);
+    await expect(panel.locator('[data-testid="collection-item-card"]')).toHaveCount(group.items.length);
+    await expect(panel.locator('[data-testid="collection-item-status"]')).toHaveCount(group.items.filter(item => item.status).length);
     for (const image of await panel.locator("img").all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate(element =>
@@ -27,43 +45,48 @@ test("curated collection tabs load every preview", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("published GLBs contain selected parts and isolated walk clips", async ({ request }) => {
-  const response = await request.get("/api/projects/3d-models-collection.json");
-  expect(response.ok()).toBe(true);
-  const { data: project } = await response.json();
-  const items = Object.entries(project.collection as Record<string, { items: Array<{ id: string; type: string; path: string }> }>)
+test("published GLBs, animation clips and downloads", async ({ request }) => {
+  const project = await loadProject(request);
+  const items = Object.entries(project.collection)
     .filter(([name]) => name !== "In use" && name !== "Breakdowns")
     .flatMap(([, group]) => group.items);
-  expect(items).toHaveLength(12);
+  expect(items.length).toBeGreaterThanOrEqual(50);
+  const clips: Record<string, string[]> = {};
   for (const item of items.filter(item => item.type === "3d-model")) {
     const file = await request.get(item.path);
     expect(file.ok(), item.id).toBe(true);
-    const bytes = await file.body();
-    expect(bytes.toString("ascii", 0, 4), item.id).toBe("glTF");
-    const length = bytes.readUInt32LE(12);
-    const gltf = JSON.parse(bytes.toString("utf8", 20, 20 + length));
+    const gltf = readGlb(await file.body());
     expect(gltf.meshes.length, item.id).toBeGreaterThanOrEqual(item.id === "under-desk-drawer" ? 4 : 1);
-    if (item.id === "robot" || item.id === "main-character") {
-      expect(gltf.skins, item.id).toHaveLength(1);
-      expect(gltf.animations, item.id).toHaveLength(1);
-      expect(gltf.animations[0].name).toBe(item.id === "robot" ? "Walking" : "Walking.001");
-    } else {
-      expect(gltf.animations || [], item.id).toHaveLength(0);
+    clips[item.id] = (gltf.animations || []).map((animation: { name: string }) => animation.name);
+  }
+  expect(clips["robot"]).toEqual(["Walk", "All moves", "Jump", "Duck", "Stretch", "Death"]);
+  expect(clips["main-character"]).toEqual(["Idle", "Walk", "Run", "Sneak", "Crouch", "Jump", "Death"]);
+  expect(clips["vic-animation-set"]).toEqual(["Idle", "Walk", "Run", "Swim", "Out of breath"]);
+  for (const id of ["glowing-cubes", "rigid-body-bowl", "long-neck", "ediacaran-fronds"]) {
+    expect(clips[id], id).toHaveLength(1);
+  }
+  for (const item of items) {
+    for (const resource of (item.resources || []).filter(resource => resource.category === "download")) {
+      const file = await request.get(resource.url);
+      expect(file.ok(), `${item.id} ${resource.url}`).toBe(true);
+      const head = (await file.body()).subarray(0, 4).toString("binary");
+      if (resource.url.endsWith(".zip")) expect(head, item.id).toBe("PK\u0003\u0004");
+      if (resource.url.endsWith(".glb")) expect(head, item.id).toBe("glTF");
+      if (resource.url.endsWith(".stl")) expect((await file.body()).length, item.id).toBeGreaterThan(84);
     }
   }
 });
 
 test("breakdowns tab plays the turntable reel", async ({ request }) => {
-  const response = await request.get("/api/projects/3d-models-collection.json");
-  const { data: project } = await response.json();
-  const reel = project.collection["Breakdowns"].items.find((item: { id: string }) => item.id === "character-turntables");
+  const project = await loadProject(request);
+  const reel = project.collection["Breakdowns"].items.find(item => item.id === "character-turntables")!;
   expect(reel.type).toBe("video");
   const file = await request.get(reel.path);
   expect(file.ok()).toBe(true);
   expect((await file.body()).toString("ascii", 4, 8)).toBe("ftyp");
 });
 
-test("robot viewer loads its walking animation and closes on mobile", async ({ page }, testInfo) => {
+test("robot viewer plays, switches clips and offers a download", async ({ page }, testInfo) => {
   await page.goto("/projects/3d-models-collection");
   await page.getByRole("tab", { name: "Characters", exact: true }).click();
   const loaded = page.waitForResponse(response => /robot-[^/]+\.glb/.test(response.url()) && response.ok());
@@ -72,7 +95,10 @@ test("robot viewer loads its walking animation and closes on mobile", async ({ p
   const viewer = page.getByTestId("collection-fullscreen");
   await expect(viewer.getByRole("heading", { name: "Robot", exact: true })).toBeVisible();
   await expect(viewer.locator("canvas")).toBeVisible();
-  await expect(viewer.locator("svg.lucide-pause")).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Pause animation" })).toBeVisible();
+  await viewer.getByRole("button", { name: "Death", exact: true }).click();
+  await expect(viewer.getByRole("button", { name: "Death", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(viewer.getByTestId("collection-model-viewer").getByRole("link", { name: /Download GLB/ })).toHaveAttribute("download", "");
   await page.screenshot({ path: `artifacts/3d-models-${testInfo.project.name}.png` });
   await viewer.getByRole("button", { name: "Close preview" }).click();
   await expect(viewer).toHaveCount(0);
