@@ -675,13 +675,18 @@ function ModelViewer({ item, onRequestFullscreen, folderName, collectionName, pr
     };
     
     const optimizedThumbnailPath = getOptimizedThumbnail();
-    
+
     const isVideoThumbnail = /\.(mp4|webm)$/i.test(optimizedThumbnailPath);
+    // A still keeps the card recognizable before the loop loads or where autoplay is blocked.
+    const posterPath = item.poster
+      ? resolveProjectAssetPath(item.poster, { folderName, collectionName, itemId: item.id }) || item.poster
+      : undefined;
     return (
       <CollectionItemWrapper item={item} onRequestFullscreen={onRequestFullscreen} project={project}>
         {isVideoThumbnail ? (
           <video
             src={optimizedThumbnailPath}
+            poster={posterPath}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             autoPlay
             muted

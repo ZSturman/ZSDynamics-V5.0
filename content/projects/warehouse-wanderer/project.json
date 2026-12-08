@@ -45,5 +45,8 @@
     "limitations": [
       "Independent, unofficial prototype with no retailer affiliation. Prior Android emulator flows passed; no physical Android acceptance is established. Native builds require a compatible JDK/Android SDK. Optional map features need your own API key."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.png"
   }
 }

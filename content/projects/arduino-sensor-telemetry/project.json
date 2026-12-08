@@ -47,5 +47,8 @@
     "limitations": [
       "Hardware/software prototype with simulator support. Firmware upload, real wiring, sensor accuracy and serial reliability require physical-board acceptance. Bluetooth is a planned extension."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.jpg"
   }
 }

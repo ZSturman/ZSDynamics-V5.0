@@ -261,6 +261,7 @@ for m in models:
         if 'glb' in pg.get('downloads', []):
             resources.append({'type': 'download', 'category': 'download',
                               'label': 'Download GLB (animated)' if clips else 'Download GLB', 'url': path})
+    still = thumb
     loop = pg.get('card_loop')
     if isinstance(loop, str):
         step = int(loop.rsplit(':', 1)[1]) if loop.startswith('scene:') else 1
@@ -268,6 +269,8 @@ for m in models:
     item = {'id': mid, 'label': m['title'], 'type': kind, 'path': path, 'thumbnail': thumb,
             'oneLiner': pg['one_liner'], 'summary': summary.strip(), 'resources': resources,
             'autoPlay': True, 'loop': True}
+    if thumb != still:  # loop cards keep the beauty still as their poster frame
+        item['poster'] = still
     if pg.get('status'):
         item['status'] = pg['status']
     items[mid] = item

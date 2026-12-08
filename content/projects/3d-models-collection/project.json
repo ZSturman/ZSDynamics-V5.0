@@ -69,7 +69,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 0
+          "order": 0,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-f2c8c6e0-optimized.webp"
         },
         {
           "id": "main-character",
@@ -89,7 +90,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 1
+          "order": 1,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-57035d52-optimized.webp"
         },
         {
           "id": "robot-remake",
@@ -110,7 +112,8 @@
           "autoPlay": true,
           "loop": true,
           "status": "Claude × Zachary Sturman",
-          "order": 2
+          "order": 2,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-remake-f77f5f47-optimized.webp"
         },
         {
           "id": "vic",
@@ -150,7 +153,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 4
+          "order": 4,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-animation-set-17840406-optimized.webp"
         },
         {
           "id": "alien",
@@ -250,7 +254,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 9
+          "order": 9,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/unity-character-80bf7364-optimized.webp"
         },
         {
           "id": "low-poly-player",
@@ -270,7 +275,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 10
+          "order": 10,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/low-poly-player-84b17b39-optimized.webp"
         },
         {
           "id": "head-study",
@@ -418,7 +424,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 0
+          "order": 0,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/glowing-cubes-d8a609ba-optimized.webp"
         },
         {
           "id": "rigid-body-bowl",
@@ -438,7 +445,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 1
+          "order": 1,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/rigid-body-bowl-0ee0baaa-optimized.webp"
         },
         {
           "id": "collision-test",
@@ -458,7 +466,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 2
+          "order": 2,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/collision-test-2c87a31b-optimized.webp"
         },
         {
           "id": "bouncy-balls",
@@ -500,7 +509,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 4
+          "order": 4,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-edc12786-optimized.webp"
         }
       ]
     },
@@ -843,7 +853,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 7
+          "order": 7,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/long-neck-369e2aef-optimized.webp"
         },
         {
           "id": "triceratops-token",
@@ -889,7 +900,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 9
+          "order": 9,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ediacaran-fronds-8a71f8e7-optimized.webp"
         },
         {
           "id": "richard-owen",
@@ -1120,7 +1132,8 @@
           "autoPlay": true,
           "loop": true,
           "status": "Claude × Zachary Sturman",
-          "order": 3
+          "order": 3,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mega-case-remake-exploded-9d56831f-optimized.webp"
         },
         {
           "id": "under-desk-drawer",
@@ -1146,7 +1159,8 @@
           ],
           "autoPlay": true,
           "loop": true,
-          "order": 4
+          "order": 4,
+          "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-95b1520c-optimized.webp"
         },
         {
           "id": "keyboard-riser",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-12T17:59:41.585083+00:00",
+  "generated_at": "2026-12-08T15:41:26.185577+00:00",
   "data": {
     "id": "71c0905b-270a-510c-b632-b6615918bda7",
     "slug": "workspace-telemetry",
@@ -49,6 +49,9 @@
       "limitations": [
         "Development service. Configure private destinations locally; review optional integration and retention settings before use. No personal activity history is included."
       ]
+    },
+    "images": {
+      "thumbnail": "images/thumbnail.png"
     },
     "readme": {
       "content": "# Workspace Telemetry\n\nA local-first Python telemetry and work-session service with explicit evidence, retention and mocked integration tests.\n\n## Implementation\n\nA Python package separates normalized event ingestion, work-session state, evidence exports and optional Notion writes. Tests use temporary directories and mocked remote calls.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Workspace-Telemetry)\n\n[Validation and next steps](https://github.com/ZSturman/Workspace-Telemetry/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nDevelopment service. Configure private destinations locally; review optional integration and retention settings before use. No personal activity history is included.\n",

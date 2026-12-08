@@ -94,6 +94,7 @@ export type CollectionItem = {
   previewFrames?: Array<string | { path?: string }>;
   previewIntervalMs?: number;
   thumbnail?: string | { path?: string }; // Can be image or video
+  poster?: string; // Still image shown while a video thumbnail loads or when it cannot autoplay
   resource?: Resource; // Single resource (legacy)
   resources?: Resource[]; // Multiple resources
   url?: string;

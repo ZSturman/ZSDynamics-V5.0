@@ -45,5 +45,8 @@
     "limitations": [
       "Prototype for Apple-platform testing. Running generated UI tests needs macOS and Xcode. Linear flows intentionally do not replace arbitrary handwritten UI automation."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.png"
   }
 }

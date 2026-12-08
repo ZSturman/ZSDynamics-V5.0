@@ -193,6 +193,12 @@ export function getCollectionItemPosterPath(
   item: CollectionItem,
   options?: CollectionItemPathOptions,
 ): string | undefined {
+  const explicitPoster = extractPathValue(item.poster);
+  if (explicitPoster) {
+    const resolvedPoster = resolveProjectAssetPath(explicitPoster, getPathOptions(item, options)) || explicitPoster;
+    return getRenderableProjectPreviewPath(resolvedPoster);
+  }
+
   const resolvedThumbnail = getCollectionItemResolvedThumbnail(item, options);
   if (resolvedThumbnail) {
     if (isVideoFile(resolvedThumbnail)) {

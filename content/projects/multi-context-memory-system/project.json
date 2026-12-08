@@ -45,5 +45,8 @@
     "limitations": [
       "Simulation-first research prototype. Synthetic results do not establish physical-world recognition accuracy or a deployed autonomous system."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.png"
   }
 }

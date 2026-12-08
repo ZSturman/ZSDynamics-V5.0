@@ -994,7 +994,9 @@ def _copy_file_if_exists(src: Optional[Path], dest_dir: Path, copied: List[str],
         return None
 
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / src.name
+    # The site trims stored paths, so a name with edge whitespace (common in
+    # Notion uploads) would never resolve. Publish it without that whitespace.
+    dest = dest_dir / (src.name.strip() or src.name)
     shutil.copy2(src, dest)
     copied.append(str(dest))
     return dest.name

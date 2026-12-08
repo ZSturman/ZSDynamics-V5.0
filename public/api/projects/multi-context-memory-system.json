@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-12T17:59:41.584303+00:00",
+  "generated_at": "2026-12-08T15:41:26.184385+00:00",
   "data": {
     "id": "77904de9-4d29-58f5-8eec-a79cbf23f3c4",
     "slug": "multi-context-memory-system",
@@ -49,6 +49,9 @@
       "limitations": [
         "Simulation-first research prototype. Synthetic results do not establish physical-world recognition accuracy or a deployed autonomous system."
       ]
+    },
+    "images": {
+      "thumbnail": "images/thumbnail.png"
     },
     "readme": {
       "content": "# Multi-Context Memory System\n\nA simulation-first Python memory architecture with episodic recall, state machines and scenario-based tests.\n\n## Implementation\n\nThe Python CLI runs deterministic scenarios through memory, recall and state-machine components. YAML configuration separates scenario inputs from the runtime; an optional Streamlit dashboard inspects results.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Multi-Context-Memory-System)\n\n[Validation and next steps](https://github.com/ZSturman/Multi-Context-Memory-System/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nSimulation-first research prototype. Synthetic results do not establish physical-world recognition accuracy or a deployed autonomous system.\n",

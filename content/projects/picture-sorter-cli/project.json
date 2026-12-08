@@ -45,5 +45,8 @@
     "limitations": [
       "Classification quality is provisional. Audio sorting, undo/journaling and a distributable app are not implemented. Optional model downloads can be large; test first on copies of your files."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.png"
   }
 }

@@ -45,5 +45,8 @@
     "limitations": [
       "Research tools, not clinical speech assessment. Real recordings, transcripts and derived personal outputs are deliberately excluded. FFmpeg is needed for formats other than supported WAV input."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.png"
   }
 }

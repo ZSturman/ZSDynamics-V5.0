@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:46:04.536487+00:00",
+  "generated_at": "2026-12-08T15:46:45.008649+00:00",
   "data": {
     "id": "306aec94-4d3c-8067-909b-da087d8b0c26",
     "slug": "history-of-everything-coloring-book",
@@ -76,14 +76,14 @@
             "label": "26_Vedic Period // Shang Dynasty.PNG",
             "order": 3,
             "type": "image",
-            "filePath": " Shang Dynasty.PNG"
+            "filePath": "Shang Dynasty.PNG"
           },
           {
             "id": "313aec94-4d3c-80e5-9729-c9b88b16f54d",
             "label": "25_Akkadian Empire // Babylonian Dynasty.PNG",
             "order": 4,
             "type": "image",
-            "filePath": " Babylonian Dynasty.PNG"
+            "filePath": "Babylonian Dynasty.PNG"
           },
           {
             "id": "313aec94-4d3c-800c-9075-f8d3166536ab",
@@ -97,7 +97,7 @@
             "label": "23_Mesopotamia // Indus Valley.PNG",
             "order": 6,
             "type": "image",
-            "filePath": " Indus Valley.PNG"
+            "filePath": "Indus Valley.PNG"
           },
           {
             "id": "313aec94-4d3c-802c-86a6-d613bf2eef3e",

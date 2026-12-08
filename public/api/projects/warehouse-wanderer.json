@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-12T17:54:27.173651+00:00",
+  "generated_at": "2026-12-08T15:41:26.185381+00:00",
   "data": {
     "id": "366db058-5aae-5db3-a3f4-5674df96fa94",
     "slug": "warehouse-wanderer",
@@ -49,6 +49,9 @@
       "limitations": [
         "Independent, unofficial prototype with no retailer affiliation. Prior Android emulator flows passed; no physical Android acceptance is established. Native builds require a compatible JDK/Android SDK. Optional map features need your own API key."
       ]
+    },
+    "images": {
+      "thumbnail": "images/thumbnail.png"
     },
     "readme": {
       "content": "# Warehouse Wanderer\n\nAn Android/iOS warehouse-visit passport with local visit tracking, wishlists and targeted UI tests.\n\n## Implementation\n\nExpo/React Native screens use local persistence and warehouse data providers. Config plugins preserve native setup when Expo regenerates Android and iOS hosts.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Warehouse-Wanderer)\n\n[Validation and next steps](https://github.com/ZSturman/Warehouse-Wanderer/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nIndependent, unofficial prototype with no retailer affiliation. Prior Android emulator flows passed; no physical Android acceptance is established. Native builds require a compatible JDK/Android SDK. Optional map features need your own API key.\n",

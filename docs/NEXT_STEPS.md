@@ -1,3 +1,16 @@
+## Thumbnail coverage — December 8, 2026
+
+- Every project, animation and 3D model now has a thumbnail. A browser sweep of Home, the Work archive (grid and list) and all 64 project pages found no broken or missing card images.
+- Seven projects had no thumbnail. Arduino Sensor Telemetry uses its real dashboard screenshot and Warehouse Wanderer uses its real Statistics screen. Analyze Speech, Flow Review, Multi-Context Memory System, Picture Sorter CLI and Workspace Telemetry use generated technical illustrations in the same style as Hue Light Control, labelled "Illustration" with sample values. The Flow Review launch screenshot was not used because it shows personal folder and file names.
+- The 14 animated 3D model cards were video-only, so they stayed blank until the loop loaded or wherever autoplay is blocked. Each now has a `poster` (its studio beauty render). `stage_portfolio.py` writes `poster` for future exports, and the card and viewer use it.
+- Fixed broken images: three History of Everything Coloring Book pages whose file names began with a space (renamed; `projects_pipeline.py` now strips edge whitespace from copied names), and Home Page's `workspace-setup` screenshot, which had no optimized variant.
+- `npm run build`, `npm run test:unit` (103 passed), `npm run typecheck`, `npm run test:python` (176 passed) and `npm run validate:portfolio` passed.
+- Hue Light Control's thumbnail had its diagram running past the divider ("Technical illustration" over "Rotary encoder", the ESP32 label off the bottom). The portfolio copy is re-rendered from its SVG with the diagram scaled to fit. The source `docs/images/thumbnail.svg` in the Hue Light Control repository still has the old layout (`translate(773 167) scale(1.4)` → `translate(840 120) scale(1.08)`, label right-aligned at x 1524). Update it there before any re-export of that entry.
+- Later: replace the five illustrations with real screenshots when those tools have a UI worth showing.
+- Try it: open /projects in list view and scroll to Analyze Speech; open /projects/3d-models-collection with Low Power Mode on an iPhone. The animated cards should show stills instead of black.
+
+---
+
 ## 3D modeling page: paced animation, new clips and remakes — December 8, 2026 (second pass)
 
 - Clips no longer loop back to back. Cycles (walk, run, idle, dance) run for about three seconds and rest; one-shot moves play once (very short ones at reduced speed), hold, then repeat. Card videos pause at the end of each move.

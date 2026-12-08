@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-08T15:08:03.899630+00:00",
+  "generated_at": "2026-12-08T16:11:54.039342+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -864,7 +864,7 @@
       "domain": "Technology",
       "category": "Software / hardware project",
       "href": "/projects/analyze-speech",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/analyze-speech_3fad34b4-d2bb-5b67-a13f-db9aa05923c2/images/thumbnail.png",
       "updatedAt": "2026-11-12"
     },
     {
@@ -886,7 +886,7 @@
       "domain": "Technology",
       "category": "Software / hardware project",
       "href": "/projects/arduino-sensor-telemetry",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/arduino-sensor-telemetry_d5cbd61c-a773-534f-8f22-19d9fa93c1e0/images/thumbnail.jpg",
       "updatedAt": "2026-11-12"
     },
     {
@@ -1049,7 +1049,7 @@
       "domain": "Technology",
       "category": "Software / hardware project",
       "href": "/projects/flow-review",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/flow-review_c37f744d-b793-54e4-9f3d-da80625f40fc/images/thumbnail.png",
       "updatedAt": "2026-11-12"
     },
     {
@@ -1186,7 +1186,7 @@
       "domain": "Technology",
       "category": "Research prototype",
       "href": "/projects/multi-context-memory-system",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/multi-context-memory-system_77904de9-4d29-58f5-8eec-a79cbf23f3c4/images/thumbnail.png",
       "updatedAt": "2026-11-12"
     },
     {
@@ -1229,7 +1229,7 @@
       "domain": "Technology",
       "category": "Software / hardware project",
       "href": "/projects/picture-sorter-cli",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/picture-sorter-cli_792d83a1-3d1c-5dd6-ac0a-52fd5adf1bbf/images/thumbnail.png",
       "updatedAt": "2026-11-12"
     },
     {
@@ -1313,7 +1313,7 @@
       "domain": "Technology",
       "category": "Software / hardware project",
       "href": "/projects/warehouse-wanderer",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/warehouse-wanderer_366db058-5aae-5db3-a3f4-5674df96fa94/images/thumbnail.png",
       "updatedAt": "2026-11-12"
     },
     {
@@ -1334,7 +1334,7 @@
       "domain": "Technology",
       "category": "Software / hardware project",
       "href": "/projects/workspace-telemetry",
-      "primaryImageUrl": null,
+      "primaryImageUrl": "/projects/workspace-telemetry_71c0905b-270a-510c-b632-b6615918bda7/images/thumbnail.png",
       "updatedAt": "2026-11-12"
     }
   ],

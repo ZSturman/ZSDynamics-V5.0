@@ -45,5 +45,8 @@
     "limitations": [
       "Development service. Configure private destinations locally; review optional integration and retention settings before use. No personal activity history is included."
     ]
+  },
+  "images": {
+    "thumbnail": "images/thumbnail.png"
   }
 }
