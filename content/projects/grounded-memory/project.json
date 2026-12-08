@@ -4,22 +4,25 @@
   "href": "/projects/grounded-memory",
   "folderName": "grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3",
   "title": "Grounded Memory",
-  "summary": "A local learning system that asks about unfamiliar sights and sounds, remembers evidence, and revises what it thinks it knows.",
-  "oneLiner": "A local learning system that asks about unfamiliar sights and sounds, remembers evidence, and revises what it thinks it knows.",
+  "summary": "A learner that asks what things are, recognizes them again with stated uncertainty and revises what it was told. It now runs entirely on an iPhone, testing itself before every answer.",
+  "oneLiner": "A learner that asks what things are and tests itself before every answer, on an iPhone or in your browser.",
   "domain": "Technology",
   "category": "Research prototype",
   "status": "Active",
   "phase": "Research",
   "featured": false,
   "isPublic": true,
-  "updatedAt": "2026-11-12",
+  "updatedAt": "2026-12-08",
   "tags": [
     "Computer Vision",
     "Machine Learning",
     "Robotics",
     "Python",
     "SwiftUI",
-    "Local-first"
+    "Local-first",
+    "iOS",
+    "Core ML",
+    "TypeScript"
   ],
   "disciplines": [
     "ai-data",
@@ -32,40 +35,78 @@
   },
   "assets": [
     {
+      "id": "iphone-first-question",
+      "type": "image",
+      "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-1-first-question-optimized.webp",
+      "label": "The iPhone app meets its first stapler",
+      "summary": "Nothing is built in, so it asks. Photo: Mike McCune, CC BY 2.0, Wikimedia Commons."
+    },
+    {
+      "id": "iphone-recognized",
+      "type": "image",
+      "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-2-later-question-optimized.webp",
+      "label": "A stapler it has never seen, named after three examples",
+      "summary": "The explanation names the evidence it used. Photo: Jiafei Slay Queen, CC0, Wikimedia Commons."
+    },
+    {
+      "id": "iphone-loop",
+      "type": "image",
+      "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-4-loop-optimized.webp",
+      "label": "The learning loop on the phone",
+      "summary": "Each teaching is scored against what the learner said first. Six named correctly, two asked with the right guess, none named wrongly."
+    },
+    {
+      "id": "iphone-validation",
+      "type": "image",
+      "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-5-loop-validation-optimized.webp",
+      "label": "Held-out validation and the deployment gate",
+      "summary": "Three confidence policies are re-tested on individuals held out of memory; none named more without new errors, so the reference policy stays."
+    },
+    {
+      "id": "iphone-what-i-know",
+      "type": "image",
+      "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-3-what-i-know-optimized.webp",
+      "label": "What it knows",
+      "summary": "Every category with the examples behind it. Any teaching can be withdrawn without deleting it."
+    },
+    {
       "id": "teaching-console",
       "type": "image",
       "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/teaching-console-optimized.webp",
-      "label": "Teaching an unfamiliar object in a synthetic video",
-      "summary": "The app isolates the yellow shape and asks what it is. The teacher can review an answer before saving it."
-    },
-    {
-      "id": "recall-and-memory",
-      "type": "image",
-      "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/recall-and-memory-optimized.webp",
-      "label": "Saved observations and learned labels",
-      "summary": "The recall timeline lets you revisit earlier observations. You can remove a teaching claim without deleting its source recording."
+      "label": "The Mac teaching console",
+      "summary": "The Mac console asks about an unfamiliar shape in a synthetic video. The teacher can review an answer before saving it."
     }
   ],
   "caseStudy": {
-    "problem": "A learner in a new environment needs to distinguish what it observed, what it inferred, and what a person taught it.",
-    "role": "I built the Mac learning runtime and console, the paired iPhone sensing app, and the replay tools.",
+    "problem": "A learner in a new environment needs to tell what it observed, what it inferred and what a person taught it, and it should ask rather than guess when it has not been taught something.",
+    "role": "I designed and built the learner, the Mac runtime and console, the iPhone app, the browser demo and the evaluation harnesses.",
     "architecture": [
-      "A Mac orders video, audio and optional pose or depth observations. A paired iPhone supplies live sensing.",
-      "Place recognition uses multiple views and recent movement. The memory stores observations, expectations, questions and revisions as separate records."
+      "The iPhone runs the learner with no server: DINOv2-small converted to Core ML on the Neural Engine, Apple Vision outlines, and a Swift port of recognition and teaching. An append-only log on the phone is its memory.",
+      "Recognition compares a view with taught examples using similarity distributions re-estimated from the learner's own examples, plus counterexamples, place context and a competing \"something new\". Five decisions follow: known, checking, two possibilities, looks similar, new.",
+      "The same recognizer exists in Python (Mac), Swift (iPhone) and TypeScript (this site). All three are checked against one fixture exported from the Python engine."
     ],
     "decisions": [
-      "Keep source recordings and teaching claims separate so a later correction preserves the evidence.",
-      "Keep language inference on the local machine and let uncertain observations remain unresolved."
+      "Test before teaching: the learner's answer is recorded before every reply, so each teaching is also an out-of-sample measurement.",
+      "Validate on held-out individuals every five teachings, and deploy a different confidence policy only when it names more without adding confident errors.",
+      "Run on the device because nothing in this version needs a server; keep the paired Mac for audio, video replay and the full world console."
     ],
     "validation": [
-      "Automated learning and replay checks cover place recognition, repeated observations, and corrections."
+      "Swift and TypeScript ports matched the Python reference on all 56 probe views (decisions and probabilities to 1e-5).",
+      "On 36 licensed photos, the iPhone learner named 29 of 30 familiar photos without asking and none wrongly, and asked about each never-taught kind. The Mac reference named 28.",
+      "An automated test drove the real iPhone app through a 12-photo teaching session and held-out validation on the simulator."
     ],
     "limitations": [
-      "The current research build still needs end-to-end physical iPhone acceptance and recognition calibration."
+      "The phone uses place and surroundings as context, but not yet neighbouring objects or relations. A camera session on a physical iPhone still needs a person.",
+      "Confirming every recognized photo adds examples and lowers the \"something new\" prior: in the demo replay, one never-taught electric kettle was then named a mug."
     ]
   },
-  "cardSummary": "A local learner that asks about unfamiliar sights and sounds, then revises its memory.",
+  "cardSummary": "Teach it what things are; it tests itself before every answer. Runs on iPhone and in the browser.",
   "resources": [
+    {
+      "type": "website",
+      "label": "Try the learner",
+      "url": "/grounded-memory/demo"
+    },
     {
       "type": "github",
       "label": "View source & tests",

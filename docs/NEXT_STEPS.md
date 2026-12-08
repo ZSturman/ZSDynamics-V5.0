@@ -1,3 +1,13 @@
+## Grounded Memory: iPhone learner and live demo — December 8, 2026
+
+- New page `/grounded-memory/demo`: the Grounded Memory recognizer in TypeScript (`lib/grounded-memory/learner.ts`), matched to the Python reference on 56 probe views (`tests/grounded-memory-learner.test.mjs`). Visitors teach from 36 licensed Commons photos (credited under each; features precomputed by `scripts/grounded-memory/build-samples.mjs`) or their own camera/photos, which load the 24 MB quantized DINOv2-small from jsDelivr and Hugging Face into the tab. Nothing is uploaded.
+- The project entry gains five iPhone screenshots, a rewritten case study and a **Try the learner** action.
+- Verified: `npm run test:unit` (106 passed), `npm run lint` (only the 5 existing warnings), `npm run build`, `npm run validate:portfolio`, and `tests/grounded-memory-demo.browser.mjs` in headless Chromium against the export (answer-key replay: 27 named correctly, 1 named wrongly, validation shown; an uploaded photo recognized after the model loaded; no page errors; no horizontal overflow at 390 px).
+- Known: with every recognized photo confirmed, the replay names the first (never-taught) electric kettle a mug. The page shows it as a red ✕. Try it: open /grounded-memory/demo, choose **Play the rest with the answer key**, then **Choose a photo** of a mug.
+- The **View source & tests** link points to the public repository, which does not yet contain the iPhone learner.
+
+---
+
 ## Thumbnail coverage — December 8, 2026
 
 - Every project, animation and 3D model now has a thumbnail. A browser sweep of Home, the Work archive (grid and list) and all 64 project pages found no broken or missing card images.
