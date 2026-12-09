@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:46:04.533329+00:00",
+  "generated_at": "2026-12-09T20:01:35.245127+00:00",
   "data": {
     "id": "346aec94-4d3c-801e-851f-c7e727f0e186",
     "slug": "the-wolf-project",
@@ -33,9 +33,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "Screenshot_2026-04-18_at_17.29.59.png",
-      "icon": "Wolf-hero.webp",
-      "thumbnail": "Wolf-hero.webp"
+      "hero": "Screenshot_2026-04-18_at_17.29.59-v1dc3056b.png",
+      "icon": "Wolf-hero-v1cad7140.webp",
+      "thumbnail": "Wolf-hero-v1cad7140.webp"
     },
     "resources": [
       {
@@ -49,7 +49,7 @@
           "hostname": "the-wolf-pack.vercel.app",
           "displayUrl": "the-wolf-pack.vercel.app",
           "description": "When treatment exists but access to care doesn't, The Wolf Project exists to help families keep dogs where they belong - at home.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/the-wolf-pack.vercel.app-23526c25a9c2.png",
+          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/the-wolf-pack.vercel.app-23526c25a9c2-v1c236128.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/the-wolf-pack.vercel.app.ico"
@@ -70,7 +70,7 @@
           "hostname": "yourdogcanstay.com",
           "displayUrl": "yourdogcanstay.com",
           "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png",
+          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb.png",
           "imageSource": "capture"
         }
       }
@@ -91,10 +91,10 @@
           "hostname": "yourdogcanstay.com",
           "displayUrl": "yourdogcanstay.com",
           "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png",
+          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb.png",
           "imageSource": "capture"
         },
-        "thumbnail": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png"
+        "thumbnail": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb.png"
       },
       {
         "id": "348aec94-4d3c-800c-aaad-c539680bc5b2",
@@ -103,7 +103,7 @@
         "type": "url-link",
         "summary": "The rebuilt version shifts the site into something closer to a system rather than just a set of pages. Instead of static content, the core pieces like cases, posts, and shared site data are structured and stored in Firestore, which means they can be updated and reflected immediately. That changes how the site can be used, since it is no longer tied to manual edits or local files.\n\nIt is still early, but the direction is clearer. Cases can be treated as real entities, images are handled through Cloudinary instead of being bundled into the project, and there is enough seeded data to make the site usable without setup. There are still gaps, especially around polish and some of the workflows, but the foundation is in place. It is now something that can be built on, rather than something that needs to be worked around.",
         "oneLiner": "A clear, story-driven site that explains the mission and builds awareness, but relies on mostly static content that makes it harder to support ongoing, structured work.",
-        "thumbnail": "Vercel App.png",
+        "thumbnail": "Vercel App-v4cac551b.png",
         "url": "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
         "linkPreview": {
           "provider": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
@@ -149,7 +149,7 @@
         "slug": "the-wolf-project-reworking-a-real-world-project",
         "href": "/articles/the-wolf-project-reworking-a-real-world-project",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-wolf-project-reworking-a-real-world-project/index.md",
-        "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero.webp"
+        "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero-vc50fbd77.webp"
       }
     ],
     "folderName": "the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186",

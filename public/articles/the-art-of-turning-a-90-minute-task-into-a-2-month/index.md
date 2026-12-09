@@ -10,7 +10,7 @@ That idea kept making sense to me, which is probably why I kept rebuilding it.
 
 What changed over time was the implementation. The stacks changed, the interfaces changed, and my understanding of the problem changed with them. Looking back, there are four versions that really define the arc: **Obsidian + Project Management App**, **OPE**, **RPOVault**, and **Folio**.
 
-![hero.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/hero.png)
+![hero.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/hero-vd54bf69f.png)
 
 ## **A rough timeline**
 
@@ -30,7 +30,7 @@ That progression matters because each version taught me something different, and
 
 ## **Obsidian + Project Management App**
 
-![Project Metadata.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Project_Metadata.png)
+![Project Metadata.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Project_Metadata-v68877d05.png)
 
 This was one of the earliest versions where the problem became real software instead of just an idea.
 
@@ -48,7 +48,7 @@ This version did a good job of revealing that tension, even if it was not the fi
 
 ## **OPE**
 
-![Ope Hero.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Ope_Hero.png)
+![Ope Hero.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Ope_Hero-v8c97eefb.png)
 
 OPE stands for **Organize, Prioritize and Execute**, and this was probably the point where the system became most conceptually clear to me.
 
@@ -78,7 +78,7 @@ That shift mattered because it changed the day-to-day experience of the system. 
 
 In practice, it did help, but it also revealed that better editing does not remove architectural complexity. It just changes where you feel it.
 
-![Content json.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Content_json.png)
+![Content json.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Content_json-v97b51680.png)
 
 The schema still had to be coherent. File paths still had to work. Media still had to land in the right place. The system still had to preserve structure across saves and changes. So while the GUI made the system friendlier, it did not fundamentally make it lighter.
 
@@ -90,7 +90,7 @@ RPOVault sits in that middle ground for me. It was a meaningful step because it 
 
 ## **Folio**
 
-![Folio Launch Screen.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Folio_Launch_Screen.png)
+![Folio Launch Screen.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Folio_Launch_Screen-v5dbefcad.png)
 
 Folio was the version where the project became real enough to ship.
 
@@ -104,7 +104,7 @@ The app worked. I got the metadata flow working end to end. I shipped it. It is 
 
 That was probably the clearest turning point.
 
-![Folio Media .png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Folio_Media_.png)
+![Folio Media .png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Folio_Media_-v17205446.png)
 
 A tool that is supposed to help with project ingest can quietly become a roadblock preventing projects from being ingested. Once I could feel that happening, it was hard to ignore. If the cost of keeping the system correct starts outweighing the value of the system itself, then the design may still be interesting, but the workflow is already in trouble.
 
@@ -116,7 +116,7 @@ It also taught me when to stop.
 
 ## **What survived all four versions**
 
-![Foli problemt space.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Foli_problemt_space.png)
+![Foli problemt space.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Foli_problemt_space-ve103ebd1.png)
 
 Across these versions, the project record was the part that consistently remained, because the core need was not a specific shell, stack, or interface so much as a clearer structure for the project itself.
 
@@ -138,7 +138,7 @@ I do not think building custom tools was a mistake. It was useful, interesting, 
 
 ## **Where I am now**
 
-![tech complexity.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/tech_complexity.png)
+![tech complexity.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/tech_complexity-v984bcb0d.png)
 
 The ending here is not that I gave up on the idea. It is that I changed how I build it.
 
@@ -172,7 +172,7 @@ For a while I was trying to remove all friction from the workflow, but some fric
 
 ## **What I learned**
 
-![Productivity overload.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Productivity_overload.png)
+![Productivity overload.png](/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Productivity_overload-v98c2dae1.png)
 
 I learned a lot from this, and most of it came from building the whole thing far enough to see where it broke down.
 

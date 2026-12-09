@@ -24,7 +24,7 @@ Home introduces the portfolio and highlights selected projects. Work includes th
 | Content | Notion + local files | Optional build-time synchronization for projects, articles, and media. |
 | Forms & mail | Cloudflare Worker + Resend | Saves contact messages, syncs private Notion trackers, confirms writing subscribers, and delivers updates/reports. |
 | Analytics | Firebase Analytics / GA4 + Cloudflare Worker and D1 | GA4 aggregates, short-lived anonymous session journeys, and a private daily engagement brief. |
-| Media | Repository files, optional Cloudflare R2 | Keeps media local by default; R2 adds long-lived cached URLs when enabled. |
+| Media | Repository files, optional Cloudflare R2 | Content-hashed file names (`lib/media_versions.py`) give every changed file a new URL, so Cloudflare never serves an old version; R2 is optional. |
 | Quality gates | Firebase deploy + local Playwright | Confirms the exact live release from this Mac, tests it, and stores evidence. |
 
 ## Apps, writing, and development history

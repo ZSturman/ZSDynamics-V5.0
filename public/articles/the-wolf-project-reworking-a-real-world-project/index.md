@@ -14,7 +14,7 @@ I sent a message, Megan responded, and she made it clear that help on the site i
 
 The existing site did what it needed to do at a basic level. It explained the mission, shared stories, and gave people a way to engage.
 
-![Screenshot 2026-04-18 at 17.28.24.png](/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Screenshot_2026-04-18_at_17.28.24.png)
+![Screenshot 2026-04-18 at 17.28.24.png](/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Screenshot_2026-04-18_at_17.28.24-va3c92a43.png)
 
 The site had everything it needed for the moment, but it was missing the actual layers Megan was wanting like the ability to have specific animal stories showcased, specific dollar amount shown per case plus blogs and an application process for others to get on board.
 
@@ -24,7 +24,7 @@ The site had everything it needed for the moment, but it was missing the actual 
 
 The current version is built with Next.js and uses Firebase for authentication and data, with Cloudinary handling image storage.
 
-![Screenshot 2026-04-18 at 17.29.59.png](/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Screenshot_2026-04-18_at_17.29.59.png)
+![Screenshot 2026-04-18 at 17.29.59.png](/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Screenshot_2026-04-18_at_17.29.59-ve1126ef9.png)
 
 Cases, blog posts, and site-wide content are stored in Firestore, which means updates are persisted and reflected immediately on the site. This is building the first parts of the real system Megan is looking for.
 

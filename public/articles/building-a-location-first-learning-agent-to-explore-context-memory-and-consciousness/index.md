@@ -4,7 +4,7 @@ That led me to build a small location-first learning agent. Right now it is a Py
 
 I also made a deliberate structural choice early on. I started out working with Thousand Brains Project Monty, but I split this work into a separate repo because I wanted a simpler environment where I could move directly on the parts I was most interested in. I did not want to spend my time threading a new experiment through a larger existing system before I understood the experiment itself.
 
-![1. Phase roadmap.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/1._Phase_roadmap.png)
+![1. Phase roadmap.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/1._Phase_roadmap-vd2324d1a.png)
 
 ## Why I started with location
 
@@ -24,7 +24,7 @@ The repo has moved through a few clear phases since then:
 
 That progression matters to me because it shows the shape of the project. I am not trying to jump straight from nothing to a full theory of mind. I am trying to build up a memory system that stays small enough to reason about while it gets more structured.
 
-![6 schema plan.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/6_schema_plan.png)
+![6 schema plan.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/6_schema_plan-vc38aae29.png)
 
 ## What the current project actually does
 
@@ -38,7 +38,7 @@ Second, scalar matching is not just nearest-prototype matching anymore. If the s
 
 Third, the current phase adds a sensor preview through `sense /path/to/file`. This lets the agent learn or recognize a file-backed input and bind it to a location. The important limitation is that it does this through exact file fingerprinting. It hashes the file contents, stores the fingerprint, and re-recognizes that exact input later. That is useful as a stepping stone, but it is not the final perception model I want. I have been careful in the repo docs to describe it as a temporary preview, because I do not want a convenient shortcut to quietly become the architecture.
 
-![3. Runtime persistence.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/3._Runtime_persistence.png)
+![3. Runtime persistence.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/3._Runtime_persistence-v2db414b6.png)
 
 ## The design decision that mattered most: identity is not the same thing as a name
 
@@ -50,7 +50,7 @@ Phase 4 changes that by introducing `LabelNode` and storing label ownership thro
 
 This also made the inspectability better. The `inspect` command can now surface canonical label, aliases, label id, prototype, spread, observation count, and rename count in one place. The runtime schema also carries `sensor_bindings`, `graph_edges`, `concept_nodes`, and `evidence_records`, even though some of that is still scaffolding for later phases. I like that the state can be read directly. I can see what the agent knows, why it knows it, and which parts are still placeholders for future work.
 
-![4. end to end sequence.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/4._end_to_end_sequence.png)
+![4. end to end sequence.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/4._end_to_end_sequence-v2c819a40.png)
 
 ## The second big decision: keep the sensor preview useful, but refuse to confuse it with perception
 
@@ -104,7 +104,7 @@ Documented for later, but not implemented yet:
 
 I have already written those future concepts into the roadmap because I want a stable direction for the project, but I do not want to collapse the distinction between "planned" and "running." Right now this is still a location-first learning system with a broader cognitive direction, not a finished memory engine.
 
-![2. Observational Bundle.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/2._Observational_Bundle.png)
+![2. Observational Bundle.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/2._Observational_Bundle-v73be16b0.png)
 
 ## What I learned from building it this way
 
@@ -124,7 +124,7 @@ I will post more about it after I have a better sense of what it can and cannot 
 
 If you want the broader architectural direction this is growing into, I wrote more about that here: [https://zacharysturman.com/articles/consolidating-an-offline-first-episodic-memory-system](https://zacharysturman.com/articles/consolidating-an-offline-first-episodic-memory-system).
 
-![01v2_cli_to_core_execution_map.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/01v2_cli_to_core_execution_map.png)
+![01v2_cli_to_core_execution_map.png](/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/01v2_cli_to_core_execution_map-vc73a013f.png)
 
 If you want to follow along you can find the repo here:
 

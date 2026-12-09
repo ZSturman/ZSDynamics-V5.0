@@ -34,3 +34,19 @@ export async function loadProjectsManifest(): Promise<Project[]> {
     return [];
   }
 }
+
+/**
+ * Public path of a project's asset, looked up by asset id. Pages use this
+ * instead of literal file paths because media file names carry a content hash
+ * (see lib/media_versions.py) and change whenever the file changes.
+ */
+export async function loadProjectAssetPath(slug: string, assetId: string): Promise<string> {
+  const { getCollectionItemOptimizedPath } = await import("@/lib/collection-item-media");
+  const project = (await loadProjectsManifest()).find((candidate) => candidate.slug === slug);
+  const asset = project?.assets?.find((item) => item.id === assetId);
+  const assetPath = asset && getCollectionItemOptimizedPath(asset, { folderName: project?.folderName });
+  if (!assetPath) {
+    throw new Error(`Project ${slug} has no asset ${assetId} in public/projects/projects.json.`);
+  }
+  return assetPath;
+}

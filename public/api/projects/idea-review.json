@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "kind": "projects.detail",
+  "generated_at": "2026-12-09T20:01:35.254303+00:00",
+  "data": {
+    "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
+    "slug": "idea-review",
+    "href": "/projects/idea-review",
+    "folderName": "idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
+    "title": "Idea Review",
+    "summary": "A Mac app, desktop widgets and iPhone/iPad companion for deciding what happens to each saved idea: keep, snooze, score, merge, move, promote or delete.",
+    "oneLiner": "Review, score and organize saved ideas from the Mac, its desktop and an iPhone, as another window onto Better Workspace.",
+    "domain": "Technology",
+    "category": "Application",
+    "status": "Active",
+    "phase": "In development",
+    "featured": false,
+    "isPublic": true,
+    "updatedAt": "2026-12-09",
+    "tags": [
+      "SwiftUI",
+      "macOS",
+      "iOS",
+      "WidgetKit",
+      "App Intents",
+      "Local-first",
+      "Productivity"
+    ],
+    "disciplines": [
+      "software"
+    ],
+    "images": {
+      "thumbnail": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp",
+      "banner": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp"
+    },
+    "assets": [
+      {
+        "id": "review-idea",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/review-idea-v0acf974e-optimized.webp",
+        "label": "Reviewing an idea: the capture shown as it was saved, its Better Workspace score, priority and the next scoring question"
+      },
+      {
+        "id": "board",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-va221e0bc-optimized.webp",
+        "label": "The board: every idea as a card that looks like what it is — sticky notes, pages, photo walls, code, links and bare titles"
+      },
+      {
+        "id": "map",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-v3ae69049-optimized.webp",
+        "label": "The map: scored ideas plotted by value against ease, with a suggestion for each quadrant"
+      },
+      {
+        "id": "scoring",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v224d2f10-optimized.webp",
+        "label": "Scoring with Better Workspace's 21 questions, answered with the keyboard"
+      },
+      {
+        "id": "widgets-large",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-v174a8613-optimized.webp",
+        "label": "Large desktop widgets: review an idea, answer a scoring question, and an overview"
+      },
+      {
+        "id": "widgets-medium",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v714f2ebd-optimized.webp",
+        "label": "Medium widgets, sized so labels and buttons never clip"
+      },
+      {
+        "id": "widgets-small",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v00f55e75-optimized.webp",
+        "label": "Small widgets: quick decisions and one-tap ratings"
+      },
+      {
+        "id": "iphone-ipad",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v844031c0-optimized.webp",
+        "label": "The iPhone and iPad companion (simulator, sample data)"
+      }
+    ],
+    "caseStudy": {
+      "problem": "Ideas pile up as folders, notes, pictures and one-line titles, and scoring them lived in a separate app, so most were never revisited.",
+      "role": "I designed and built the Mac app, the interactive widgets and the phone companion, and integrated them with Better Workspace's existing scoring service.",
+      "decisions": [
+        "Show each idea the way it was captured, so a bare title, a long draft and a photo set each read naturally.",
+        "Treat Better Workspace as the single source of truth for scores and metadata, with conflict-checked writes through its service.",
+        "Route promotions that would lose scores through Better Workspace's own promotion instead of copying its logic.",
+        "Journal every file change for Undo and crash recovery; widgets and the phone only queue requests that the Mac performs once."
+      ]
+    },
+    "readme": {
+      "content": "# Idea Review\n\n**Work in progress.** A native Mac app, interactive desktop widgets and an iPhone/iPad companion for\nworking through a folder of saved ideas and deciding what happens to each one.\n\n## What it does\n\n- **Review one idea at a time**, shown the way it was captured: a sticky note, a page with an outline,\n  a photo wall, a link preview, a code listing, or a lone title that asks for a first thought.\n- **Decide**: keep, snooze, move to another Workspace folder, merge duplicates, rename, edit the note,\n  delete, or promote to a project, feature or milestone. Every file change is journaled and can be undone.\n- **Score** with Better Workspace's 21 questions (keyboard-driven), set priority and a possible destination.\n  Scores and metadata are read and written through Better Workspace's own service, so there is one source\n  of truth, and a stale edit is refused rather than overwriting someone else's change.\n- **Board and map**: every idea as a card that looks like its kind, and scored ideas plotted by value\n  against ease (quick wins, big bets, easy extras, let go).\n- **Widgets** on the Mac desktop and the iPhone/iPad home screen: review and decide, answer one scoring\n  question per tap, and an overview. Layouts are designed per size and checked with long real-world text.\n- **Phone companion** syncs through iCloud; the Mac performs every change, at most once, and the phone\n  shows which decisions are waiting, done or refused.\n\n## Status\n\nWorking on the Mac and in daily trial. Tested with unit tests, integration tests against the real\nBetter Workspace service code on isolated data, and screenshots of the installed widgets.\nPhone sync and phone widgets are installed on devices but still being verified end to end.\nScreenshots use sample data.\n\nBuilt with SwiftUI, WidgetKit, App Intents, Swift Charts, QuickLook and LinkPresentation.\n",
+      "sourceUrl": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/README.md"
+    }
+  }
+}

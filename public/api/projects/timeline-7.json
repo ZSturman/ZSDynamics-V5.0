@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:02:08.909215+00:00",
+  "generated_at": "2026-12-09T20:01:35.250639+00:00",
   "data": {
     "id": "306aec94-4d3c-805d-b085-e4252d4601b3",
     "slug": "timeline-7",
@@ -31,8 +31,8 @@
     "description": "",
     "story": "",
     "images": {
-      "banner": "banner.png",
-      "thumbnail": "thumbnail.png"
+      "thumbnail": "thumbnail-v061d104d.png",
+      "banner": "banner-v2a7c6252.png"
     },
     "resources": [],
     "assets": [],

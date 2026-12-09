@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.529565+00:00",
+  "generated_at": "2026-12-09T20:01:35.248366+00:00",
   "data": {
     "id": "306aec94-4d3c-80a5-b00e-f67cc4ff5901",
     "slug": "lost-and-hound",
@@ -36,10 +36,10 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster.png",
-      "icon": "icon.svg",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "poster": "poster-vf4160d23.png",
+      "icon": "icon-v88fd36e2.svg",
+      "thumbnail": "thumbnail-v58d7ffc4.png",
+      "banner": "banner-v1f654643.png"
     },
     "resources": [
       {

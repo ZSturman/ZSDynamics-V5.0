@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-12T17:59:41.576279+00:00",
+  "generated_at": "2026-12-09T20:01:35.244622+00:00",
   "data": {
     "id": "35eaec94-4d3c-80bc-9273-c1403b6c02ad",
     "slug": "transactions",
@@ -39,11 +39,11 @@
     "description": "Transactions records shared expenses, requests, approvals, disputes and settlements between people. Native Expo/React Native clients share Firebase Authentication and Firestore records with the Next.js web app. iOS 1.0.0 (1), Transactions: Shared Ledger, is publicly available on the App Store. Android store publication remains deferred. CSV import/export and native sharing keep records portable. Transactions records obligations; it does not transfer money or connect to bank accounts.",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "09FF3610-4CA7-4894-8C9B-295FC7D624AD.png",
-      "icon": "icon.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v08901c82.png",
+      "poster": "09FF3610-4CA7-4894-8C9B-295FC7D624AD-vcc491dcb.png",
+      "icon": "icon-v1fca5d64.png",
+      "thumbnail": "thumb-vae28541b.png",
+      "banner": "banner-v8ae56af7.png"
     },
     "resources": [
       {
@@ -76,13 +76,13 @@
       {
         "id": "native-iphone",
         "type": "image",
-        "path": "/transactions/images/iphone-optimized.webp",
+        "path": "/transactions/images/iphone-v61651c2f-optimized.webp",
         "label": "Native iphone dashboard — synthetic accounts"
       },
       {
         "id": "native-ipad",
         "type": "image",
-        "path": "/transactions/images/ipad-optimized.webp",
+        "path": "/transactions/images/ipad-vaacf1265-optimized.webp",
         "label": "Native ipad dashboard — synthetic accounts"
       }
     ],

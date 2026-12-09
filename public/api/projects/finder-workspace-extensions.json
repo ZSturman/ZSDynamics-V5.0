@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-12T17:00:23.258326+00:00",
+  "generated_at": "2026-12-09T20:01:35.253518+00:00",
   "data": {
     "id": "99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c",
     "slug": "finder-workspace-extensions",
@@ -29,8 +29,8 @@
       "software"
     ],
     "images": {
-      "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-optimized.webp",
-      "banner": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-optimized.webp"
+      "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-v2b6a45ed-optimized.webp",
+      "banner": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-v2b6a45ed-optimized.webp"
     },
     "resources": [
       {
@@ -53,29 +53,29 @@
       {
         "id": "finder-status",
         "type": "video",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-optimized.mp4",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-vbbd1abbc-optimized.mp4",
         "label": "Change a project status from Finder",
         "summary": "In the sample collection, select Field Notes, open Set Status, and watch the folder badge update. Silent recording from the development build.",
-        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-poster-optimized.webp"
+        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-poster-v04c48dc4-optimized.webp"
       },
       {
         "id": "quick-look-demo",
         "type": "video",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-optimized.mp4",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-v20308c6b-optimized.mp4",
         "label": "Preview a project card with Quick Look",
         "summary": "Open the exported Field Notes card and scroll through its embedded preview, next action and recorded task progress. Silent recording from the development build.",
-        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-poster-optimized.webp"
+        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-poster-v63c2b0bf-optimized.webp"
       },
       {
         "id": "project-overview",
         "type": "image",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/project-overview-optimized.webp",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/project-overview-v3e174442-optimized.webp",
         "label": "Project overview opened from Finder"
       },
       {
         "id": "quick-look",
         "type": "image",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-optimized.webp",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-v98564e84-optimized.webp",
         "label": "The exported Field Notes project card in Finder Quick Look"
       }
     ],

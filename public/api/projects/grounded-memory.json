@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T15:03:23.029278+00:00",
+  "generated_at": "2026-12-09T20:01:35.253872+00:00",
   "data": {
     "id": "156a988f-d557-5f7e-9b25-7591231987e3",
     "slug": "grounded-memory",
@@ -34,49 +34,49 @@
       "software"
     ],
     "images": {
-      "thumbnail": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-optimized.webp",
-      "banner": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-optimized.webp"
+      "thumbnail": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-v4292a154-optimized.webp",
+      "banner": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-v4292a154-optimized.webp"
     },
     "assets": [
       {
         "id": "iphone-first-question",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-1-first-question-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-1-first-question-v49c3b501-optimized.webp",
         "label": "The iPhone app meets its first stapler",
         "summary": "Nothing is built in, so it asks. Photo: Mike McCune, CC BY 2.0, Wikimedia Commons."
       },
       {
         "id": "iphone-recognized",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-2-later-question-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-2-later-question-v1904aef3-optimized.webp",
         "label": "A stapler it has never seen, named after three examples",
         "summary": "The explanation names the evidence it used. Photo: Jiafei Slay Queen, CC0, Wikimedia Commons."
       },
       {
         "id": "iphone-loop",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-4-loop-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-4-loop-v29dc4937-optimized.webp",
         "label": "The learning loop on the phone",
         "summary": "Each teaching is scored against what the learner said first. Six named correctly, two asked with the right guess, none named wrongly."
       },
       {
         "id": "iphone-validation",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-5-loop-validation-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-5-loop-validation-v02084ba5-optimized.webp",
         "label": "Held-out validation and the deployment gate",
         "summary": "Three confidence policies are re-tested on individuals held out of memory; none named more without new errors, so the reference policy stays."
       },
       {
         "id": "iphone-what-i-know",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-3-what-i-know-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-3-what-i-know-v31d114b2-optimized.webp",
         "label": "What it knows",
         "summary": "Every category with the examples behind it. Any teaching can be withdrawn without deleting it."
       },
       {
         "id": "teaching-console",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/teaching-console-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/teaching-console-va0067bf8-optimized.webp",
         "label": "The Mac teaching console",
         "summary": "The Mac console asks about an unfamiliar shape in a synthetic video. The teacher can review an answer before saving it."
       }

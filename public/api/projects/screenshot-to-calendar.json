@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-20T10:03:38.987355+00:00",
+  "generated_at": "2026-12-09T20:01:35.255891+00:00",
   "data": {
     "id": "e8bdde7e-5fc7-5443-b0ce-321f3b697fd3",
     "slug": "screenshot-to-calendar",
@@ -39,9 +39,9 @@
       ]
     },
     "images": {
-      "thumbnail": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-optimized.webp",
-      "icon": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/app-icon-optimized.webp",
-      "banner": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-optimized.webp"
+      "thumbnail": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-v8b264ca9-optimized.webp",
+      "icon": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/app-icon-vd72cb2fd-optimized.webp",
+      "banner": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-v8b264ca9-optimized.webp"
     },
     "resources": [
       {
@@ -59,31 +59,31 @@
       {
         "id": "01-welcome",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/01-welcome-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/01-welcome-v4369a346-optimized.webp",
         "label": "First launch introduction"
       },
       {
         "id": "02-import",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/02-import-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/02-import-vdd9d0242-optimized.webp",
         "label": "Import with contextual guidance"
       },
       {
         "id": "03-review",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/03-review-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/03-review-vb900139e-optimized.webp",
         "label": "Review extracted appointments before saving"
       },
       {
         "id": "04-editor",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/04-editor-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/04-editor-v47d6cfa5-optimized.webp",
         "label": "Review details and remember corrections"
       },
       {
         "id": "05-ready-to-save",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/05-ready-to-save-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/05-ready-to-save-vf8c06dbb-optimized.webp",
         "label": "Choose Calendar or Reminders and confirm the selected items"
       }
     ],

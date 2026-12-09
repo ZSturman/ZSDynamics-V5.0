@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import { ProductActions } from "@/components/products/product-sections";
+import { loadProjectAssetPath } from "@/lib/load-projects";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageColumn, PageFrame } from "@/components/layout/page-frame";
@@ -11,7 +12,8 @@ const routeMetadata: Metadata = {
 };
 export const metadata: Metadata = { ...routeMetadata, ...pageMetadata('Recallable — A calmer way to remember', routeMetadata.description || 'Product information, availability, and ways to explore.', '/recallable') };
 
-export default function RecallablePage() {
+export default async function RecallablePage() {
+  const studyImage = await loadProjectAssetPath("recallable", "gallery-iphone-study");
   return (
     <PageFrame as="main" className="py-10">
       <PageColumn className="space-y-6 leading-relaxed">
@@ -25,7 +27,7 @@ export default function RecallablePage() {
         </section>
         <section className="space-y-3" aria-label="Recallable screenshots">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-study-optimized.webp" alt="Recallable on iPhone: a question, its answer, and a focused study round" width={1600} height={900} className="h-auto w-full rounded-xl border object-contain" />
+          <img src={studyImage} alt="Recallable on iPhone: a question, its answer, and a focused study round" width={1600} height={900} className="h-auto w-full rounded-xl border object-contain" />
           <p className="text-sm text-muted-foreground">Actual iPhone app captures. Try three sample reviews in the browser demo.</p>
         </section>
         <Link href="/projects/recallable" className="inline-block underline">Explore the project and screenshots</Link>

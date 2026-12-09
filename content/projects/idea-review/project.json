@@ -1,0 +1,92 @@
+{
+  "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
+  "slug": "idea-review",
+  "href": "/projects/idea-review",
+  "folderName": "idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
+  "title": "Idea Review",
+  "summary": "A Mac app, desktop widgets and iPhone/iPad companion for deciding what happens to each saved idea: keep, snooze, score, merge, move, promote or delete.",
+  "oneLiner": "Review, score and organize saved ideas from the Mac, its desktop and an iPhone, as another window onto Better Workspace.",
+  "domain": "Technology",
+  "category": "Application",
+  "status": "Active",
+  "phase": "In development",
+  "featured": false,
+  "isPublic": true,
+  "updatedAt": "2026-12-09",
+  "tags": [
+    "SwiftUI",
+    "macOS",
+    "iOS",
+    "WidgetKit",
+    "App Intents",
+    "Local-first",
+    "Productivity"
+  ],
+  "disciplines": [
+    "software"
+  ],
+  "images": {
+    "thumbnail": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-optimized.webp",
+    "banner": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-optimized.webp"
+  },
+  "assets": [
+    {
+      "id": "review-idea",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/review-idea-optimized.webp",
+      "label": "Reviewing an idea: the capture shown as it was saved, its Better Workspace score, priority and the next scoring question"
+    },
+    {
+      "id": "board",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-optimized.webp",
+      "label": "The board: every idea as a card that looks like what it is — sticky notes, pages, photo walls, code, links and bare titles"
+    },
+    {
+      "id": "map",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-optimized.webp",
+      "label": "The map: scored ideas plotted by value against ease, with a suggestion for each quadrant"
+    },
+    {
+      "id": "scoring",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-optimized.webp",
+      "label": "Scoring with Better Workspace's 21 questions, answered with the keyboard"
+    },
+    {
+      "id": "widgets-large",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-optimized.webp",
+      "label": "Large desktop widgets: review an idea, answer a scoring question, and an overview"
+    },
+    {
+      "id": "widgets-medium",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-optimized.webp",
+      "label": "Medium widgets, sized so labels and buttons never clip"
+    },
+    {
+      "id": "widgets-small",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-optimized.webp",
+      "label": "Small widgets: quick decisions and one-tap ratings"
+    },
+    {
+      "id": "iphone-ipad",
+      "type": "image",
+      "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-optimized.webp",
+      "label": "The iPhone and iPad companion (simulator, sample data)"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Ideas pile up as folders, notes, pictures and one-line titles, and scoring them lived in a separate app, so most were never revisited.",
+    "role": "I designed and built the Mac app, the interactive widgets and the phone companion, and integrated them with Better Workspace's existing scoring service.",
+    "decisions": [
+      "Show each idea the way it was captured, so a bare title, a long draft and a photo set each read naturally.",
+      "Treat Better Workspace as the single source of truth for scores and metadata, with conflict-checked writes through its service.",
+      "Route promotions that would lose scores through Better Workspace's own promotion instead of copying its logic.",
+      "Journal every file change for Undo and crash recovery; widgets and the phone only queue requests that the Mac performs once."
+    ]
+  }
+}

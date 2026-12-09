@@ -8,7 +8,7 @@ This is not a finished system. It is still very much a work in progress, and tha
 
 I wanted to document not only what the project currently is, but also how I am thinking about it, what I decided to merge, what I chose to defer, what seems most important right now, and why I keep coming back to the idea that location and whereabouts are central to building useful memory systems.
 
-![High level arch.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/High_level_arch.png)
+![High level arch.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/High_level_arch-va96afe0a.png)
 
 ## The Current Shape of the Project
 
@@ -30,7 +30,7 @@ The merged project is offline-first and organized around a single run artifact b
 
 That feels like the right foundation.
 
-![repo structure.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/repo_structure.png)
+![repo structure.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/repo_structure-v730e8fba.png)
 
 ## What the System Does Right Now
 
@@ -126,7 +126,7 @@ A project like this can easily become a hostage to future ambition. I do not wan
 
 That keeps the current work honest: build the canonical memory runtime first, make it observable, make it testable, make it inspectable, then expand.
 
-![software ingest.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/software_ingest.png)
+![software ingest.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/software_ingest-vfebc74e4.png)
 
 ## The Core Idea I Keep Returning To: Location Matters
 
@@ -164,7 +164,7 @@ That is one reason this project currently emphasizes panorama and location-memor
 
 That may sound narrower than “general intelligence,” but I do not think it is narrow in the wrong way. I think it is one of the most grounding places to start.
 
-![1.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/1.png)
+![1.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/1-vbfd91fec.png)
 
 ## The Way I Am Thinking About It So Far
 
@@ -388,7 +388,7 @@ That is also why I keep returning to Thousand Brains and Monty. Their framing of
 
 My own emphasis, at least in this phase, is that location and whereabouts should be treated as first-class signals in that story. Not as an afterthought, and not as metadata, but as part of how the system decides what it is encountering and whether that encounter should become memory.
 
-![Runtime vs artifact.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/Runtime_vs_artifact.png)
+![Runtime vs artifact.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/Runtime_vs_artifact-vda6bd08e.png)
 
 ## Why I Am Publishing This Before It Is Done
 
@@ -416,7 +416,7 @@ That is the real work in progress.
 
 And that is the part I most want documented.
 
-![Sketch ideas.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/Sketch_ideas.png)
+![Sketch ideas.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/Sketch_ideas-vf4884d5b.png)
 
 ## Closing
 
@@ -442,7 +442,7 @@ For now, this is the work: make the memory system coherent, transparent, and rea
 
 Everything else can build on that.
 
-![publis api.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/publis_api.png)
+![publis api.png](/articles/consolidating-an-offline-first-episodic-memory-system/images/publis_api-vd7e627fe.png)
 
 ## Explore the Repository
 

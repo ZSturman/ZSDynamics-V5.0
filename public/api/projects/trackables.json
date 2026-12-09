@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-20T04:42:05.771411+00:00",
+  "generated_at": "2026-12-09T20:01:35.256132+00:00",
   "data": {
     "id": "1a1e475d-baba-58a5-9b13-c05f5d074bfa",
     "slug": "trackables",
@@ -36,27 +36,27 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-optimized.webp",
-      "icon": "images/app-icon.png",
-      "banner": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-optimized.webp"
+      "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp",
+      "icon": "images/app-icon-v99a6a367.png",
+      "banner": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp"
     },
     "assets": [
       {
         "id": "iphone-record",
         "type": "image",
-        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/iphone-record-optimized.webp",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/iphone-record-v2931ff0f-optimized.webp",
         "label": "iPhone: record a count, choice, duration or amount"
       },
       {
         "id": "watch-record",
         "type": "image",
-        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/watch-record-optimized.webp",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/watch-record-v432cfbf2-optimized.webp",
         "label": "Apple Watch: record from the companion app"
       },
       {
         "id": "quick-entry-widget",
         "type": "image",
-        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-optimized.webp",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-v5b2dfbf5-optimized.webp",
         "label": "Home Screen widget with sample coffee choices"
       }
     ],

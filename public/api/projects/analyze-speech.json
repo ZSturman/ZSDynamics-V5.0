@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-08T15:41:26.181838+00:00",
+  "generated_at": "2026-12-09T20:01:35.252066+00:00",
   "data": {
     "id": "3fad34b4-d2bb-5b67-a13f-db9aa05923c2",
     "slug": "analyze-speech",
@@ -51,7 +51,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v5e491019.png"
     },
     "readme": {
       "content": "# Analyze Speech\n\nLocal Python transcript and audio analysis with dependency-free core commands and synthetic tests.\n\n## Implementation\n\nA standard-library CLI computes transcript statistics and WAV measurements. FFmpeg conversion and optional pitch analysis extend the core without uploading source recordings.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Analyze-Speech)\n\n[Validation and next steps](https://github.com/ZSturman/Analyze-Speech/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nResearch tools, not clinical speech assessment. Real recordings, transcripts and derived personal outputs are deliberately excluded. FFmpeg is needed for formats other than supported WAV input.\n",

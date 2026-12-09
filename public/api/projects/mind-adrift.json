@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.531360+00:00",
+  "generated_at": "2026-12-09T20:01:35.249699+00:00",
   "data": {
     "id": "306aec94-4d3c-801d-b601-cb6d0de3219e",
     "slug": "mind-adrift",
@@ -32,9 +32,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "E4690E5D-3901-4E26-A237-8AA0FF26EE76.png",
-      "banner": "banner.png"
+      "hero": "hero-v5a0cb17c.png",
+      "thumbnail": "E4690E5D-3901-4E26-A237-8AA0FF26EE76-vf6386a00.png",
+      "banner": "banner-v6de7fa66.png"
     },
     "resources": [],
     "assets": [
@@ -43,8 +43,8 @@
         "label": "mind adrift",
         "order": 1,
         "type": "text",
-        "filePath": "Mind Adrift.pdf",
-        "thumbnail": "thumbnail.tiff"
+        "filePath": "Mind Adrift-v32815e22.pdf",
+        "thumbnail": "thumbnail-vf6386a00.tiff"
       }
     ],
     "collection": {},

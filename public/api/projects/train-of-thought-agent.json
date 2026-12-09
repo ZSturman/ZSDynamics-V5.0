@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.526922+00:00",
+  "generated_at": "2026-12-09T20:01:35.246409+00:00",
   "data": {
     "id": "332aec94-4d3c-807a-ba3b-d0950cd03a66",
     "slug": "train-of-thought-agent",
@@ -34,10 +34,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vca0f8e24.png",
+      "icon": "icon-v430b1f66.png",
+      "thumbnail": "thumbnail-v74357d4a.png",
+      "banner": "banner-v244fa4a0.png"
     },
     "resources": [
       {
@@ -75,7 +75,7 @@
         "slug": "building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness",
         "href": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/index.md",
-        "coverImage": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/cover_image.png"
+        "coverImage": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/cover_image-ve1430d30.png"
       }
     ],
     "folderName": "train_of_thought_agent_332aec94-4d3c-807a-ba3b-d0950cd03a66",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.532347+00:00",
+  "generated_at": "2026-12-09T20:01:35.250852+00:00",
   "data": {
     "id": "306aec94-4d3c-8008-9985-d94ba1780069",
     "slug": "top-note",
@@ -39,11 +39,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vcde9bc6f.png",
+      "poster": "poster-v86116d12.png",
+      "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x-vf77ea375.png",
+      "thumbnail": "thumbnail-vba7ecd06.png",
+      "banner": "banner-vb331d220.png"
     },
     "resources": [
       {

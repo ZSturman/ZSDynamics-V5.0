@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:02:08.908510+00:00",
+  "generated_at": "2026-12-09T20:01:35.249089+00:00",
   "data": {
     "id": "306aec94-4d3c-803d-8230-fe06337c4a51",
     "slug": "zsdynamics-10",
@@ -31,9 +31,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "poster.png",
-      "banner": "banner.png",
-      "thumbnail": "thumbnail.png"
+      "icon": "poster-v897dfef4.png",
+      "thumbnail": "thumbnail-v77ff532b.png",
+      "banner": "banner-v0d45aa5b.png"
     },
     "resources": [
       {
@@ -47,7 +47,7 @@
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
           "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-          "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068.png",
+          "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"

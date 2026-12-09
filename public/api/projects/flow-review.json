@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-08T15:41:26.183413+00:00",
+  "generated_at": "2026-12-09T20:01:35.253728+00:00",
   "data": {
     "id": "c37f744d-b793-54e4-9f3d-da80625f40fc",
     "slug": "flow-review",
@@ -51,7 +51,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v1bbfb954.png"
     },
     "readme": {
       "content": "# Flow Review\n\nPython tooling that turns small YAML UI flows into generated XCUITests and review artifacts.\n\n## Implementation\n\nThe Python core discovers project configuration, validates linear flows and generates test sources. The Mac interface calls the CLI; Xcode project mutation is isolated in a Ruby helper.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Flow-Review-Public)\n\n[Validation and next steps](https://github.com/ZSturman/Flow-Review-Public/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nPrototype for Apple-platform testing. Running generated UI tests needs macOS and Xcode. Linear flows intentionally do not replace arbitrary handwritten UI automation.\n",

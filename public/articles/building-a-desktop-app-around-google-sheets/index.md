@@ -6,7 +6,7 @@ I didn’t begin with a big product thesis. I just thought there had to be a bet
 
 So I started building.
 
-![V1 desktop concept mockup.png](/articles/building-a-desktop-app-around-google-sheets/images/V1_desktop_concept_mockup.png)
+![V1 desktop concept mockup.png](/articles/building-a-desktop-app-around-google-sheets/images/V1_desktop_concept_mockup-v1a64e758.png)
 
 ### V1 Started As A Desktop App Because That Was How I Was Thinking About The Problem
 
@@ -20,7 +20,7 @@ That combination pushed me toward a desktop app that could work closely with spr
 
 I still think that instinct was understandable. What changed later was not that the idea was foolish. What changed was my understanding of where the real friction lived.
 
-![Prototype-to-product evolution graphic.png](/articles/building-a-desktop-app-around-google-sheets/images/Prototype-to-product_evolution_graphic.png)
+![Prototype-to-product evolution graphic.png](/articles/building-a-desktop-app-around-google-sheets/images/Prototype-to-product_evolution_graphic-ve948d9b7.png)
 
 ### The Desktop App Taught Me More Than I Expected
 
@@ -38,7 +38,7 @@ That was valuable. I do not see the desktop version as wasted effort.
 
 It taught me how much invisible complexity lives in the layer between “this app works on my machine” and “this is easy enough for someone else to adopt without help.” It also made me much more aware of how quickly technical enthusiasm can shape product direction before the product itself has earned that level of commitment.
 
-![Adoption friction comparison.png](/articles/building-a-desktop-app-around-google-sheets/images/Adoption_friction_comparison.png)
+![Adoption friction comparison.png](/articles/building-a-desktop-app-around-google-sheets/images/Adoption_friction_comparison-vf4bfa33d.png)
 
 ### Google Sheets Was A Practical Choice, Not A Romantic One
 
@@ -52,7 +52,7 @@ That decision also shaped the product in useful ways. It kept the system close t
 
 At the same time, it created its own constraints. When your product grows around spreadsheets, you eventually have to think hard about validation, structure drift, setup quality, and how much flexibility you actually want to expose. That became more obvious in the later web version, where configuration and onboarding started to matter much more.
 
-![Google Sheets as infrastructure visual.png](/articles/building-a-desktop-app-around-google-sheets/images/Google_Sheets_as_infrastructure_visual.png)
+![Google Sheets as infrastructure visual.png](/articles/building-a-desktop-app-around-google-sheets/images/Google_Sheets_as_infrastructure_visual-v86020002.png)
 
 ### The Bigger Problem Turned Out To Be Distribution
 
@@ -70,7 +70,7 @@ The install step was not a neutral detail. It was part of the product. If the ba
 
 That realization pushed me toward a web version.
 
-![Desktop complexity diagram.png](/articles/building-a-desktop-app-around-google-sheets/images/Desktop_complexity_diagram.png)
+![Desktop complexity diagram.png](/articles/building-a-desktop-app-around-google-sheets/images/Desktop_complexity_diagram-vc7cc0761.png)
 
 ### V2 Changed More Than The Delivery Model
 
@@ -96,7 +96,7 @@ If the original pain point was people passing spreadsheet files around to keep o
 
 The web version moves closer to those questions.
 
-![V2 modular system architecture.png](/articles/building-a-desktop-app-around-google-sheets/images/V2_modular_system_architecture.png)
+![V2 modular system architecture.png](/articles/building-a-desktop-app-around-google-sheets/images/V2_modular_system_architecture-ve0eb3751.png)
 
 ### What I Would Handle Differently Now
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.523205+00:00",
+  "generated_at": "2026-12-09T20:01:35.244086+00:00",
   "data": {
     "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
     "slug": "hue-light-control",
@@ -36,11 +36,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vbbba315d.png",
+      "poster": "poster-vb24545ba.png",
+      "icon": "icon-vc0b96343.png",
+      "thumbnail": "thumbnail-vfe3a30ff.png",
+      "banner": "banner-v6ff4cf62.png"
     },
     "resources": [
       {
@@ -56,7 +56,7 @@
         "order": 0,
         "type": "image",
         "summary": "Authored technical illustration of the documented ESP32, rotary encoder and SSD1306 OLED controller. Not a device photograph.",
-        "filePath": "wiring.png"
+        "filePath": "wiring-v72cf65dc.png"
       }
     ],
     "collection": {},

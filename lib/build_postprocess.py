@@ -235,8 +235,11 @@ def _slim_project(project: dict[str, Any], hosted: dict[str, str]) -> dict[str, 
             url = v if v.startswith(("/", "https://", "http://")) else f"/projects/{folder}/{v}"
             if url.startswith("/") and url not in hosted:
                 variants = expand_to_optimized_variants(url)
-                if variants:
-                    url = variants[0]
+                # Prefer what the site renders. Originals are git-ignored and
+                # exist only on machines that ran the full import.
+                optimized = [v for v in variants if "-optimized." in Path(v).name]
+                if optimized or variants:
+                    url = (optimized or variants)[0]
             primary = hosted.get(url) or url
             break
     return {

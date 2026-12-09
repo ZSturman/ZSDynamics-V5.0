@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.523522+00:00",
+  "generated_at": "2026-12-09T20:01:35.244310+00:00",
   "data": {
     "id": "35eaec94-4d3c-809c-a0f4-ff355a7a6d21",
     "slug": "marina-departure-noaa-risk-checker",
@@ -35,10 +35,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v2cf9bea8.png",
+      "icon": "icon-v2eb64f1c.png",
+      "thumbnail": "thumb-v63cbf564.png",
+      "banner": "banner-v1decfc20.png"
     },
     "resources": [
       {
@@ -52,7 +52,7 @@
           "hostname": "marina-departure-noaa-risk-checker.vercel.app",
           "displayUrl": "marina-departure-noaa-risk-checker.vercel.app",
           "description": "NOAA-powered go/no-go decision support for recreational boaters, charters, and marinas.",
-          "image": "/projects/marina_departure_noaa_risk_checker_35eaec94-4d3c-809c-a0f4-ff355a7a6d21/previews/marina-departure-noaa-risk-checker.vercel.app-9ce9f7588d03.png",
+          "image": "/projects/marina_departure_noaa_risk_checker_35eaec94-4d3c-809c-a0f4-ff355a7a6d21/previews/marina-departure-noaa-risk-checker.vercel.app-9ce9f7588d03-v9788c448.png",
           "imageSource": "capture"
         }
       },

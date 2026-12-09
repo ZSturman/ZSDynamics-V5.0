@@ -2,7 +2,7 @@
 
 Find, evaluate, and track jobs through Notion and the CLI.
 
-![Job Search Hub CLI Demonstration](/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-optimized.webp)
+![Job Search Hub CLI Demonstration](/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-v2206f43c-optimized.webp)
 
 ## Overview
 

@@ -2,7 +2,7 @@
 
 A native recording app for iPhone, iPad, and Apple Watch. Answer a short question, keep optional context, and export your data.
 
-![Better Signals: actual app screens with synthetic Signals](/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/hero-optimized.webp)
+![Better Signals: actual app screens with synthetic Signals](/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/hero-v8d403e2c-optimized.webp)
 
 ## What it does
 

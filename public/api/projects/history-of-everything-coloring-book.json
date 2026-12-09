@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-08T15:46:45.008649+00:00",
+  "generated_at": "2026-12-09T20:01:35.249429+00:00",
   "data": {
     "id": "306aec94-4d3c-8067-909b-da087d8b0c26",
     "slug": "history-of-everything-coloring-book",
@@ -32,9 +32,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "banner.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "icon": "banner-v27f3769f.png",
+      "thumbnail": "thumbnail-v7872c272.png",
+      "banner": "banner-v27f3769f.png"
     },
     "resources": [
       {
@@ -55,203 +55,203 @@
             "label": "49_Quantum Revolution.PNG",
             "order": 0,
             "type": "image",
-            "filePath": "49_Quantum Revolution.PNG"
+            "filePath": "49_Quantum Revolution-v986ffb01.PNG"
           },
           {
             "id": "313aec94-4d3c-80c5-8ba8-c2e0f16f392c",
             "label": "28_Persian Empire.PNG",
             "order": 1,
             "type": "image",
-            "filePath": "28_Persian Empire.PNG"
+            "filePath": "28_Persian Empire-v5d69d1c4.PNG"
           },
           {
             "id": "313aec94-4d3c-80d4-bc81-c4e3ff87056a",
             "label": "27_Ancient Greece.PNG",
             "order": 2,
             "type": "image",
-            "filePath": "27_Ancient Greece.PNG"
+            "filePath": "27_Ancient Greece-veb80f808.PNG"
           },
           {
             "id": "313aec94-4d3c-8067-86e0-e513d45efec8",
             "label": "26_Vedic Period // Shang Dynasty.PNG",
             "order": 3,
             "type": "image",
-            "filePath": "Shang Dynasty.PNG"
+            "filePath": "Shang Dynasty-v426fb55e.PNG"
           },
           {
             "id": "313aec94-4d3c-80e5-9729-c9b88b16f54d",
             "label": "25_Akkadian Empire // Babylonian Dynasty.PNG",
             "order": 4,
             "type": "image",
-            "filePath": "Babylonian Dynasty.PNG"
+            "filePath": "Babylonian Dynasty-va8178af2.PNG"
           },
           {
             "id": "313aec94-4d3c-800c-9075-f8d3166536ab",
             "label": "24_Ancient Egypt.PNG",
             "order": 5,
             "type": "image",
-            "filePath": "24_Ancient Egypt.PNG"
+            "filePath": "24_Ancient Egypt-va6034170.PNG"
           },
           {
             "id": "313aec94-4d3c-804c-a5f5-c1fd75037cc1",
             "label": "23_Mesopotamia // Indus Valley.PNG",
             "order": 6,
             "type": "image",
-            "filePath": "Indus Valley.PNG"
+            "filePath": "Indus Valley-vab70a8a2.PNG"
           },
           {
             "id": "313aec94-4d3c-802c-86a6-d613bf2eef3e",
             "label": "22_Prey to Predator to Conquerer.PNG",
             "order": 7,
             "type": "image",
-            "filePath": "22_Prey to Predator to Conquerer.PNG"
+            "filePath": "22_Prey to Predator to Conquerer-v084e84ad.PNG"
           },
           {
             "id": "313aec94-4d3c-80a5-a324-cb9f6fd189e3",
             "label": "21_Human Biology.PNG",
             "order": 8,
             "type": "image",
-            "filePath": "21_Human Biology.PNG"
+            "filePath": "21_Human Biology-vfb8a0b46.PNG"
           },
           {
             "id": "313aec94-4d3c-801f-b359-d1ea74ef0697",
             "label": "20_Family Tree.PNG",
             "order": 9,
             "type": "image",
-            "filePath": "20_Family Tree.PNG"
+            "filePath": "20_Family Tree-v9d0b3d1f.PNG"
           },
           {
             "id": "313aec94-4d3c-803b-a882-c1dbaec078cd",
             "label": "19_Neogene Period.PNG",
             "order": 10,
             "type": "image",
-            "filePath": "19_Neogene Period.PNG"
+            "filePath": "19_Neogene Period-vfc48f485.PNG"
           },
           {
             "id": "313aec94-4d3c-8066-9460-d9d4f63ab6d7",
             "label": "18_Paleogene Period.PNG",
             "order": 11,
             "type": "image",
-            "filePath": "18_Paleogene Period.PNG"
+            "filePath": "18_Paleogene Period-v2b708eb6.PNG"
           },
           {
             "id": "313aec94-4d3c-80de-8ac8-cf12cb779261",
             "label": "17_Cretaceous Period.PNG",
             "order": 12,
             "type": "image",
-            "filePath": "17_Cretaceous Period.PNG"
+            "filePath": "17_Cretaceous Period-v67533a0c.PNG"
           },
           {
             "id": "313aec94-4d3c-8057-87d7-c40f201ad155",
             "label": "16_Jurassic Period.PNG",
             "order": 13,
             "type": "image",
-            "filePath": "16_Jurassic Period.PNG"
+            "filePath": "16_Jurassic Period-ve048310c.PNG"
           },
           {
             "id": "313aec94-4d3c-805b-9486-fd7a0b3c0a58",
             "label": "15_Triassic Period.PNG",
             "order": 14,
             "type": "image",
-            "filePath": "15_Triassic Period.PNG"
+            "filePath": "15_Triassic Period-va63db636.PNG"
           },
           {
             "id": "313aec94-4d3c-8044-83da-dae8a1b2df91",
             "label": "14_Permian Period.PNG",
             "order": 15,
             "type": "image",
-            "filePath": "14_Permian Period.PNG"
+            "filePath": "14_Permian Period-v1f40882e.PNG"
           },
           {
             "id": "313aec94-4d3c-8071-83ba-d4e324beb3e4",
             "label": "13_Carboniferous Period.PNG",
             "order": 16,
             "type": "image",
-            "filePath": "13_Carboniferous Period.PNG"
+            "filePath": "13_Carboniferous Period-vb746a71f.PNG"
           },
           {
             "id": "313aec94-4d3c-8098-bc17-cd3aebc56c23",
             "label": "12_Devonian Period.PNG",
             "order": 17,
             "type": "image",
-            "filePath": "12_Devonian Period.PNG"
+            "filePath": "12_Devonian Period-v46ad9122.PNG"
           },
           {
             "id": "313aec94-4d3c-8032-99f8-cc1b8c20a46d",
             "label": "11_Silurian Period.PNG",
             "order": 18,
             "type": "image",
-            "filePath": "11_Silurian Period.PNG"
+            "filePath": "11_Silurian Period-va060656c.PNG"
           },
           {
             "id": "313aec94-4d3c-8044-96c6-d9baea5af195",
             "label": "10_Ordovician.PNG",
             "order": 19,
             "type": "image",
-            "filePath": "10_Ordovician.PNG"
+            "filePath": "10_Ordovician-v3223b4be.PNG"
           },
           {
             "id": "313aec94-4d3c-8056-936f-c5b0aea95077",
             "label": "9_Cambrian Period.PNG",
             "order": 20,
             "type": "image",
-            "filePath": "9_Cambrian Period.PNG"
+            "filePath": "9_Cambrian Period-v8e968eac.PNG"
           },
           {
             "id": "313aec94-4d3c-8081-b26a-c301e57057ea",
             "label": "8_Proterozoic Eon.PNG",
             "order": 21,
             "type": "image",
-            "filePath": "8_Proterozoic Eon.PNG"
+            "filePath": "8_Proterozoic Eon-v46fc2a79.PNG"
           },
           {
             "id": "313aec94-4d3c-80ed-94bb-ecfcaa7754ca",
             "label": "7_Archean Eon.PNG",
             "order": 22,
             "type": "image",
-            "filePath": "7_Archean Eon.PNG"
+            "filePath": "7_Archean Eon-va2659f0e.PNG"
           },
           {
             "id": "313aec94-4d3c-80dc-ab7b-e26376c49052",
             "label": "6_Hadean Eon.PNG",
             "order": 23,
             "type": "image",
-            "filePath": "6_Hadean Eon.PNG"
+            "filePath": "6_Hadean Eon-ve5b2c93f.PNG"
           },
           {
             "id": "313aec94-4d3c-80f5-8312-ea41d352f297",
             "label": "5. Earth Science",
             "order": 24,
             "type": "image",
-            "filePath": "5_Earth Science.PNG"
+            "filePath": "5_Earth Science-va369a5ef.PNG"
           },
           {
             "id": "313aec94-4d3c-8081-a3be-cddcd1ab0dc5",
             "label": "4. The Solar System",
             "order": 25,
             "type": "image",
-            "filePath": "4_The Solar System.PNG"
+            "filePath": "4_The Solar System-vf22e3fb3.PNG"
           },
           {
             "id": "313aec94-4d3c-8077-bedf-ebd9d8a2fb4e",
             "label": "2. Building Blocks",
             "order": 26,
             "type": "image",
-            "filePath": "2_Building Blocks.PNG"
+            "filePath": "2_Building Blocks-ve8641859.PNG"
           },
           {
             "id": "313aec94-4d3c-80e4-b3cc-ddd72410ffad",
             "label": "3. Stars and Galaxies",
             "order": 27,
             "type": "image",
-            "filePath": "3. Stars and Galaxies.PNG"
+            "filePath": "3. Stars and Galaxies-vf22e3fb3.PNG"
           },
           {
             "id": "313aec94-4d3c-80e6-a4af-fe65d7475952",
             "label": "1. In The Beginning",
             "order": 28,
             "type": "image",
-            "filePath": "1_In The Beginning.PNG"
+            "filePath": "1_In The Beginning-vc3ea8fdf.PNG"
           }
         ]
       }

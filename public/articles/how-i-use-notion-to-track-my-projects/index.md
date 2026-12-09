@@ -14,7 +14,7 @@ So I built a Notion workflow that makes those mistakes a little harder to make.
 
 This article walks through how I use that system when I create a new project, how I organize resources and assets, and how I use a Required Action field to guide the next step at each stage.
 
-![hero.png](/articles/how-i-use-notion-to-track-my-projects/images/hero.png)
+![hero.png](/articles/how-i-use-notion-to-track-my-projects/images/hero-vbf753a6a.png)
 
 ## Why I built my Notion project system this way
 

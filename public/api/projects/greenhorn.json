@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.530535+00:00",
+  "generated_at": "2026-12-09T20:01:35.249003+00:00",
   "data": {
     "id": "306aec94-4d3c-80b0-b478-e070bcd1d517",
     "slug": "greenhorn",
@@ -30,10 +30,10 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster.tiff",
-      "icon": "thumbnail.tiff",
-      "thumbnail": "thumbnail.tiff",
-      "banner": "banner.png"
+      "poster": "poster-ve34f6144.tiff",
+      "icon": "thumbnail-vccb5a5d4.tiff",
+      "thumbnail": "thumbnail-vccb5a5d4.tiff",
+      "banner": "banner-vceb6eb39.png"
     },
     "resources": [],
     "assets": [],

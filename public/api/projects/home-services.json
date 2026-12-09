@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-12T17:53:00.933078+00:00",
+  "generated_at": "2026-12-09T20:01:35.254182+00:00",
   "data": {
     "id": "d4ea7bc6-6816-5397-867d-289ba6d1518f",
     "slug": "home-services",
@@ -29,8 +29,8 @@
       "hardware"
     ],
     "images": {
-      "thumbnail": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-optimized.svg",
-      "banner": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-optimized.svg"
+      "thumbnail": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg",
+      "banner": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg"
     },
     "resources": [
       {

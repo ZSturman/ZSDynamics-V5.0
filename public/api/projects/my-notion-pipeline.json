@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.533243+00:00",
+  "generated_at": "2026-12-09T20:01:35.251441+00:00",
   "data": {
     "id": "304aec94-4d3c-8029-a1b1-ea0f92487137",
     "slug": "my-notion-pipeline",
@@ -37,10 +37,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v7905ed2d.png",
+      "icon": "icon-v99cbe619.png",
+      "thumbnail": "thumbnail-v7905ed2d.png",
+      "banner": "banner-v25988e7e.png"
     },
     "resources": [],
     "assets": [],
@@ -246,14 +246,14 @@
         "slug": "how-i-use-notion-to-track-my-projects",
         "href": "/articles/how-i-use-notion-to-track-my-projects",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/how-i-use-notion-to-track-my-projects/index.md",
-        "coverImage": "/articles/how-i-use-notion-to-track-my-projects/images/cover_image.png"
+        "coverImage": "/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png"
       },
       {
         "title": "Automating Linear From Notion",
         "slug": "automating-linear-from-notion",
         "href": "/articles/automating-linear-from-notion",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/automating-linear-from-notion/index.md",
-        "coverImage": "/articles/automating-linear-from-notion/images/Cover.png"
+        "coverImage": "/articles/automating-linear-from-notion/images/Cover-v7c8196c8.png"
       }
     ],
     "folderName": "my_notion_pipeline_304aec94-4d3c-8029-a1b1-ea0f92487137"

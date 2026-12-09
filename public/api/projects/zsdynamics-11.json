@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:02:08.908342+00:00",
+  "generated_at": "2026-12-09T20:01:35.248897+00:00",
   "data": {
     "id": "306aec94-4d3c-80ff-a96a-c3c51900e249",
     "slug": "zsdynamics-11",
@@ -31,8 +31,8 @@
     "description": "",
     "story": "",
     "images": {
-      "banner": "banner.png",
-      "thumbnail": "thumbnail.png"
+      "thumbnail": "thumbnail-v8b4ac345.png",
+      "banner": "banner-vc18b447a.png"
     },
     "resources": [
       {
@@ -45,7 +45,7 @@
           "siteName": "Zsturman Github Io",
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-          "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78.png",
+          "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"

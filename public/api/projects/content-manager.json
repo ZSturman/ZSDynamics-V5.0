@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-18T01:19:45.658224+00:00",
+  "generated_at": "2026-12-09T20:01:35.253184+00:00",
   "data": {
     "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",
     "slug": "content-manager",
@@ -33,10 +33,10 @@
     "description": "Review LinkedIn and Bluesky text separately, see which destinations will receive it, and inspect the selected publication image before deciding. Persistent Mark Ready and Reject & Next controls keep the review queue moving. Edits and approval use the same Notion data as the Mac app.",
     "story": "Content creation and publishing already had independent local backends. This app adds a focused editorial interface: the Mac handles generation and articles, while iPhone and iPad keep review and decisions close at hand. Approval binds to the reviewed content; it does not immediately publish.",
     "images": {
-      "thumbnail": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-optimized.webp",
-      "hero": "images/iphone-review.png",
-      "banner": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-optimized.webp",
-      "icon": "images/app-icon.png"
+      "thumbnail": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
+      "hero": "images/iphone-review-v973906de.png",
+      "banner": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
+      "icon": "images/app-icon-v4ffcbd43.png"
     },
     "resources": [
       {
@@ -54,25 +54,25 @@
       {
         "id": "publication-preview",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/publication-preview-optimized.webp",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/publication-preview-v2864e441-optimized.webp",
         "label": "iPhone: publication previews for LinkedIn and Bluesky"
       },
       {
         "id": "fixture-calendar",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/fixture-calendar-optimized.webp",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/fixture-calendar-vc5a44f23-optimized.webp",
         "label": "iPhone: fictional scheduled and published posts in Calendar"
       },
       {
         "id": "ipad-publication-preview",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/ipad-publication-preview-optimized.webp",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/ipad-publication-preview-vf61c3b8e-optimized.webp",
         "label": "iPad: publication preview and approval controls"
       },
       {
         "id": "mac-home",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/mac-home.png",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/mac-home-vc218b411.png",
         "label": "Content Manager Mac Home screen"
       }
     ],

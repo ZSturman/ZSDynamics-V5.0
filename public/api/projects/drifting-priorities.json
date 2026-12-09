@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.531776+00:00",
+  "generated_at": "2026-12-09T20:01:35.250332+00:00",
   "data": {
     "id": "306aec94-4d3c-806a-b191-f329f1efc1ae",
     "slug": "drifting-priorities",
@@ -32,11 +32,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v599aa14c.png",
+      "poster": "poster-vfaccf045.png",
+      "icon": "icon-v7ab7603d.png",
+      "thumbnail": "thumbnail-v09628041.png",
+      "banner": "banner-v9fd6160b.png"
     },
     "resources": [
       {

@@ -31,8 +31,11 @@ test("the complete archive starts with all domains and supports search, list, gr
   await expect(page.getByTestId("project-group-list")).toHaveCount(0);
 
   await page.getByRole("searchbox", { name: "Search projects" }).or(page.getByRole("textbox", { name: "Search projects" })).fill(firstFeatured.title);
-  await expect(page.getByTestId("project-archive-scope")).toContainText("1 of");
-  await expect(page.locator(archiveRows)).toHaveCount(1);
+  // Other projects may mention the title (Idea Review's summary names Better
+  // Workspace), so check that the list narrows and still includes the project.
+  await expect(page.locator(`${archiveRows.split(", ").map((row) => `${row}[data-analytics-project-slug="${firstFeatured.slug}"]`).join(", ")}`)).toHaveCount(1);
+  expect(await page.locator(archiveRows).count()).toBeLessThan(projects.length);
+  await expect(page.getByTestId("project-archive-scope")).not.toContainText(`${projects.length} of`);
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
   await page.getByTestId("project-view-mode-trigger").click();
   await expect(page.getByTestId("project-card-root")).toHaveCount(projects.length);

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:46:04.535309+00:00",
+  "generated_at": "2026-12-09T20:01:35.247612+00:00",
   "data": {
     "id": "306aec94-4d3c-803b-a895-e775003b0f5d",
     "slug": "frontend-collection",
@@ -34,10 +34,10 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster.gif",
-      "icon": "logo.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "poster": "poster-v2d7ee26d.gif",
+      "icon": "logo-vb1da3d10.png",
+      "thumbnail": "thumbnail-vd3a3c217.png",
+      "banner": "banner-vd2d28625.png"
     },
     "resources": [
       {
@@ -71,7 +71,7 @@
             "type": "url-link",
             "summary": "In the latest version, I focused on making the site feel more refined. I experimented with parallax effects and smoother animations to understand how small design choices change the overall experience. I also created an SVG character of myself that shifts colors in light and dark mode, which made the site feel a bit more personal. At this point, the portfolio wasn’t just about showing projects—it was a way to see how my design and development skills had grown.",
             "url": "/projects/zsdynamics-40",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -84,7 +84,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
                   "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-                  "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e.png",
+                  "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -106,7 +106,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
                 "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-                "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e.png",
+                "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -119,7 +119,7 @@
             "type": "url-link",
             "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js, with Firebase Authentication integrated to support future user accounts and onboarding flows. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into.",
             "url": "/projects/towardbetterme-announcement-page",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -132,7 +132,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/TowardBetter-Announcement-Page",
                   "description": "Women Deserve Better",
-                  "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48.png",
+                  "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48-v5bcfb478.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -154,7 +154,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/TowardBetter-Announcement-Page",
                 "description": "Women Deserve Better",
-                "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48.png",
+                "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48-v5bcfb478.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -167,7 +167,7 @@
             "type": "url-link",
             "summary": "After I got more comfortable with React, I wanted to see how design choices and small interactions could change the experience. I built a feature that let users switch between themes and font styles. It wasn’t the most practical feature, but it taught me a lot and pushed me to pay more attention to how design decisions show up in real use. That curiosity drove most of what I built during this stage.",
             "url": "/projects/zsdynamics-30",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "github",
@@ -188,7 +188,7 @@
             "type": "url-link",
             "summary": "While I was in Australia on a working holiday visa, I started noticing how often React showed up in job descriptions. I didn’t want to throw away the Python knowledge I already had, so I rebuilt my portfolio using Python on the backend and React on the frontend. It helped me connect what I knew with what I needed to learn and gave me a better sense of how a modern stack actually fits together.",
             "url": "/projects/zsdynamics-20",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -201,7 +201,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V2.0",
                   "description": "Explore Zachary Sturman's Software Engineering portfolio.",
-                  "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf.png",
+                  "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf-vf51cb970.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -223,7 +223,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V2.0",
                 "description": "Explore Zachary Sturman's Software Engineering portfolio.",
-                "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf.png",
+                "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf-vf51cb970.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -236,7 +236,7 @@
             "type": "url-link",
             "summary": "After digging deeper into data science, I wanted the portfolio to be more than a place to drop my work. So I added a simple email subscription so visitors could get updates, and I integrated Dashly for some lightweight analytics and visualization. It was a noticeable step forward for me—not just in the code, but in how I was thinking about the people visiting the site.",
             "url": "/projects/zsdynamics-11",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -248,7 +248,7 @@
                   "siteName": "Zsturman Github Io",
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-                  "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78.png",
+                  "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -269,7 +269,7 @@
                 "siteName": "Zsturman Github Io",
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-                "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78.png",
+                "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -282,7 +282,7 @@
             "type": "url-link",
             "summary": "The first version of my portfolio came from following Corey Schafer’s Flask tutorials and trying to understand how a real web app fits together. I set up my own server, configured Nginx, and handled deployment myself—mostly because I didn’t know there were easier options. It took a lot of trial and error, but it taught me how everything actually works behind the scenes. I added some of my own SVG graphics and simple animations to make it feel personal. It wasn’t perfect, but it ran, and I learned a lot from getting it there.",
             "url": "/projects/zsdynamics-10",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -295,7 +295,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
                   "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-                  "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068.png",
+                  "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -317,7 +317,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
                 "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-                "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068.png",
+                "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-11-09T20:01:48.130785+00:00",
+  "generated_at": "2026-12-09T20:01:35.254639+00:00",
   "data": {
     "id": "b4a3e690-11a9-53b7-a758-0363d95571f3",
     "slug": "inbox-review",
@@ -27,26 +27,26 @@
       "software"
     ],
     "images": {
-      "thumbnail": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-optimized.webp",
-      "banner": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-optimized.webp"
+      "thumbnail": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp",
+      "banner": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp"
     },
     "assets": [
       {
         "id": "folder-dashboard",
         "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/folder-dashboard-optimized.webp",
+        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/folder-dashboard-v2dbe65a1-optimized.webp",
         "label": "Six inboxes with sample files and projects"
       },
       {
         "id": "review-file",
         "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/review-file-optimized.webp",
+        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/review-file-v41ec1d03-optimized.webp",
         "label": "Reviewing a saved lesson with a decision bar"
       },
       {
         "id": "organize-folder",
         "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/organize-folder-optimized.webp",
+        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/organize-folder-v2f50e646-optimized.webp",
         "label": "Inspecting a saved project folder before organizing it"
       }
     ],

@@ -60,6 +60,15 @@ def main() -> None:
     public = ROOT / "public"
     manifest = public / "projects" / "projects.json"
     projects = merge_local_projects(json.loads(manifest.read_text()), manifest.parent)
+    # Content-hashed media names: a changed file always gets a new URL, so
+    # Cloudflare's edge cache can never serve an old version (see media_versions.py).
+    from media_versions import load_articles, report, version_media
+    articles_data, articles = load_articles(public)
+    plan = version_media(projects, articles, public)
+    print(report(plan, public))
+    if articles_data is not None and (plan.renames or plan.stale):
+        (public / "articles" / "articles.json").write_text(
+            json.dumps(articles_data, ensure_ascii=False, indent=2) + "\n")
     manifest.write_text(json.dumps(projects, ensure_ascii=False, indent=2) + "\n")
     # Refresh only project endpoints; preserve current articles and hosted media.
     api = public / "api"

@@ -33,11 +33,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vbbba315d.png",
+      "poster": "poster-vb24545ba.png",
+      "icon": "icon-vc0b96343.png",
+      "thumbnail": "thumbnail-vfe3a30ff.png",
+      "banner": "banner-v6ff4cf62.png"
     },
     "resources": [
       {
@@ -53,7 +53,7 @@
         "order": 0,
         "type": "image",
         "summary": "Authored technical illustration of the documented ESP32, rotary encoder and SSD1306 OLED controller. Not a device photograph.",
-        "filePath": "wiring.png"
+        "filePath": "wiring-v72cf65dc.png"
       }
     ],
     "collection": {},
@@ -171,10 +171,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v2cf9bea8.png",
+      "icon": "icon-v2eb64f1c.png",
+      "thumbnail": "thumb-v63cbf564.png",
+      "banner": "banner-v1decfc20.png"
     },
     "resources": [
       {
@@ -188,7 +188,7 @@
           "hostname": "marina-departure-noaa-risk-checker.vercel.app",
           "displayUrl": "marina-departure-noaa-risk-checker.vercel.app",
           "description": "NOAA-powered go/no-go decision support for recreational boaters, charters, and marinas.",
-          "image": "/projects/marina_departure_noaa_risk_checker_35eaec94-4d3c-809c-a0f4-ff355a7a6d21/previews/marina-departure-noaa-risk-checker.vercel.app-9ce9f7588d03.png",
+          "image": "/projects/marina_departure_noaa_risk_checker_35eaec94-4d3c-809c-a0f4-ff355a7a6d21/previews/marina-departure-noaa-risk-checker.vercel.app-9ce9f7588d03-v9788c448.png",
           "imageSource": "capture"
         }
       },
@@ -281,11 +281,11 @@
     "description": "Transactions records shared expenses, requests, approvals, disputes and settlements between people. Native Expo/React Native clients share Firebase Authentication and Firestore records with the Next.js web app. iOS 1.0.0 (1), Transactions: Shared Ledger, is publicly available on the App Store. Android store publication remains deferred. CSV import/export and native sharing keep records portable. Transactions records obligations; it does not transfer money or connect to bank accounts.",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "09FF3610-4CA7-4894-8C9B-295FC7D624AD.png",
-      "icon": "icon.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v08901c82.png",
+      "poster": "09FF3610-4CA7-4894-8C9B-295FC7D624AD-vcc491dcb.png",
+      "icon": "icon-v1fca5d64.png",
+      "thumbnail": "thumb-vae28541b.png",
+      "banner": "banner-v8ae56af7.png"
     },
     "resources": [
       {
@@ -318,13 +318,13 @@
       {
         "id": "native-iphone",
         "type": "image",
-        "path": "/transactions/images/iphone-optimized.webp",
+        "path": "/transactions/images/iphone-v61651c2f-optimized.webp",
         "label": "Native iphone dashboard — synthetic accounts"
       },
       {
         "id": "native-ipad",
         "type": "image",
-        "path": "/transactions/images/ipad-optimized.webp",
+        "path": "/transactions/images/ipad-vaacf1265-optimized.webp",
         "label": "Native ipad dashboard — synthetic accounts"
       }
     ],
@@ -435,10 +435,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v6a3aae24.png",
+      "icon": "icon-v22e63988.png",
+      "thumbnail": "thumb-vc5321058.png",
+      "banner": "banner-vee770774.png"
     },
     "resources": [
       {
@@ -488,9 +488,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "Screenshot_2026-04-18_at_17.29.59.png",
-      "icon": "Wolf-hero.webp",
-      "thumbnail": "Wolf-hero.webp"
+      "hero": "Screenshot_2026-04-18_at_17.29.59-v1dc3056b.png",
+      "icon": "Wolf-hero-v1cad7140.webp",
+      "thumbnail": "Wolf-hero-v1cad7140.webp"
     },
     "resources": [
       {
@@ -504,7 +504,7 @@
           "hostname": "the-wolf-pack.vercel.app",
           "displayUrl": "the-wolf-pack.vercel.app",
           "description": "When treatment exists but access to care doesn't, The Wolf Project exists to help families keep dogs where they belong - at home.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/the-wolf-pack.vercel.app-23526c25a9c2.png",
+          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/the-wolf-pack.vercel.app-23526c25a9c2-v1c236128.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/the-wolf-pack.vercel.app.ico"
@@ -525,7 +525,7 @@
           "hostname": "yourdogcanstay.com",
           "displayUrl": "yourdogcanstay.com",
           "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png",
+          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb.png",
           "imageSource": "capture"
         }
       }
@@ -546,10 +546,10 @@
           "hostname": "yourdogcanstay.com",
           "displayUrl": "yourdogcanstay.com",
           "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png",
+          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb.png",
           "imageSource": "capture"
         },
-        "thumbnail": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png"
+        "thumbnail": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb.png"
       },
       {
         "id": "348aec94-4d3c-800c-aaad-c539680bc5b2",
@@ -558,7 +558,7 @@
         "type": "url-link",
         "summary": "The rebuilt version shifts the site into something closer to a system rather than just a set of pages. Instead of static content, the core pieces like cases, posts, and shared site data are structured and stored in Firestore, which means they can be updated and reflected immediately. That changes how the site can be used, since it is no longer tied to manual edits or local files.\n\nIt is still early, but the direction is clearer. Cases can be treated as real entities, images are handled through Cloudinary instead of being bundled into the project, and there is enough seeded data to make the site usable without setup. There are still gaps, especially around polish and some of the workflows, but the foundation is in place. It is now something that can be built on, rather than something that needs to be worked around.",
         "oneLiner": "A clear, story-driven site that explains the mission and builds awareness, but relies on mostly static content that makes it harder to support ongoing, structured work.",
-        "thumbnail": "Vercel App.png",
+        "thumbnail": "Vercel App-v4cac551b.png",
         "url": "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
         "linkPreview": {
           "provider": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
@@ -604,7 +604,7 @@
         "slug": "the-wolf-project-reworking-a-real-world-project",
         "href": "/articles/the-wolf-project-reworking-a-real-world-project",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-wolf-project-reworking-a-real-world-project/index.md",
-        "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero.webp"
+        "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero-vc50fbd77.webp"
       }
     ],
     "folderName": "the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186",
@@ -649,10 +649,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v2714baf9.png",
+      "icon": "icon-v35056c7c.png",
+      "thumbnail": "thumb-v1518d8fa.png",
+      "banner": "banner-vfb6ed6d6.png"
     },
     "resources": [
       {
@@ -741,9 +741,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v57930c14.png",
+      "thumbnail": "thumb-v331b75ac.png",
+      "banner": "banner-v0308b16e.png"
     },
     "resources": [],
     "assets": [
@@ -752,8 +752,8 @@
         "label": "Down-n’-Out",
         "order": 0,
         "type": "text",
-        "filePath": "Down-and-Out.pdf",
-        "thumbnail": "thumbnail.png"
+        "filePath": "Down-and-Out-ve7286e6c.pdf",
+        "thumbnail": "thumbnail-v5a4a40d4.png"
       }
     ],
     "collection": {},
@@ -793,11 +793,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vad7d2c5b.png",
+      "poster": "poster-vf6608b53.png",
+      "icon": "icon-v99ba28c3.png",
+      "thumbnail": "thumbnail-vb2a5511e.png",
+      "banner": "banner-ve5320bb4.png"
     },
     "resources": [
       {
@@ -866,10 +866,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v053d5d30.png",
+      "poster": "poster-vde415b12.png",
+      "thumbnail": "thumbnail-v5bcd223d.png",
+      "banner": "banner-v4c6ad65a.png"
     },
     "resources": [],
     "assets": [],
@@ -929,11 +929,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-ve9166e8a.png",
+      "poster": "poster-v9753506e.png",
+      "icon": "icon-v69145cc8.png",
+      "thumbnail": "thumbnail-v3f780a23.png",
+      "banner": "banner-vf23f2b32.png"
     },
     "resources": [
       {
@@ -1001,11 +1001,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v1bfa8976.png",
+      "poster": "poster-vbd23d2ac.png",
+      "icon": "icon-ve8d35ab1.png",
+      "thumbnail": "thumbnail-v37379ea6.png",
+      "banner": "banner-v0c278750.png"
     },
     "resources": [
       {
@@ -1075,9 +1075,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v5dfe394e.png",
+      "thumbnail": "thumbnail-vde739b4e.png",
+      "banner": "banner-v92c3ea56.png"
     },
     "resources": [
       {
@@ -1148,10 +1148,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vca0f8e24.png",
+      "icon": "icon-v430b1f66.png",
+      "thumbnail": "thumbnail-v74357d4a.png",
+      "banner": "banner-v244fa4a0.png"
     },
     "resources": [
       {
@@ -1189,7 +1189,7 @@
         "slug": "building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness",
         "href": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/index.md",
-        "coverImage": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/cover_image.png"
+        "coverImage": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/cover_image-ve1430d30.png"
       }
     ],
     "folderName": "train_of_thought_agent_332aec94-4d3c-807a-ba3b-d0950cd03a66",
@@ -1228,10 +1228,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v755e53d3.png",
+      "poster": "poster-v427abc66.png",
+      "thumbnail": "thumbnail-vb8ff9568.png",
+      "banner": "banner-v9f989cd5.png"
     },
     "resources": [
       {
@@ -1301,10 +1301,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v4333765e.png",
+      "icon": "icon-v62c99465.png",
+      "thumbnail": "thumbnail-v8607178e.png",
+      "banner": "banner-v069e4c83.png"
     },
     "resources": [
       {
@@ -1371,10 +1371,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "Ope_Hero.png",
-      "icon": "AppIcon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "Concept_art_with_Logo.jpeg"
+      "hero": "Ope_Hero-v6a083049.png",
+      "icon": "AppIcon-v84f4f04c.png",
+      "thumbnail": "thumbnail-v21b9aaa2.png",
+      "banner": "Concept_art_with_Logo-v6ae655ea.jpeg"
     },
     "resources": [
       {
@@ -1416,12 +1416,12 @@
         "slug": "the-art-of-turning-a-90-minute-task-into-a-2-month",
         "href": "/articles/the-art-of-turning-a-90-minute-task-into-a-2-month",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/index.md",
-        "coverImage": "/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Concept_art_with_Logo.jpeg"
+        "coverImage": "/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Concept_art_with_Logo-ve2ad7bab.jpeg"
       }
     ],
     "folderName": "folio_324aec94-4d3c-8068-a8a7-ed6d1d4d1790",
     "readme": {
-      "content": "# Folio Archive\n\n![Folio app icon](https://raw.githubusercontent.com/ZSturman/Folio-Studio/main/Reference/AppIcon/AppIcon.png)\n\nThis repository is an archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.\n\nThe important thing to know is that this is not a neat release train. It is closer to a shelf of short stories with a family resemblance. Some branches are polished enough to run. Some are prototypes that taught a single lesson. Some are abandoned sketches that still explain why the later work looks the way it does.\n\nDates are approximate when they come from filesystem timestamps instead of Git history. The full narrative source is in [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md).\n\nThe current visual identity for the project lives in [Reference/AppIcon/AppIcon.png](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/AppIcon/AppIcon.png), which is included here so the repo front page has a clear visual anchor instead of reading like a raw filesystem dump.\n\n## Start Here\n\n| If you want to... | Go here |\n| --- | --- |\n| Understand the overall arc | [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) |\n| See the organization system of the repo | [Current/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md), [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md), [Experiments/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md) |\n| Open the most complete app | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| Explore the historical branches | [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md) |\n| Browse supporting assets and legacy workspace material | [Reference/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md) |\n\n## Organization System\n\nEvery major branch in this repository follows the same documentation pattern.\n\n- `Dates`: the span of time the branch seems to belong to.\n- `Status`: active, archived, prototype, abandoned, spike, or reference-only.\n- `Question`: the problem that branch was trying to answer.\n- `What survives here`: the code, notes, or assets that still matter.\n- `What it led to`: the next branch, if one exists.\n\nAt the repo level, the structure is intentionally simple.\n\n- [Current](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md): the most complete product path.\n- [Archive](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md): historical versions, concept families, and abandoned attempts.\n- [Experiments](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md): side branches and spikes that mattered enough to keep.\n- [Reference](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md): app icons, setup captures, and legacy workspace material.\n- [docs](https://github.com/ZSturman/Folio-Studio/blob/main/docs/README.md): long-form narrative and archive notes.\n\n## Map Of The Archive\n\n| Storyline | Dates | Status | What it is | Read more |\n| --- | --- | --- | --- | --- |\n| Current Folio Studio | Nov 2025 to Mar 2026 | Active snapshot | The clearest, most complete macOS document-based portfolio editor in the archive | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| IdeasApp | Sep 2025 to Oct 2025 | Archived prototype | Idea capture, triage, and project scaffolding separated from long-term project management | [Archive/IdeasApp/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/IdeasApp/README.md) |\n| OPE Metadata Systems | Sep 2022 to Jan 2026 | Archived concept family | The broadest thinking branch: wireframes, notes, filesystem-first organizers, and schema experiments | [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md) |\n| Obsidian Project Management App | Jul 2024 to Sep 2024 | Abandoned prototype | A Tauri desktop attempt to bridge local projects, ideas, and markdown tools like Obsidian | [Archive/Obsidian-Project-Management-App/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/Obsidian-Project-Management-App/README.md) |\n| PortfolioEditor | Oct 2025 to Dec 2025 | Archived prototype | A simpler document-based JSON editor that narrowed the scope before current Folio | [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) |\n| RPOVault | Oct 2025 to Dec 2025 | Archived spike | A very small SwiftUI and SwiftData experiment kept as context rather than as a product | [Experiments/RPOVault/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/RPOVault/README.md) |\n\n## How To Read This Repo\n\nIf you want the shortest path, start with [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) and then jump backward into [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) and [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md).\n\nIf you want the full story, read [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) and then use the README files in each branch as chapter cards for the surviving folders.\n\nIf you are here for technical context more than narrative, the most useful branches are current Folio, PortfolioEditor, Portfolio Organizer, and the browser editor in the OPE family.",
+      "content": "# Folio Archive\n\n![Folio app icon](https://raw.githubusercontent.com/ZSturman/Folio-Studio/main/Reference/AppIcon/AppIcon-v84f4f04c.png)\n\nThis repository is an archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.\n\nThe important thing to know is that this is not a neat release train. It is closer to a shelf of short stories with a family resemblance. Some branches are polished enough to run. Some are prototypes that taught a single lesson. Some are abandoned sketches that still explain why the later work looks the way it does.\n\nDates are approximate when they come from filesystem timestamps instead of Git history. The full narrative source is in [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md).\n\nThe current visual identity for the project lives in [Reference/AppIcon/AppIcon-v84f4f04c.png](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/AppIcon/AppIcon-v84f4f04c.png), which is included here so the repo front page has a clear visual anchor instead of reading like a raw filesystem dump.\n\n## Start Here\n\n| If you want to... | Go here |\n| --- | --- |\n| Understand the overall arc | [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) |\n| See the organization system of the repo | [Current/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md), [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md), [Experiments/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md) |\n| Open the most complete app | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| Explore the historical branches | [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md) |\n| Browse supporting assets and legacy workspace material | [Reference/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md) |\n\n## Organization System\n\nEvery major branch in this repository follows the same documentation pattern.\n\n- `Dates`: the span of time the branch seems to belong to.\n- `Status`: active, archived, prototype, abandoned, spike, or reference-only.\n- `Question`: the problem that branch was trying to answer.\n- `What survives here`: the code, notes, or assets that still matter.\n- `What it led to`: the next branch, if one exists.\n\nAt the repo level, the structure is intentionally simple.\n\n- [Current](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md): the most complete product path.\n- [Archive](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md): historical versions, concept families, and abandoned attempts.\n- [Experiments](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md): side branches and spikes that mattered enough to keep.\n- [Reference](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md): app icons, setup captures, and legacy workspace material.\n- [docs](https://github.com/ZSturman/Folio-Studio/blob/main/docs/README.md): long-form narrative and archive notes.\n\n## Map Of The Archive\n\n| Storyline | Dates | Status | What it is | Read more |\n| --- | --- | --- | --- | --- |\n| Current Folio Studio | Nov 2025 to Mar 2026 | Active snapshot | The clearest, most complete macOS document-based portfolio editor in the archive | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| IdeasApp | Sep 2025 to Oct 2025 | Archived prototype | Idea capture, triage, and project scaffolding separated from long-term project management | [Archive/IdeasApp/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/IdeasApp/README.md) |\n| OPE Metadata Systems | Sep 2022 to Jan 2026 | Archived concept family | The broadest thinking branch: wireframes, notes, filesystem-first organizers, and schema experiments | [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md) |\n| Obsidian Project Management App | Jul 2024 to Sep 2024 | Abandoned prototype | A Tauri desktop attempt to bridge local projects, ideas, and markdown tools like Obsidian | [Archive/Obsidian-Project-Management-App/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/Obsidian-Project-Management-App/README.md) |\n| PortfolioEditor | Oct 2025 to Dec 2025 | Archived prototype | A simpler document-based JSON editor that narrowed the scope before current Folio | [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) |\n| RPOVault | Oct 2025 to Dec 2025 | Archived spike | A very small SwiftUI and SwiftData experiment kept as context rather than as a product | [Experiments/RPOVault/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/RPOVault/README.md) |\n\n## How To Read This Repo\n\nIf you want the shortest path, start with [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) and then jump backward into [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) and [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md).\n\nIf you want the full story, read [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) and then use the README files in each branch as chapter cards for the surviving folders.\n\nIf you are here for technical context more than narrative, the most useful branches are current Folio, PortfolioEditor, Portfolio Organizer, and the browser editor in the OPE family.",
       "sourceUrl": "https://github.com/ZSturman/Folio-Studio/blob/main/README.md"
     }
   },
@@ -1455,9 +1455,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "thumb.png",
-      "banner": "bannner.png"
+      "hero": "hero-vb7cca276.png",
+      "thumbnail": "thumb-v6644cafc.png",
+      "banner": "bannner-va55e60ba.png"
     },
     "resources": [],
     "assets": [
@@ -1466,8 +1466,8 @@
         "label": "Between Jobs Screenplay",
         "order": 0,
         "type": "text",
-        "filePath": "Between Jobs S.1 E.1 Pilot.pdf",
-        "thumbnail": "thumb - pdf.png"
+        "filePath": "Between Jobs S.1 E.1 Pilot-vb4bf82d6.pdf",
+        "thumbnail": "thumb - pdf-vef40ece8.png"
       }
     ],
     "collection": {},
@@ -1541,10 +1541,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v4cdc0219.png",
+      "icon": "icon-v341d5585.png",
+      "thumbnail": "thumbnail-v883f5d67.png",
+      "banner": "banner-vfb6e0e48.png"
     },
     "resources": [
       {
@@ -1561,7 +1561,7 @@
         "type": "image",
         "summary": "This horizon zoom focuses on the region near the black hole’s Schwarzschild radius, where gravitational time effects become more extreme. Tightening the radial window around the horizon reduced the minimum gravitational time ratio from 0.0995 to 0.0316, emphasizing how rapidly temporal behavior changes near this boundary. This image works well as a technical companion to the broader photon–black hole duality map. It gives viewers a more focused look at the extreme end of the model, where spatial confinement, horizon behavior, and temporal distortion become most visually pronounced.",
         "oneLiner": "A close-up of the black-hole horizon region showing intensified gravitational time distortion.",
-        "filePath": "photon_bh_duality2.png"
+        "filePath": "photon_bh_duality2-v9d8c8f13.png"
       },
       {
         "id": "34caec94-4d3c-8008-ad65-f20246bab840",
@@ -1570,7 +1570,7 @@
         "type": "image",
         "summary": "This image presents the photon–black hole duality simulation, which compares horizon behavior, lightlike motion, and a broader polarity diagram in a single figure. The default configuration models a 10-solar-mass black hole, corresponding to a Schwarzschild radius of 29.538 km. Conceptually, the visualization frames photons and black holes as opposite endpoints: photon-like behavior as an extreme associated with lightlike motion, and black-hole-like behavior as an extreme associated with horizon-level spatial confinement. This is one of the most portfolio-friendly visuals because it translates a complex theoretical idea into a clear geometric spectrum.",
         "oneLiner": "A polarity diagram comparing lightlike motion and black-hole horizon behavior as opposite geometric limits.",
-        "filePath": "photon_bh_duality.png"
+        "filePath": "photon_bh_duality-v4296a886.png"
       },
       {
         "id": "34caec94-4d3c-80c1-b656-de0b5d296e3e",
@@ -1579,7 +1579,7 @@
         "type": "image",
         "summary": "This image visualizes the orbital temporal stability experiment, which tests how a simple orbital system responds to temporal perturbation. Because QuTiP was not installed in the simulation environment, the run used a manual NumPy RK4 solver. The default perturbed run produced variance of 0.1231 with a maximum deviation of 0.6535, compared with a cleaner control run that reached a lower maximum deviation of 0.5115. The simulation sweep peaked near ω = 0.1000, suggesting a resonance region worth further investigation. In the portfolio, this image helps show that the project is not only conceptual but also tests the stability implications of temporal variation.",
         "oneLiner": "A minimal orbital model testing whether temporal perturbations produce instability or resonance bands.",
-        "filePath": "orbital_stability.png"
+        "filePath": "orbital_stability-v43edef3c.png"
       },
       {
         "id": "34caec94-4d3c-80f1-ac12-ee78e6070e75",
@@ -1588,7 +1588,7 @@
         "type": "image",
         "summary": "This image shows the final state of the mass-time emergence model under a stronger alpha setting. Increasing alpha to 0.5 deepened the slowest local clock rate from 0.7955 in the baseline run to 0.0001, creating a much more extreme temporal distortion. This comparison is useful because it shows how sensitive the model is to temporal coupling strength. In the portfolio narrative, this image can serve as a “parameter stress test,” demonstrating that the simulation is not just a static visualization but a tunable model whose behavior changes substantially under different assumptions.",
         "oneLiner": "A stress test showing how stronger temporal coupling dramatically slows the local clock field.",
-        "filePath": "final_state2.png"
+        "filePath": "final_state2-v4dd5b529.png"
       },
       {
         "id": "34caec94-4d3c-80e3-bac3-dd4fa93c2f4b",
@@ -1597,7 +1597,7 @@
         "type": "image",
         "summary": "This animation shows the time evolution of the mass-time emergence model. Instead of presenting a single final state, it reveals how the field changes step by step as mass presence interacts with a locally varying clock structure. The animation is useful as the main visual anchor for the project because it gives viewers an intuitive sense of emergence, feedback, and field evolution. It communicates the idea that mass is not merely placed into a fixed background, but may be modeled as something that changes alongside local temporal conditions.",
         "oneLiner": "An animation of mass presence evolving dynamically in response to local changes in clock rate.",
-        "filePath": "animation.gif"
+        "filePath": "animation-v889d9580.gif"
       },
       {
         "id": "34caec94-4d3c-80c2-bc16-df3e88897555",
@@ -1606,7 +1606,7 @@
         "type": "image",
         "summary": "This image shows the final state of a baseline mass-time simulation. The model evolves an initial mass distribution against a clock field whose local rate changes over time, allowing the simulation to test whether slowed local time can reshape mass presence and generate a gravitational response. In this run, total mass increased from 1.0000 to 1.6140 while producing a maximum gravitational potential magnitude of 0.1836. As a portfolio visual, this image represents the project’s core hypothesis: that mass and gravitational behavior can be explored as emergent effects of temporal structure rather than treated only as static spatial quantities.",
         "oneLiner": "A baseline simulation showing how mass presence evolves within a locally distorted clock field.",
-        "filePath": "final_state.png"
+        "filePath": "final_state-v32db29cd.png"
       },
       {
         "id": "34caec94-4d3c-8046-86c5-debf8dddd72a",
@@ -1615,7 +1615,7 @@
         "type": "image",
         "summary": "This overview contact sheet presents the full simulation batch as a unified visual system. It brings together three experimental models that explore different aspects of the Time and Mass framework: how mass presence might evolve under locally varying clock rates, how temporal perturbations may affect orbital stability, and how photons and black holes can be interpreted as opposite geometric limits. The image functions as a high-level map of the project, giving viewers an immediate sense of the visual language, simulation outputs, and conceptual scope before they enter the individual experiments.",
         "oneLiner": "A visual summary of the project’s three simulation tracks: mass-time emergence, temporal orbital stability, and photon–black hole duality.",
-        "filePath": "overview_contact_sheet.png"
+        "filePath": "overview_contact_sheet-vd917cb6e.png"
       }
     ],
     "collection": {},
@@ -1679,10 +1679,10 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster.gif",
-      "icon": "logo.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "poster": "poster-v2d7ee26d.gif",
+      "icon": "logo-vb1da3d10.png",
+      "thumbnail": "thumbnail-vd3a3c217.png",
+      "banner": "banner-vd2d28625.png"
     },
     "resources": [
       {
@@ -1716,7 +1716,7 @@
             "type": "url-link",
             "summary": "In the latest version, I focused on making the site feel more refined. I experimented with parallax effects and smoother animations to understand how small design choices change the overall experience. I also created an SVG character of myself that shifts colors in light and dark mode, which made the site feel a bit more personal. At this point, the portfolio wasn’t just about showing projects—it was a way to see how my design and development skills had grown.",
             "url": "/projects/zsdynamics-40",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -1729,7 +1729,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
                   "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-                  "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e.png",
+                  "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1751,7 +1751,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
                 "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-                "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e.png",
+                "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1764,7 +1764,7 @@
             "type": "url-link",
             "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js, with Firebase Authentication integrated to support future user accounts and onboarding flows. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into.",
             "url": "/projects/towardbetterme-announcement-page",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -1777,7 +1777,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/TowardBetter-Announcement-Page",
                   "description": "Women Deserve Better",
-                  "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48.png",
+                  "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48-v5bcfb478.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1799,7 +1799,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/TowardBetter-Announcement-Page",
                 "description": "Women Deserve Better",
-                "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48.png",
+                "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48-v5bcfb478.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1812,7 +1812,7 @@
             "type": "url-link",
             "summary": "After I got more comfortable with React, I wanted to see how design choices and small interactions could change the experience. I built a feature that let users switch between themes and font styles. It wasn’t the most practical feature, but it taught me a lot and pushed me to pay more attention to how design decisions show up in real use. That curiosity drove most of what I built during this stage.",
             "url": "/projects/zsdynamics-30",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "github",
@@ -1833,7 +1833,7 @@
             "type": "url-link",
             "summary": "While I was in Australia on a working holiday visa, I started noticing how often React showed up in job descriptions. I didn’t want to throw away the Python knowledge I already had, so I rebuilt my portfolio using Python on the backend and React on the frontend. It helped me connect what I knew with what I needed to learn and gave me a better sense of how a modern stack actually fits together.",
             "url": "/projects/zsdynamics-20",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -1846,7 +1846,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V2.0",
                   "description": "Explore Zachary Sturman's Software Engineering portfolio.",
-                  "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf.png",
+                  "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf-vf51cb970.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1868,7 +1868,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V2.0",
                 "description": "Explore Zachary Sturman's Software Engineering portfolio.",
-                "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf.png",
+                "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf-vf51cb970.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1881,7 +1881,7 @@
             "type": "url-link",
             "summary": "After digging deeper into data science, I wanted the portfolio to be more than a place to drop my work. So I added a simple email subscription so visitors could get updates, and I integrated Dashly for some lightweight analytics and visualization. It was a noticeable step forward for me—not just in the code, but in how I was thinking about the people visiting the site.",
             "url": "/projects/zsdynamics-11",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -1893,7 +1893,7 @@
                   "siteName": "Zsturman Github Io",
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-                  "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78.png",
+                  "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1914,7 +1914,7 @@
                 "siteName": "Zsturman Github Io",
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-                "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78.png",
+                "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1927,7 +1927,7 @@
             "type": "url-link",
             "summary": "The first version of my portfolio came from following Corey Schafer’s Flask tutorials and trying to understand how a real web app fits together. I set up my own server, configured Nginx, and handled deployment myself—mostly because I didn’t know there were easier options. It took a lot of trial and error, but it taught me how everything actually works behind the scenes. I added some of my own SVG graphics and simple animations to make it feel personal. It wasn’t perfect, but it ran, and I learned a lot from getting it there.",
             "url": "/projects/zsdynamics-10",
-            "thumbnail": "thumbnail.png",
+            "thumbnail": "thumbnail-vd3a3c217.png",
             "resources": [
               {
                 "type": "web",
@@ -1940,7 +1940,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
                   "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-                  "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068.png",
+                  "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0.png",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1962,7 +1962,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
                 "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-                "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068.png",
+                "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0.png",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -2030,10 +2030,10 @@
     "description": "ChewSense combines guided iPhone capture, local computer vision, human review on Mac and motion-model evaluation. The public Collect app records evidence; Live is an experimental detector. A November 10 validity study found that motion distinguishes chewing from pauses within held-out meals for one wearer, with evaluation grouped by sitting. A frozen detector also found both chewing bouts in one later recording. Talking, gum, drinking, soft food and other wearers remain open tests. An identified resampling issue may shift Live’s false-alarm rate; the study did not replace the bundled detector. Recordings can reach the Mac directly or through a temporary, phone-encrypted home-server mailbox.",
     "story": "",
     "images": {
-      "poster": "poster.png",
-      "icon": "thumbnail.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "poster": "poster-v683067fa.png",
+      "icon": "thumbnail-vc308a05a.png",
+      "thumbnail": "thumbnail-vc308a05a.png",
+      "banner": "banner-v44232192.png"
     },
     "resources": [
       {
@@ -2093,7 +2093,7 @@
         "slug": "building-chewsense-using-motion-data-for-an-on-device-ai-health-agent",
         "href": "/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/index.md",
-        "coverImage": "/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/hero.png"
+        "coverImage": "/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/hero-v78df2447.png"
       }
     ],
     "folderName": "chewsense_306aec94-4d3c-808d-9ada-f0ccca484d3b",
@@ -2174,9 +2174,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "banner.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "poster.png"
+      "icon": "banner-v67a35e8e.png",
+      "thumbnail": "thumbnail-v6c3bc22a.png",
+      "banner": "poster-v2e12ee2d.png"
     },
     "resources": [
       {
@@ -2190,7 +2190,7 @@
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
           "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-          "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e.png",
+          "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -2261,9 +2261,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "Celestial Hands Holding Heart.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "Collaborative Effort with Green Ball.png"
+      "icon": "Celestial Hands Holding Heart-v22766d56.png",
+      "thumbnail": "thumbnail-v7c59c13d.png",
+      "banner": "Collaborative Effort with Green Ball-v93f53c54.png"
     },
     "resources": [
       {
@@ -2277,7 +2277,7 @@
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/TowardBetter-Announcement-Page",
           "description": "Women Deserve Better",
-          "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48.png",
+          "image": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/previews/zsturman.github.io-9abb1d1ecb48-v5bcfb478.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -2352,10 +2352,10 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster.png",
-      "icon": "icon.svg",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "poster": "poster-vf4160d23.png",
+      "icon": "icon-v88fd36e2.svg",
+      "thumbnail": "thumbnail-v58d7ffc4.png",
+      "banner": "banner-v1f654643.png"
     },
     "resources": [
       {
@@ -2422,10 +2422,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "queueExample.png",
-      "poster": "poster.gif",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.gif"
+      "hero": "queueExample-v47549281.png",
+      "poster": "poster-ve2c1d26e.gif",
+      "thumbnail": "thumbnail-vd6c289df.png",
+      "banner": "banner-vb66bbc98.gif"
     },
     "resources": [
       {
@@ -2493,8 +2493,8 @@
     "description": "",
     "story": "",
     "images": {
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "thumbnail": "thumbnail-v896747ba.png",
+      "banner": "banner-v58f5a11c.png"
     },
     "resources": [
       {
@@ -2563,8 +2563,8 @@
     "description": "",
     "story": "",
     "images": {
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "thumbnail": "thumbnail-v8e946c2e.png",
+      "banner": "banner-v45adab45.png"
     },
     "resources": [
       {
@@ -2578,7 +2578,7 @@
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/ZSDynamics-V2.0",
           "description": "Explore Zachary Sturman's Software Engineering portfolio.",
-          "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf.png",
+          "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf-vf51cb970.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -2644,8 +2644,8 @@
     "description": "",
     "story": "",
     "images": {
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "thumbnail": "thumbnail-v8b4ac345.png",
+      "banner": "banner-vc18b447a.png"
     },
     "resources": [
       {
@@ -2658,7 +2658,7 @@
           "siteName": "Zsturman Github Io",
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-          "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78.png",
+          "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -2727,10 +2727,10 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster.tiff",
-      "icon": "thumbnail.tiff",
-      "thumbnail": "thumbnail.tiff",
-      "banner": "banner.png"
+      "poster": "poster-ve34f6144.tiff",
+      "icon": "thumbnail-vccb5a5d4.tiff",
+      "thumbnail": "thumbnail-vccb5a5d4.tiff",
+      "banner": "banner-vceb6eb39.png"
     },
     "resources": [],
     "assets": [],
@@ -2788,9 +2788,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "poster.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "icon": "poster-v897dfef4.png",
+      "thumbnail": "thumbnail-v77ff532b.png",
+      "banner": "banner-v0d45aa5b.png"
     },
     "resources": [
       {
@@ -2804,7 +2804,7 @@
           "hostname": "zsturman.github.io",
           "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
           "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-          "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068.png",
+          "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0.png",
           "imageSource": "capture"
         },
         "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -2872,9 +2872,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "icon.png",
-      "thumbnail": "collection thumbnail.png",
-      "banner": "banner.png"
+      "icon": "icon-v6d343266.png",
+      "thumbnail": "collection thumbnail-v427586dc.png",
+      "banner": "banner-vbdebce0e.png"
     },
     "resources": [
       {
@@ -2895,14 +2895,14 @@
             "label": "Funeral",
             "order": 0,
             "type": "video",
-            "filePath": "Funeral.mov",
+            "filePath": "Funeral-ve0b600b3.mov",
             "previewFrames": [
-              "Funeral-preview-01.jpg",
-              "Funeral-preview-02.jpg",
-              "Funeral-preview-03.jpg",
-              "Funeral-preview-04.jpg",
-              "Funeral-preview-05.jpg",
-              "Funeral-preview-06.jpg"
+              "Funeral-ve0b600b3-preview-01.jpg",
+              "Funeral-ve0b600b3-preview-02.jpg",
+              "Funeral-ve0b600b3-preview-03.jpg",
+              "Funeral-ve0b600b3-preview-04.jpg",
+              "Funeral-ve0b600b3-preview-05.jpg",
+              "Funeral-ve0b600b3-preview-06.jpg"
             ],
             "previewIntervalMs": 650
           },
@@ -2911,14 +2911,14 @@
             "label": "Easter Bunny",
             "order": 1,
             "type": "video",
-            "filePath": "Easter Bunny.mov",
+            "filePath": "Easter Bunny-v6c0eec9c.mov",
             "previewFrames": [
-              "Easter Bunny-preview-01.jpg",
-              "Easter Bunny-preview-02.jpg",
-              "Easter Bunny-preview-03.jpg",
-              "Easter Bunny-preview-04.jpg",
-              "Easter Bunny-preview-05.jpg",
-              "Easter Bunny-preview-06.jpg"
+              "Easter Bunny-v6c0eec9c-preview-01.jpg",
+              "Easter Bunny-v6c0eec9c-preview-02.jpg",
+              "Easter Bunny-v6c0eec9c-preview-03.jpg",
+              "Easter Bunny-v6c0eec9c-preview-04.jpg",
+              "Easter Bunny-v6c0eec9c-preview-05.jpg",
+              "Easter Bunny-v6c0eec9c-preview-06.jpg"
             ],
             "previewIntervalMs": 650
           },
@@ -2927,14 +2927,14 @@
             "label": "Channel 5 News",
             "order": 2,
             "type": "video",
-            "filePath": "Channel 5 News - Bo Burnham.mov",
+            "filePath": "Channel 5 News - Bo Burnham-v04eb08e1.mov",
             "previewFrames": [
-              "Channel 5 News - Bo Burnham-preview-01.jpg",
-              "Channel 5 News - Bo Burnham-preview-02.jpg",
-              "Channel 5 News - Bo Burnham-preview-03.jpg",
-              "Channel 5 News - Bo Burnham-preview-04.jpg",
-              "Channel 5 News - Bo Burnham-preview-05.jpg",
-              "Channel 5 News - Bo Burnham-preview-06.jpg"
+              "Channel 5 News - Bo Burnham-v04eb08e1-preview-01.jpg",
+              "Channel 5 News - Bo Burnham-v04eb08e1-preview-02.jpg",
+              "Channel 5 News - Bo Burnham-v04eb08e1-preview-03.jpg",
+              "Channel 5 News - Bo Burnham-v04eb08e1-preview-04.jpg",
+              "Channel 5 News - Bo Burnham-v04eb08e1-preview-05.jpg",
+              "Channel 5 News - Bo Burnham-v04eb08e1-preview-06.jpg"
             ],
             "previewIntervalMs": 650
           },
@@ -2943,14 +2943,14 @@
             "label": "Bassackwards",
             "order": 3,
             "type": "video",
-            "filePath": "Bass_Ackward_Lip_Sync_Test.mov",
+            "filePath": "Bass_Ackward_Lip_Sync_Test-v5125329a.mov",
             "previewFrames": [
-              "Bass_Ackward_Lip_Sync_Test-preview-01.jpg",
-              "Bass_Ackward_Lip_Sync_Test-preview-02.jpg",
-              "Bass_Ackward_Lip_Sync_Test-preview-03.jpg",
-              "Bass_Ackward_Lip_Sync_Test-preview-04.jpg",
-              "Bass_Ackward_Lip_Sync_Test-preview-05.jpg",
-              "Bass_Ackward_Lip_Sync_Test-preview-06.jpg"
+              "Bass_Ackward_Lip_Sync_Test-v5125329a-preview-01.jpg",
+              "Bass_Ackward_Lip_Sync_Test-v5125329a-preview-02.jpg",
+              "Bass_Ackward_Lip_Sync_Test-v5125329a-preview-03.jpg",
+              "Bass_Ackward_Lip_Sync_Test-v5125329a-preview-04.jpg",
+              "Bass_Ackward_Lip_Sync_Test-v5125329a-preview-05.jpg",
+              "Bass_Ackward_Lip_Sync_Test-v5125329a-preview-06.jpg"
             ],
             "previewIntervalMs": 650
           }
@@ -2966,14 +2966,14 @@
             "label": "Fire",
             "order": 0,
             "type": "video",
-            "filePath": "Fire.avi",
+            "filePath": "Fire-v953e1d52.avi",
             "previewFrames": [
-              "Fire-preview-01.jpg",
-              "Fire-preview-02.jpg",
-              "Fire-preview-03.jpg",
-              "Fire-preview-04.jpg",
-              "Fire-preview-05.jpg",
-              "Fire-preview-06.jpg"
+              "Fire-v953e1d52-preview-01.jpg",
+              "Fire-v953e1d52-preview-02.jpg",
+              "Fire-v953e1d52-preview-03.jpg",
+              "Fire-v953e1d52-preview-04.jpg",
+              "Fire-v953e1d52-preview-05.jpg",
+              "Fire-v953e1d52-preview-06.jpg"
             ],
             "previewIntervalMs": 650
           }
@@ -3034,9 +3034,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "banner.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "icon": "banner-v27f3769f.png",
+      "thumbnail": "thumbnail-v7872c272.png",
+      "banner": "banner-v27f3769f.png"
     },
     "resources": [
       {
@@ -3057,203 +3057,203 @@
             "label": "49_Quantum Revolution.PNG",
             "order": 0,
             "type": "image",
-            "filePath": "49_Quantum Revolution.PNG"
+            "filePath": "49_Quantum Revolution-v986ffb01.PNG"
           },
           {
             "id": "313aec94-4d3c-80c5-8ba8-c2e0f16f392c",
             "label": "28_Persian Empire.PNG",
             "order": 1,
             "type": "image",
-            "filePath": "28_Persian Empire.PNG"
+            "filePath": "28_Persian Empire-v5d69d1c4.PNG"
           },
           {
             "id": "313aec94-4d3c-80d4-bc81-c4e3ff87056a",
             "label": "27_Ancient Greece.PNG",
             "order": 2,
             "type": "image",
-            "filePath": "27_Ancient Greece.PNG"
+            "filePath": "27_Ancient Greece-veb80f808.PNG"
           },
           {
             "id": "313aec94-4d3c-8067-86e0-e513d45efec8",
             "label": "26_Vedic Period // Shang Dynasty.PNG",
             "order": 3,
             "type": "image",
-            "filePath": "Shang Dynasty.PNG"
+            "filePath": "Shang Dynasty-v426fb55e.PNG"
           },
           {
             "id": "313aec94-4d3c-80e5-9729-c9b88b16f54d",
             "label": "25_Akkadian Empire // Babylonian Dynasty.PNG",
             "order": 4,
             "type": "image",
-            "filePath": "Babylonian Dynasty.PNG"
+            "filePath": "Babylonian Dynasty-va8178af2.PNG"
           },
           {
             "id": "313aec94-4d3c-800c-9075-f8d3166536ab",
             "label": "24_Ancient Egypt.PNG",
             "order": 5,
             "type": "image",
-            "filePath": "24_Ancient Egypt.PNG"
+            "filePath": "24_Ancient Egypt-va6034170.PNG"
           },
           {
             "id": "313aec94-4d3c-804c-a5f5-c1fd75037cc1",
             "label": "23_Mesopotamia // Indus Valley.PNG",
             "order": 6,
             "type": "image",
-            "filePath": "Indus Valley.PNG"
+            "filePath": "Indus Valley-vab70a8a2.PNG"
           },
           {
             "id": "313aec94-4d3c-802c-86a6-d613bf2eef3e",
             "label": "22_Prey to Predator to Conquerer.PNG",
             "order": 7,
             "type": "image",
-            "filePath": "22_Prey to Predator to Conquerer.PNG"
+            "filePath": "22_Prey to Predator to Conquerer-v084e84ad.PNG"
           },
           {
             "id": "313aec94-4d3c-80a5-a324-cb9f6fd189e3",
             "label": "21_Human Biology.PNG",
             "order": 8,
             "type": "image",
-            "filePath": "21_Human Biology.PNG"
+            "filePath": "21_Human Biology-vfb8a0b46.PNG"
           },
           {
             "id": "313aec94-4d3c-801f-b359-d1ea74ef0697",
             "label": "20_Family Tree.PNG",
             "order": 9,
             "type": "image",
-            "filePath": "20_Family Tree.PNG"
+            "filePath": "20_Family Tree-v9d0b3d1f.PNG"
           },
           {
             "id": "313aec94-4d3c-803b-a882-c1dbaec078cd",
             "label": "19_Neogene Period.PNG",
             "order": 10,
             "type": "image",
-            "filePath": "19_Neogene Period.PNG"
+            "filePath": "19_Neogene Period-vfc48f485.PNG"
           },
           {
             "id": "313aec94-4d3c-8066-9460-d9d4f63ab6d7",
             "label": "18_Paleogene Period.PNG",
             "order": 11,
             "type": "image",
-            "filePath": "18_Paleogene Period.PNG"
+            "filePath": "18_Paleogene Period-v2b708eb6.PNG"
           },
           {
             "id": "313aec94-4d3c-80de-8ac8-cf12cb779261",
             "label": "17_Cretaceous Period.PNG",
             "order": 12,
             "type": "image",
-            "filePath": "17_Cretaceous Period.PNG"
+            "filePath": "17_Cretaceous Period-v67533a0c.PNG"
           },
           {
             "id": "313aec94-4d3c-8057-87d7-c40f201ad155",
             "label": "16_Jurassic Period.PNG",
             "order": 13,
             "type": "image",
-            "filePath": "16_Jurassic Period.PNG"
+            "filePath": "16_Jurassic Period-ve048310c.PNG"
           },
           {
             "id": "313aec94-4d3c-805b-9486-fd7a0b3c0a58",
             "label": "15_Triassic Period.PNG",
             "order": 14,
             "type": "image",
-            "filePath": "15_Triassic Period.PNG"
+            "filePath": "15_Triassic Period-va63db636.PNG"
           },
           {
             "id": "313aec94-4d3c-8044-83da-dae8a1b2df91",
             "label": "14_Permian Period.PNG",
             "order": 15,
             "type": "image",
-            "filePath": "14_Permian Period.PNG"
+            "filePath": "14_Permian Period-v1f40882e.PNG"
           },
           {
             "id": "313aec94-4d3c-8071-83ba-d4e324beb3e4",
             "label": "13_Carboniferous Period.PNG",
             "order": 16,
             "type": "image",
-            "filePath": "13_Carboniferous Period.PNG"
+            "filePath": "13_Carboniferous Period-vb746a71f.PNG"
           },
           {
             "id": "313aec94-4d3c-8098-bc17-cd3aebc56c23",
             "label": "12_Devonian Period.PNG",
             "order": 17,
             "type": "image",
-            "filePath": "12_Devonian Period.PNG"
+            "filePath": "12_Devonian Period-v46ad9122.PNG"
           },
           {
             "id": "313aec94-4d3c-8032-99f8-cc1b8c20a46d",
             "label": "11_Silurian Period.PNG",
             "order": 18,
             "type": "image",
-            "filePath": "11_Silurian Period.PNG"
+            "filePath": "11_Silurian Period-va060656c.PNG"
           },
           {
             "id": "313aec94-4d3c-8044-96c6-d9baea5af195",
             "label": "10_Ordovician.PNG",
             "order": 19,
             "type": "image",
-            "filePath": "10_Ordovician.PNG"
+            "filePath": "10_Ordovician-v3223b4be.PNG"
           },
           {
             "id": "313aec94-4d3c-8056-936f-c5b0aea95077",
             "label": "9_Cambrian Period.PNG",
             "order": 20,
             "type": "image",
-            "filePath": "9_Cambrian Period.PNG"
+            "filePath": "9_Cambrian Period-v8e968eac.PNG"
           },
           {
             "id": "313aec94-4d3c-8081-b26a-c301e57057ea",
             "label": "8_Proterozoic Eon.PNG",
             "order": 21,
             "type": "image",
-            "filePath": "8_Proterozoic Eon.PNG"
+            "filePath": "8_Proterozoic Eon-v46fc2a79.PNG"
           },
           {
             "id": "313aec94-4d3c-80ed-94bb-ecfcaa7754ca",
             "label": "7_Archean Eon.PNG",
             "order": 22,
             "type": "image",
-            "filePath": "7_Archean Eon.PNG"
+            "filePath": "7_Archean Eon-va2659f0e.PNG"
           },
           {
             "id": "313aec94-4d3c-80dc-ab7b-e26376c49052",
             "label": "6_Hadean Eon.PNG",
             "order": 23,
             "type": "image",
-            "filePath": "6_Hadean Eon.PNG"
+            "filePath": "6_Hadean Eon-ve5b2c93f.PNG"
           },
           {
             "id": "313aec94-4d3c-80f5-8312-ea41d352f297",
             "label": "5. Earth Science",
             "order": 24,
             "type": "image",
-            "filePath": "5_Earth Science.PNG"
+            "filePath": "5_Earth Science-va369a5ef.PNG"
           },
           {
             "id": "313aec94-4d3c-8081-a3be-cddcd1ab0dc5",
             "label": "4. The Solar System",
             "order": 25,
             "type": "image",
-            "filePath": "4_The Solar System.PNG"
+            "filePath": "4_The Solar System-vf22e3fb3.PNG"
           },
           {
             "id": "313aec94-4d3c-8077-bedf-ebd9d8a2fb4e",
             "label": "2. Building Blocks",
             "order": 26,
             "type": "image",
-            "filePath": "2_Building Blocks.PNG"
+            "filePath": "2_Building Blocks-ve8641859.PNG"
           },
           {
             "id": "313aec94-4d3c-80e4-b3cc-ddd72410ffad",
             "label": "3. Stars and Galaxies",
             "order": 27,
             "type": "image",
-            "filePath": "3. Stars and Galaxies.PNG"
+            "filePath": "3. Stars and Galaxies-vf22e3fb3.PNG"
           },
           {
             "id": "313aec94-4d3c-80e6-a4af-fe65d7475952",
             "label": "1. In The Beginning",
             "order": 28,
             "type": "image",
-            "filePath": "1_In The Beginning.PNG"
+            "filePath": "1_In The Beginning-vc3ea8fdf.PNG"
           }
         ]
       }
@@ -3312,9 +3312,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "E4690E5D-3901-4E26-A237-8AA0FF26EE76.png",
-      "banner": "banner.png"
+      "hero": "hero-v5a0cb17c.png",
+      "thumbnail": "E4690E5D-3901-4E26-A237-8AA0FF26EE76-vf6386a00.png",
+      "banner": "banner-v6de7fa66.png"
     },
     "resources": [],
     "assets": [
@@ -3323,8 +3323,8 @@
         "label": "mind adrift",
         "order": 1,
         "type": "text",
-        "filePath": "Mind Adrift.pdf",
-        "thumbnail": "thumbnail.tiff"
+        "filePath": "Mind Adrift-v32815e22.pdf",
+        "thumbnail": "thumbnail-vf6386a00.tiff"
       }
     ],
     "collection": {},
@@ -3383,9 +3383,9 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "thumbnail.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "icon": "thumbnail-ve957686b.png",
+      "thumbnail": "thumbnail-ve957686b.png",
+      "banner": "banner-vea3f731c.png"
     },
     "resources": [
       {
@@ -3459,11 +3459,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v599aa14c.png",
+      "poster": "poster-vfaccf045.png",
+      "icon": "icon-v7ab7603d.png",
+      "thumbnail": "thumbnail-v09628041.png",
+      "banner": "banner-v9fd6160b.png"
     },
     "resources": [
       {
@@ -3531,8 +3531,8 @@
     "description": "",
     "story": "",
     "images": {
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "thumbnail": "thumbnail-v061d104d.png",
+      "banner": "banner-v2a7c6252.png"
     },
     "resources": [],
     "assets": [],
@@ -3598,11 +3598,11 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "poster": "poster.png",
-      "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-vcde9bc6f.png",
+      "poster": "poster-v86116d12.png",
+      "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x-vf77ea375.png",
+      "thumbnail": "thumbnail-vba7ecd06.png",
+      "banner": "banner-vb331d220.png"
     },
     "resources": [
       {
@@ -3678,7 +3678,7 @@
     "description": "",
     "story": "",
     "images": {
-      "thumbnail": "D5A4CF89-4891-4BFE-8BC3-0317AD20CF80.png"
+      "thumbnail": "D5A4CF89-4891-4BFE-8BC3-0317AD20CF80-va2b91f4f.png"
     },
     "resources": [
       {
@@ -3746,7 +3746,7 @@
     "description": "",
     "story": "",
     "images": {
-      "thumbnail": "episodic memory thumbnail.png"
+      "thumbnail": "episodic memory thumbnail-v9381b9c7.png"
     },
     "resources": [
       {
@@ -3784,7 +3784,7 @@
         "slug": "consolidating-an-offline-first-episodic-memory-system",
         "href": "/articles/consolidating-an-offline-first-episodic-memory-system",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/consolidating-an-offline-first-episodic-memory-system/index.md",
-        "coverImage": "/articles/consolidating-an-offline-first-episodic-memory-system/images/hero.png"
+        "coverImage": "/articles/consolidating-an-offline-first-episodic-memory-system/images/hero-va9818007.png"
       }
     ],
     "folderName": "episodic_memory_agent_306aec94-4d3c-8005-97ab-d4572f1ab679",
@@ -3828,10 +3828,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "icon": "icon.png",
-      "thumbnail": "thumbnail.png",
-      "banner": "banner.png"
+      "hero": "hero-v7905ed2d.png",
+      "icon": "icon-v99cbe619.png",
+      "thumbnail": "thumbnail-v7905ed2d.png",
+      "banner": "banner-v25988e7e.png"
     },
     "resources": [],
     "assets": [],
@@ -4037,14 +4037,14 @@
         "slug": "how-i-use-notion-to-track-my-projects",
         "href": "/articles/how-i-use-notion-to-track-my-projects",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/how-i-use-notion-to-track-my-projects/index.md",
-        "coverImage": "/articles/how-i-use-notion-to-track-my-projects/images/cover_image.png"
+        "coverImage": "/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png"
       },
       {
         "title": "Automating Linear From Notion",
         "slug": "automating-linear-from-notion",
         "href": "/articles/automating-linear-from-notion",
         "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/automating-linear-from-notion/index.md",
-        "coverImage": "/articles/automating-linear-from-notion/images/Cover.png"
+        "coverImage": "/articles/automating-linear-from-notion/images/Cover-v7c8196c8.png"
       }
     ],
     "folderName": "my_notion_pipeline_304aec94-4d3c-8029-a1b1-ea0f92487137"
@@ -5921,7 +5921,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v5e491019.png"
     },
     "readme": {
       "content": "# Analyze Speech\n\nLocal Python transcript and audio analysis with dependency-free core commands and synthetic tests.\n\n## Implementation\n\nA standard-library CLI computes transcript statistics and WAV measurements. FFmpeg conversion and optional pitch analysis extend the core without uploading source recordings.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Analyze-Speech)\n\n[Validation and next steps](https://github.com/ZSturman/Analyze-Speech/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nResearch tools, not clinical speech assessment. Real recordings, transcripts and derived personal outputs are deliberately excluded. FFmpeg is needed for formats other than supported WAV input.\n",
@@ -5979,7 +5979,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.jpg"
+      "thumbnail": "images/thumbnail-v01b96e24.jpg"
     },
     "readme": {
       "content": "# Arduino Sensor Telemetry\n\nArduino Mega sensor firmware, a Python/FastAPI telemetry backend and a React dashboard with serial and simulated transports.\n\n## Implementation\n\nFirmware emits newline-delimited JSON envelopes. Backend transport adapters normalize serial and simulator data; shared schemas and a sensor catalog connect the backend to the TypeScript dashboard.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Arduino-Sensor-Telemetry)\n\n[Validation and next steps](https://github.com/ZSturman/Arduino-Sensor-Telemetry/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nHardware/software prototype with simulator support. Firmware upload, real wiring, sensor accuracy and serial reliability require physical-board acceptance. Bluetooth is a planned extension.\n",
@@ -6021,11 +6021,11 @@
     "description": "Better Signals records short observations using twelve metrics across Mind, Emotions, Social, and Environment. Every metric has five labeled levels. Add context or a note when useful, review the history, and export your own data.\n\n• Record in the app, through Quick Signal widgets, or with the Apple Watch Digital Crown.\n• Search and filter History; inspect each answer with its time, source, and optional location.\n• Enable optional location and prompts at familiar places.\n• Export CSV, JSON, JSON Lines, or GeoJSON; use read-only Shortcuts or an optional Files copy.\n• Keep history local. Watch answers synchronize to the paired iPhone; iPad history stays separate.\n\nThe approved public iOS release is 1.1.0 (build 2), available in the United States. Newer TestFlight and local features are separate from this release. Screenshots show synthetic Signals in disposable simulators. Physical Watch, place-prompt, and accessibility acceptance remain part of beta testing.",
     "story": "The aim is a small recording tool that keeps observations useful outside the app. It records what a person chooses to report without turning those answers into readiness scores or recommendations.\n\nThe SwiftUI app, widgets, and Watch companion compile a shared Swift model and archive layer. Atomic writes and file locks coordinate app and widget submissions. Stable request IDs and WatchConnectivity receipts prevent duplicate answers when an offline Watch reconnects. App Groups share within a device; they do not provide cross-device sync.\n\nA replacement import copies the earlier Timing Coach archive once under locks, retaining the source. Its original SwiftData history stays in the legacy App Group. The previous qualitative Better Signals database remains untouched because its model is different. Open export formats and read-only integration keep the recording layer separate from downstream analysis.",
     "images": {
-      "thumbnail": "images/hero.jpg",
-      "hero": "images/hero.jpg",
-      "banner": "images/hero.jpg",
-      "social": "images/social.jpg",
-      "icon": "images/icon.png"
+      "thumbnail": "images/hero-v8d403e2c.jpg",
+      "hero": "images/hero-v8d403e2c.jpg",
+      "banner": "images/hero-v8d403e2c.jpg",
+      "social": "images/social-v1fbda51e.jpg",
+      "icon": "images/icon-vb455f8f3.png"
     },
     "resources": [
       {
@@ -6043,55 +6043,55 @@
       {
         "id": "iphone-home",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-home-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-home-v9b941cd0-optimized.webp",
         "label": "Home: today’s synthetic Signals and the latest answers"
       },
       {
         "id": "iphone-record",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-record-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-record-v5dc81121-optimized.webp",
         "label": "Record: one question with five labeled levels"
       },
       {
         "id": "iphone-history",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-history-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-history-vcd27e2d1-optimized.webp",
         "label": "History: saved Signals grouped by day"
       },
       {
         "id": "iphone-detail",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-detail-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-detail-va116f52b-optimized.webp",
         "label": "Detail: one saved Signal and its recording context"
       },
       {
         "id": "iphone-export",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-export-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-export-v8955bbb6-optimized.webp",
         "label": "Export: CSV, JSON, JSON Lines, and GeoJSON"
       },
       {
         "id": "iphone-settings",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-settings-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/iphone-settings-v3c77588f-optimized.webp",
         "label": "Settings: choose metrics and optional location"
       },
       {
         "id": "watch-home",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/watch-home-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/watch-home-vcc2a3e0c-optimized.webp",
         "label": "Apple Watch: recent synthetic Signals received from the paired iPhone"
       },
       {
         "id": "ipad-home",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/ipad-home-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/ipad-home-vef0eddb5-optimized.webp",
         "label": "iPad: today’s synthetic Signals and latest readings"
       },
       {
         "id": "ipad-history",
         "type": "image",
-        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/ipad-history-optimized.webp",
+        "path": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/ipad-history-v6e3055da-optimized.webp",
         "label": "iPad: saved Signals grouped by day"
       }
     ],
@@ -6109,7 +6109,7 @@
       }
     ],
     "readme": {
-      "content": "# Better Signals\n\nA native recording app for iPhone, iPad, and Apple Watch. Answer a short question, keep optional context, and export your data.\n\n![Better Signals: actual app screens with synthetic Signals](/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/hero-optimized.webp)\n\n## What it does\n\n- Twelve metrics, in four categories, each with five labeled levels.\n- Quick Signal widgets and a paired Apple Watch companion.\n- Searchable History with answer, time, source, and optional context and location.\n- Optional prompts when you return to familiar places.\n- CSV, JSON, JSON Lines, and GeoJSON exports, read-only Shortcuts, and a current Files copy.\n- No account, advertising, tracking SDK, or developer-operated backend.\n\n[App overview](https://zacharysturman.com/better-signals) · [Support](https://zacharysturman.com/better-signals/support) · [Privacy](https://zacharysturman.com/better-signals/privacy)\n\n## Availability\n\n[Install the approved public release from the App Store](https://apps.apple.com/us/app/better-signals/id6824696184). The app is available in the United States. Requires iOS or iPadOS 26 and watchOS 26 for the paired Watch app.\n\nWatch Signals transfer to the paired iPhone. iPad history is separate; there is no iCloud history sync. Optional location uses system permissions and visit monitoring. The app records observations without diagnosis, scoring, or treatment recommendations.\n\n## How it works\n\nSwiftUI builds on a shared Swift archive layer compiled into the phone, Watch, and widget targets. Atomic locked writes and stable submission IDs coordinate recording. WatchConnectivity queues offline answers and exchanges receipts. App Groups share files within a device. The original Timing Coach archive is copied once without deleting the source; its raw SwiftData history stays in the legacy group. The earlier qualitative Better Signals database is preserved separately and is not converted into this different model.\n\n## Validation boundary\n\nThe rename pass recorded 50 passing unit tests and a simulator recording/relaunch smoke test. The release pass adds signed archive/export verification and fresh iPhone/iPad screenshot acceptance. Screenshots use synthetic Signals in disposable simulators. Physical Watch pairing, visit delivery, notification actions, accessibility, and installed-device upgrade checks remain beta acceptance items. There is no claim that compilation proves those flows.\n\n## Media\n\nThe gallery contains actual simulator captures. The hero and social card arrange those captures in a portfolio layout; app screen content is not generated. No personal history or private locations are included.\n\n## Quick Signals\n\nStart a short round from Home or a widget. Progress is shared between Home and widgets, and recorded answers stay in History when the round resets.\n",
+      "content": "# Better Signals\n\nA native recording app for iPhone, iPad, and Apple Watch. Answer a short question, keep optional context, and export your data.\n\n![Better Signals: actual app screens with synthetic Signals](/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/hero-v8d403e2c-optimized.webp)\n\n## What it does\n\n- Twelve metrics, in four categories, each with five labeled levels.\n- Quick Signal widgets and a paired Apple Watch companion.\n- Searchable History with answer, time, source, and optional context and location.\n- Optional prompts when you return to familiar places.\n- CSV, JSON, JSON Lines, and GeoJSON exports, read-only Shortcuts, and a current Files copy.\n- No account, advertising, tracking SDK, or developer-operated backend.\n\n[App overview](https://zacharysturman.com/better-signals) · [Support](https://zacharysturman.com/better-signals/support) · [Privacy](https://zacharysturman.com/better-signals/privacy)\n\n## Availability\n\n[Install the approved public release from the App Store](https://apps.apple.com/us/app/better-signals/id6824696184). The app is available in the United States. Requires iOS or iPadOS 26 and watchOS 26 for the paired Watch app.\n\nWatch Signals transfer to the paired iPhone. iPad history is separate; there is no iCloud history sync. Optional location uses system permissions and visit monitoring. The app records observations without diagnosis, scoring, or treatment recommendations.\n\n## How it works\n\nSwiftUI builds on a shared Swift archive layer compiled into the phone, Watch, and widget targets. Atomic locked writes and stable submission IDs coordinate recording. WatchConnectivity queues offline answers and exchanges receipts. App Groups share files within a device. The original Timing Coach archive is copied once without deleting the source; its raw SwiftData history stays in the legacy group. The earlier qualitative Better Signals database is preserved separately and is not converted into this different model.\n\n## Validation boundary\n\nThe rename pass recorded 50 passing unit tests and a simulator recording/relaunch smoke test. The release pass adds signed archive/export verification and fresh iPhone/iPad screenshot acceptance. Screenshots use synthetic Signals in disposable simulators. Physical Watch pairing, visit delivery, notification actions, accessibility, and installed-device upgrade checks remain beta acceptance items. There is no claim that compilation proves those flows.\n\n## Media\n\nThe gallery contains actual simulator captures. The hero and social card arrange those captures in a portfolio layout; app screen content is not generated. No personal history or private locations are included.\n\n## Quick Signals\n\nStart a short round from Home or a widget. Progress is shared between Home and widgets, and recorded answers stay in History when the round resets.\n",
       "sourceUrl": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/README.md"
     },
     "application": {
@@ -6152,10 +6152,10 @@
     "description": "Better Workspace brings real project folders, plans, priorities and capture into one place. The public iPhone and iPad app works offline and can connect to the advanced Mac app. Recent development builds keep a captured note and its attachments together, with entry points in the share sheet, widgets and Shortcuts. The signed public Mac download and browser demo are available separately.",
     "story": "I built Better Workspace to connect the parts of creative and technical work that usually live in separate tools: files, ideas, plans, captures and the decision about what to do next. The architecture keeps the filesystem as the source of truth, uses explicit reviewed actions for changes, and lets the phone participate without pretending it has direct access to the Mac filesystem.",
     "images": {
-      "thumbnail": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/cover-optimized.webp",
-      "hero": "images/mac-personal-sample.webp",
-      "banner": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/cover-optimized.webp",
-      "icon": "images/icon.png"
+      "thumbnail": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/cover-v96e5ebdb-optimized.webp",
+      "hero": "images/mac-personal-sample-vbd4728e7.webp",
+      "banner": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/cover-v96e5ebdb-optimized.webp",
+      "icon": "images/icon-vb4a4dd2a.png"
     },
     "resources": [
       {
@@ -6188,48 +6188,48 @@
       {
         "id": "mac-overview",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/mac-store-overview-optimized.webp",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/mac-store-overview-vfcc043c6-optimized.webp",
         "label": "Mac Overview with scored Next Action (sample workspace)"
       },
       {
         "id": "iphone-ideas",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-idea-scoring-optimized.webp",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-idea-scoring-vd2d6f42c-optimized.webp",
         "label": "iPhone idea priority and scoring (sample workspace)"
       },
       {
         "id": "ipad-project",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/ipad-project-optimized.webp",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/ipad-project-vdf014f02-optimized.webp",
         "label": "iPad project details and work plan (sample workspace)"
       },
       {
         "id": "mac-personal-preview",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/mac-personal-sample.webp",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/mac-personal-sample-vbd4728e7.webp",
         "label": "Native Mac personal workspace preview (private sample)"
       },
       {
         "id": "iphone-personal-preview",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-personal-sample.webp",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-personal-sample-v186be566.webp",
         "label": "iPhone personal workspace preview (private sample)"
       },
       {
         "id": "ipad-personal-preview",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/ipad-personal-sample.webp",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/ipad-personal-sample-v106a03f6.webp",
         "label": "iPad personal workspace preview (private sample)"
       },
       {
         "id": "iphone-build8-capture-widget",
         "type": "image",
-        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-build8-capture-widget.png",
+        "path": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-build8-capture-widget-v329d2eb6.png",
         "label": "iPhone Quick Capture widget in a sample workspace"
       }
     ],
     "readme": {
-      "content": "# Better Workspace\n\nProjects, ideas and a useful next step — across Mac, iPhone and iPad.\n\n[Download for Mac](https://github.com/ZSturman/Better-Workspace-Public/releases/download/v1.0.5/BetterWorkspace-1.0.5-57-mac.zip) · [Try Demo](/better-workspace/demo) · [View Source](https://github.com/ZSturman/Better-Workspace-Public) · [Getting started](/better-workspace#getting-started)\n\n![Actual Mac personal workspace with fictional sample projects](/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/mac-personal-sample.webp)\n\n## Make the next step easier to find\n\nStart with an idea, give it a project, and keep the next task close at hand. Better Workspace is for people juggling personal, creative and technical projects. Keep context around the work, catch a thought quickly, and see where to pick up next.\n\n## Choose your experience\n\n| Edition | Best for | Availability |\n| --- | --- | --- |\n| Advanced Mac | Real folders, portable plans, scoring, capture, progress, work history and optional Notion/agent tools | Download 1.0.5 now; macOS 14.4+, Apple silicon and Intel |\n| iPhone and iPad | Projects, tasks, ideas and documents; offline workspace and optional Mac access | [Install from the App Store](https://apps.apple.com/us/app/better-workspace/id6822519097) |\n| Optional connected mobile workspace | Browse the advanced Mac’s published index and queue captures/planning changes | Requires advanced Mac, the same Apple account and iCloud Drive; Mac online to apply changes |\n\nThe mobile Store app works independently. The separate native Mac Store edition is retired. The advanced Mac edition keeps your existing folders and adds capabilities outside the App Store sandbox. No separate Python installation is needed for the public Mac download.\n\n## Start in a few minutes\n\n1. Download **BetterWorkspace-1.0.5-57-mac.zip**, expand it and drag **Better Workspace.app** to Applications.\n2. Open the app. In **Settings → General**, choose your workspace and inbox folders. An empty folder is a safe place to explore.\n3. Browse an existing project or add a folder under Projects. Add a task or portable work plan, then choose a priority.\n4. Keep early possibilities in Ideas. Use **Quick Capture / Ingest** for a thought, link or file, then review where it belongs.\n5. Return to Overview to choose your next action and see progress or recent work.\n6. Enable the bundled background service in **Settings → Services** when needed. Mobile publishing, Notion, notifications and agent tools are optional.\n\nAllow folder access when macOS asks about your selected folders. The release is signed, notarized and stapled; do not disable Gatekeeper. [Detailed setup and help](/better-workspace/support).\n\n## See it before installing\n\n[Try the browser demonstration](/better-workspace/demo). Follow real application screenshots and practice completing a task, capturing an idea and starting a sample work session. All interaction uses fictional page-memory data. No account, installation or access to a real workspace is needed.\n\nThe native personal app also offers **Try a private sample** from its welcome screen. Its editable records stay in memory and disappear when you close it. Personal records save locally and synchronize through your private iCloud account when available; transfers can take minutes.\n\n## Real application screens\n\nThe gallery shows native Mac, iPhone and iPad sample UI, connected project planning and idea scoring. Current personal screens were captured from optimized Release UI on October 15 and represent the Build 8 experience; they contain disposable sample data.\n\n![iPhone personal workspace](/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-personal-sample.webp)\n\n![iPad personal workspace](/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/ipad-personal-sample.webp)\n\n## Release and source\n\n[Release notes and checksum](https://github.com/ZSturman/Better-Workspace-Public/releases/tag/v1.0.5) · [MIT-licensed source](https://github.com/ZSturman/Better-Workspace-Public)\n\nBuild 8 passed installed-device acceptance, private Production sync and isolated packaged-runtime checks. Separate-user advanced installer/login acceptance and wider widget configuration coverage remain follow-ups. Cloud synchronization is eventual. The public source is a clean release snapshot; private development history and personal QA evidence are excluded.\n\n## Help and privacy\n\n[Setup and support](/better-workspace/support) · [Privacy policy](/better-workspace/privacy)\n\n## October 31 update\n\nRecent development builds keep a note and its attachments together when capturing an idea. Mac and mobile entry points include the share sheet, widgets, Shortcuts and Ingest. The signed public Mac download is distributed separately from the mobile App Store release.\n\n## November 12 capture update\n\nThe Mac 1.0.5 (57) update keeps file picking responsive and retains the draft and\nselected destination. Paste a movie copied in Finder to save the original beside\nthe idea note. Removing an attachment keeps your text and says it is still a draft;\nerrors wrap in full. Successful idea saves request a macOS notification. Allow\nbanners in System Settings, and save before quitting. Finder’s Capture Idea uses\nthe same composer. The Mac apps remain direct downloads; mobile TestFlight and\nApp Store delivery is handled separately by Apple.\n",
+      "content": "# Better Workspace\n\nProjects, ideas and a useful next step — across Mac, iPhone and iPad.\n\n[Download for Mac](https://github.com/ZSturman/Better-Workspace-Public/releases/download/v1.0.5/BetterWorkspace-1.0.5-57-mac.zip) · [Try Demo](/better-workspace/demo) · [View Source](https://github.com/ZSturman/Better-Workspace-Public) · [Getting started](/better-workspace#getting-started)\n\n![Actual Mac personal workspace with fictional sample projects](/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/mac-personal-sample-vbd4728e7.webp)\n\n## Make the next step easier to find\n\nStart with an idea, give it a project, and keep the next task close at hand. Better Workspace is for people juggling personal, creative and technical projects. Keep context around the work, catch a thought quickly, and see where to pick up next.\n\n## Choose your experience\n\n| Edition | Best for | Availability |\n| --- | --- | --- |\n| Advanced Mac | Real folders, portable plans, scoring, capture, progress, work history and optional Notion/agent tools | Download 1.0.5 now; macOS 14.4+, Apple silicon and Intel |\n| iPhone and iPad | Projects, tasks, ideas and documents; offline workspace and optional Mac access | [Install from the App Store](https://apps.apple.com/us/app/better-workspace/id6822519097) |\n| Optional connected mobile workspace | Browse the advanced Mac’s published index and queue captures/planning changes | Requires advanced Mac, the same Apple account and iCloud Drive; Mac online to apply changes |\n\nThe mobile Store app works independently. The separate native Mac Store edition is retired. The advanced Mac edition keeps your existing folders and adds capabilities outside the App Store sandbox. No separate Python installation is needed for the public Mac download.\n\n## Start in a few minutes\n\n1. Download **BetterWorkspace-1.0.5-57-mac.zip**, expand it and drag **Better Workspace.app** to Applications.\n2. Open the app. In **Settings → General**, choose your workspace and inbox folders. An empty folder is a safe place to explore.\n3. Browse an existing project or add a folder under Projects. Add a task or portable work plan, then choose a priority.\n4. Keep early possibilities in Ideas. Use **Quick Capture / Ingest** for a thought, link or file, then review where it belongs.\n5. Return to Overview to choose your next action and see progress or recent work.\n6. Enable the bundled background service in **Settings → Services** when needed. Mobile publishing, Notion, notifications and agent tools are optional.\n\nAllow folder access when macOS asks about your selected folders. The release is signed, notarized and stapled; do not disable Gatekeeper. [Detailed setup and help](/better-workspace/support).\n\n## See it before installing\n\n[Try the browser demonstration](/better-workspace/demo). Follow real application screenshots and practice completing a task, capturing an idea and starting a sample work session. All interaction uses fictional page-memory data. No account, installation or access to a real workspace is needed.\n\nThe native personal app also offers **Try a private sample** from its welcome screen. Its editable records stay in memory and disappear when you close it. Personal records save locally and synchronize through your private iCloud account when available; transfers can take minutes.\n\n## Real application screens\n\nThe gallery shows native Mac, iPhone and iPad sample UI, connected project planning and idea scoring. Current personal screens were captured from optimized Release UI on October 15 and represent the Build 8 experience; they contain disposable sample data.\n\n![iPhone personal workspace](/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/iphone-personal-sample-v186be566.webp)\n\n![iPad personal workspace](/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/ipad-personal-sample-v106a03f6.webp)\n\n## Release and source\n\n[Release notes and checksum](https://github.com/ZSturman/Better-Workspace-Public/releases/tag/v1.0.5) · [MIT-licensed source](https://github.com/ZSturman/Better-Workspace-Public)\n\nBuild 8 passed installed-device acceptance, private Production sync and isolated packaged-runtime checks. Separate-user advanced installer/login acceptance and wider widget configuration coverage remain follow-ups. Cloud synchronization is eventual. The public source is a clean release snapshot; private development history and personal QA evidence are excluded.\n\n## Help and privacy\n\n[Setup and support](/better-workspace/support) · [Privacy policy](/better-workspace/privacy)\n\n## October 31 update\n\nRecent development builds keep a note and its attachments together when capturing an idea. Mac and mobile entry points include the share sheet, widgets, Shortcuts and Ingest. The signed public Mac download is distributed separately from the mobile App Store release.\n\n## November 12 capture update\n\nThe Mac 1.0.5 (57) update keeps file picking responsive and retains the draft and\nselected destination. Paste a movie copied in Finder to save the original beside\nthe idea note. Removing an attachment keeps your text and says it is still a draft;\nerrors wrap in full. Successful idea saves request a macOS notification. Allow\nbanners in System Settings, and save before quitting. Finder’s Capture Idea uses\nthe same composer. The Mac apps remain direct downloads; mobile TestFlight and\nApp Store delivery is handled separately by Apple.\n",
       "sourceUrl": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/README.md"
     },
     "application": {
@@ -6306,8 +6306,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail.svg",
-      "icon": "images/app-icon.png"
+      "thumbnail": "images/thumbnail-v40161c6b.svg",
+      "icon": "images/app-icon-v5cda8948.png"
     },
     "readme": {
       "content": "# Camera Monitor\n\n[Public source and tests](https://github.com/ZSturman/Camera-Monitor-Public)\n\nA native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.\n\nConnect supported RTSP, HLS, MJPEG, ONVIF, go2rtc, Frigate, or Home Services sources. Organize cameras, inspect snapshots and available recordings, and see connection status. Provider capabilities vary; live viewing does not imply recording support.\n\nVersion 0.1.0 (4) refreshes the private TestFlight beta with current Connected Apps support. No public App Store download or open beta invitation is advertised. Camera streams and recording controls require their own provider configuration and permissions; approving a status summary does not authorize stream access.\n\nA local backend is optional. Hardware compatibility, network conditions, and extended camera sessions remain separate acceptance checks.\n",
@@ -6340,9 +6340,9 @@
     "resources": [],
     "workLogs": [],
     "images": {
-      "thumbnail": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-optimized.webp",
-      "icon": "images/app-icon.png",
-      "banner": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-optimized.webp"
+      "thumbnail": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-v46a5fa37-optimized.webp",
+      "icon": "images/app-icon-v8732fe8b.png",
+      "banner": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-v46a5fa37-optimized.webp"
     },
     "tags": [
       "SwiftUI",
@@ -6356,19 +6356,19 @@
       {
         "id": "today-sample",
         "type": "image",
-        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/today-sample-optimized.webp",
+        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/today-sample-v45d96c0e-optimized.webp",
         "label": "Today with saved opportunities and application status"
       },
       {
         "id": "opportunity-sample",
         "type": "image",
-        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/opportunity-sample-optimized.webp",
+        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/opportunity-sample-vbafbd179-optimized.webp",
         "label": "A fictional iOS engineering role with fit and review actions"
       },
       {
         "id": "application-sample",
         "type": "image",
-        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/application-sample-optimized.webp",
+        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/application-sample-vfbc25e14-optimized.webp",
         "label": "Application preparation and tracking with a sample employer"
       }
     ],
@@ -6422,10 +6422,10 @@
     "description": "Review LinkedIn and Bluesky text separately, see which destinations will receive it, and inspect the selected publication image before deciding. Persistent Mark Ready and Reject & Next controls keep the review queue moving. Edits and approval use the same Notion data as the Mac app.",
     "story": "Content creation and publishing already had independent local backends. This app adds a focused editorial interface: the Mac handles generation and articles, while iPhone and iPad keep review and decisions close at hand. Approval binds to the reviewed content; it does not immediately publish.",
     "images": {
-      "thumbnail": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-optimized.webp",
-      "hero": "images/iphone-review.png",
-      "banner": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-optimized.webp",
-      "icon": "images/app-icon.png"
+      "thumbnail": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
+      "hero": "images/iphone-review-v973906de.png",
+      "banner": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
+      "icon": "images/app-icon-v4ffcbd43.png"
     },
     "resources": [
       {
@@ -6443,25 +6443,25 @@
       {
         "id": "publication-preview",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/publication-preview-optimized.webp",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/publication-preview-v2864e441-optimized.webp",
         "label": "iPhone: publication previews for LinkedIn and Bluesky"
       },
       {
         "id": "fixture-calendar",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/fixture-calendar-optimized.webp",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/fixture-calendar-vc5a44f23-optimized.webp",
         "label": "iPhone: fictional scheduled and published posts in Calendar"
       },
       {
         "id": "ipad-publication-preview",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/ipad-publication-preview-optimized.webp",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/ipad-publication-preview-vf61c3b8e-optimized.webp",
         "label": "iPad: publication preview and approval controls"
       },
       {
         "id": "mac-home",
         "type": "image",
-        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/mac-home.png",
+        "path": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/mac-home-vc218b411.png",
         "label": "Content Manager Mac Home screen"
       }
     ],
@@ -6544,8 +6544,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail.svg",
-      "icon": "images/app-icon.png"
+      "thumbnail": "images/thumbnail-vfd187c67.svg",
+      "icon": "images/app-icon-v268a3ae9.png"
     },
     "readme": {
       "content": "# Files & Backups\n\n[Public source and tests](https://github.com/ZSturman/Files-and-Backups-Public)\n\nA native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.\n\nBrowse configured SMB, WebDAV, SFTP, local Mac folders, or Home Services storage. Manage transfers, inspect file details, and use provider-supported backup and restore features. Home Services adds managed Trash and snapshot browsing; capabilities are specific to each provider.\n\nVersion 0.1 (4) refreshes the private TestFlight beta with current Connected Apps support. No public App Store download or open beta link is advertised. Summary-sharing consent is separate from storage credentials, file operations, and restore permissions.\n\nThe companion backup agent and Home Services are independent installations. Installing the app does not install a server or begin backups. Real restores and provider/hardware checks remain separate from build and permission tests.\n",
@@ -6579,8 +6579,8 @@
       "software"
     ],
     "images": {
-      "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-optimized.webp",
-      "banner": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-optimized.webp"
+      "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-v2b6a45ed-optimized.webp",
+      "banner": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/cover-v2b6a45ed-optimized.webp"
     },
     "resources": [
       {
@@ -6603,29 +6603,29 @@
       {
         "id": "finder-status",
         "type": "video",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-optimized.mp4",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-vbbd1abbc-optimized.mp4",
         "label": "Change a project status from Finder",
         "summary": "In the sample collection, select Field Notes, open Set Status, and watch the folder badge update. Silent recording from the development build.",
-        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-poster-optimized.webp"
+        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/finder-status-poster-v04c48dc4-optimized.webp"
       },
       {
         "id": "quick-look-demo",
         "type": "video",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-optimized.mp4",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-v20308c6b-optimized.mp4",
         "label": "Preview a project card with Quick Look",
         "summary": "Open the exported Field Notes card and scroll through its embedded preview, next action and recorded task progress. Silent recording from the development build.",
-        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-poster-optimized.webp"
+        "thumbnail": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-demo-poster-v63c2b0bf-optimized.webp"
       },
       {
         "id": "project-overview",
         "type": "image",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/project-overview-optimized.webp",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/project-overview-v3e174442-optimized.webp",
         "label": "Project overview opened from Finder"
       },
       {
         "id": "quick-look",
         "type": "image",
-        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-optimized.webp",
+        "path": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/images/quick-look-v98564e84-optimized.webp",
         "label": "The exported Field Notes project card in Finder Quick Look"
       }
     ],
@@ -6697,7 +6697,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v1bbfb954.png"
     },
     "readme": {
       "content": "# Flow Review\n\nPython tooling that turns small YAML UI flows into generated XCUITests and review artifacts.\n\n## Implementation\n\nThe Python core discovers project configuration, validates linear flows and generates test sources. The Mac interface calls the CLI; Xcode project mutation is isolated in a Ruby helper.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Flow-Review-Public)\n\n[Validation and next steps](https://github.com/ZSturman/Flow-Review-Public/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nPrototype for Apple-platform testing. Running generated UI tests needs macOS and Xcode. Linear flows intentionally do not replace arbitrary handwritten UI automation.\n",
@@ -6736,49 +6736,49 @@
       "software"
     ],
     "images": {
-      "thumbnail": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-optimized.webp",
-      "banner": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-optimized.webp"
+      "thumbnail": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-v4292a154-optimized.webp",
+      "banner": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-v4292a154-optimized.webp"
     },
     "assets": [
       {
         "id": "iphone-first-question",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-1-first-question-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-1-first-question-v49c3b501-optimized.webp",
         "label": "The iPhone app meets its first stapler",
         "summary": "Nothing is built in, so it asks. Photo: Mike McCune, CC BY 2.0, Wikimedia Commons."
       },
       {
         "id": "iphone-recognized",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-2-later-question-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-2-later-question-v1904aef3-optimized.webp",
         "label": "A stapler it has never seen, named after three examples",
         "summary": "The explanation names the evidence it used. Photo: Jiafei Slay Queen, CC0, Wikimedia Commons."
       },
       {
         "id": "iphone-loop",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-4-loop-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-4-loop-v29dc4937-optimized.webp",
         "label": "The learning loop on the phone",
         "summary": "Each teaching is scored against what the learner said first. Six named correctly, two asked with the right guess, none named wrongly."
       },
       {
         "id": "iphone-validation",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-5-loop-validation-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-5-loop-validation-v02084ba5-optimized.webp",
         "label": "Held-out validation and the deployment gate",
         "summary": "Three confidence policies are re-tested on individuals held out of memory; none named more without new errors, so the reference policy stays."
       },
       {
         "id": "iphone-what-i-know",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-3-what-i-know-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/iphone-3-what-i-know-v31d114b2-optimized.webp",
         "label": "What it knows",
         "summary": "Every category with the examples behind it. Any teaching can be withdrawn without deleting it."
       },
       {
         "id": "teaching-console",
         "type": "image",
-        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/teaching-console-optimized.webp",
+        "path": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/teaching-console-va0067bf8-optimized.webp",
         "label": "The Mac teaching console",
         "summary": "The Mac console asks about an unfamiliar shape in a synthetic video. The teacher can review an answer before saving it."
       }
@@ -6861,16 +6861,16 @@
       {
         "id": "workspace-setup",
         "type": "image",
-        "path": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup.jpg",
+        "path": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup-v03538104.jpg",
         "label": "Home Page: actual first-run screen in an isolated preview; no live source data"
       }
     ],
     "images": {
-      "thumbnail": "images/thumbnail.svg",
-      "icon": "images/app-icon.png"
+      "thumbnail": "images/thumbnail-vf8268073.svg",
+      "icon": "images/app-icon-vdb1072b4.png"
     },
     "readme": {
-      "content": "# Home Page\n\nA native macOS 14.4+ workspace for app updates, configurable cards, Shortcuts, and small source-owned actions.\n\n![Actual first-run screen from an isolated preview; no live source data](/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup.jpg)\n\nToday keeps configured cards together. Updates provides a searchable action center; Apps & Setup guides connection access and verification. Create multiple cards for a source, choose their height and visible actions, or add simple application, website and Shortcut launchers.\n\nParticipating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.\n\nHome Page 1.0 build 7 is waiting for App Review. Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.\n\n[Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)\n",
+      "content": "# Home Page\n\nA native macOS 14.4+ workspace for app updates, configurable cards, Shortcuts, and small source-owned actions.\n\n![Actual first-run screen from an isolated preview; no live source data](/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup-v03538104.jpg)\n\nToday keeps configured cards together. Updates provides a searchable action center; Apps & Setup guides connection access and verification. Create multiple cards for a source, choose their height and visible actions, or add simple application, website and Shortcut launchers.\n\nParticipating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.\n\nHome Page 1.0 build 7 is waiting for App Review. Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.\n\n[Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)\n",
       "sourceUrl": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/README.md"
     }
   },
@@ -6901,8 +6901,8 @@
       "hardware"
     ],
     "images": {
-      "thumbnail": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-optimized.svg",
-      "banner": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-optimized.svg"
+      "thumbnail": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg",
+      "banner": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg"
     },
     "resources": [
       {
@@ -6941,6 +6941,102 @@
     }
   },
   {
+    "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
+    "slug": "idea-review",
+    "href": "/projects/idea-review",
+    "folderName": "idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
+    "title": "Idea Review",
+    "summary": "A Mac app, desktop widgets and iPhone/iPad companion for deciding what happens to each saved idea: keep, snooze, score, merge, move, promote or delete.",
+    "oneLiner": "Review, score and organize saved ideas from the Mac, its desktop and an iPhone, as another window onto Better Workspace.",
+    "domain": "Technology",
+    "category": "Application",
+    "status": "Active",
+    "phase": "In development",
+    "featured": false,
+    "isPublic": true,
+    "updatedAt": "2026-12-09",
+    "tags": [
+      "SwiftUI",
+      "macOS",
+      "iOS",
+      "WidgetKit",
+      "App Intents",
+      "Local-first",
+      "Productivity"
+    ],
+    "disciplines": [
+      "software"
+    ],
+    "images": {
+      "thumbnail": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp",
+      "banner": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp"
+    },
+    "assets": [
+      {
+        "id": "review-idea",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/review-idea-v0acf974e-optimized.webp",
+        "label": "Reviewing an idea: the capture shown as it was saved, its Better Workspace score, priority and the next scoring question"
+      },
+      {
+        "id": "board",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-va221e0bc-optimized.webp",
+        "label": "The board: every idea as a card that looks like what it is — sticky notes, pages, photo walls, code, links and bare titles"
+      },
+      {
+        "id": "map",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-v3ae69049-optimized.webp",
+        "label": "The map: scored ideas plotted by value against ease, with a suggestion for each quadrant"
+      },
+      {
+        "id": "scoring",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v224d2f10-optimized.webp",
+        "label": "Scoring with Better Workspace's 21 questions, answered with the keyboard"
+      },
+      {
+        "id": "widgets-large",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-v174a8613-optimized.webp",
+        "label": "Large desktop widgets: review an idea, answer a scoring question, and an overview"
+      },
+      {
+        "id": "widgets-medium",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v714f2ebd-optimized.webp",
+        "label": "Medium widgets, sized so labels and buttons never clip"
+      },
+      {
+        "id": "widgets-small",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v00f55e75-optimized.webp",
+        "label": "Small widgets: quick decisions and one-tap ratings"
+      },
+      {
+        "id": "iphone-ipad",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v844031c0-optimized.webp",
+        "label": "The iPhone and iPad companion (simulator, sample data)"
+      }
+    ],
+    "caseStudy": {
+      "problem": "Ideas pile up as folders, notes, pictures and one-line titles, and scoring them lived in a separate app, so most were never revisited.",
+      "role": "I designed and built the Mac app, the interactive widgets and the phone companion, and integrated them with Better Workspace's existing scoring service.",
+      "decisions": [
+        "Show each idea the way it was captured, so a bare title, a long draft and a photo set each read naturally.",
+        "Treat Better Workspace as the single source of truth for scores and metadata, with conflict-checked writes through its service.",
+        "Route promotions that would lose scores through Better Workspace's own promotion instead of copying its logic.",
+        "Journal every file change for Undo and crash recovery; widgets and the phone only queue requests that the Mac performs once."
+      ]
+    },
+    "readme": {
+      "content": "# Idea Review\n\n**Work in progress.** A native Mac app, interactive desktop widgets and an iPhone/iPad companion for\nworking through a folder of saved ideas and deciding what happens to each one.\n\n## What it does\n\n- **Review one idea at a time**, shown the way it was captured: a sticky note, a page with an outline,\n  a photo wall, a link preview, a code listing, or a lone title that asks for a first thought.\n- **Decide**: keep, snooze, move to another Workspace folder, merge duplicates, rename, edit the note,\n  delete, or promote to a project, feature or milestone. Every file change is journaled and can be undone.\n- **Score** with Better Workspace's 21 questions (keyboard-driven), set priority and a possible destination.\n  Scores and metadata are read and written through Better Workspace's own service, so there is one source\n  of truth, and a stale edit is refused rather than overwriting someone else's change.\n- **Board and map**: every idea as a card that looks like its kind, and scored ideas plotted by value\n  against ease (quick wins, big bets, easy extras, let go).\n- **Widgets** on the Mac desktop and the iPhone/iPad home screen: review and decide, answer one scoring\n  question per tap, and an overview. Layouts are designed per size and checked with long real-world text.\n- **Phone companion** syncs through iCloud; the Mac performs every change, at most once, and the phone\n  shows which decisions are waiting, done or refused.\n\n## Status\n\nWorking on the Mac and in daily trial. Tested with unit tests, integration tests against the real\nBetter Workspace service code on isolated data, and screenshots of the installed widgets.\nPhone sync and phone widgets are installed on devices but still being verified end to end.\nScreenshots use sample data.\n\nBuilt with SwiftUI, WidgetKit, App Intents, Swift Charts, QuickLook and LinkPresentation.\n",
+      "sourceUrl": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/README.md"
+    }
+  },
+  {
     "id": "b4a3e690-11a9-53b7-a758-0363d95571f3",
     "slug": "inbox-review",
     "href": "/projects/inbox-review",
@@ -6965,26 +7061,26 @@
       "software"
     ],
     "images": {
-      "thumbnail": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-optimized.webp",
-      "banner": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-optimized.webp"
+      "thumbnail": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp",
+      "banner": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp"
     },
     "assets": [
       {
         "id": "folder-dashboard",
         "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/folder-dashboard-optimized.webp",
+        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/folder-dashboard-v2dbe65a1-optimized.webp",
         "label": "Six inboxes with sample files and projects"
       },
       {
         "id": "review-file",
         "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/review-file-optimized.webp",
+        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/review-file-v41ec1d03-optimized.webp",
         "label": "Reviewing a saved lesson with a decision bar"
       },
       {
         "id": "organize-folder",
         "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/organize-folder-optimized.webp",
+        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/organize-folder-v2f50e646-optimized.webp",
         "label": "Inspecting a saved project folder before organizing it"
       }
     ],
@@ -7033,8 +7129,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail.svg",
-      "icon": "images/app-icon.png"
+      "thumbnail": "images/thumbnail-vccfb8b92.svg",
+      "icon": "images/app-icon-v14700250.png"
     },
     "readme": {
       "content": "# iPhone Microscope\n\n[Public source and tests](https://github.com/ZSturman/iPhone-Microscope)\n\nA native Mac workbench viewer with a paired iPhone camera companion for inspecting, capturing, and measuring small objects.\n\nChoose Continuity Camera, a USB camera, or the paired iPhone companion. The companion exposes supported rear lenses, camera zoom, focus, exposure and torch controls. The Mac viewer adds stabilization, image adjustments, reference frames, still/video capture and calibrated line measurements. Digital zoom enlarges pixels; it is not optical magnification.\n\nPrivate TestFlight has **Bench Lens: Microscope Camera** 1.2 (8) for iPhone and **Bench Lens: Microscope** 1.2 (9) for Mac. The App Store submissions were rejected. Access is limited to private testers. Pairing requires a code, encrypted local transport, Camera and Local Network permission, and both apps in the foreground.\n\nPhysical testing on October 30 delivered about 59 FPS at 1920 × 1440 over Continuity Camera. The companion route delivered about 3 FPS at 1080p and 0.75 FPS at 4K in the latest test; it needs throughput work before smooth live soldering use. Twenty software tests and short recording/controls checks pass. These measurements are device-specific; latency, long-session reliability and certified measurement accuracy are not established.\n\nThe Ender 3 V2 overhead stand is a separate printable prototype. Its geometry has been checked, but physical fit, load and clearance are unverified. This is an inspection tool, not a certified measurement instrument.\n",
@@ -7074,10 +7170,10 @@
     "description": "Job Search Hub connects job discovery, candidate qualification facts, reusable application answers, and lifecycle tracking into a single private workflow controlled through Notion and the jobhub CLI.\n\nKey features:\n• Notion-Centered Workspace: Scoped root-page discovery provisions 10 dedicated databases and numbered workflow views (1 — My search, 2 — Review jobs, 3 — Resolve questions, 4 — Apply, 5 — Track progress).\n• Multi-Board Job Discovery: Automated ingestion across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS, Remotive, and manual job capture.\n• Privacy & Local Security: Credentials stay in the operating system credential store (macOS Keychain) and never touch Git or Notion. Resumes and raw PDFs stay local.\n• Candidate Facts & Answer Bank: Deterministic extraction from resume PDFs with human approval queue before syncing facts or reusable answers to Notion.\n• Application Lifecycle Tracking: Reconciles decisions (Shortlist, Apply, Skip) and advances stages from Planned to Submitted, Interviewing, and Offer with automated timestamps and audit trails.\n• Automated Scheduling & Resilient Sync: Launchd background scheduling, SQLite deduplication and rate-limiting request coordinator for Notion API limits.",
     "story": "Job search tooling often forces a false choice between closed web scrapers that hoard personal data and disjointed spreadsheets that take constant manual upkeep. I built Job Search Hub to give software engineers full ownership of their job search pipeline: the database and decision views live entirely in the user's private Notion workspace, while all document processing, API credentials, and network operations execute strictly on the local machine through a fast command-line interface.",
     "images": {
-      "thumbnail": "images/terminal-demo.png",
-      "hero": "images/terminal-demo.png",
-      "banner": "images/terminal-demo.png",
-      "icon": "images/icon.png"
+      "thumbnail": "images/terminal-demo-v2206f43c.png",
+      "hero": "images/terminal-demo-v2206f43c.png",
+      "banner": "images/terminal-demo-v2206f43c.png",
+      "icon": "images/icon-v5ffcb3a9.png"
     },
     "resources": [
       {
@@ -7100,12 +7196,12 @@
       {
         "id": "terminal-demo",
         "type": "image",
-        "path": "/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-optimized.webp",
+        "path": "/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-v2206f43c-optimized.webp",
         "label": "Job Search Hub CLI and Notion integration demonstration"
       }
     ],
     "readme": {
-      "content": "# Job Search Hub\n\nFind, evaluate, and track jobs through Notion and the CLI.\n\n![Job Search Hub CLI Demonstration](/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-optimized.webp)\n\n## Overview\n\n**Job Search Hub** is an open-source workflow engine designed for software engineers who want a structured, private, and automated system to manage their job search pipeline.\n\nInstead of relying on third-party SaaS platforms that harvest personal data or manual spreadsheets that easily drift out of date, Job Search Hub bridges two complementary surfaces:\n1. **Notion**: Acts as the visual front-end where you review matches, edit search preferences, approve reusable answers, and track interview progress across dedicated, structured views.\n2. **The `jobhub` CLI**: An autonomous local tool that handles job board ingestion, candidate fact extraction, application lifecycle reconciliation, SQLite deduplication, and secure credential storage.\n\n---\n\n## Key Features\n\n- **Scoped Notion Integration**: Provisions 10 dedicated databases and numbered step-by-step navigation pages (`1 — My search`, `2 — Review jobs`, `3 — Resolve questions`, `4 — Apply`, `5 — Track progress`) underneath an isolated parent page without searching or touching other workspace pages.\n- **Multi-Source Job Ingestion**: Supports discovery across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS feeds, Remotive, and direct manual job capture.\n- **Privacy & Local Ownership**: Credentials (Notion integration tokens, source API keys) are stored in your operating system's native keychain (via `keyring`), never in plaintext files, Git history, or Notion. Resumes and raw PDFs stay exclusively on your local machine.\n- **Resume Fact Catalog & Reusable Answer Bank**: Extracts verified facts from your resume PDFs deterministically with a local human approval queue before syncing approved facts and reusable answers to Notion.\n- **Lifecycle Reconciliation**: Translates decisions made in Notion (`Shortlist`, `Apply`, `Skip`) into structured application records, tracking stages from `Planned` to `Submitted`, `Interviewing`, and `Offer`.\n- **Scheduled Background Refresh**: Native macOS `launchd` automation for hands-free discovery and status updates.\n\n---\n\n## Technologies Used\n\n- **Python 3.11+**: Built as an installable CLI (`jobhub`) using modern packaging standards (`pyproject.toml`, Hatchling).\n- **Notion REST API (2025-09-03)**: Schema validation, root-page discovery, page/database CRUD, and relation rollups.\n- **HTTPX & Tenacity**: Robust HTTP client with exponential backoff and request pacing coordinator respecting Notion rate limits.\n- **SQLite**: Local relational database for fingerprint deduplication and notification delivery ledgers.\n- **PyPDF**: Local document text extraction for candidate resume fact parsing.\n- **Keyring**: Native OS credential storage (macOS Keychain).\n- **Rich**: Terminal output formatting, diagnostics, and table rendering.\n\n---\n\n## Engineering Highlights\n\n### 1. Zero Personal Data Leakage & Scoped Access\nJob Search Hub implements strict isolation rules:\n- Discovery searches *only* descend from the user-selected root page, guaranteeing that personal databases elsewhere in Notion are never read, migrated, or touched.\n- Secrets are stored exclusively in the OS keychain. Inspection and preview modes (`--preview`) are strictly read-only and enforce zero write side-effects.\n\n### 2. Request Pacing & Write Concurrency Coordinator\nTo ensure stability against Notion API rate limits and transient 529 overloads, all API interactions pass through a centralized `NotionRequestCoordinator`. Writes are serialized via a bounded semaphore with adaptive exponential backoff and jitter.\n\n### 3. Idempotent Template Provisioning\nSetting up the workspace is fully restartable: `jobhub setup --create-template` creates missing schemas, validates existing databases, and seeds default profiles and scoring criteria without duplication.\n\n---\n\n## Installation & Quick Start\n\n### Quick Install\n\nDownload the latest wheel from the [GitHub Releases](https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0) and install via pip:\n\n```bash\n# Install with optional resume parsing extra\npip install notion_job_search_hub-0.1.0-py3-none-any.whl[resume]\n```\n\n### Initial Setup\n\n```bash\n# 1. Connect Notion and provision your workspace\njobhub setup --create-template --root-url \"https://www.notion.so/your-page-id\"\n\n# 2. Verify configuration and connectivity\njobhub doctor\n\n# 3. Import your resume PDF locally\njobhub resumes add ~/Documents/Resume.pdf --title \"Software Engineer\" --tag backend\n\n# 4. Review and approve candidate facts\njobhub profile extract <DOC_ID>\njobhub profile pending\njobhub profile approve <FACT_ID>\n\n# 5. Run a refresh to ingest jobs\njobhub run --preview\njobhub run\n```\n\n---\n\n## Links\n\n- **Repository**: [github.com/ZSturman/job-search-hub](https://github.com/ZSturman/job-search-hub)\n- **Releases & Downloads**: [github.com/ZSturman/job-search-hub/releases](https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0)\n- **License**: MIT License\n",
+      "content": "# Job Search Hub\n\nFind, evaluate, and track jobs through Notion and the CLI.\n\n![Job Search Hub CLI Demonstration](/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-v2206f43c-optimized.webp)\n\n## Overview\n\n**Job Search Hub** is an open-source workflow engine designed for software engineers who want a structured, private, and automated system to manage their job search pipeline.\n\nInstead of relying on third-party SaaS platforms that harvest personal data or manual spreadsheets that easily drift out of date, Job Search Hub bridges two complementary surfaces:\n1. **Notion**: Acts as the visual front-end where you review matches, edit search preferences, approve reusable answers, and track interview progress across dedicated, structured views.\n2. **The `jobhub` CLI**: An autonomous local tool that handles job board ingestion, candidate fact extraction, application lifecycle reconciliation, SQLite deduplication, and secure credential storage.\n\n---\n\n## Key Features\n\n- **Scoped Notion Integration**: Provisions 10 dedicated databases and numbered step-by-step navigation pages (`1 — My search`, `2 — Review jobs`, `3 — Resolve questions`, `4 — Apply`, `5 — Track progress`) underneath an isolated parent page without searching or touching other workspace pages.\n- **Multi-Source Job Ingestion**: Supports discovery across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS feeds, Remotive, and direct manual job capture.\n- **Privacy & Local Ownership**: Credentials (Notion integration tokens, source API keys) are stored in your operating system's native keychain (via `keyring`), never in plaintext files, Git history, or Notion. Resumes and raw PDFs stay exclusively on your local machine.\n- **Resume Fact Catalog & Reusable Answer Bank**: Extracts verified facts from your resume PDFs deterministically with a local human approval queue before syncing approved facts and reusable answers to Notion.\n- **Lifecycle Reconciliation**: Translates decisions made in Notion (`Shortlist`, `Apply`, `Skip`) into structured application records, tracking stages from `Planned` to `Submitted`, `Interviewing`, and `Offer`.\n- **Scheduled Background Refresh**: Native macOS `launchd` automation for hands-free discovery and status updates.\n\n---\n\n## Technologies Used\n\n- **Python 3.11+**: Built as an installable CLI (`jobhub`) using modern packaging standards (`pyproject.toml`, Hatchling).\n- **Notion REST API (2025-09-03)**: Schema validation, root-page discovery, page/database CRUD, and relation rollups.\n- **HTTPX & Tenacity**: Robust HTTP client with exponential backoff and request pacing coordinator respecting Notion rate limits.\n- **SQLite**: Local relational database for fingerprint deduplication and notification delivery ledgers.\n- **PyPDF**: Local document text extraction for candidate resume fact parsing.\n- **Keyring**: Native OS credential storage (macOS Keychain).\n- **Rich**: Terminal output formatting, diagnostics, and table rendering.\n\n---\n\n## Engineering Highlights\n\n### 1. Zero Personal Data Leakage & Scoped Access\nJob Search Hub implements strict isolation rules:\n- Discovery searches *only* descend from the user-selected root page, guaranteeing that personal databases elsewhere in Notion are never read, migrated, or touched.\n- Secrets are stored exclusively in the OS keychain. Inspection and preview modes (`--preview`) are strictly read-only and enforce zero write side-effects.\n\n### 2. Request Pacing & Write Concurrency Coordinator\nTo ensure stability against Notion API rate limits and transient 529 overloads, all API interactions pass through a centralized `NotionRequestCoordinator`. Writes are serialized via a bounded semaphore with adaptive exponential backoff and jitter.\n\n### 3. Idempotent Template Provisioning\nSetting up the workspace is fully restartable: `jobhub setup --create-template` creates missing schemas, validates existing databases, and seeds default profiles and scoring criteria without duplication.\n\n---\n\n## Installation & Quick Start\n\n### Quick Install\n\nDownload the latest wheel from the [GitHub Releases](https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0) and install via pip:\n\n```bash\n# Install with optional resume parsing extra\npip install notion_job_search_hub-0.1.0-py3-none-any.whl[resume]\n```\n\n### Initial Setup\n\n```bash\n# 1. Connect Notion and provision your workspace\njobhub setup --create-template --root-url \"https://www.notion.so/your-page-id\"\n\n# 2. Verify configuration and connectivity\njobhub doctor\n\n# 3. Import your resume PDF locally\njobhub resumes add ~/Documents/Resume.pdf --title \"Software Engineer\" --tag backend\n\n# 4. Review and approve candidate facts\njobhub profile extract <DOC_ID>\njobhub profile pending\njobhub profile approve <FACT_ID>\n\n# 5. Run a refresh to ingest jobs\njobhub run --preview\njobhub run\n```\n\n---\n\n## Links\n\n- **Repository**: [github.com/ZSturman/job-search-hub](https://github.com/ZSturman/job-search-hub)\n- **Releases & Downloads**: [github.com/ZSturman/job-search-hub/releases](https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0)\n- **License**: MIT License\n",
       "sourceUrl": "/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/README.md"
     }
   },
@@ -7158,7 +7254,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v79196f1a.png"
     },
     "readme": {
       "content": "# Multi-Context Memory System\n\nA simulation-first Python memory architecture with episodic recall, state machines and scenario-based tests.\n\n## Implementation\n\nThe Python CLI runs deterministic scenarios through memory, recall and state-machine components. YAML configuration separates scenario inputs from the runtime; an optional Streamlit dashboard inspects results.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Multi-Context-Memory-System)\n\n[Validation and next steps](https://github.com/ZSturman/Multi-Context-Memory-System/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nSimulation-first research prototype. Synthetic results do not establish physical-world recognition accuracy or a deployed autonomous system.\n",
@@ -7193,21 +7289,21 @@
       "ai-data"
     ],
     "images": {
-      "thumbnail": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-optimized.webp",
-      "banner": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-optimized.webp"
+      "thumbnail": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-v1457f6f7-optimized.webp",
+      "banner": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-v1457f6f7-optimized.webp"
     },
     "assets": [
       {
         "id": "sample-review",
         "type": "image",
-        "path": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/sample-review-optimized.webp",
+        "path": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/sample-review-v590e4d31-optimized.webp",
         "label": "Reviewing a fictional organization in the live app interface",
         "summary": "The review keeps the public activity, inferred need and next decision separate."
       },
       {
         "id": "sample-decision",
         "type": "image",
-        "path": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/sample-decision-optimized.webp",
+        "path": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/sample-decision-vc1aea8cb-optimized.webp",
         "label": "Decision and proposed offer for a fictional exhibit",
         "summary": "Reviewers can pursue, pass, research further or save a case. The proposed offer is marked as inferred."
       }
@@ -7280,7 +7376,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v87cdd8a5.png"
     },
     "readme": {
       "content": "# Picture Sorter CLI\n\nPython image/video sorting with object detection, OCR, local inference and regression tests for safe file operations.\n\n## Implementation\n\nA CLI routes images through OCR/object classification and samples video frames for captioning. File operations handle collisions and malformed media; dry-run previews planned moves.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Picture-Sorter-CLI)\n\n[Validation and next steps](https://github.com/ZSturman/Picture-Sorter-CLI/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nClassification quality is provisional. Audio sorting, undo/journaling and a distributable app are not implemented. Optional model downloads can be large; test first on copies of your files.\n",
@@ -7321,12 +7417,12 @@
     "description": "Recallable is a flashcard app for iPhone, iPad, Mac, and Apple Watch. Open it and a card is waiting: show the answer, rate it Hard, Good, or Easy, and the next card is ready, with no session to set up.\n\nThe problem it solves. Spaced-repetition apps tend to turn into an overdue backlog: miss a few days and a wall of \"due\" cards greets you. In Recallable the queue is an ordering, never an obligation. Cards whose time has come are shown first, everything else follows, and nothing is ever \"due\". There are no due counts, return dates, or badges.\n\nFeatures\n\n• Quick study on Home, the widget, and the Watch: the best next card, answered in place. Focused rounds of 10 from one deck when you want them.\n• A spaced scheduler. Easy and Good lengthen a card's interval, Hard and Skip shorten it, within one day to one year. New cards are introduced gradually through a daily allowance.\n• Discover: search or browse by category. Nine built-in starter decks work offline, and community decks people publish have filtering, reporting, publisher blocking, and moderation.\n• A card editor with pictures on either side, hints, explanations, links, and LaTeX math typeset everywhere, including on the Watch.\n• CSV import and export to share decks or move them to and from a spreadsheet.\n• AI drafts from a topic, text, a web page, a PDF, or a photo of notes. They're made with Apple's on-device Foundation Models, LM Studio on your Mac, or your own Gemini key, and you review every draft before it's saved.\n• Widgets: an interactive Home Screen widget to flip and rate cards, Lock Screen widgets, and a Control Center control. Also App Intents for Shortcuts and Siri.\n• Reminders at times you choose. They never show card text.\n• iCloud sync across devices. Reviews from every device are kept, never lost.\n\nAvailability\n\nRecallable is available on the App Store for iPhone, iPad and Mac. Version 1.0.2 (18) is the latest private beta, with editor character guidance, readable long-card widget excerpts and current Connected Apps support. New public updates require Apple approval.",
     "story": "I built Recallable to make reviewing feel like opening a message instead of facing a backlog. The design rule was that studying should always be possible and never be a debt.\n\nArchitecture. A pure, unit-tested RecallableDomain package holds the QueueScheduler, the card and deck model, card strength, CSV parsing, rich text and math parsing, and the SwiftData store. Protocols keep the clock, persistence, networking, CloudKit, and Foundation Models out of the scheduling logic. The SwiftUI app, widget extension, and watchOS app build on that package, and the Mac app is the same code through Mac Catalyst. Math is typeset with SwiftUIMath.\n\nEngineering challenges.\n\n• A schema built for CloudKit mirroring: no unique constraints, every attribute defaulted, and JSON columns instead of relationships. Review events are immutable, UUID-keyed, and insert-only, so merges are unions: ratings from two devices both count, and saving never drops another device's cards.\n• Bounded payloads: a full library (about 2 MB) was too large to send to the Watch, so the Watch and widget get the next 200 cards as a file, and the Watch keeps an offline outbox that replays over WatchConnectivity.\n• Testing on real devices without touching real data: UI tests run on the physical iPhone, iPad, and Mac with disposable stores, preferences, and TipKit data, isolated from the owner's own library.\n• Safe migrations: removing an earlier Notion integration dropped columns through SwiftData lightweight migration without losing a card or review.\n\nProcess. It was built iteratively and verified on a physical iPhone 16 Pro Max, an iPad Pro 12.9-inch, a Mac, and an Apple Watch. It has 94 domain unit tests (Swift Testing) and XCTest UI suites covering first run, everyday study, persistence, layout, and App Store screenshot capture.",
     "images": {
-      "thumbnail": "images/thumbnail.jpg",
-      "hero": "images/hero.jpg",
-      "banner": "images/banner.jpg",
-      "icon": "images/icon.png",
-      "social": "images/social.jpg",
-      "featured": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/cover-optimized.webp"
+      "thumbnail": "images/thumbnail-vb6a41c61.jpg",
+      "hero": "images/hero-vd6e395e7.jpg",
+      "banner": "images/banner-vd3216d77.jpg",
+      "icon": "images/icon-v22b43233.png",
+      "social": "images/social-v11552c6e.jpg",
+      "featured": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/cover-vd6c3f28c-optimized.webp"
     },
     "resources": [
       {
@@ -7349,72 +7445,72 @@
       {
         "id": "gallery-iphone-study",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-study-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-study-v674b0d3d-optimized.webp",
         "label": "iPhone: Home opens on a card, the answer with typeset math, and a focused round"
       },
       {
         "id": "gallery-iphone-library",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-library-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-library-vfe0b75c2-optimized.webp",
         "label": "iPhone: Discover, a deck preview, the library, and one deck with each card’s strength"
       },
       {
         "id": "gallery-ipad",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-ipad-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-ipad-v3a3f5fc5-optimized.webp",
         "label": "iPad: Home with every deck, and progress across decks"
       },
       {
         "id": "mac-home",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/mac-01-home-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/mac-01-home-v74841935-optimized.webp",
         "label": "Mac: Home with the next card"
       },
       {
         "id": "mac-discover",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/mac-04-discover-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/mac-04-discover-v41cff1bb-optimized.webp",
         "label": "Mac: Discover topics and starter decks"
       },
       {
         "id": "gallery-watch",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-watch-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-watch-v1efa3009-optimized.webp",
         "label": "Apple Watch: a typeset question, the answer with ratings, and the next card"
       },
       {
         "id": "gallery-iphone-dark",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-dark-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/gallery-iphone-dark-v17993269-optimized.webp",
         "label": "iPhone in dark appearance: Home, progress, and a round"
       },
       {
         "id": "feature-quick-study",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-quick-study-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-quick-study-v01cf7c83-optimized.webp",
         "label": "Quick study: open the app and answer"
       },
       {
         "id": "feature-discover",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-discover-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-discover-vbdcfdf76-optimized.webp",
         "label": "Discover: a deck on any subject, on the Mac"
       },
       {
         "id": "feature-spaced-review",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-spaced-review-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-spaced-review-v1ec725a4-optimized.webp",
         "label": "Spaced, never overdue"
       },
       {
         "id": "feature-apple-watch",
         "type": "image",
-        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-apple-watch-optimized.webp",
+        "path": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/feature-apple-watch-v0743928d-optimized.webp",
         "label": "A card on your wrist"
       }
     ],
     "readme": {
-      "content": "# Recallable\n\nSpaced-repetition flashcards that fit into your day, on iPhone, iPad, Mac, and Apple Watch.\n\n![Recallable on iPad, iPhone, and Apple Watch](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/hero.jpg)\n\n## What it does\n\nOpen Recallable and a card is waiting. Show the answer, rate it Hard, Good, or Easy, and the next one is ready. Every rating spaces that card: ones you know drift further apart, and hard ones come back sooner. Unlike most spaced-repetition apps, nothing is ever \"due\". The queue only decides what to show first, so a few days away never leaves you with a backlog.\n\n- **Quick study** on Home, the Home Screen widget, and Apple Watch, plus focused rounds of 10.\n- **Discover:** built-in starter decks that work offline, and community decks with reporting, blocking, and moderation.\n- **Your own cards** with pictures, hints, explanations, links, and LaTeX math typeset on every device.\n- **CSV import and export.**\n- **AI drafts** from a topic, text, a web page, a PDF, or a photo of notes, using on-device Apple Intelligence, LM Studio, or your own Gemini key. Every draft is reviewed before it's saved.\n- **Widgets, a Control Center control, Shortcuts and Siri,** and reminders that never show card text.\n- **iCloud sync** across devices, where reviews from every device are kept.\n\n## Screenshots\n\nThese are unedited captures of the real app, using its built-in starter decks with study history from the app's own scheduler.\n\n| Home | Answer | Progress | Discover |\n|---|---|---|---|\n| ![Home](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-01-home-optimized.webp) | ![Answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-02-answer-optimized.webp) | ![Progress](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-03-progress-optimized.webp) | ![Discover](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-04-discover-optimized.webp) |\n\n![Apple Watch: a question](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-01-question-optimized.webp) ![Apple Watch: the answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-02-answer-optimized.webp)\n\n## How it's built\n\n- **RecallableDomain:** a pure Swift package with the scheduler, models, CSV, rich text and math, and the SwiftData store, covered by 94 unit tests.\n- **Apps:** SwiftUI for iPhone and iPad, the Mac through Mac Catalyst, a WidgetKit extension, and a watchOS app.\n- **Sync:** SwiftData with CloudKit mirroring. Review events are immutable and insert-only, so merges from several devices are unions.\n- **Watch:** gets a bounded set of upcoming cards and replays offline ratings over WatchConnectivity.\n- **Technologies:** Swift 6, SwiftUI, SwiftData, CloudKit, WidgetKit, App Intents, WatchConnectivity, Foundation Models, TipKit, and XCTest and Swift Testing.\n\n## Availability\n\nRecallable 1.0.4 is available on the App Store for iPhone, iPad and Mac. Apple Watch reminders can show a card, flip it and record a rating. It needs iOS, iPadOS, or watchOS 26, or macOS 26.\n\n## Help and privacy\n\n[Support](/recallable/support) · [Privacy policy](/recallable/privacy)\n\nCopyright © 2026 Zachary Sturman.\n\n## Install or try\n\n[Get Recallable on the App Store](https://apps.apple.com/us/app/recallable-flashcards/id6822919785) · [Try the browser demo](/recallable/demo)\n\nOn Apple Watch, study reminders can reveal answers and let you rate a card. Display notices identify cards that exceed the limits of a particular widget or Watch screen.\n",
+      "content": "# Recallable\n\nSpaced-repetition flashcards that fit into your day, on iPhone, iPad, Mac, and Apple Watch.\n\n![Recallable on iPad, iPhone, and Apple Watch](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/hero-vd6e395e7.jpg)\n\n## What it does\n\nOpen Recallable and a card is waiting. Show the answer, rate it Hard, Good, or Easy, and the next one is ready. Every rating spaces that card: ones you know drift further apart, and hard ones come back sooner. Unlike most spaced-repetition apps, nothing is ever \"due\". The queue only decides what to show first, so a few days away never leaves you with a backlog.\n\n- **Quick study** on Home, the Home Screen widget, and Apple Watch, plus focused rounds of 10.\n- **Discover:** built-in starter decks that work offline, and community decks with reporting, blocking, and moderation.\n- **Your own cards** with pictures, hints, explanations, links, and LaTeX math typeset on every device.\n- **CSV import and export.**\n- **AI drafts** from a topic, text, a web page, a PDF, or a photo of notes, using on-device Apple Intelligence, LM Studio, or your own Gemini key. Every draft is reviewed before it's saved.\n- **Widgets, a Control Center control, Shortcuts and Siri,** and reminders that never show card text.\n- **iCloud sync** across devices, where reviews from every device are kept.\n\n## Screenshots\n\nThese are unedited captures of the real app, using its built-in starter decks with study history from the app's own scheduler.\n\n| Home | Answer | Progress | Discover |\n|---|---|---|---|\n| ![Home](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-01-home-v281a0678-optimized.webp) | ![Answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-02-answer-vf50d9e0f-optimized.webp) | ![Progress](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-03-progress-v0139c181-optimized.webp) | ![Discover](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-04-discover-v446c0611-optimized.webp) |\n\n![Apple Watch: a question](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-01-question-veb8acaae-optimized.webp) ![Apple Watch: the answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-02-answer-ved2a40c6-optimized.webp)\n\n## How it's built\n\n- **RecallableDomain:** a pure Swift package with the scheduler, models, CSV, rich text and math, and the SwiftData store, covered by 94 unit tests.\n- **Apps:** SwiftUI for iPhone and iPad, the Mac through Mac Catalyst, a WidgetKit extension, and a watchOS app.\n- **Sync:** SwiftData with CloudKit mirroring. Review events are immutable and insert-only, so merges from several devices are unions.\n- **Watch:** gets a bounded set of upcoming cards and replays offline ratings over WatchConnectivity.\n- **Technologies:** Swift 6, SwiftUI, SwiftData, CloudKit, WidgetKit, App Intents, WatchConnectivity, Foundation Models, TipKit, and XCTest and Swift Testing.\n\n## Availability\n\nRecallable 1.0.4 is available on the App Store for iPhone, iPad and Mac. Apple Watch reminders can show a card, flip it and record a rating. It needs iOS, iPadOS, or watchOS 26, or macOS 26.\n\n## Help and privacy\n\n[Support](/recallable/support) · [Privacy policy](/recallable/privacy)\n\nCopyright © 2026 Zachary Sturman.\n\n## Install or try\n\n[Get Recallable on the App Store](https://apps.apple.com/us/app/recallable-flashcards/id6822919785) · [Try the browser demo](/recallable/demo)\n\nOn Apple Watch, study reminders can reveal answers and let you rate a card. Display notices identify cards that exceed the limits of a particular widget or Watch screen.\n",
       "sourceUrl": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/README.md"
     },
     "application": {
@@ -7487,9 +7583,9 @@
       ]
     },
     "images": {
-      "thumbnail": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-optimized.webp",
-      "icon": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/app-icon-optimized.webp",
-      "banner": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-optimized.webp"
+      "thumbnail": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-v8b264ca9-optimized.webp",
+      "icon": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/app-icon-vd72cb2fd-optimized.webp",
+      "banner": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-v8b264ca9-optimized.webp"
     },
     "resources": [
       {
@@ -7507,31 +7603,31 @@
       {
         "id": "01-welcome",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/01-welcome-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/01-welcome-v4369a346-optimized.webp",
         "label": "First launch introduction"
       },
       {
         "id": "02-import",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/02-import-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/02-import-vdd9d0242-optimized.webp",
         "label": "Import with contextual guidance"
       },
       {
         "id": "03-review",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/03-review-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/03-review-vb900139e-optimized.webp",
         "label": "Review extracted appointments before saving"
       },
       {
         "id": "04-editor",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/04-editor-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/04-editor-v47d6cfa5-optimized.webp",
         "label": "Review details and remember corrections"
       },
       {
         "id": "05-ready-to-save",
         "type": "image",
-        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/05-ready-to-save-optimized.webp",
+        "path": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/05-ready-to-save-vf8c06dbb-optimized.webp",
         "label": "Choose Calendar or Reminders and confirm the selected items"
       }
     ],
@@ -7612,27 +7708,27 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-optimized.webp",
-      "icon": "images/app-icon.png",
-      "banner": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-optimized.webp"
+      "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp",
+      "icon": "images/app-icon-v99a6a367.png",
+      "banner": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp"
     },
     "assets": [
       {
         "id": "iphone-record",
         "type": "image",
-        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/iphone-record-optimized.webp",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/iphone-record-v2931ff0f-optimized.webp",
         "label": "iPhone: record a count, choice, duration or amount"
       },
       {
         "id": "watch-record",
         "type": "image",
-        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/watch-record-optimized.webp",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/watch-record-v432cfbf2-optimized.webp",
         "label": "Apple Watch: record from the companion app"
       },
       {
         "id": "quick-entry-widget",
         "type": "image",
-        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-optimized.webp",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-v5b2dfbf5-optimized.webp",
         "label": "Home Screen widget with sample coffee choices"
       }
     ],
@@ -7690,7 +7786,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v99727f00.png"
     },
     "readme": {
       "content": "# Warehouse Wanderer\n\nAn Android/iOS warehouse-visit passport with local visit tracking, wishlists and targeted UI tests.\n\n## Implementation\n\nExpo/React Native screens use local persistence and warehouse data providers. Config plugins preserve native setup when Expo regenerates Android and iOS hosts.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Warehouse-Wanderer)\n\n[Validation and next steps](https://github.com/ZSturman/Warehouse-Wanderer/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nIndependent, unofficial prototype with no retailer affiliation. Prior Android emulator flows passed; no physical Android acceptance is established. Native builds require a compatible JDK/Android SDK. Optional map features need your own API key.\n",
@@ -7746,7 +7842,7 @@
       ]
     },
     "images": {
-      "thumbnail": "images/thumbnail.png"
+      "thumbnail": "images/thumbnail-v856a6b21.png"
     },
     "readme": {
       "content": "# Workspace Telemetry\n\nA local-first Python telemetry and work-session service with explicit evidence, retention and mocked integration tests.\n\n## Implementation\n\nA Python package separates normalized event ingestion, work-session state, evidence exports and optional Notion writes. Tests use temporary directories and mocked remote calls.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Workspace-Telemetry)\n\n[Validation and next steps](https://github.com/ZSturman/Workspace-Telemetry/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nDevelopment service. Configure private destinations locally; review optional integration and retention settings before use. No personal activity history is included.\n",

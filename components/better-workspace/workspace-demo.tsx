@@ -14,7 +14,8 @@ const steps = [
   { title: "Across devices", heading: "Keep the next step with you", body: "Personal records save offline and sync through private iCloud when available. The optional connected folder workspace uses the advanced Mac’s index and reviewed changes. This demonstration makes no account or sync connections.", image: "ipad-personal-sample.webp", width: 2064, height: 2752, alt: "Actual iPad sample personal workspace" },
 ];
 
-export function WorkspaceDemo() {
+/** `imagePaths` maps each step image to its published (content-hashed) path; see lib/project-media.ts. */
+export function WorkspaceDemo({ imagePaths = {} }: { imagePaths?: Record<string, string> }) {
   const demo = useDemoAnalytics("better-workspace");
   const [step, setStep] = useState(0);
   const [complete, setComplete] = useState(false);
@@ -28,7 +29,7 @@ export function WorkspaceDemo() {
     <nav aria-label="Demo chapters" className="flex flex-wrap gap-2">{steps.map((item, index) => <button key={item.title} type="button" aria-pressed={index === step} onClick={() => { demo.start(); setStep(index); }} className={`rounded-lg border px-3 py-2 text-sm ${index === step ? "bg-primary text-primary-foreground" : "hover:bg-accent"}`}>{index + 1}. {item.title}</button>)}</nav>
     <section aria-live="polite" aria-atomic="true" className="space-y-4 rounded-xl border p-4 sm:p-6">
       <p className="text-sm text-muted-foreground">{step + 1} / {steps.length} · Guided walkthrough</p><h2 className="text-2xl font-semibold">{current.heading}</h2><p>{current.body}</p>
-      <figure className="space-y-2"><Image key={current.image} src={`${release.images}/${current.image}`} alt={current.alt} width={current.width} height={current.height} className="h-auto max-h-[520px] w-full rounded-lg border bg-muted/20 object-contain" /><figcaption className="text-xs text-muted-foreground">{step === 3 ? "Real Build 8 capture widget. Practice text capture in the example below." : "Real app screenshot · Disposable sample data."}</figcaption></figure>
+      <figure className="space-y-2"><Image key={current.image} src={imagePaths[current.image] ?? `${release.images}/${current.image}`} alt={current.alt} width={current.width} height={current.height} className="h-auto max-h-[520px] w-full rounded-lg border bg-muted/20 object-contain" /><figcaption className="text-xs text-muted-foreground">{step === 3 ? "Real Build 8 capture widget. Practice text capture in the example below." : "Real app screenshot · Disposable sample data."}</figcaption></figure>
       <div className="flex justify-between gap-3"><button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="rounded-lg border px-4 py-2 disabled:opacity-40">Previous</button><button type="button" disabled={step === steps.length - 1} onClick={() => { demo.start(); setStep(step + 1); }} className="rounded-lg border px-4 py-2 disabled:opacity-40">Next chapter</button></div>
     </section>
     <section className="space-y-5 rounded-xl border bg-accent/20 p-4 sm:p-6" aria-label="Practice workspace">

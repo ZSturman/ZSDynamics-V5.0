@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-24T14:02:08.906885+00:00",
+  "generated_at": "2026-12-09T20:01:35.246892+00:00",
   "data": {
     "id": "32eaec94-4d3c-80c9-b238-c8a9f0b1990e",
     "slug": "runtime-storyboard-debugger",
@@ -33,10 +33,10 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "icon.png",
-      "banner": "banner.png",
-      "thumbnail": "thumbnail.png",
-      "hero": "hero.png"
+      "hero": "hero-v4333765e.png",
+      "icon": "icon-v62c99465.png",
+      "thumbnail": "thumbnail-v8607178e.png",
+      "banner": "banner-v069e4c83.png"
     },
     "resources": [
       {

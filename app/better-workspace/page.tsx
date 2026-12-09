@@ -6,6 +6,7 @@ import Link from "next/link";
 import { PageColumn, PageFrame } from "@/components/layout/page-frame";
 import { ReleaseActions } from "@/components/better-workspace/release-actions";
 import { workspaceRelease as release } from "@/lib/better-workspace";
+import { versionedMediaPath } from "@/lib/project-media";
 
 const routeMetadata: Metadata = {
   title: "Better Workspace — Projects, ideas and next steps",
@@ -26,7 +27,7 @@ export default function BetterWorkspacePage() {
         <p className="text-sm text-muted-foreground">Advanced Mac 1.0 · macOS 14.4+ · Apple silicon &amp; Intel · Free &amp; open source</p>
       </header>
       <figure className="space-y-3">
-        <Image src={`${release.images}/mac-personal-sample.webp`} alt="Real native Mac personal workspace showing a fictional garden journal project and its next task" width={1280} height={800} priority className="h-auto w-full rounded-xl border shadow-lg" />
+        <Image src={versionedMediaPath(`${release.images}/mac-personal-sample.webp`)} alt="Real native Mac personal workspace showing a fictional garden journal project and its next task" width={1280} height={800} priority className="h-auto w-full rounded-xl border shadow-lg" />
         <figcaption className="text-sm text-muted-foreground">The native personal workspace, shown with private sample content. <Link className="underline" href={release.demo}>Explore the guided demo</Link>.</figcaption>
       </figure>
       <section className="space-y-5" aria-labelledby="features-title">
@@ -58,8 +59,8 @@ export default function BetterWorkspacePage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">At home on every screen</h2>
         <div className="grid items-start gap-5 sm:grid-cols-[1fr_2fr]">
-          <figure><Image src={`${release.images}/iphone-personal-sample.webp`} alt="iPhone personal workspace with fictional sample projects and tasks" width={1206} height={2622} className="h-auto max-h-[560px] w-full rounded-xl border object-contain" /><figcaption className="mt-2 text-sm text-muted-foreground">iPhone · capture and keep the next step close</figcaption></figure>
-          <figure><Image src={`${release.images}/ipad-personal-sample.webp`} alt="iPad personal workspace with fictional sample projects and tasks" width={2064} height={2752} className="h-auto max-h-[560px] w-full rounded-xl border object-contain" /><figcaption className="mt-2 text-sm text-muted-foreground">iPad · room to plan and explore</figcaption></figure>
+          <figure><Image src={versionedMediaPath(`${release.images}/iphone-personal-sample.webp`)} alt="iPhone personal workspace with fictional sample projects and tasks" width={1206} height={2622} className="h-auto max-h-[560px] w-full rounded-xl border object-contain" /><figcaption className="mt-2 text-sm text-muted-foreground">iPhone · capture and keep the next step close</figcaption></figure>
+          <figure><Image src={versionedMediaPath(`${release.images}/ipad-personal-sample.webp`)} alt="iPad personal workspace with fictional sample projects and tasks" width={2064} height={2752} className="h-auto max-h-[560px] w-full rounded-xl border object-contain" /><figcaption className="mt-2 text-sm text-muted-foreground">iPad · room to plan and explore</figcaption></figure>
         </div>
       </section>
       <section className="space-y-4 rounded-xl border bg-accent/30 p-6"><h2 className="text-2xl font-semibold">Take a look before you install</h2><p>Walk through real sample screens and try completing a task or capturing a fictional idea. No account, installation or personal workspace access.</p><ReleaseActions /></section>

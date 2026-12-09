@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.525019+00:00",
+  "generated_at": "2026-12-09T20:01:35.245457+00:00",
   "data": {
     "id": "33baec94-4d3c-8077-a29c-c57cb736b6f2",
     "slug": "down-n-out",
@@ -35,9 +35,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "thumb.png",
-      "banner": "banner.png"
+      "hero": "hero-v57930c14.png",
+      "thumbnail": "thumb-v331b75ac.png",
+      "banner": "banner-v0308b16e.png"
     },
     "resources": [],
     "assets": [
@@ -46,8 +46,8 @@
         "label": "Down-n’-Out",
         "order": 0,
         "type": "text",
-        "filePath": "Down-and-Out.pdf",
-        "thumbnail": "thumbnail.png"
+        "filePath": "Down-and-Out-ve7286e6c.pdf",
+        "thumbnail": "thumbnail-v5a4a40d4.png"
       }
     ],
     "collection": {},

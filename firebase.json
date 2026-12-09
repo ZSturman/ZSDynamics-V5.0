@@ -18,6 +18,12 @@
 
     "headers": [
       {
+        "source": "/@(projects|articles|transactions)/**/*-v[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]@(|-optimized|-thumb|-placeholder|-preview-+([0-9])).*",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
         "source": "/.well-known/apple-app-site-association",
         "headers": [
           { "key": "Content-Type", "value": "application/json" },
@@ -44,24 +50,6 @@
           { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" },
           { "key": "Content-Type", "value": "application/json; charset=utf-8" }
         ]
-      }
-    ],
-
-    "redirects": [
-      {
-        "source": "http://www.zachary-sturman.com/**",
-        "destination": "https://zachary-sturman.com/$1",
-        "type": 301
-      },
-      {
-        "source": "https://www.zachary-sturman.com/**",
-        "destination": "https://zachary-sturman.com/$1",
-        "type": 301
-      },
-      {
-        "source": "http://zachary-sturman.com/**",
-        "destination": "https://zachary-sturman.com/$1",
-        "type": 301
       }
     ]
   },

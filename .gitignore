@@ -188,6 +188,10 @@ coverage/
 !/content/projects/iphone-microscope/
 !/content/projects/iphone-microscope/**
 
+# Better Signals publishes its original hero, icon and social (Open Graph) images.
+!/public/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/*.jpg
+!/public/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/*.png
+
 # Reviewed public project entries
 !/content/projects/arduino-sensor-telemetry/
 !/content/projects/flow-review/
@@ -196,6 +200,8 @@ coverage/
 !/content/projects/multi-context-memory-system/
 !/content/projects/picture-sorter-cli/
 !/content/projects/analyze-speech/
+!/content/projects/idea-review/
 
-# macOS custom folder icon (the file name is "Icon" plus a carriage return)
-Icon?
+# macOS custom folder icon (the file name is "Icon" plus a carriage return).
+# "Icon?" also matched public/icons on case-insensitive file systems.
+Icon

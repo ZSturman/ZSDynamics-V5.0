@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-10-27T13:08:52.527924+00:00",
+  "generated_at": "2026-12-09T20:01:35.247267+00:00",
   "data": {
     "id": "31faec94-4d3c-80a8-9ab6-e791da057b67",
     "slug": "between-jobs",
@@ -32,9 +32,9 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero.png",
-      "thumbnail": "thumb.png",
-      "banner": "bannner.png"
+      "hero": "hero-vb7cca276.png",
+      "thumbnail": "thumb-v6644cafc.png",
+      "banner": "bannner-va55e60ba.png"
     },
     "resources": [],
     "assets": [
@@ -43,8 +43,8 @@
         "label": "Between Jobs Screenplay",
         "order": 0,
         "type": "text",
-        "filePath": "Between Jobs S.1 E.1 Pilot.pdf",
-        "thumbnail": "thumb - pdf.png"
+        "filePath": "Between Jobs S.1 E.1 Pilot-vb4bf82d6.pdf",
+        "thumbnail": "thumb - pdf-vef40ece8.png"
       }
     ],
     "collection": {},

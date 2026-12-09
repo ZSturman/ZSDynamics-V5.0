@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import { ProductActions } from "@/components/products/product-sections";
+import { loadProjectAssetPath } from "@/lib/load-projects";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +13,8 @@ const routeMetadata: Metadata = {
 };
 export const metadata: Metadata = { ...routeMetadata, ...pageMetadata('Social Posts Content Manager', routeMetadata.description || 'Product information, availability, and ways to explore.', '/content-manager') };
 
-export default function ContentManagerPage() {
+export default async function ContentManagerPage() {
+  const previewImage = await loadProjectAssetPath("content-manager", "publication-preview");
   return <PageFrame as="main" className="py-10 md:py-16">
     <PageColumn className="space-y-12 leading-relaxed">
       <header className="space-y-5">
@@ -25,7 +27,7 @@ export default function ContentManagerPage() {
       </header>
       <section className="grid items-start gap-8 md:grid-cols-2" aria-labelledby="review-heading">
         <div className="space-y-5"><h2 id="review-heading" className="text-2xl font-semibold">The content comes first</h2><p>The internal title stays separate from the text that will be posted. Each destination has its own preview and a clear “Will post” or “Preview only” label.</p><p>Decision controls stay visible as you scroll. Reject &amp; Next declines the current draft and opens the next one; a confirmed Mark Ready approves the saved version and advances the queue.</p><p className="text-sm text-muted-foreground">Real simulator capture with fictional, in-memory drafts. Platform typography, cropping and link cards may differ from the preview.</p></div>
-        <figure><Image src="/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/publication-preview-optimized.webp" alt="iPhone app showing separate LinkedIn and Bluesky publication previews above persistent Reject and Next and Mark Ready controls" width={850} height={1848} priority className="mx-auto h-auto max-h-[720px] w-auto max-w-full rounded-2xl border object-contain" /><figcaption className="mt-3 text-center text-sm text-muted-foreground">Mobile review · sample content</figcaption></figure>
+        <figure><Image src={previewImage} alt="iPhone app showing separate LinkedIn and Bluesky publication previews above persistent Reject and Next and Mark Ready controls" width={850} height={1848} priority className="mx-auto h-auto max-h-[720px] w-auto max-w-full rounded-2xl border object-contain" /><figcaption className="mt-3 text-center text-sm text-muted-foreground">Mobile review · sample content</figcaption></figure>
       </section>
       <section className="grid gap-4 sm:grid-cols-3" aria-label="Review features">{[
         ["Approve deliberately", "Confirmation and a content fingerprint bind approval to the reviewed version. Later text edits withdraw approval."],
