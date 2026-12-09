@@ -113,8 +113,10 @@ def status(_opts, _extra):
         if state == 'running' and not alive(j['pid']):
             state = 'abandoned (process gone without a result)'
         print(f"{j['id']:<22} {state:<12} pid {j['pid']:<7} started {j['started']}  {j.get('progress') or ''}")
-    stray = subprocess.run(['ps', '-axo', 'pid=,etime=,command='], capture_output=True, text=True).stdout.splitlines()
-    stray = [s for s in stray if 'Blender' in s and '--background' in s]
+    # Match the executable name (comm), not the command text: a shell whose command line mentions
+    # Blender would otherwise count as a render, the same self-match that broke pgrep -f waits.
+    procs = subprocess.run(['ps', '-axo', 'pid=,etime=,comm='], capture_output=True, text=True).stdout.splitlines()
+    stray = [s for s in procs if s.rstrip().endswith('/Blender')]
     print(f'{len(jobs)} job files; background Blender processes: {len(stray)}')
     for s in stray:
         print('  ', s[:200])
