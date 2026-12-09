@@ -6499,7 +6499,8 @@
       },
       "showcase": {
         "azimuth": 30,
-        "elevation": 15
+        "elevation": 15,
+        "roll": -50
       }
     },
     {
@@ -6553,8 +6554,8 @@
         "card_loop": false
       },
       "showcase": {
-        "azimuth": 20,
-        "elevation": 30
+        "azimuth": 110,
+        "elevation": 22
       },
       "objects": [
         "001.Up Quark",
@@ -6864,7 +6865,7 @@
       ],
       "film": {
         "camera": "Camera.001",
-        "frames": "32-146:2",
+        "frames": "32-146:1",
         "res": 960,
         "samples": 16,
         "note": "Effects shot: particles and the fly-through only read through the scene camera, so the page shows this render; the GLB stays a download.",

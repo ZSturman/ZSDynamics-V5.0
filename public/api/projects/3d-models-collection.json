@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T10:41:31.772155+00:00",
+  "generated_at": "2026-12-09T15:13:00.181492+00:00",
   "data": {
     "id": "312aec94-4d3c-817e-9295-e018716cf990",
     "slug": "3d-models-collection",
@@ -499,7 +499,7 @@
             "id": "big-bang",
             "label": "Big Bang Sequence",
             "type": "video",
-            "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-film-40dc05c8-optimized.mp4",
+            "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-film-114805c2-optimized.mp4",
             "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-b7807885-optimized.webp",
             "oneLiner": "Keyframed opening sequence",
             "summary": "The opening shot of a cosmic-history animation, rendered in Blender EEVEE through its own camera: a particle burst, rings forming around the first light, a flash, then a flight through the expanding early universe. The GLB download holds the animated geometry without the particle effects.",
@@ -514,12 +514,12 @@
             "autoPlay": true,
             "loop": true,
             "previewFrames": [
-              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame0-2d5aa918-optimized.webp",
-              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame1-57d27872-optimized.webp",
-              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame2-93891b13-optimized.webp",
-              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame3-aad91734-optimized.webp",
-              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame4-7dd0c993-optimized.webp",
-              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame5-79c428e1-optimized.webp"
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame0-b6bcef6d-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame1-1d3caaa5-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame2-ac9b10d1-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame3-3687af63-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame4-810abcb2-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame5-0b6a7ffa-optimized.webp"
             ],
             "previewIntervalMs": 400,
             "order": 4
@@ -655,7 +655,7 @@
             "label": "Longsword",
             "type": "3d-model",
             "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sword-ae2f9440.glb",
-            "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/sword-64b279f3-optimized.webp",
+            "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/sword-98580802-optimized.webp",
             "oneLiner": "Tutorial exercise",
             "summary": "A longsword modeled while following a hard-surface tutorial: blade, guard, grip and pommel. 5,632 triangles.",
             "resources": [
@@ -934,7 +934,7 @@
             "label": "Particle Zoo",
             "type": "3d-model",
             "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/particle-zoo-c3b7a9e0.glb",
-            "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/particle-zoo-45823e1e-optimized.webp",
+            "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/particle-zoo-b91a63c2-optimized.webp",
             "oneLiner": "Quarks and leptons as color-coded spheres",
             "summary": "Every quark, antiquark and lepton as a sphere, sized and colored by family, laid out for a particle-physics animation. 78,672 triangles.",
             "resources": [
