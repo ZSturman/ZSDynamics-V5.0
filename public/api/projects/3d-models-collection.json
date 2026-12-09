@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-08T15:41:26.181449+00:00",
+  "generated_at": "2026-12-09T10:41:31.772155+00:00",
   "data": {
     "id": "312aec94-4d3c-817e-9295-e018716cf990",
     "slug": "3d-models-collection",
@@ -9,7 +9,7 @@
     "title": "Blender 3D Modeling",
     "name": "Blender 3D Modeling",
     "subtitle": "Characters, animation, science models and printable product design in Blender.",
-    "summary": "70 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 35 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
+    "summary": "69 interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and 35 printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.",
     "oneLiner": "Original characters, animations, science models and printable designs, all viewable in 3D.",
     "domain": "Artistic",
     "category": "3D Design",
@@ -73,8 +73,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 0,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-f2c8c6e0-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-f2c8c6e0-optimized.webp",
+            "order": 0
           },
           {
             "id": "main-character",
@@ -94,8 +94,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 1,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-57035d52-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-57035d52-optimized.webp",
+            "order": 1
           },
           {
             "id": "robot-remake",
@@ -115,9 +115,9 @@
             ],
             "autoPlay": true,
             "loop": true,
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-remake-f77f5f47-optimized.webp",
             "status": "Claude × Zachary Sturman",
-            "order": 2,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-remake-f77f5f47-optimized.webp"
+            "order": 2
           },
           {
             "id": "vic",
@@ -157,8 +157,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 4,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-animation-set-17840406-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/vic-animation-set-17840406-optimized.webp",
+            "order": 4
           },
           {
             "id": "alien",
@@ -258,8 +258,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 9,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/unity-character-80bf7364-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/unity-character-80bf7364-optimized.webp",
+            "order": 9
           },
           {
             "id": "low-poly-player",
@@ -279,8 +279,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 10,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/low-poly-player-84b17b39-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/low-poly-player-84b17b39-optimized.webp",
+            "order": 10
           },
           {
             "id": "head-study",
@@ -428,8 +428,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 0,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/glowing-cubes-d8a609ba-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/glowing-cubes-d8a609ba-optimized.webp",
+            "order": 0
           },
           {
             "id": "rigid-body-bowl",
@@ -449,8 +449,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 1,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/rigid-body-bowl-0ee0baaa-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/rigid-body-bowl-0ee0baaa-optimized.webp",
+            "order": 1
           },
           {
             "id": "collision-test",
@@ -470,8 +470,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 2,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/collision-test-2c87a31b-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/collision-test-2c87a31b-optimized.webp",
+            "order": 2
           },
           {
             "id": "bouncy-balls",
@@ -498,23 +498,31 @@
           {
             "id": "big-bang",
             "label": "Big Bang Sequence",
-            "type": "3d-model",
-            "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/big-bang-74507b5d.glb",
-            "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-loop-58040cdf-optimized.mp4",
+            "type": "video",
+            "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-film-40dc05c8-optimized.mp4",
+            "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-b7807885-optimized.webp",
             "oneLiner": "Keyframed opening sequence",
-            "summary": "The opening shot of a cosmic-history animation: the first light expands and the early universe takes shape. Animations: Expand. 7,296 triangles.",
+            "summary": "The opening shot of a cosmic-history animation, rendered in Blender EEVEE through its own camera: a particle burst, rings forming around the first light, a flash, then a flight through the expanding early universe. The GLB download holds the animated geometry without the particle effects.",
             "resources": [
               {
                 "type": "download",
                 "category": "download",
-                "label": "Download GLB (animated)",
+                "label": "Download GLB (animated geometry)",
                 "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/big-bang-74507b5d.glb"
               }
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 4,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-edc12786-optimized.webp"
+            "previewFrames": [
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame0-2d5aa918-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame1-57d27872-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame2-93891b13-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame3-aad91734-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame4-7dd0c993-optimized.webp",
+              "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/big-bang-frame5-79c428e1-optimized.webp"
+            ],
+            "previewIntervalMs": 400,
+            "order": 4
           }
         ]
       },
@@ -857,8 +865,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 7,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/long-neck-369e2aef-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/long-neck-369e2aef-optimized.webp",
+            "order": 7
           },
           {
             "id": "triceratops-token",
@@ -904,8 +912,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 9,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ediacaran-fronds-8a71f8e7-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/ediacaran-fronds-8a71f8e7-optimized.webp",
+            "order": 9
           },
           {
             "id": "richard-owen",
@@ -1135,9 +1143,9 @@
             ],
             "autoPlay": true,
             "loop": true,
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mega-case-remake-exploded-9d56831f-optimized.webp",
             "status": "Claude × Zachary Sturman",
-            "order": 3,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mega-case-remake-exploded-9d56831f-optimized.webp"
+            "order": 3
           },
           {
             "id": "under-desk-drawer",
@@ -1163,8 +1171,8 @@
             ],
             "autoPlay": true,
             "loop": true,
-            "order": 4,
-            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-95b1520c-optimized.webp"
+            "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-95b1520c-optimized.webp",
+            "order": 4
           },
           {
             "id": "keyboard-riser",

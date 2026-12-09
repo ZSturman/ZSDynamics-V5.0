@@ -25,6 +25,7 @@ ap.add_argument('--turntable', type=int, default=0, help='frames for a 360-degre
 ap.add_argument('--res', type=int, default=1920)
 ap.add_argument('--samples', type=int, default=64)
 ap.add_argument('--scene-frames', default='', help='render a fixed-camera loop of the scene timeline, e.g. "1-120:2"')
+ap.add_argument('--resume', action='store_true', help='keep frames already rendered (turntable/sequence) and render only missing ones')
 ap.add_argument('--sequence', default='', help='actions to play in order, e.g. "Walking:1-25x2,StretchUp:1-8" (armature = spec action owner)')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 spec = next(m for m in json.loads((ROOT / 'catalog/models.json').read_text())['models'] if m['id'] == args.id)
@@ -304,9 +305,18 @@ if hasattr(r.image_settings, 'media_type'):
 r.image_settings.file_format = 'PNG'
 r.image_settings.color_mode = 'RGB'
 
+rendered = 0
+
+
 def render(path):
+    global rendered
+    rendered += 1
+    if args.resume and path.name != 'beauty.png' and path.exists() and path.stat().st_size > 0:
+        print(f'PROGRESS {rendered} {path.parent.name}/{path.name} kept', flush=True)
+        return
     r.filepath = str(path)
     bpy.ops.render.render(write_still=True)
+    print(f'PROGRESS {rendered} {path.parent.name}/{path.name}', flush=True)
 
 render(out / 'beauty.png')
 
@@ -318,7 +328,7 @@ if args.turntable:
     base = {o.name: (o.location.copy(), o.matrix_world.to_3x3().normalized()) for o in rig}
     tdir = out / 'turntable'
     tdir.mkdir(exist_ok=True)
-    for f in tdir.glob('*.png'):
+    for f in ([] if args.resume else tdir.glob('*.png')):
         f.unlink()
     r.resolution_x, r.resolution_y = 1280, 720
     ee.taa_render_samples = max(16, args.samples // 2)
@@ -342,7 +352,7 @@ if args.scene_frames:
     a, b = (int(v) for v in rng.split('-'))
     sdir = out / 'sequence'
     sdir.mkdir(exist_ok=True)
-    for f in sdir.glob('*.png'):
+    for f in ([] if args.resume else sdir.glob('*.png')):
         f.unlink()
     r.resolution_x, r.resolution_y = 1280, 720
     ee.taa_render_samples = max(16, args.samples // 2)
@@ -357,7 +367,7 @@ if args.scene_frames:
 if sequence:
     sdir = out / 'sequence'
     sdir.mkdir(exist_ok=True)
-    for f in sdir.glob('*.png'):
+    for f in ([] if args.resume else sdir.glob('*.png')):
         f.unlink()
     r.resolution_x, r.resolution_y = 1280, 720
     ee.taa_render_samples = max(16, args.samples // 2)

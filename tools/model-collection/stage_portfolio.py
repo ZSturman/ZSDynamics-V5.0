@@ -236,6 +236,38 @@ for m in models:
                       'previewFrames': preview_frames(f'{base_url}/images/{name}', mid), 'previewIntervalMs': 400}
         thumbs[mid] = thumb
         continue
+    film_done = SHOW / mid / 'film' / 'DONE.json'
+    if m.get('film') and film_done.exists():  # effects shots: show the scene-camera render, offer the GLB
+        info = json.loads(film_done.read_text())
+        a, b = (int(v) for v in info['frames'].split(':')[0].split('-'))
+        step = int(info['frames'].split(':')[1]) if ':' in info['frames'] else 1
+        frames = [SHOW / mid / 'film' / f'{fr:04d}.png' for fr in range(a, b + 1, step)]
+        missing = [f.name for f in frames if not f.exists()]
+        if missing:
+            raise ValueError(f'{mid}: film is missing {len(missing)} frames, e.g. {missing[:3]}')
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, f in enumerate(frames):
+                os.symlink(f, Path(tmp) / f'{i:05d}.png')
+            out = Path(tmp) / 'film.mp4'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(info['fps'] / step), '-i', f'{tmp}/%05d.png',
+                            '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '23', '-preset', 'slow',
+                            '-movflags', '+faststart', '-an', str(out)], check=True)
+            name = f'{mid}-film-{digest(out)}-optimized.mp4'
+            shutil.copy2(out, dest / 'images' / name)
+        poster = SHOW / mid / 'film' / f"{m['film'].get('poster', a):04d}.png"
+        thumb = publish_image(Image.open(poster), mid, width=1280)
+        glb = ROOT / 'docs/inspection' / mid / 'model.glb'
+        if 'glb' in pg.get('downloads', []) and glb.exists():
+            resources.append({'type': 'download', 'category': 'download', 'label': 'Download GLB (animated geometry)',
+                              'url': copy_download(glb, mid, '.glb')})
+        items[mid] = {'id': mid, 'label': m['title'], 'type': 'video', 'path': f'{base_url}/images/{name}',
+                      'thumbnail': thumb, 'oneLiner': pg['one_liner'], 'summary': summary.strip(),
+                      'resources': resources, 'autoPlay': True, 'loop': True,
+                      'previewFrames': preview_frames(f'{base_url}/images/{name}', mid), 'previewIntervalMs': 400}
+        if pg.get('status'):
+            items[mid]['status'] = pg['status']
+        thumbs[mid] = thumb
+        continue
     thumb = publish_image(Image.open(SHOW / mid / 'beauty.png'), mid, width=1600)
     thumbs[mid] = thumb
     glb = ROOT / 'docs/inspection' / mid / 'model.glb'

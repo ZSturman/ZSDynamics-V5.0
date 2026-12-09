@@ -9,7 +9,7 @@ test.beforeEach(async ({ context, page }) => {
   await context.route(/https:\/\/[^/]*(google-analytics\.com|googletagmanager\.com)\//, route => route.abort());
 });
 
-type Item = { id: string; type: string; path: string; thumbnail?: string; status?: string; resources?: Array<{ url: string; category?: string; label: string }> };
+type Item = { id: string; type: string; path: string; thumbnail?: string; status?: string; previewFrames?: string[]; resources?: Array<{ url: string; category?: string; label: string }> };
 type Group = { label: string; items: Item[] };
 
 async function loadProject(request: import("@playwright/test").APIRequestContext) {
@@ -65,7 +65,7 @@ test("published GLBs, animation clips and downloads", async ({ request }) => {
   expect(clips["main-character"]).toEqual(["Idle", "Walk", "Run", "Sneak", "Crouch", "Jump", "Wave", "Look around", "Death", "Fall forward"]);
   expect(clips["long-neck"]).toEqual(["Idle", "Walk"]);
   expect(clips["vic-animation-set"]).toEqual(["Idle", "Walk", "Run", "Swim", "Out of breath"]);
-  for (const id of ["glowing-cubes", "rigid-body-bowl", "ediacaran-fronds", "under-desk-drawer", "mega-case-remake-exploded", "big-bang"]) {
+  for (const id of ["glowing-cubes", "rigid-body-bowl", "ediacaran-fronds", "under-desk-drawer", "mega-case-remake-exploded"]) {
     expect(clips[id], id).toHaveLength(1);
   }
   for (const item of items) {
@@ -78,6 +78,17 @@ test("published GLBs, animation clips and downloads", async ({ request }) => {
       if (resource.url.endsWith(".stl")) expect((await file.body()).length, item.id).toBeGreaterThan(84);
     }
   }
+});
+
+test("Big Bang plays its scene-camera film and keeps the GLB download", async ({ request }) => {
+  const project = await loadProject(request);
+  const item = Object.values(project.collection).flatMap(section => section.items).find(entry => entry.id === "big-bang")!;
+  expect(item.type).toBe("video");
+  expect(item.previewFrames?.length).toBeGreaterThan(0);
+  const film = await request.get(item.path);
+  expect(film.ok()).toBe(true);
+  expect((await film.body()).toString("ascii", 4, 8)).toBe("ftyp");
+  expect((item.resources || []).some(resource => resource.url.endsWith(".glb"))).toBe(true);
 });
 
 test("breakdowns tab plays the turntable reel", async ({ request }) => {

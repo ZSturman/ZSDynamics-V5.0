@@ -6834,11 +6834,11 @@
         "section": "motion",
         "order": 4,
         "one_liner": "Keyframed opening sequence",
-        "summary": "The opening shot of a cosmic-history animation: the first light expands and the early universe takes shape.",
+        "summary": "The opening shot of a cosmic-history animation, rendered in Blender EEVEE through its own camera: a particle burst, rings forming around the first light, a flash, then a flight through the expanding early universe. The GLB download holds the animated geometry without the particle effects.",
         "downloads": [
           "glb"
         ],
-        "card_loop": "scene:1-150:2"
+        "card_loop": "film"
       },
       "scene_animation": {
         "frames": [
@@ -6861,7 +6861,15 @@
         "Torus.001",
         "Torus.002",
         "Torus.003"
-      ]
+      ],
+      "film": {
+        "camera": "Camera.001",
+        "frames": "32-146:2",
+        "res": 960,
+        "samples": 16,
+        "note": "Effects shot: particles and the fly-through only read through the scene camera, so the page shows this render; the GLB stays a download.",
+        "poster": 52
+      }
     },
     {
       "id": "displaced-planet",

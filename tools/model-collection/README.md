@@ -28,6 +28,27 @@ macOS `sips`. See `CURATION.md` for remaining print-release checks.
 the frames that `stage_portfolio.py` encodes into animated card loops. Page sections, copy,
 status badges and downloads come from each catalog entry's `page` block; see the archive README.
 
+Effects shots whose look depends on particles, volumes or an animated camera (catalog `film`,
+for example Big Bang) render through the scene's own camera with `render_film.py`, and the
+page shows that render as a video with the GLB as a download.
+
+Run long renders through `render_job.py`, never a bare Blender call plus a wait loop:
+
+```sh
+python3 tools/model-collection/render_job.py run --id big-bang --script render_film.py
+python3 tools/model-collection/render_job.py run --id robot -- --sequence "Walking:1-25x2" --resume
+python3 tools/model-collection/render_job.py status   # running, finished and abandoned jobs
+```
+
+It stays in the foreground until Blender exits, records the PID, progress and outcome in
+`docs/showcase/<id>.job.json`, and stops the process group after 15 minutes without a new frame
+(`--stall`) or 6 hours overall (`--timeout`). `render_film.py` keeps finished frames, and
+`render_showcase.py --resume` does the same, so a stopped render continues where it left off.
+To wait on a render from another shell, check its PID with `kill -0`; do not use
+`pgrep -f "<command text>"`, because the waiting shell's own command line contains the text
+and matches itself forever. That happened on December 8: two wait loops for the Big Bang render
+kept running for about 20 hours after the render had finished.
+
 Source scenes are never saved. Curated Blender exports require explicit object
 allowlists, and static print previews use explicit STL sets. Animation exports use
 only the chosen actions and frame ranges, one glTF animation per clip. Display GLBs have normalized scale and
