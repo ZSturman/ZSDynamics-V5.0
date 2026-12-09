@@ -15,7 +15,13 @@
 - The 14 animated 3D model cards were video-only, so they stayed blank until the loop loaded or wherever autoplay is blocked. Each now has a `poster` (its studio beauty render). `stage_portfolio.py` writes `poster` for future exports, and the card and viewer use it.
 - Fixed broken images: three History of Everything Coloring Book pages whose file names began with a space (renamed; `projects_pipeline.py` now strips edge whitespace from copied names), and Home Page's `workspace-setup` screenshot, which had no optimized variant.
 - `npm run build`, `npm run test:unit` (103 passed), `npm run typecheck`, `npm run test:python` (176 passed) and `npm run validate:portfolio` passed.
-- Hue Light Control's thumbnail had its diagram running past the divider ("Technical illustration" over "Rotary encoder", the ESP32 label off the bottom). The portfolio copy is re-rendered from its SVG with the diagram scaled to fit. The source `docs/images/thumbnail.svg` in the Hue Light Control repository still has the old layout (`translate(773 167) scale(1.4)` → `translate(840 120) scale(1.08)`, label right-aligned at x 1524). Update it there before any re-export of that entry.
+- Hue Light Control artwork, fixed at the source (December 9): [Hue-Light-Control `cfdf7b0`](https://github.com/ZSturman/Hue-Light-Control/commit/cfdf7b0e78c0cf0dadfd30fcc5e517d111373625) corrects `scripts/generate_portfolio_artwork.py`, so regeneration keeps the fixes.
+  - Thumbnail: the diagram is scaled to fit above the divider, the ESP32 label is no longer clipped, and "Technical illustration" is right-aligned instead of sitting on "Rotary encoder".
+  - Thumbnail, hero and poster: the "SSD1306 · 128 × 64" label is moved to the right of the OLED connector line, which ran through it. This overlap was in the earlier production version too.
+  - A label-bounds check of all six SVGs found no clipped labels and no text crossing a shape. The hero's two title lines touch only as text boxes; the letters have a visible gap.
+  - A fresh clone of the pushed commit regenerates identical SVGs, and Sharp re-exports all six PNGs pixel-identical to the committed files.
+  - Uncommitted, needs a production push: the portfolio's thumbnail, hero and poster have been replaced locally with those source exports, and `npm run build` and `validate:portfolio` passed. Production still serves the December 8 thumbnail and the older hero and poster, which have the label crossed by the connector line.
+  - Still open in that repository, not part of this change: about 50 uncommitted firmware, setup and documentation items. Its `docs/PORTFOLIO.md` still says "the project has no Git repository".
 - Later: replace the five illustrations with real screenshots when those tools have a UI worth showing.
 - Try it: open /projects in list view and scroll to Analyze Speech; open /projects/3d-models-collection with Low Power Mode on an iPhone. The animated cards should show stills instead of black.
 
