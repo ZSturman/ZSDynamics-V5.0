@@ -110,8 +110,6 @@ function UrlLinkContent({ path, item, project, collectionName }: { path: string;
 
 function VideoContent({ item, project, folderName, collectionName }: { item: CollectionItem; project: Project; folderName?: string; collectionName?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [isMuted, setIsMuted] = useState(false)
   const [hasVideoError, setHasVideoError] = useState(false)
   const progressMilestones = useRef<Set<number>>(new Set())
   
@@ -143,24 +141,9 @@ function VideoContent({ item, project, folderName, collectionName }: { item: Col
     };
   }, [itemPath]);
 
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause()
-      } else {
-        videoRef.current.play()
-      }
-      setIsPlaying(!isPlaying)
-    }
-  }
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted
-      setIsMuted(!isMuted)
-    }
-  }
-
+  // Playback uses the browser's native controls only. A hover overlay of extra play and mute
+  // buttons used to sit on top of them, covering the time display, and its mute icon started out
+  // wrong for autoplaying (muted) videos.
   const poster = getCollectionItemPosterPath(item, pathOptions);
 
   const trackVideoProgress = (interactionType: string, progressPercent?: number) => {
@@ -238,16 +221,13 @@ function VideoContent({ item, project, folderName, collectionName }: { item: Col
         muted={shouldAutoPlay}
         playsInline // Critical for iOS - prevents fullscreen takeover
         onPlay={() => {
-          setIsPlaying(true)
           if (!progressMilestones.current.has(0)) {
             progressMilestones.current.add(0)
             trackVideoProgress("play", 0)
           }
         }}
-        onPause={() => setIsPlaying(false)}
         onTimeUpdate={handleVideoTimeUpdate}
         onEnded={() => {
-          setIsPlaying(false)
           if (!progressMilestones.current.has(100)) {
             progressMilestones.current.add(100)
             trackVideoProgress("complete", 100)
@@ -257,14 +237,6 @@ function VideoContent({ item, project, folderName, collectionName }: { item: Col
       >
         Your browser does not support the video tag.
       </video>
-      <div className="absolute bottom-4 left-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="icon" variant="secondary" onClick={togglePlay}>
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </Button>
-        <Button size="icon" variant="secondary" onClick={toggleMute}>
-          {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-        </Button>
-      </div>
     </div>
   )
 }
