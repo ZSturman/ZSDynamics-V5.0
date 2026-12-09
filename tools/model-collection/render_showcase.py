@@ -259,12 +259,23 @@ r = scene.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = args.res, round(args.res * 9 / 16), 100
 fill_frac = show.get('fill', 0.78)
 sample = pts if len(pts) < 20000 else pts[:: max(1, len(pts) // 20000)]
+roll = math.radians(show.get('roll', 0))  # tip tall, thin subjects (a sword) diagonally across the 16:9 frame
+
+
+def aim(target):
+    q = (target - cam.location).to_track_quat('-Z', 'Y')
+    if roll:
+        from mathutils import Quaternion
+        q = q @ Quaternion((0, 0, 1), roll)
+    cam.rotation_euler = q.to_euler()
+
+
 def fit():
     dist = span * 3
     target = center.copy()
     for _ in range(6):
         cam.location = target + cam_dir * dist
-        cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        aim(target)
         bpy.context.view_layer.update()
         ndc = [world_to_camera_view(scene, cam, p) for p in sample]
         xs = [v.x for v in ndc]; ys = [v.y for v in ndc]
@@ -276,7 +287,7 @@ def fit():
         target += right * cx * fw + up * cy * fw * 9 / 16
         dist *= max(w / fill_frac, h / (fill_frac * 0.92))
     cam.location = target + cam_dir * dist
-    cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    aim(target)
 fit()
 
 # ---------- render settings ----------
