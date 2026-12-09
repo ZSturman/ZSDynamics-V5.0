@@ -18,7 +18,9 @@ The live metadata showed **35 of 50** event-scoped dimensions in use and **six**
 
 The reporting service account could list definitions, but its [authorized creation attempt](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/45293343552) returned **403 PERMISSION_DENIED** before creating any dimensions.
 
-Sign in with an Editor or Administrator role, open the **zacharysturman.com GA4 property 453629949** (web measurement ID `G-DGWTLKCFD9`), then go to **Admin → Data display → Custom definitions → Create custom dimension**. Set **Scope** to **Event** for each row.
+Alternative after granting the reporting service account the **Editor** role on the property: run the **Analytics verify** workflow manually with **Register the six approved Portfolio GA4 event dimensions** checked. It creates only the missing rows below, skips ones already registered, and refuses any property other than 453629949.
+
+Manual steps: sign in with an Editor or Administrator role, open the **zacharysturman.com GA4 property 453629949** (web measurement ID `G-DGWTLKCFD9`), then go to **Admin → Data display → Custom definitions → Create custom dimension**. Set **Scope** to **Event** for each row.
 
 | Display name | Event parameter | Description |
 | --- | --- | --- |
