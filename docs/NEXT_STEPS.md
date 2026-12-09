@@ -1,3 +1,17 @@
+## 3D collection QA and repository consolidation — December 9, 2026
+
+- Big Bang plays at full 24 fps (115 frames rendered through the scene camera; the second pass rendered only the 57 missing odd frames). The sword and the particle zoo have new stills: the sword is tipped diagonally with the new `showcase.roll` option, and the particle zoo is shown side-on as a grid.
+- The video viewer's hover play/mute buttons were removed. They covered the native controls' time display, stayed on top on touch screens, and showed the wrong mute state for autoplaying videos.
+- Render tooling: `render_job.py` stops Blender when the runner is signalled, and `status` reports abandoned, orphaned and quiet jobs. Resumed renders re-render truncated PNGs (`frames.png_complete`). `tests_python/test_render_job.py` covers these cases (12 tests, one rendering a tiny scene with real Blender).
+- Integrated into `main`: Site Analytics Home Screen and Lock Screen widgets (from local `main`; 10 unit tests pass and the widget extension builds) and the Hue centered-caption artwork.
+- Not integrated, kept on purpose:
+  - `codex/ga4-dimension-registration` (on GitHub): an opt-in CI step that writes GA4 custom dimensions. Its only run was refused with 403, and the manual steps are in [anomalies](analytics/anomalies.md#register-six-event-scoped-custom-dimensions).
+  - `backup/primary-checkout-2026-10-27` (local only): a snapshot of October's uncommitted work, already reconciled into `main`. The repository is public, so it is not pushed.
+  - The `Better Signals Portfolio Release` and `portfolio-presentation-release` worktrees in `~/Workspace/Temporary`: clean, with branches already on `main`, but they hold ignored release media, artifacts and logs.
+- Local sync caveat: `npm run sync:local-projects` on this machine points several projects' `primaryImageUrl` at raw PNGs, because ignored originals exist here; a clean CI checkout produces the optimized WebP paths. Commit only the index entries you changed.
+
+---
+
 ## Project status badges and Grounded Memory reliability — December 9, 2026
 
 - Cards and project pages now show a development badge in the 3D collection's amber "Work in progress" pill style, derived from the existing status/phase by `getProjectBadge` (`lib/project-presentation.ts`): Work in progress (active), In development (working and in use, privately deployed, preview, or waiting for App Review), In testing, Prototype, Experimental (research), Paused (muted). Released, maintained, complete and archived work has no badge. The page subtitle keeps the existing stage label.
@@ -33,7 +47,7 @@
   - Deployed `06718f9` (run 48286965589, success). With caching bypassed, all eight Hue image files on the live site matched byte for byte. One CDN node kept serving the previous thumbnail at its plain URL for up to its 4-hour `max-age`. By 15:03 UTC the plain URL also served the deployed file.
   - Live checks on December 9 at desktop (1280 × 900) and mobile (Pixel 7) sizes: the Hue card in /projects list view and the detail page hero both loaded, with no failed Hue requests, no page errors and no horizontal overflow. The live thumbnail, hero and poster show no overlapping text or clipped labels.
   - Follow-up fix: the "ESP32" and "ROTARY ENCODER" captions were off-center under their components (ESP32 by 86 px in the hero). Fixed in the generator: [Hue-Light-Control `79a021f`](https://github.com/ZSturman/Hue-Light-Control/commit/79a021f). Both captions now measure 0 px from their component's center in all three images. A clean clone reproduces all six images exactly.
-  - **Pending deploy:** portfolio commit `14211e1` serves those centered-caption exports. It is pushed on `claude/site-analytics-widgets`, which the 3D models session plans to merge into `main` and deploy after its QA. Until then, production shows the `06718f9` artwork with the off-center captions. After that deploy, recheck that the live Hue thumbnail, hero and poster match `14211e1`.
+  - Centered-caption exports: committed as `14211e1`, rebased onto `main` as `b698e90` during the December 9 consolidation and deployed with it. The Hue session rechecks the live thumbnail, hero and poster against those files.
   - Flaky test, not a regression: `media-resilience.spec.ts` "project route stays usable when a media request returns 500" blocked one pre-push run. With retries off, it failed on the first desktop run and passed the following runs, both on `06718f9` alone and with only the Hue commit applied. The first-run failure on a cold dev server is a pre-existing flake worth fixing separately.
   - Pre-existing, not from this work: `www.zacharysturman.com` returns Firebase "Site Not Found" for every path, including `/`. This was already noted in `docs/portfolio-redesign.md`. The apex domain is canonical, but analytics, Turnstile and the session collector still list `www` as a production host.
   - Still open in that repository, not part of this change: about 50 uncommitted firmware, setup and documentation items. Its `docs/PORTFOLIO.md` still says "the project has no Git repository".
