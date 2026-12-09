@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-09T10:43:07.704351+00:00",
+  "generated_at": "2026-12-09T15:03:39.881733+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -22,7 +22,7 @@
       "domain": "Technology",
       "category": "Device",
       "href": "/projects/hue-light-control",
-      "primaryImageUrl": "/projects/hue_light_control_3f5aec94-4d3c-8116-99d5-c9752bb4af87/thumbnail.png",
+      "primaryImageUrl": "/projects/hue_light_control_3f5aec94-4d3c-8116-99d5-c9752bb4af87/thumbnail-optimized.webp",
       "updatedAt": "2026-10-24"
     },
     {
@@ -45,7 +45,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/marina-departure-noaa-risk-checker",
-      "primaryImageUrl": "/projects/marina_departure_noaa_risk_checker_35eaec94-4d3c-809c-a0f4-ff355a7a6d21/thumb.png",
+      "primaryImageUrl": "/projects/marina_departure_noaa_risk_checker_35eaec94-4d3c-809c-a0f4-ff355a7a6d21/thumb-optimized.webp",
       "updatedAt": "2026-05-08"
     },
     {
@@ -71,7 +71,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/transactions",
-      "primaryImageUrl": "/projects/transactions_35eaec94-4d3c-80bc-9273-c1403b6c02ad/thumb.png",
+      "primaryImageUrl": "/projects/transactions_35eaec94-4d3c-80bc-9273-c1403b6c02ad/thumb-optimized.webp",
       "updatedAt": "2026-11-12"
     },
     {
@@ -93,7 +93,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/production-scheduling-web-app",
-      "primaryImageUrl": "/projects/production_scheduling_web_app_34faec94-4d3c-80bf-928b-e0e32ba51cc8/thumb.png",
+      "primaryImageUrl": "/projects/production_scheduling_web_app_34faec94-4d3c-80bf-928b-e0e32ba51cc8/thumb-optimized.webp",
       "updatedAt": "2024-09-30"
     },
     {
@@ -139,7 +139,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/google-sheets-production-schedule-desktop-app",
-      "primaryImageUrl": "/projects/google_sheets_production_schedule_desktop_app_33baec94-4d3c-80d2-8a69-deb2a742f972/thumb.png",
+      "primaryImageUrl": "/projects/google_sheets_production_schedule_desktop_app_33baec94-4d3c-80d2-8a69-deb2a742f972/thumb-optimized.webp",
       "updatedAt": "2025-09-30"
     },
     {
@@ -162,7 +162,7 @@
       "domain": "Narrative",
       "category": "Comedy",
       "href": "/projects/down-n-out",
-      "primaryImageUrl": "/projects/down_n_out_33baec94-4d3c-8077-a29c-c57cb736b6f2/thumb.png",
+      "primaryImageUrl": "/projects/down_n_out_33baec94-4d3c-8077-a29c-c57cb736b6f2/thumb-optimized.webp",
       "updatedAt": "2014-12-12"
     },
     {
@@ -184,7 +184,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/media-organizer",
-      "primaryImageUrl": "/projects/media_organizer_339aec94-4d3c-8047-a3ea-ea94ff1e518f/thumbnail.png",
+      "primaryImageUrl": "/projects/media_organizer_339aec94-4d3c-8047-a3ea-ea94ff1e518f/thumbnail-optimized.webp",
       "updatedAt": "2026-03-28"
     },
     {
@@ -204,7 +204,7 @@
       "domain": "Expository",
       "category": "Social Experiment",
       "href": "/projects/democracy-in-the-21st-century",
-      "primaryImageUrl": "/projects/democracy_in_the_21st_century_333aec94-4d3c-8036-82e4-d96b64b15c6c/thumbnail.png",
+      "primaryImageUrl": "/projects/democracy_in_the_21st_century_333aec94-4d3c-8036-82e4-d96b64b15c6c/thumbnail-optimized.webp",
       "updatedAt": "2026-03-09"
     },
     {
@@ -225,7 +225,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/testing-traits",
-      "primaryImageUrl": "/projects/testing_traits_332aec94-4d3c-80ae-805d-f01e79254789/thumbnail.png",
+      "primaryImageUrl": "/projects/testing_traits_332aec94-4d3c-80ae-805d-f01e79254789/thumbnail-optimized.webp",
       "updatedAt": "2025-12-22"
     },
     {
@@ -244,7 +244,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/psyche-agent",
-      "primaryImageUrl": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/thumbnail.png",
+      "primaryImageUrl": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/thumbnail-optimized.webp",
       "updatedAt": "2026-04-04"
     },
     {
@@ -265,7 +265,7 @@
       "domain": "Technology",
       "category": "Tool",
       "href": "/projects/bias-detecting-ai",
-      "primaryImageUrl": "/projects/bias_detecting_ai_332aec94-4d3c-80be-a40c-ce5b6cd6ff56/thumbnail.png",
+      "primaryImageUrl": "/projects/bias_detecting_ai_332aec94-4d3c-80be-a40c-ce5b6cd6ff56/thumbnail-optimized.webp",
       "updatedAt": "2026-04-01"
     },
     {
@@ -287,7 +287,7 @@
       "domain": "Technology",
       "category": "AI Model",
       "href": "/projects/train-of-thought-agent",
-      "primaryImageUrl": "/projects/train_of_thought_agent_332aec94-4d3c-807a-ba3b-d0950cd03a66/thumbnail.png",
+      "primaryImageUrl": "/projects/train_of_thought_agent_332aec94-4d3c-807a-ba3b-d0950cd03a66/thumbnail-optimized.webp",
       "updatedAt": "2026-04-05"
     },
     {
@@ -307,7 +307,7 @@
       "domain": "Expository",
       "category": "Application",
       "href": "/projects/math-and-happiness",
-      "primaryImageUrl": "/projects/math_and_happiness_332aec94-4d3c-8040-87a1-e4f349ef0994/thumbnail.png",
+      "primaryImageUrl": "/projects/math_and_happiness_332aec94-4d3c-8040-87a1-e4f349ef0994/thumbnail-optimized.webp",
       "updatedAt": "2026-02-23"
     },
     {
@@ -328,7 +328,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/runtime-storyboard-debugger",
-      "primaryImageUrl": "/projects/runtime_storyboard_debugger_32eaec94-4d3c-80c9-b238-c8a9f0b1990e/thumbnail.png",
+      "primaryImageUrl": "/projects/runtime_storyboard_debugger_32eaec94-4d3c-80c9-b238-c8a9f0b1990e/thumbnail-optimized.webp",
       "updatedAt": "2026-04-25"
     },
     {
@@ -346,7 +346,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/folio",
-      "primaryImageUrl": "/projects/folio_324aec94-4d3c-8068-a8a7-ed6d1d4d1790/thumbnail.png",
+      "primaryImageUrl": "/projects/folio_324aec94-4d3c-8068-a8a7-ed6d1d4d1790/thumbnail-optimized.webp",
       "updatedAt": "2026-01-29"
     },
     {
@@ -366,7 +366,7 @@
       "domain": "Narrative",
       "category": "Screenplay",
       "href": "/projects/between-jobs",
-      "primaryImageUrl": "/projects/between_jobs_31faec94-4d3c-80a8-9ab6-e791da057b67/thumb.png",
+      "primaryImageUrl": "/projects/between_jobs_31faec94-4d3c-80a8-9ab6-e791da057b67/thumb-optimized.webp",
       "updatedAt": "2017-02-10"
     },
     {
@@ -388,7 +388,7 @@
       "domain": "Expository",
       "category": "Physics",
       "href": "/projects/mass-and-time",
-      "primaryImageUrl": "/projects/mass_and_time_306aec94-4d3c-80c9-a6d4-f6362f15b981/thumbnail.png",
+      "primaryImageUrl": "/projects/mass_and_time_306aec94-4d3c-80c9-a6d4-f6362f15b981/thumbnail-optimized.webp",
       "updatedAt": "2025-11-18"
     },
     {
@@ -409,7 +409,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/frontend-collection",
-      "primaryImageUrl": "/projects/frontend_collection_306aec94-4d3c-803b-a895-e775003b0f5d/thumbnail.png",
+      "primaryImageUrl": "/projects/frontend_collection_306aec94-4d3c-803b-a895-e775003b0f5d/thumbnail-optimized.webp",
       "updatedAt": "2026-03-24"
     },
     {
@@ -433,7 +433,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/chewsense",
-      "primaryImageUrl": "/projects/chewsense_306aec94-4d3c-808d-9ada-f0ccca484d3b/thumbnail.png",
+      "primaryImageUrl": "/projects/chewsense_306aec94-4d3c-808d-9ada-f0ccca484d3b/thumbnail-optimized.webp",
       "updatedAt": "2026-11-10"
     },
     {
@@ -454,7 +454,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/zsdynamics-40",
-      "primaryImageUrl": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/thumbnail.png",
+      "primaryImageUrl": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/thumbnail-optimized.webp",
       "updatedAt": "2025-11-07"
     },
     {
@@ -474,7 +474,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/towardbetterme-announcement-page",
-      "primaryImageUrl": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/thumbnail.png",
+      "primaryImageUrl": "/projects/towardbetterme_announcement_page_306aec94-4d3c-8064-9e5a-c59f1df02bee/thumbnail-optimized.webp",
       "updatedAt": "2025-02-06"
     },
     {
@@ -498,7 +498,7 @@
       "domain": "Technology",
       "category": "Mobile App",
       "href": "/projects/lost-and-hound",
-      "primaryImageUrl": "/projects/lost_hound_306aec94-4d3c-80a5-b00e-f67cc4ff5901/thumbnail.png",
+      "primaryImageUrl": "/projects/lost_hound_306aec94-4d3c-80a5-b00e-f67cc4ff5901/thumbnail-optimized.webp",
       "updatedAt": "2024-10-10"
     },
     {
@@ -516,7 +516,7 @@
       "domain": "Technology",
       "category": "Module",
       "href": "/projects/obsidian-toolkit",
-      "primaryImageUrl": "/projects/obsidian_toolkit_306aec94-4d3c-8085-a43d-f9ac3bec06ef/thumbnail.png",
+      "primaryImageUrl": "/projects/obsidian_toolkit_306aec94-4d3c-8085-a43d-f9ac3bec06ef/thumbnail-optimized.webp",
       "updatedAt": "2024-07-01"
     },
     {
@@ -535,7 +535,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/zsdynamics-30",
-      "primaryImageUrl": "/projects/zsdynamics_30_306aec94-4d3c-80d4-a8bd-d83a8832ebf8/thumbnail.png",
+      "primaryImageUrl": "/projects/zsdynamics_30_306aec94-4d3c-80d4-a8bd-d83a8832ebf8/thumbnail-optimized.webp",
       "updatedAt": "2024-07-23"
     },
     {
@@ -555,7 +555,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/zsdynamics-20",
-      "primaryImageUrl": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/thumbnail.png",
+      "primaryImageUrl": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/thumbnail-optimized.webp",
       "updatedAt": "2023-11-13"
     },
     {
@@ -574,7 +574,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/zsdynamics-11",
-      "primaryImageUrl": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/thumbnail.png",
+      "primaryImageUrl": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/thumbnail-optimized.webp",
       "updatedAt": "2022-04-10"
     },
     {
@@ -611,7 +611,7 @@
       "domain": "Technology",
       "category": "Web",
       "href": "/projects/zsdynamics-10",
-      "primaryImageUrl": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/thumbnail.png",
+      "primaryImageUrl": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/thumbnail-optimized.webp",
       "updatedAt": "2021-07-10"
     },
     {
@@ -632,7 +632,7 @@
       "domain": "Artistic",
       "category": "Animation",
       "href": "/projects/animation-collection",
-      "primaryImageUrl": "/projects/animation_collection_306aec94-4d3c-8091-876a-f028b4c582c4/collection thumbnail.png",
+      "primaryImageUrl": "/projects/animation_collection_306aec94-4d3c-8091-876a-f028b4c582c4/collection thumbnail-optimized.webp",
       "updatedAt": "2023-03-10"
     },
     {
@@ -652,7 +652,7 @@
       "domain": "Artistic",
       "category": "Art",
       "href": "/projects/history-of-everything-coloring-book",
-      "primaryImageUrl": "/projects/history_of_everything_coloring_book_306aec94-4d3c-8067-909b-da087d8b0c26/thumbnail.png",
+      "primaryImageUrl": "/projects/history_of_everything_coloring_book_306aec94-4d3c-8067-909b-da087d8b0c26/thumbnail-optimized.webp",
       "updatedAt": "2020-08-17"
     },
     {
@@ -672,7 +672,7 @@
       "domain": "Narrative",
       "category": "Short story",
       "href": "/projects/mind-adrift",
-      "primaryImageUrl": "/projects/mind_adrift_306aec94-4d3c-801d-b601-cb6d0de3219e/E4690E5D-3901-4E26-A237-8AA0FF26EE76.png",
+      "primaryImageUrl": "/projects/mind_adrift_306aec94-4d3c-801d-b601-cb6d0de3219e/E4690E5D-3901-4E26-A237-8AA0FF26EE76-optimized.webp",
       "updatedAt": "2013-09-01"
     },
     {
@@ -692,7 +692,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/mediledger",
-      "primaryImageUrl": "/projects/mediledger_306aec94-4d3c-800f-8fd6-c80ad845b5df/thumbnail.png",
+      "primaryImageUrl": "/projects/mediledger_306aec94-4d3c-800f-8fd6-c80ad845b5df/thumbnail-optimized.webp",
       "updatedAt": "2026-03-08"
     },
     {
@@ -712,7 +712,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/drifting-priorities",
-      "primaryImageUrl": "/projects/drifting_priorities_306aec94-4d3c-806a-b191-f329f1efc1ae/thumbnail.png",
+      "primaryImageUrl": "/projects/drifting_priorities_306aec94-4d3c-806a-b191-f329f1efc1ae/thumbnail-optimized.webp",
       "updatedAt": "2026-01-29"
     },
     {
@@ -731,7 +731,7 @@
       "domain": "Narrative",
       "category": "Novel",
       "href": "/projects/timeline-7",
-      "primaryImageUrl": "/projects/timeline_7_306aec94-4d3c-805d-b085-e4252d4601b3/thumbnail.png",
+      "primaryImageUrl": "/projects/timeline_7_306aec94-4d3c-805d-b085-e4252d4601b3/thumbnail-optimized.webp",
       "updatedAt": "2016-11-01"
     },
     {
@@ -755,7 +755,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/top-note",
-      "primaryImageUrl": "/projects/top_note_306aec94-4d3c-8008-9985-d94ba1780069/thumbnail.png",
+      "primaryImageUrl": "/projects/top_note_306aec94-4d3c-8008-9985-d94ba1780069/thumbnail-optimized.webp",
       "updatedAt": "2026-03-08"
     },
     {
@@ -776,7 +776,7 @@
       "domain": "Technology",
       "category": "Video Game",
       "href": "/projects/broken-time-machine",
-      "primaryImageUrl": "/projects/broken_time_machine_306aec94-4d3c-80a8-850e-df4dd020d452/D5A4CF89-4891-4BFE-8BC3-0317AD20CF80.png",
+      "primaryImageUrl": "/projects/broken_time_machine_306aec94-4d3c-80a8-850e-df4dd020d452/D5A4CF89-4891-4BFE-8BC3-0317AD20CF80-optimized.webp",
       "updatedAt": "2026-02-19"
     },
     {
@@ -794,7 +794,7 @@
       "domain": "Technology",
       "category": "AI Model",
       "href": "/projects/episodic-memory-agent",
-      "primaryImageUrl": "/projects/episodic_memory_agent_306aec94-4d3c-8005-97ab-d4572f1ab679/episodic memory thumbnail.png",
+      "primaryImageUrl": "/projects/episodic_memory_agent_306aec94-4d3c-8005-97ab-d4572f1ab679/episodic memory thumbnail-optimized.webp",
       "updatedAt": "2026-03-16"
     },
     {
@@ -818,7 +818,7 @@
       "domain": "Personal",
       "category": "Organization",
       "href": "/projects/my-notion-pipeline",
-      "primaryImageUrl": "/projects/my_notion_pipeline_304aec94-4d3c-8029-a1b1-ea0f92487137/thumbnail.png",
+      "primaryImageUrl": "/projects/my_notion_pipeline_304aec94-4d3c-8029-a1b1-ea0f92487137/thumbnail-optimized.webp",
       "updatedAt": "2026-04-12"
     },
     {

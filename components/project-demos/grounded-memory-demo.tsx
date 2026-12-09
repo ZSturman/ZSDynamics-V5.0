@@ -130,10 +130,15 @@ export function GroundedMemoryDemo() {
     demo.start();
     const label = answer.trim();
     if (!label && !chosen) return;
-    learner.current.teach(current.view, label, current.recognition, current.question, chosen);
+    const sighting = learner.current.teach(current.view, label, current.recognition, current.question, chosen);
     if (current.view.asset && !thumbs.current.has(current.view.asset)) thumbs.current.set(current.view.asset, current.image);
     const taught = chosen ? learner.current.memory.concepts[chosen].label : conceptName(label).name;
-    setNotice(`Taught: ${taught}.`);
+    const wrong = sighting.negative_for.map((c) => learner.current.memory.concepts[c]?.label).filter(Boolean);
+    setNotice(sighting.basis === "confirmed"
+      ? `Confirmed: ${taught}. It looks just like one I'd already been taught, so it counts as a passed test, not a new example.`
+      : wrong.length ? `Corrected: ${taught}, not ${wrong.join(" or ")}. Kept as a counterexample; nothing earlier was changed.`
+      : !current.question ? `Confirmed: ${taught}, added as a new example (it looks different enough from the ones I had).`
+      : `Taught: ${taught}.`);
     sinceValidation.current += 1;
     if (sinceValidation.current >= 5 && learner.current.memory.sightings.length >= 12) runValidation();
     setCurrent(null);
@@ -239,7 +244,8 @@ export function GroundedMemoryDemo() {
     const inds = Object.values(learner.current.memory.individuals).filter((i) => i.concepts.includes(c.id));
     const ids = new Set(inds.map((i) => i.id));
     const examples = learner.current.memory.examples.filter((x) => ids.has(x.instance));
-    return { id: c.id, label: c.label, count: examples.length, thumb: examples.at(-1)?.asset ?? null };
+    const confirmations = learner.current.memory.sightings.filter((x) => x.basis === "confirmed" && x.concepts.includes(c.id)).length;
+    return { id: c.id, label: c.label, count: examples.length, confirmations, thumb: examples.at(-1)?.asset ?? null };
   }).filter((c) => c.count > 0);
   const lastRun = runs.at(-1);
 
@@ -367,7 +373,7 @@ export function GroundedMemoryDemo() {
         {categories.map((c) => <li key={c.id} className="flex items-center gap-3 rounded-xl border p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {c.thumb && thumbs.current.get(c.thumb) ? <img src={thumbs.current.get(c.thumb)} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" /> : <span className="h-12 w-12 shrink-0 rounded-lg bg-muted" />}
-          <span className="min-w-0"><span className="block truncate font-medium">{c.label}</span><span className="text-xs text-muted-foreground">{c.count} example{c.count === 1 ? "" : "s"}</span></span>
+          <span className="min-w-0"><span className="block truncate font-medium">{c.label}</span><span className="text-xs text-muted-foreground">{c.count} example{c.count === 1 ? "" : "s"}{c.confirmations ? ` · ${c.confirmations} confirmed` : ""}</span></span>
         </li>)}
       </ul> : <p className="text-sm text-muted-foreground">Nothing yet. Nothing about these objects is built in.</p>}
     </section>

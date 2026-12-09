@@ -22,21 +22,25 @@ function replay() {
   return { learner, outcomes };
 }
 
-test("the guided demo names familiar photos and errs only on a never-taught kind", () => {
+test("the guided demo names familiar photos and makes no confident errors, even when the teacher confirms everything", () => {
   const { learner, outcomes } = replay();
   const familiar = outcomes.filter((o) => o.known);
   const named = familiar.filter((o) => o.decision === "known" && o.right).length;
   const wrong = outcomes.filter((o) => o.decision === "known" && !o.right).length;
   console.log(`named ${named}/${familiar.length} familiar, ${wrong} confident errors`,
     outcomes.map((o) => `${o.id}:${o.decision}${o.right ? "" : "✗"}`).join(" "));
-  // Confirming recognized photos adds examples and shrinks the "something new" prior: the first
-  // electric kettle (never taught) is then called a mug. Kept visible in the demo, not hidden.
-  assert.ok(wrong <= 1, `${wrong} confident errors`);
-  assert.ok(outcomes.filter((o) => o.decision === "known" && !o.right).every((o) => !o.known), "errors only on never-taught kinds");
-  assert.ok(named >= 25, `named ${named}`);
+  // Before December 2026, confirming recognized photos made the first electric kettle (never taught) a
+  // mug. Evidence now counts independent things, asks whether the whole category agrees, and allows for
+  // related kinds; the cost is a few more questions (27 → 24 named).
+  assert.equal(wrong, 0, `${wrong} confident errors`);
+  assert.ok(named >= 22, `named ${named}`);
 
   const run = validate(learner.memory, learner.policy);
   assert.ok(run);
-  assert.equal(run.individuals, 36);
+  // Confirming a photo that looks as alike as two views of one thing is reinforcement: a passed test, no new individual.
+  const reinforced = learner.memory.sightings.filter((x) => x.basis === "confirmed").length;
+  assert.ok(reinforced <= 3, `${reinforced} reinforced`);
+  assert.equal(run.individuals, 36 - reinforced);
+  assert.equal(learner.trials().length, 36);
   console.log("validation", JSON.stringify(run.results), run.reason);
 });

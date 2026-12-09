@@ -5,6 +5,7 @@ import test from "node:test";
 import {
   getProjectEvidence,
   getProjectFocusAreas,
+  getProjectBadge,
   getProjectStage,
   getSelectedWork,
   isSecondaryResource,
@@ -38,6 +39,20 @@ test("stage labels distinguish released, prototype, research, paused, and archiv
   assert.equal(getProjectStage({ status: "Paused", phase: "Production" }).key, "paused");
   assert.equal(getProjectStage({ status: "Deprecated", phase: "" }).key, "archived");
   assert.equal(getProjectStage({ status: "Maintained", phase: "Maintenance" }).key, "maintained");
+});
+
+test("unfinished work carries a development badge; finished work does not", () => {
+  assert.equal(getProjectBadge({ status: "Active", phase: "In development" }).label, "Work in progress");
+  assert.equal(getProjectBadge({ status: "Active", phase: "Research" }).label, "Experimental");
+  assert.equal(getProjectBadge({ status: "Active", phase: "Prototype" }).label, "Prototype");
+  assert.equal(getProjectBadge({ status: "Active", phase: "Testing" }).label, "In testing");
+  assert.equal(getProjectBadge({ status: "Active", phase: "Waiting for App Review" }).label, "In development");
+  assert.equal(getProjectBadge({ status: "Paused", phase: "Production" }).tone, "quiet");
+  for (const p of [{ status: "Active", phase: "Released on iOS" }, { status: "Maintained", phase: "Maintenance" }, { status: "Complete", phase: "Release" }, { status: "Archived", phase: "" }]) {
+    assert.equal(getProjectBadge(p), null, JSON.stringify(p));
+  }
+  const gm = manifest.find((p) => p.slug === "grounded-memory");
+  assert.equal(getProjectBadge(gm).label, "Work in progress");
 });
 
 test("without a ranked list, selected work uses featuredOrder, then unranked featured, capped at six", () => {

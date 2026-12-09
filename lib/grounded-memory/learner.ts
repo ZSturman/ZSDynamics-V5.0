@@ -45,6 +45,9 @@ const APPEARANCE_RANGE: [number, number] = [-6, 8], COUNTER_TEMPERATURE = 0.05;
 const CUE_LIMIT = Math.log(3), CONTEXT_LIMIT = Math.log(6), SCENE_MATCH = 0.65, SCENE_SOFTNESS = 0.05, SCENE_MAX_AREA = 0.35;
 const SMOOTHING = 1, CONTRARY = -0.5, AMBIGUOUS = 0.2, AMBIGUOUS_GAP = 0.35, SIMILAR = 0.15;
 
+/** Related kinds (jeans and trousers, a kettle and a mug) look more alike than unrelated ones: "something else" is a mixture,
+ * measured with DINOv2-small on Grounded Memory's object-discovery development split (63% at 0.04 ± 0.06, 37% at 0.21 ± 0.13). */
+const RELATED = { mean: 0.21, sd: 0.133 }, RELATED_SHARE = 0.37;
 export const DINOV2: Calibration = { instance: { mean: 0.88, sd: 0.06 }, category: { mean: 0.2, sd: 0.2 }, different: { mean: 0.03, sd: 0.1 } };
 export const POLICIES: Policy[] = [
   { name: "reference", known: 0.9, knownMargin: 0.5 },
@@ -89,15 +92,40 @@ function erfc(x: number): number {
 const logPhi = (z: number) => Math.log(Math.max(0.5 * erfc(-z / Math.SQRT2), 1e-300));
 const logBestOf = (x: number, n: number, mean: number, sd: number) => { const z = (x - mean) / sd; return Math.log(n) - 0.5 * z * z - Math.log(sd) + (n - 1) * logPhi(z); };
 
-export function appearanceLogLR(s: number, c: Calibration, n = 1, individual = true): number {
+/** Log density and log CDF of similarity to a different kind: unrelated (learned) or related. */
+function differentLog(x: number, d: Spread): [number, number] {
+  const z1 = (x - d.mean) / d.sd, z2 = (x - RELATED.mean) / RELATED.sd;
+  return [
+    logAddExp(Math.log(1 - RELATED_SHARE) - 0.5 * z1 * z1 - Math.log(d.sd), Math.log(RELATED_SHARE) - 0.5 * z2 * z2 - Math.log(RELATED.sd)),
+    logAddExp(Math.log(1 - RELATED_SHARE) + logPhi(z1), Math.log(RELATED_SHARE) + logPhi(z2)),
+  ];
+}
+const logBestOfDifferent = (x: number, n: number, d: Spread) => { const [density, cdf] = differentLog(x, d); return Math.log(n) + density + (n - 1) * cdf; };
+
+/** Evidence for a category from the nearest taught example and, with several individuals, the nearest of another one:
+ * the top two of n comparisons, so a view that resembles one member but none of the others gains less. */
+export function appearanceLogLR(s: number, c: Calibration, n = 1, individual = true, second: number | null = null): number {
   n = Math.max(1, n);
-  const ratio = (x: number) => {
+  const m = n - 1, pair = m >= 1 ? second : null;
+  const ratio = (x: number, y: number | null) => {
     let same = Math.log(1 - INSTANCE_SHARE) + logBestOf(x, n, c.category.mean, c.category.sd);
-    if (individual) { const z = (x - c.instance.mean) / c.instance.sd; same = logAddExp(same, Math.log(INSTANCE_SHARE) - 0.5 * z * z - Math.log(c.instance.sd)); }
-    return same - logBestOf(x, n, c.different.mean, c.different.sd);
+    let different = logBestOfDifferent(x, n, c.different);
+    let again: number | null = null;
+    if (individual) { const z = (x - c.instance.mean) / c.instance.sd; again = Math.log(INSTANCE_SHARE) - 0.5 * z * z - Math.log(c.instance.sd); }
+    if (y !== null) {
+      const kind = logBestOf(y, m, c.category.mean, c.category.sd);
+      same += kind - m * logPhi((x - c.category.mean) / c.category.sd);
+      different += logBestOfDifferent(y, m, c.different) - m * differentLog(x, c.different)[1];
+      if (again !== null) again += kind;
+    }
+    if (again !== null) same = logAddExp(same, again);
+    return same - different;
   };
-  const floor = c.different.mean + c.different.sd * (n === 1 ? 0 : Math.sqrt(2 * Math.log(n)) * 0.7);
-  const value = s >= floor ? ratio(s) : ratio(floor) - (floor - s) / c.different.sd;
+  const floor = (k: number) => c.different.mean + c.different.sd * (k === 1 ? 0 : Math.sqrt(2 * Math.log(k)) * 0.7);
+  const x = Math.max(s, floor(n));
+  let value: number;
+  if (pair !== null) { const y = Math.min(Math.max(pair, floor(m)), x); value = ratio(x, y) - (x - s) / c.different.sd - (y - pair) / c.different.sd; }
+  else value = ratio(x, null) - (x - s) / c.different.sd;
   return clip(value, APPEARANCE_RANGE[0], APPEARANCE_RANGE[1]);
 }
 
@@ -155,6 +183,8 @@ export class Snapshot {
   memory: Memory;
   banks = new Map<string, Bank>();
   calibration = new Map<string, Calibration>();
+  /** Per encoder and category: how alike that category's individuals are (mugs look more alike than toys). */
+  kinds = new Map<string, Map<string, Spread>>();
   counters = new Map<string, Bank>();
   identity = new Map<string, Bank>();
   conceptCounts = new Map<string, number>();
@@ -178,7 +208,9 @@ export class Snapshot {
       if (new Set(f.map((v) => v.length)).size !== 1) continue;
       const bank = makeBank(rows, f);
       this.banks.set(enc, bank);
-      this.calibration.set(enc, calibrate(bank, priors[enc] ?? DINOV2));
+      const cal = calibrate(bank, priors[enc] ?? DINOV2);
+      this.calibration.set(enc, cal);
+      this.kinds.set(enc, kindSpreads(bank, cal));
     }
     const counterRows = new Map<string, [Bank["rows"], number[][]]>();
     const identityRows = new Map<string, [Bank["rows"], number[][]]>();
@@ -187,7 +219,8 @@ export class Snapshot {
       if (s.withdrawn) continue;
       if (s.rejected_instance_id && s.features && s.encoder) push(identityRows, s.encoder + "\u0001" + s.rejected_instance_id, { id: s.id, instance: s.id, concepts: new Set(), placeID: null, asset: s.asset ?? null, taughtAs: [] }, s.features);
       if (s.negative_for.length && s.features && s.encoder) push(counterRows, s.encoder, { id: s.id, instance: s.id, concepts: new Set(s.negative_for), placeID: null, asset: s.asset ?? null, taughtAs: [...new Set(s.concepts)].sort() }, s.features);
-      if (!s.concepts.length) continue;
+      // A confirmation that repeated a taught view is a passed test, not evidence about where things are.
+      if (!s.concepts.length || s.basis === "confirmed") continue;
       const expanded = new Set(s.concepts);
       this.total += 1;
       for (const c of expanded) this.conceptCounts.set(c, (this.conceptCounts.get(c) ?? 0) + 1);
@@ -205,6 +238,11 @@ export class Snapshot {
     }
     for (const [k, [r, f]] of counterRows) if (new Set(f.map((v) => v.length)).size === 1) this.counters.set(k, makeBank(r, f));
     for (const [k, [r, f]] of identityRows) if (new Set(f.map((v) => v.length)).size === 1) this.identity.set(k, makeBank(r, f));
+  }
+
+  calibrationFor(encoder: string, concept: string): Calibration | undefined {
+    const c = this.calibration.get(encoder), k = this.kinds.get(encoder)?.get(concept);
+    return c && k ? { ...c, category: k } : c;
   }
 
   label(id: string): string { const m = this.memory; return m.concepts[id]?.label ?? m.places[id]?.label ?? m.individuals[id]?.label ?? id; }
@@ -236,10 +274,30 @@ export class Snapshot {
   }
 }
 
+const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+/** Similarities with the independent things behind them: each pair of individuals (or each individual, for its own views)
+ * counts once however many views of it were taught, and the evidence weighs as many observations as independent things. */
+class Samples {
+  values: number[] = []; units: string[] = []; independent = new Set<string>();
+  add(value: number, unit: string, things: string[]) { this.values.push(value); this.units.push(unit); for (const t of things) this.independent.add(t); }
+  shrink(prior: Spread): Spread {
+    const counts = new Map<string, number>();
+    for (const u of this.units) counts.set(u, (counts.get(u) ?? 0) + 1);
+    const w = this.units.map((u) => 1 / counts.get(u)!), total = w.reduce((a, b) => a + b, 0);
+    const weight = Math.min(this.values.length, this.independent.size);
+    const sampleMean = this.values.length ? this.values.reduce((a, x, i) => a + w[i] * x, 0) / total : 0;
+    const mu = (PRIOR_WEIGHT * prior.mean + weight * sampleMean) / (PRIOR_WEIGHT + weight);
+    const spread = this.values.length ? this.values.reduce((a, x, i) => a + w[i] * (x - mu) ** 2, 0) / total : 0;
+    const variance = (PRIOR_WEIGHT * (prior.sd ** 2 + (prior.mean - mu) ** 2) + weight * spread) / (PRIOR_WEIGHT + weight);
+    return { mean: mu, sd: Math.max(0.03, Math.sqrt(variance)) };
+  }
+}
+
 function calibrate(bank: Bank, prior: Calibration): Calibration {
   const n = bank.rows.length;
-  const samples: Record<string, number[]> = { instance: [], category: [], different: [] };
-  const involved: Record<string, Set<number>> = { instance: new Set(), category: new Set(), different: new Set() };
+  const samples = { instance: new Samples(), category: new Samples(), different: new Samples() };
+  const kindKeys = bank.rows.map((r) => [...r.concepts].sort().join("+"));
   if (n > 1) {
     let pairs: [number, number][] = [];
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs.push([i, j]);
@@ -247,22 +305,27 @@ function calibrate(bank: Bank, prior: Calibration): Calibration {
     for (const [a, b] of pairs) {
       const value = dot(bank.X[a], bank.X[b]);
       const ra = bank.rows[a], rb = bank.rows[b];
-      const name = ra.instance === rb.instance ? "instance" : [...ra.concepts].some((c) => rb.concepts.has(c)) ? "category" : "different";
-      samples[name].push(value); involved[name].add(a); involved[name].add(b);
+      if (ra.instance === rb.instance) samples.instance.add(value, ra.instance, [ra.instance]);
+      else if ([...ra.concepts].some((c) => rb.concepts.has(c))) samples.category.add(value, pairKey(ra.instance, rb.instance), [ra.instance, rb.instance]);
+      else samples.different.add(value, pairKey(ra.instance, rb.instance), [pairKey(kindKeys[a], kindKeys[b])]);
     }
   }
-  const out = {} as Calibration;
-  for (const name of ["instance", "category", "different"] as const) {
-    const x = samples[name], d = prior[name];
-    const w = Math.min(x.length, involved[name].size);
-    const sampleMean = x.length ? x.reduce((s, v) => s + v, 0) / x.length : 0;
-    const mu = (PRIOR_WEIGHT * d.mean + w * sampleMean) / (PRIOR_WEIGHT + w);
-    const spread = x.length ? x.reduce((s, v) => s + (v - mu) ** 2, 0) / x.length : 0;
-    const variance = (PRIOR_WEIGHT * (d.sd ** 2 + (d.mean - mu) ** 2) + w * spread) / (PRIOR_WEIGHT + w);
-    out[name] = { mean: mu, sd: Math.max(0.03, Math.sqrt(variance)) };
-  }
+  const out: Calibration = { instance: samples.instance.shrink(prior.instance), category: samples.category.shrink(prior.category), different: samples.different.shrink(prior.different) };
   out.category.mean = Math.min(out.category.mean, out.instance.mean - 0.05);
   out.different.mean = Math.min(out.different.mean, out.category.mean - 0.02);
+  return out;
+}
+
+/** Each category's own spread of similarity between its individuals, shrunk toward the pooled one. */
+function kindSpreads(bank: Bank, pooled: Calibration): Map<string, Spread> {
+  const out = new Map<string, Spread>();
+  for (const [c, mask] of bank.members) {
+    const x = new Samples();
+    mask.forEach((a, k) => { for (const b of mask.slice(k + 1)) { const ia = bank.rows[a].instance, ib = bank.rows[b].instance; if (ia !== ib) x.add(dot(bank.X[a], bank.X[b]), pairKey(ia, ib), [ia, ib]); } });
+    if (!x.values.length) continue;
+    const s = x.shrink(pooled.category);
+    out.set(c, { mean: Math.max(Math.min(s.mean, pooled.instance.mean - 0.05), pooled.different.mean + 0.02), sd: s.sd });
+  }
   return out;
 }
 
@@ -289,7 +352,10 @@ export function recognize(snap: Snapshot, region: Region, context: ViewContext =
     for (const i of mask) if (sims[i] > sims[i1]) i1 = i;
     const s1 = sims[i1], nearest = bank.rows[i1];
     const members = new Set(mask.map((i) => bank.rows[i].instance)).size;
-    const appearance = appearanceLogLR(s1, cal, members);
+    // The nearest view of another individual of the category: whether the category agrees.
+    let s2: number | null = null;
+    for (const i of mask) if (bank.rows[i].instance !== nearest.instance && (s2 === null || sims[i] > s2)) s2 = sims[i];
+    const appearance = appearanceLogLR(s1, snap.calibrationFor(region.encoder, c) ?? cal, members, true, s2);
     const floor = cal.category.mean + 0.5 * cal.category.sd;
     const individuals = new Set(mask.filter((i) => sims[i] >= floor).map((i) => bank.rows[i].instance)).size;
     const share = individualShare(s1, cal, members);
@@ -451,10 +517,21 @@ export class Learner {
     this.memory.concepts[id] = c;
   }
 
-  /** A name (possibly correcting what was proposed). `before` is what the learner thought. */
+  /** A name (possibly correcting what was proposed). `before` is what the learner thought.
+   * Agreeing with a view that looks just like one already taught of that category (as alike as two views of one thing)
+   * is reinforcement, not new information: it is kept as a passed test, with no new example or individual. */
   teach(v: View, text: string, before: Recognition, q: Question | null, chosen?: string): Sighting {
     const label = chosen ? this.memory.concepts[chosen].label : text.replace(/^(no|yes)\b[\s,.—–-]*/i, "").replace(/^(it'?s|it is|that'?s|this is)\s+/i, "").replace(/[.!?]+$/, "").trim();
     const named = conceptName(label);
+    const assessment = { decision: before.decision, top: before.hypotheses[0]?.conceptID ?? null, second: before.hypotheses[1]?.conceptID ?? null, probability: before.hypotheses[0]?.probability ?? 0 };
+    const top = before.hypotheses[0], cal = before.calibration;
+    if (top && cal && top.conceptID === named.key && (q === null || q.mode === "confirm") && top.similarity >= cal.instance.mean - 2 * cal.instance.sd
+      && this.memory.individuals[top.instanceID]?.concepts.includes(named.key)) {
+      const s: Sighting = { id: uid(), observation_id: v.id, concepts: [named.key], negative_for: [], place_id: v.placeID, bbox: v.bbox, features: v.features, encoder: v.encoder,
+        basis: "confirmed", entity_id: top.instanceID, asset: v.asset, before: assessment };
+      this.memory.sightings.push(s);
+      return s;
+    }
     this.concept(named.key, named.name, "object", chosen ? null : spokenWith(text, named.name));
     const ind: Individual = { id: uid(), label: named.name, concepts: [named.key] };
     this.memory.individuals[ind.id] = ind;
@@ -462,8 +539,7 @@ export class Learner {
     const s: Sighting = {
       id: uid(), observation_id: v.id, concepts: [named.key], negative_for: (q?.proposed ?? []).filter((c) => c !== named.key),
       place_id: v.placeID, bbox: v.bbox, features: v.features, encoder: v.encoder, scene: v.scene ?? null, scene_encoder: v.scene ? v.encoder : null,
-      basis: "taught", entity_id: ind.id, asset: v.asset,
-      before: { decision: before.decision, top: before.hypotheses[0]?.conceptID ?? null, second: before.hypotheses[1]?.conceptID ?? null, probability: before.hypotheses[0]?.probability ?? 0 },
+      basis: "taught", entity_id: ind.id, asset: v.asset, before: assessment,
     };
     this.memory.sightings.push(s);
     this.cached = null;
@@ -474,7 +550,7 @@ export class Learner {
   trials(): { outcome: Outcome; familiar: boolean; asset: string | null }[] {
     const seen = new Set<string>(); const out: { outcome: Outcome; familiar: boolean; asset: string | null }[] = [];
     for (const s of this.memory.sightings) {
-      if (s.basis !== "taught" || !s.before || !s.concepts.length) continue;
+      if ((s.basis !== "taught" && s.basis !== "confirmed") || !s.before || !s.concepts.length) continue;
       const truth = s.concepts[0], known = seen.has(truth);
       out.push({ outcome: judge(s.before.decision, s.before.top, s.before.second, truth, known), familiar: known, asset: s.asset ?? null });
       seen.add(truth);

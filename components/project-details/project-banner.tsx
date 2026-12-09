@@ -6,7 +6,7 @@ import { Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { MediaDisplay } from "@/components/ui/media-display";
 import { getProjectSlug } from "@/lib/project-paths";
-import { getProjectStage } from "@/lib/project-presentation";
+import { getProjectBadge, getProjectStage } from "@/lib/project-presentation";
 import { trackProjectMediaPlay } from "@/lib/firebase-analytics";
 import { cn, formatTextWithNewlines, getOptimizedMediaPath, isVideoFile } from "@/lib/utils";
 import type { Project } from "@/types";
@@ -43,6 +43,7 @@ export function ProjectHeader({
   const heroMedia = project.images?.hero;
   const shortSummary = project.oneLiner?.trim() || project.subtitle?.trim() || project.summary?.split(/\n|(?<=[.!?])\s/)[0]?.trim();
   const stage = getProjectStage(project);
+  const badge = getProjectBadge(project);
   const row = resourceRow ?? (showResourceRow && project.resources?.length ? <ResourceButtons project={project} /> : null);
 
   useEffect(() => {
@@ -107,7 +108,17 @@ export function ProjectHeader({
           )}
           <div className="min-w-0">
             <h1 className="text-balance break-words text-3xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl">{project.title}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{stage.label}</p>
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              {badge ? (
+                <span
+                  data-testid="project-status-badge"
+                  className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", badge.tone === "progress" ? "bg-amber-400/95 text-black" : "bg-muted text-muted-foreground")}
+                >
+                  {badge.label}
+                </span>
+              ) : null}
+              <span>{stage.label}</span>
+            </p>
           </div>
         </div>
         {shortSummary ? <p className="max-w-[65ch] text-pretty text-lg leading-relaxed sm:text-xl">{shortSummary}</p> : null}

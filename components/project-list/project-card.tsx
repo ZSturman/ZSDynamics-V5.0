@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MediaDisplay } from "@/components/ui/media-display";
 import { getProjectIdentityMedia } from "@/lib/project-identity";
 import { getProjectHref, getProjectSlug } from "@/lib/project-paths";
-import { getProjectCardSummary } from "@/lib/project-presentation";
+import { getProjectBadge, getProjectCardSummary } from "@/lib/project-presentation";
 import { cn, getOptimizedMediaPath } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -26,6 +26,18 @@ export function ProjectCard({ project, variant = "grid", heading: Heading = "h3"
     ? getProjectIdentityMedia(project).projectVisualSrc
     : archiveMedia && getOptimizedMediaPath(archiveMedia, '/projects/' + (project.folderName || project.id));
   const summary = getProjectCardSummary(project);
+  const badge = getProjectBadge(project);
+  const pill = badge ? (
+    <span
+      data-testid="project-status-badge"
+      className={cn(
+        "pointer-events-none rounded-full px-2 py-0.5 text-[11px] font-semibold shadow-sm",
+        badge.tone === "progress" ? "bg-amber-400/95 text-black" : "bg-muted text-muted-foreground",
+      )}
+    >
+      {badge.label}
+    </span>
+  ) : null;
   const surface = articleContext ? "article_related_project" : featured ? "selected_work" : list ? "project_list" : "project_grid";
 
   return (
@@ -64,12 +76,14 @@ export function ProjectCard({ project, variant = "grid", heading: Heading = "h3"
             autoPlay={false}
             objectFit={articleContext ? "contain" : "cover"}
           />
+          {pill && !list ? <span className="absolute left-2 top-2">{pill}</span> : null}
         </div>
       ) : null}
       <div className={cn("min-w-0", !list && media && "pt-3", list && !media && "col-span-2 sm:pl-38", !list && !media && "border-t border-border pt-3")}>
         <Heading className={cn("font-semibold tracking-tight underline-offset-4 group-hover:text-link group-hover:underline", featured ? "text-xl sm:text-2xl" : "text-base sm:text-lg")}>
           {project.title}
         </Heading>
+        {pill && (list || !media) ? <div className="mt-1">{pill}</div> : null}
         {summary ? <p className={cn("mt-1 max-w-prose text-pretty leading-relaxed line-clamp-3 text-muted-foreground", featured ? "text-base" : "text-sm")}>{summary}</p> : null}
       </div>
     </Link>

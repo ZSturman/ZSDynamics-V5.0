@@ -127,7 +127,7 @@ export function projectMatchesFocus(project: Project, focus: FocusKey | null | u
 // ----- Stage labels ----------------------------------------------------------
 
 export type ProjectStageKey =
-  | "released" | "complete" | "maintained" | "testing" | "active" | "prototype" | "research" | "paused" | "archived";
+  | "released" | "complete" | "maintained" | "testing" | "usable" | "active" | "prototype" | "research" | "paused" | "archived";
 
 export interface ProjectStage {
   key: ProjectStageKey;
@@ -145,10 +145,26 @@ export function getProjectStage(project: Pick<Project, "status" | "phase">): Pro
   if (status === "maintained" || phase === "maintenance") return { key: "maintained", label: "Released · maintained" };
   if (/paused|blocked|on hold|dormant/.test(status)) return { key: "paused", label: "Paused" };
   if (phase === "pre-release") return { key: "testing", label: "Pre-release" };
+  // Working and in use (privately, as a preview, or submitted for review), with development continuing.
+  if (/app review|in use|deployed|pilot|preview/.test(phase)) return { key: "usable", label: "Working · still in development" };
   if (/beta|testing/.test(phase)) return { key: "testing", label: "In testing" };
   if (phase === "prototype") return { key: "prototype", label: "Working prototype" };
   if (phase === "research") return { key: "research", label: "Research experiment" };
   return { key: "active", label: "Active development" };
+}
+
+/** A short development badge for unfinished work, styled like the 3D collection's "Work in progress" pill.
+ * Finished, released, maintained and archived work has none: more features to add is not "incomplete". */
+export function getProjectBadge(project: Pick<Project, "status" | "phase">): { label: string; tone: "progress" | "quiet" } | null {
+  switch (getProjectStage(project).key) {
+    case "active": return { label: "Work in progress", tone: "progress" };
+    case "usable": return { label: "In development", tone: "progress" };
+    case "testing": return { label: "In testing", tone: "progress" };
+    case "prototype": return { label: "Prototype", tone: "progress" };
+    case "research": return { label: "Experimental", tone: "progress" };
+    case "paused": return { label: "Paused", tone: "quiet" };
+    default: return null;
+  }
 }
 
 // ----- Evidence and actions --------------------------------------------------

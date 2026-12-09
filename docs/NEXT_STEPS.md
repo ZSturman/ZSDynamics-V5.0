@@ -1,3 +1,13 @@
+## Project status badges and Grounded Memory reliability — December 9, 2026
+
+- Cards and project pages now show a development badge in the 3D collection's amber "Work in progress" pill style, derived from the existing status/phase by `getProjectBadge` (`lib/project-presentation.ts`): Work in progress (active), In development (working and in use, privately deployed, preview, or waiting for App Review), In testing, Prototype, Experimental (research), Paused (muted). Released, maintained, complete and archived work has no badge. The page subtitle keeps the existing stage label.
+- Grounded Memory's phase changed from Research to In development, so it shows **Work in progress**. Its README and case study separate implemented, experimental and unverified capabilities and report the December 9 results; the demo page carries the same badge.
+- The browser learner mirrors the Grounded Memory reliability changes (reinforcing confirmations, independent-unit calibration, category agreement, related-kind mixture); parity fixture refreshed. The answer-key replay now names 24 of 30 familiar photos and none wrongly (before: 27 and 1).
+- Needs review (status not determinable from repositories here): Home Page and Screenshot to Calendar still say "Waiting for App Review" (submitted November 19–20); the Notion phase "Production" on Psyche Agent, Bias Detecting AI, Train of Thought Agent, Math and Happiness, Media Organizer and My Notion Pipeline reads as active development ("Work in progress") — update in Notion if any of these is finished or dormant.
+- The **View source & tests** link now reaches a public snapshot that includes the iPhone learner (ZSturman/grounded-memory-public, December 9).
+
+---
+
 ## Grounded Memory: iPhone learner and live demo — December 8, 2026
 
 - New page `/grounded-memory/demo`: the Grounded Memory recognizer in TypeScript (`lib/grounded-memory/learner.ts`), matched to the Python reference on 56 probe views (`tests/grounded-memory-learner.test.mjs`). Visitors teach from 36 licensed Commons photos (credited under each; features precomputed by `scripts/grounded-memory/build-samples.mjs`) or their own camera/photos, which load the 24 MB quantized DINOv2-small from jsDelivr and Hugging Face into the tab. Nothing is uploaded.
