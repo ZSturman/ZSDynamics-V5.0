@@ -42,7 +42,7 @@ When I want to ingest a new project, I click **New** in my projects database and
 
 I would share the template publicly, but I am still refining how I use Notion, and it depends on several linked databases and supporting tables. At this point, it makes more sense to describe the structure than to export something that only works halfway. If you want more detail on it, I can share more directly through my contact page.
 
-![1 Create new project.mov](/articles/how-i-use-notion-to-track-my-projects/images/1%20Create%20new%20project.mp4)
+![1 Create new project.mov](/articles/how-i-use-notion-to-track-my-projects/images/1%20Create%20new%20project-v3eb0b0c0.mp4)
 
 The template includes a few important controls right away:
 
@@ -78,7 +78,7 @@ When a new page is first created, the required action is usually something obvio
 
 That sounds small, but it sets the tone for the rest of the system. The page is not considered ready until the page itself says it is.
 
-![2 Add title.mov](/articles/how-i-use-notion-to-track-my-projects/images/2%20Add%20title.mp4)
+![2 Add title.mov](/articles/how-i-use-notion-to-track-my-projects/images/2%20Add%20title-v9f72211c.mp4)
 
 As I fill things in, that field keeps updating. It changes based on what is missing, what matters most, and what is going to affect downstream systems.
 
@@ -118,7 +118,7 @@ Instead, I click **Add Repo** inside the Resources section.
 
 That creates a dedicated resource entry using a pre-made GitHub template in a separate Resources database. Then I add the repo URL there.
 
-![3 Add repo.mov](/articles/how-i-use-notion-to-track-my-projects/images/3%20Add%20repo.mp4)
+![3 Add repo.mov](/articles/how-i-use-notion-to-track-my-projects/images/3%20Add%20repo-v484d4b62.mp4)
 
 I do it this way because resources can be a lot of different things. Some are repos, some are links, some are install pages, some are references or files. Putting them in a dedicated database makes them easier to standardize and a lot more useful later.
 
@@ -138,7 +138,7 @@ An archived project should not sound the same in an article as a project that is
 
 So when Required Action tells me to set the project status, that is not just a cosmetic suggestion. It is helping define the project’s operational state.
 
-![4 Add tags and summary.mov](/articles/how-i-use-notion-to-track-my-projects/images/4%20Add%20tags%20and%20summary.mp4)
+![4 Add tags and summary.mov](/articles/how-i-use-notion-to-track-my-projects/images/4%20Add%20tags%20and%20summary-v2946c665.mp4)
 
 Once status is set to something like **Active**, the next required step may change again. For example, if the project is active and does not yet have a start date, the system can flag that.
 
@@ -194,7 +194,7 @@ Rather than attaching images loosely to a project page, I use an **Assets** data
 
 Each of those creates a new row in the Assets database using the appropriate template and links it back to the current project.
 
-![5 Add thumbnail.mov](/articles/how-i-use-notion-to-track-my-projects/images/5%20Add%20thumbnail.mp4)
+![5 Add thumbnail.mov](/articles/how-i-use-notion-to-track-my-projects/images/5%20Add%20thumbnail-v0359b5e9.mp4)
 
 For example, clicking **+ Thumbnail** creates a thumbnail asset that is already connected to the project.
 
@@ -224,7 +224,7 @@ So I separated **must be complete for the project to function** from **would imp
 
 That distinction matters more than it may seem. It lets the system push quality upward without turning every optional improvement into a failure state. The project can be operationally complete while still carrying smaller asset-related nudges.
 
-![10 Add icon.mov](/articles/how-i-use-notion-to-track-my-projects/images/10%20Add%20icon.mp4)
+![10 Add icon.mov](/articles/how-i-use-notion-to-track-my-projects/images/10%20Add%20icon-v53945318.mp4)
 
 That keeps the workflow practical. It still encourages polish, but it does not treat polish as the same thing as readiness.
 
@@ -244,7 +244,7 @@ But showcase projects are held to a stricter standard than ordinary ones. If a p
 
 **🔴🔴🔴 Project must be public to appear in showcase**
 
-![7 Must be public.mov](/articles/how-i-use-notion-to-track-my-projects/images/7%20Must%20be%20public.mp4)
+![7 Must be public.mov](/articles/how-i-use-notion-to-track-my-projects/images/7%20Must%20be%20public-v076f58d4.mp4)
 
 That is one of my favorite examples of why I built the system this way. Instead of depending on me to remember a rule, the page enforces the logic for me.
 
@@ -256,7 +256,7 @@ So Required Action may shift again to something like:
 
 Once that order is set, the project can return to a clean state.
 
-![8 Need featured order.mov](/articles/how-i-use-notion-to-track-my-projects/images/8%20Need%20featured%20order.mp4)
+![8 Need featured order.mov](/articles/how-i-use-notion-to-track-my-projects/images/8%20Need%20featured%20order-vd6ccecfb.mp4)
 
 This is where Notion becomes much more than a note-taking space for me. It becomes a way to define how a project should behave across the rest of my portfolio system.
 
@@ -284,7 +284,7 @@ They improve how projects are grouped and filtered internally. They help with po
 
 So while these fields are not always the first things I fill out, they become important pretty quickly once the project has passed the earliest intake steps.
 
-![6 Add category phase and tags.mov](/articles/how-i-use-notion-to-track-my-projects/images/6%20Add%20category%20phase%20and%20tags.mp4)
+![6 Add category phase and tags.mov](/articles/how-i-use-notion-to-track-my-projects/images/6%20Add%20category%20phase%20and%20tags-v1aaab068.mp4)
 
 This is another case where I am trying to make the data do real work instead of just filling out metadata for its own sake.
 
@@ -304,7 +304,7 @@ When I click it, it:
 - adds the tasks connected to that milestone
 - creates a new work log entry showing the project has started
 
-![11 Project starter.mov](/articles/how-i-use-notion-to-track-my-projects/images/11%20Project%20starter.mp4)
+![11 Project starter.mov](/articles/how-i-use-notion-to-track-my-projects/images/11%20Project%20starter-v6f2f0fc4.mp4)
 
 That means I do not have to manually build the same starting structure every time. The project page starts as intake, then moves directly into execution.
 
@@ -362,7 +362,7 @@ That is what makes this useful. The system tells me what to do next. It nudges m
 
 And because the structure connects to the rest of my portfolio tooling, the project page is not just documentation. It is part of the pipeline.
 
-![13 Final product.mov](/articles/how-i-use-notion-to-track-my-projects/images/13%20Final%20product.mp4)
+![13 Final product.mov](/articles/how-i-use-notion-to-track-my-projects/images/13%20Final%20product-vd4892a6d.mp4)
 
 ## Closing
 

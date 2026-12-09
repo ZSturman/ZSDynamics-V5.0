@@ -29,6 +29,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
@@ -307,8 +308,14 @@ def public_url(path: Path, public: Path) -> str:
     return "/" + path.relative_to(public).as_posix()
 
 
+def with_encoded(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Add the percent-encoded form (Markdown links write spaces as %20)."""
+    encoded = [(quote(old, safe="/"), quote(new, safe="/")) for old, new in pairs]
+    return pairs + [pair for pair in encoded if pair not in pairs]
+
+
 def rewrite_text(text: str, replacements: list[tuple[str, str]]) -> str:
-    for old, new in replacements:
+    for old, new in with_encoded(replacements):
         if old in text:
             text = re.sub(r"(?<![\w.-])" + re.escape(old) + r"(?![\w-])", new, text)
     return text

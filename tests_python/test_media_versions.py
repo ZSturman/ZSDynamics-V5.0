@@ -117,3 +117,18 @@ def test_code_referenced_files_are_not_renamed(tmp_path):
     plan = run(public, projects)
     assert "images/shot.webp" in names(public)
     assert plan.skipped_code
+
+
+def test_article_body_with_encoded_names_is_rewritten(tmp_path):
+    public = make_public(tmp_path)
+    article = public / "articles" / "notes"
+    (article / "images").mkdir(parents=True)
+    (article / "images" / "1 Create project.mp4").write_bytes(b"video")
+    (article / "index.md").write_text(
+        "![Clip](/articles/notes/images/1%20Create%20project.mp4)\n![Same](images/1 Create project.mp4)\n")
+    run(public, [project()])
+    body = (article / "index.md").read_text()
+    [versioned] = [p.name for p in (article / "images").iterdir()]
+    assert versioned.startswith("1 Create project-v")
+    assert versioned.replace(" ", "%20") in body and f"images/{versioned}" in body
+    assert "project.mp4" not in body
