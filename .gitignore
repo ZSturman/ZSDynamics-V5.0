@@ -196,3 +196,6 @@ coverage/
 !/content/projects/multi-context-memory-system/
 !/content/projects/picture-sorter-cli/
 !/content/projects/analyze-speech/
+
+# macOS custom folder icon (the file name is "Icon" plus a carriage return)
+Icon?
