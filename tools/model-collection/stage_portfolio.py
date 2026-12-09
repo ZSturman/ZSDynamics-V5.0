@@ -20,6 +20,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from frames import png_complete
+
 ROOT = Path(os.environ.get('MODEL_COLLECTION_ROOT', Path(__file__).resolve().parents[3] / '_Collections' / '3D Models Collection')).expanduser().resolve()
 parser = argparse.ArgumentParser()
 parser.add_argument('--portfolio', type=Path, default=Path(__file__).resolve().parents[2])
@@ -242,9 +244,9 @@ for m in models:
         a, b = (int(v) for v in info['frames'].split(':')[0].split('-'))
         step = int(info['frames'].split(':')[1]) if ':' in info['frames'] else 1
         frames = [SHOW / mid / 'film' / f'{fr:04d}.png' for fr in range(a, b + 1, step)]
-        missing = [f.name for f in frames if not f.exists()]
+        missing = [f.name for f in frames if not png_complete(f)]
         if missing:
-            raise ValueError(f'{mid}: film is missing {len(missing)} frames, e.g. {missing[:3]}')
+            raise ValueError(f'{mid}: film has {len(missing)} missing or incomplete frames, e.g. {missing[:3]}')
         with tempfile.TemporaryDirectory() as tmp:
             for i, f in enumerate(frames):
                 os.symlink(f, Path(tmp) / f'{i:05d}.png')

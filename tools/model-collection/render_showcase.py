@@ -17,6 +17,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from look import apply_look  # noqa: E402
+from frames import png_complete  # noqa: E402
 
 ROOT = Path(os.environ.get('MODEL_COLLECTION_ROOT', Path(__file__).resolve().parents[3] / '_Collections' / '3D Models Collection')).expanduser().resolve()
 ap = argparse.ArgumentParser()
@@ -311,7 +312,7 @@ rendered = 0
 def render(path):
     global rendered
     rendered += 1
-    if args.resume and path.name != 'beauty.png' and path.exists() and path.stat().st_size > 0:
+    if args.resume and path.name != 'beauty.png' and png_complete(path):
         print(f'PROGRESS {rendered} {path.parent.name}/{path.name} kept', flush=True)
         return
     r.filepath = str(path)

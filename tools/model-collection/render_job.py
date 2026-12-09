@@ -12,7 +12,10 @@ text, so it matches itself and waits forever.
 
 The job is stopped (whole process group) if no PROGRESS/Saved line appears for --stall seconds,
 or after --timeout seconds overall. The outcome is written to the job file and the exit code:
-0 ok, 1 Blender failed, 2 stalled, 3 timed out.
+0 ok, 1 Blender failed, 2 stalled, 3 timed out, 4 interrupted (the runner was signalled; it
+stops Blender first). `status` checks the recorded PIDs and reports abandoned jobs (Blender gone
+without a result), orphaned ones (runner gone, Blender still running) and Blender processes that
+no job started.
 """
 import argparse
 import json
@@ -47,9 +50,31 @@ def alive(pid: int) -> bool:
     return True
 
 
+def write(path: Path, data: dict) -> None:
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data, indent=1))
+    tmp.replace(path)  # readers never see a half-written job file
+
+
+def stop(proc) -> None:
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+        proc.wait(30)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+    except ProcessLookupError:
+        proc.wait()
+
+
+class Interrupted(Exception):
+    pass
+
+
 def run(opts, extra):
     log_path = SHOW / f'{opts.id}.render.log'
     job_path = SHOW / f'{opts.id}.job.json'
+    SHOW.mkdir(parents=True, exist_ok=True)
     if job_path.exists():
         old = json.loads(job_path.read_text())
         if old.get('state') == 'running' and alive(old['pid']):
@@ -59,66 +84,91 @@ def run(opts, extra):
     log.write(f'\n=== {now()} {" ".join(cmd)}\n'.encode())
     log.flush()
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
-    job = {'id': opts.id, 'pid': proc.pid, 'script': opts.script, 'args': extra, 'log': str(log_path),
-           'started': now(), 'state': 'running', 'progress': None, 'last_progress_at': now()}
-    job_path.write_text(json.dumps(job, indent=1))
+
+    def interrupted(signum, _frame):
+        raise Interrupted(signal.Signals(signum).name)
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):  # never leave Blender running unwatched
+        signal.signal(sig, interrupted)
+    job = {'id': opts.id, 'pid': proc.pid, 'runner_pid': os.getpid(), 'script': opts.script, 'args': extra,
+           'log': str(log_path), 'stall_seconds': opts.stall, 'started': now(), 'state': 'running',
+           'progress': None, 'last_progress_at': now()}
+    write(job_path, job)
     os.set_blocking(proc.stdout.fileno(), False)
     start = last = time.monotonic()
     buf, ok, state = b'', False, None
-    while True:
-        chunk = proc.stdout.read() or b''
-        if chunk:
-            log.write(chunk)
-            log.flush()
-            buf += chunk
-            *lines, buf = buf.split(b'\n')
-            for line in lines:
-                if PROGRESS.match(line):
-                    last = time.monotonic()
-                    job.update(progress=line.decode(errors='replace')[-160:], last_progress_at=now())
-                    job_path.write_text(json.dumps(job, indent=1))
-                    if line.startswith(b'PROGRESS'):
-                        print(line.decode(errors='replace'), flush=True)
-                ok = ok or bool(DONE.match(line))
-        if proc.poll() is not None and not chunk:
-            break
-        t = time.monotonic()
-        if t - last > opts.stall:
-            state = 'stalled'
-        elif t - start > opts.timeout:
-            state = 'timed-out'
-        if state:
-            os.killpg(proc.pid, signal.SIGTERM)
-            try:
-                proc.wait(30)
-            except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
-            break
-        time.sleep(1)
+    try:
+        while True:
+            chunk = proc.stdout.read() or b''
+            if chunk:
+                log.write(chunk)
+                log.flush()
+                buf += chunk
+                *lines, buf = buf.split(b'\n')
+                for line in lines:
+                    if PROGRESS.match(line):
+                        last = time.monotonic()
+                        job.update(progress=line.decode(errors='replace')[-160:], last_progress_at=now())
+                        write(job_path, job)
+                        if line.startswith(b'PROGRESS'):
+                            print(line.decode(errors='replace'), flush=True)
+                    ok = ok or bool(DONE.match(line))
+            if proc.poll() is not None and not chunk:
+                break
+            t = time.monotonic()
+            if t - last > opts.stall:
+                state = 'stalled'
+            elif t - start > opts.timeout:
+                state = 'timed-out'
+            if state:
+                stop(proc)
+                break
+            time.sleep(opts.poll)
+    except Interrupted as exc:
+        state = 'interrupted'
+        job['signal'] = str(exc)
+        stop(proc)
     state = state or ('ok' if ok and proc.returncode == 0 else 'failed')
     job.update(state=state, returncode=proc.returncode, ended=now())
-    job_path.write_text(json.dumps(job, indent=1))
+    write(job_path, job)
     log.write(f'=== {now()} job {state} (exit {proc.returncode})\n'.encode())
     log.close()
     print(f'{opts.id}: {state} (exit {proc.returncode}); {job.get("progress") or "no progress lines"}')
-    sys.exit({'ok': 0, 'failed': 1, 'stalled': 2, 'timed-out': 3}[state])
+    sys.exit(EXIT[state])
 
 
-def status(_opts, _extra):
-    jobs = sorted(SHOW.glob('*.job.json'))
-    for p in jobs:
-        j = json.loads(p.read_text())
-        state = j['state']
-        if state == 'running' and not alive(j['pid']):
-            state = 'abandoned (process gone without a result)'
-        print(f"{j['id']:<22} {state:<12} pid {j['pid']:<7} started {j['started']}  {j.get('progress') or ''}")
+EXIT = {'ok': 0, 'failed': 1, 'stalled': 2, 'timed-out': 3, 'interrupted': 4}
+
+
+def describe(job: dict) -> str:
+    """What a job file means now, checking the recorded processes rather than trusting `state`."""
+    if job['state'] != 'running':
+        return job['state']
+    if not alive(job['pid']):
+        return 'abandoned: Blender is gone and no result was recorded'
+    if job.get('runner_pid') and not alive(job['runner_pid']):
+        return f"orphaned: Blender PID {job['pid']} is running with no runner watching it"
+    quiet = (datetime.now() - datetime.fromisoformat(job['last_progress_at'])).total_seconds()
+    if quiet > job.get('stall_seconds', 900):
+        return f'running, but no new frame for {quiet:.0f}s'
+    return 'running'
+
+
+def blender_processes() -> list[str]:
     # Match the executable name (comm), not the command text: a shell whose command line mentions
     # Blender would otherwise count as a render, the same self-match that broke pgrep -f waits.
     procs = subprocess.run(['ps', '-axo', 'pid=,etime=,comm='], capture_output=True, text=True).stdout.splitlines()
-    stray = [s for s in procs if s.rstrip().endswith('/Blender')]
-    print(f'{len(jobs)} job files; background Blender processes: {len(stray)}')
-    for s in stray:
+    return [s.strip() for s in procs if s.rstrip().endswith('/Blender')]
+
+
+def status(_opts, _extra):
+    jobs = [json.loads(p.read_text()) for p in sorted(SHOW.glob('*.job.json'))]
+    watched = {j['pid'] for j in jobs if j['state'] == 'running'}
+    for j in jobs:
+        print(f"{j['id']:<22} {describe(j):<12} pid {j['pid']:<7} started {j['started']}  {j.get('progress') or ''}")
+    procs = blender_processes()
+    unknown = [s for s in procs if int(s.split()[0]) not in watched]
+    print(f'{len(jobs)} job files; Blender processes: {len(procs)}, not started by a job: {len(unknown)}')
+    for s in unknown:
         print('  ', s[:200])
 
 
@@ -129,6 +179,7 @@ r.add_argument('--id', required=True)
 r.add_argument('--script', default='render_showcase.py', choices=['render_showcase.py', 'render_film.py'])
 r.add_argument('--stall', type=int, default=900, help='seconds without a new frame before stopping (default 900)')
 r.add_argument('--timeout', type=int, default=6 * 3600, help='overall limit in seconds (default 6 h)')
+r.add_argument('--poll', type=float, default=1.0, help=argparse.SUPPRESS)
 sub.add_parser('status')
 argv = sys.argv[1:]
 extra = argv[argv.index('--') + 1:] if '--' in argv else []

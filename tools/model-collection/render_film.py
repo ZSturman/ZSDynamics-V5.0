@@ -5,8 +5,8 @@ Run inside Blender, preferably through render_job.py, which watches progress:
     python3 render_job.py run --id big-bang -- --frames 30-150:2 --res 960 --samples 16
 
 Used for effects shots (catalog `film`) whose look depends on things a GLB cannot carry.
-Frames are written to <collection>/docs/showcase/<id>/film/<scene frame>.png. Existing frames are
-kept and skipped, so a stopped render resumes where it left off and a later pass at a finer step
+Frames are written to <collection>/docs/showcase/<id>/film/<scene frame>.png. Complete frames are
+kept and skipped (a truncated PNG is rendered again), so a stopped render resumes where it left off and a later pass at a finer step
 only renders the missing frames. Prints `PROGRESS <done>/<total> frame <n>` after each frame.
 """
 import argparse
@@ -17,6 +17,9 @@ import time
 from pathlib import Path
 
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frames import png_complete  # noqa: E402
 
 ROOT = Path(os.environ.get('MODEL_COLLECTION_ROOT', Path(__file__).resolve().parents[3] / '_Collections' / '3D Models Collection')).expanduser().resolve()
 ap = argparse.ArgumentParser()
@@ -55,7 +58,7 @@ out.mkdir(parents=True, exist_ok=True)
 
 for done, fr in enumerate(frames, 1):
     path = out / f'{fr:04d}.png'
-    if path.exists() and path.stat().st_size > 0:
+    if png_complete(path):
         print(f'PROGRESS {done}/{len(frames)} frame {fr} kept', flush=True)
         continue
     t = time.time()
