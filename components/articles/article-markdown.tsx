@@ -8,6 +8,7 @@ import remarkParse from "remark-parse";
 import { annotateHeadings, type MarkdownNode } from "@/lib/article-reading";
 
 import { resolveArticleHref } from "@/lib/article-paths";
+import { isVideoFile } from "@/lib/utils";
 import type { ArticleLinkPreview } from "@/types";
 
 interface ArticleMarkdownProps {
@@ -277,12 +278,25 @@ export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLink
                   data-analytics-item-type="image"
                   data-analytics-item-label={alt || resolvedSrc}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={resolvedSrc}
-                    alt={alt || ""}
-                    className="h-auto max-h-[80vh] w-full rounded-[1.35rem] object-contain"
-                  />
+                  {isVideoFile(resolvedSrc.split(/[?#]/)[0]) ? (
+                    // Notion exports screen recordings as Markdown images.
+                    <video
+                      src={resolvedSrc}
+                      aria-label={alt || undefined}
+                      controls
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="h-auto max-h-[80vh] w-full rounded-[1.35rem] bg-black object-contain"
+                    />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={resolvedSrc}
+                      alt={alt || ""}
+                      className="h-auto max-h-[80vh] w-full rounded-[1.35rem] object-contain"
+                    />
+                  )}
                 </div>
               </div>
             );

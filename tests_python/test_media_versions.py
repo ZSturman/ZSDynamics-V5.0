@@ -132,3 +132,27 @@ def test_article_body_with_encoded_names_is_rewritten(tmp_path):
     assert versioned.startswith("1 Create project-v")
     assert versioned.replace(" ", "%20") in body and f"images/{versioned}" in body
     assert "project.mp4" not in body
+
+
+def test_collection_item_reference_resolves_in_its_own_folder_first(tmp_path):
+    """Same file name at the project root and in an item folder (Frontend Collection)."""
+    public = make_public(tmp_path)
+    item_dir = public / "projects" / FOLDER / "Sites" / "item-1"
+    item_dir.mkdir(parents=True)
+    (item_dir / "thumbnail-optimized.webp").write_bytes(b"item thumbnail")
+    projects = [project()]
+    projects[0]["collection"] = {"Sites": {"items": [{"id": "item-1", "type": "url-link", "thumbnail": "thumbnail.png"}]}}
+    run(public, projects)
+    item_thumb = projects[0]["collection"]["Sites"]["items"][0]["thumbnail"]
+    assert item_thumb != projects[0]["images"]["thumbnail"]
+    assert (item_dir / item_thumb.replace(".png", "-optimized.webp")).read_bytes() == b"item thumbnail"
+
+
+def test_external_url_ending_like_a_local_path_is_untouched(tmp_path):
+    public = make_public(tmp_path)
+    projects = [project()]
+    link = "https://raw.githubusercontent.com/example/repo/main/images/shot.webp"
+    projects[0]["readme"]["content"] = f"![Shot](images/shot.webp) ![Remote]({link})"
+    run(public, projects)
+    assert link in projects[0]["readme"]["content"]
+    assert "](images/shot-v" in projects[0]["readme"]["content"]

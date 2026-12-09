@@ -105,6 +105,32 @@ function mediaExists(publicDir, localPath) {
   return variants.some((variant) => fs.existsSync(variant));
 }
 
+/** Mirror of resolveProjectAssetPath (lib/utils.ts) for a collection item. */
+export function resolveItemPath(value, folder, collectionName, itemId) {
+  if (!value || isExternal(value)) return null;
+  if (value.startsWith("/")) return value;
+  const clean = value.replace(/^[.][/\\]+/, "").replace(/^\/+/, "");
+  if (clean.startsWith(`${collectionName}/`)) return `/projects/${folder}/${clean}`;
+  if (itemId && clean.startsWith(`${itemId}/`)) return `/projects/${folder}/${collectionName}/${clean}`;
+  if (itemId && (clean.includes(`/${collectionName}/`) || clean.includes(`/${itemId}/`))) return `/projects/${folder}/${clean}`;
+  if (itemId) return `/projects/${folder}/${collectionName}/${itemId}/${clean}`;
+  return `/projects/${folder}/${collectionName}/${clean}`;
+}
+
+const ITEM_MEDIA_FIELDS = ["path", "filePath", "relativePath", "thumbnail", "poster", "previewFrames"];
+
+function collectionItems(project) {
+  const groups = [];
+  for (const [name, value] of Object.entries(project?.collection || {})) {
+    groups.push([name, Array.isArray(value) ? value : value?.items || []]);
+  }
+  for (const collection of project?.collections || []) {
+    groups.push([collection?.name || collection?.id || "", [...(collection?.items || []), ...(collection?.assets || [])]]);
+  }
+  if (Array.isArray(project?.assets)) groups.push(["assets", project.assets]);
+  return groups;
+}
+
 export function validatePortfolio({ publicDir, outDir }) {
   const errors = [];
   const warnings = [];
@@ -135,6 +161,30 @@ export function validatePortfolio({ publicDir, outDir }) {
           // an otherwise deployable static site invalid.
           if (imageRole === "icon") warnings.push(message);
           else errors.push(message);
+        }
+      }
+    }
+  }
+
+  if (Array.isArray(projects)) {
+    // Collection and asset media resolve relative to the item's own folder first.
+    for (const project of projects) {
+      const folder = project?.folderName || project?.id;
+      for (const [collectionName, items] of collectionItems(project)) {
+        for (const item of items) {
+          if (!item || typeof item !== "object") continue;
+          // A link item's path is its destination; its thumbnail and poster still render.
+          const linkLike = ["url-link", "local-link", "folio"].includes(item.type);
+          for (const field of ITEM_MEDIA_FIELDS) {
+            if (linkLike && ["path", "filePath", "relativePath"].includes(field)) continue;
+            for (const value of allStrings(item[field])) {
+              if (!MEDIA_EXTENSIONS.has(path.extname(value.split(/[?#]/)[0]).toLowerCase())) continue;
+              const local = resolveItemPath(value, folder, collectionName, item.id);
+              if (local && !mediaExists(publicDir, decodeURIComponent(local))) {
+                errors.push(`Project ${project.title} ${collectionName} item ${item.id} references missing ${field} ${local}.`);
+              }
+            }
+          }
         }
       }
     }

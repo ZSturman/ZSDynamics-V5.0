@@ -149,19 +149,63 @@ def is_media_ref(value: str) -> bool:
     return Path(value.split("?")[0].split("#")[0]).suffix.lower() in MEDIA_EXTENSIONS
 
 
-def project_candidates(value: str, project: dict, public: Path) -> list[Path]:
+def project_candidates(value: str, project: dict, public: Path,
+                       dirs: tuple[str, ...] | None = None) -> list[Path]:
+    """Files a reference may name, most specific first (as the site resolves them)."""
     clean = value.split("?")[0].split("#")[0]
     if clean.startswith("/"):
         # Shared site assets (icons, favicons) keep stable names.
         return [public / clean.lstrip("/")] if clean.startswith(VERSIONED_ROOTS) else []
     clean = re.sub(r"^\./+", "", clean)
     folder = public / "projects" / (project.get("folderName") or project.get("id") or "")
+    if dirs is not None:
+        return [folder / d / clean for d in dirs] + [folder / clean]
     candidates = [folder / clean]
     for name in collection_names(project):
         candidates.append(folder / name / clean)
         for item_id in collection_item_ids(project, name):
             candidates.append(folder / name / item_id / clean)
     return candidates
+
+
+def project_strings(project: dict):
+    """Yield (container, key, value, parent_key, dirs) with the folders the site
+    resolves a relative path against: an item's own folder, then its
+    collection's, then the project folder (lib/utils.ts resolveProjectAssetPath)."""
+    def items_of(value) -> list:
+        if isinstance(value, dict):
+            return [v for v in value.get("items", []) + value.get("assets", []) if isinstance(v, dict)]
+        return [v for v in value or [] if isinstance(v, dict)]
+
+    handled: set[int] = set()
+    sections: list[tuple[object, tuple[str, ...]]] = []
+    for name, value in (project.get("collection") or {}).items():
+        for item in items_of(value):
+            sections.append((item, (f"{name}/{item.get('id')}", name)))
+            handled.add(id(item))
+        sections.append((value, (name,)))
+    for collection in project.get("collections") or []:
+        name = collection.get("name") or collection.get("id") or ""
+        for item in items_of(collection):
+            sections.append((item, (f"{name}/{item.get('id')}", name)))
+            handled.add(id(item))
+        sections.append((collection, (name,)))
+    for item in project.get("assets") or []:
+        if isinstance(item, dict):
+            sections.append((item, (f"assets/{item.get('id')}",)))
+            handled.add(id(item))
+    seen: set[tuple[int, object]] = set()
+    for value, dirs in sections:
+        for container, key, text, parent_key in walk_strings(value):
+            slot = (id(container), key)
+            if slot not in seen:
+                seen.add(slot)
+                yield container, key, text, parent_key, dirs
+    rest = {k: v for k, v in project.items() if k not in ("collection", "collections", "assets")}
+    for container, key, text, parent_key in walk_strings(rest):
+        if container is rest:
+            container = project
+        yield container, key, text, parent_key, ()
 
 
 def collection_names(project: dict) -> list[str]:
@@ -227,10 +271,10 @@ def plan_versions(projects: list[dict], articles: list[dict], public: Path,
         plan.unresolved.add(value)
 
     for project in projects:
-        for container, key, value, parent_key in walk_strings(project):
+        for container, key, value, parent_key, dirs in project_strings(project):
             if parent_key in TEXT_KEYS or key in TEXT_KEYS or not is_media_ref(value):
                 continue
-            consider(project_candidates(value, project, public), value, (id(container), key))
+            consider(project_candidates(value, project, public, dirs), value, (id(container), key))
     for article in articles:
         for container, key, value, parent_key in walk_strings(article):
             if parent_key in TEXT_KEYS or key in TEXT_KEYS:
@@ -317,7 +361,10 @@ def with_encoded(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
 def rewrite_text(text: str, replacements: list[tuple[str, str]]) -> str:
     for old, new in with_encoded(replacements):
         if old in text:
-            text = re.sub(r"(?<![\w.-])" + re.escape(old) + r"(?![\w-])", new, text)
+            # Not inside a longer path or another site's URL (a GitHub link
+            # may end with the same relative path as a local file).
+            before = r"(?:(?<=zacharysturman\.com)|(?<![\w./%-]))" if old.startswith("/") else r"(?<![\w./%-])"
+            text = re.sub(before + re.escape(old) + r"(?![\w-])", new, text)
     return text
 
 
