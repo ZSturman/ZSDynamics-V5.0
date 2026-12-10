@@ -62,8 +62,38 @@ Ran alongside `idea-review-82` (Idea Review and Better Workspace repositories, n
   - `tests/export-404.spec.ts` checks unknown project and article paths on all four export browsers.
   - The production spec checks the live 404.
   - The default suite now runs 74 tests with 0 skipped.
-- **Tests before deploy:** typecheck; lint (clean); unit (107); Python (203 + 10 subtests, with the new download tests); build; `validate:portfolio` (65 projects, 9 articles, 114 routes); Playwright default (74, 0 skipped); export (40); 3D release (12, including a new verified-download test).
+- **Tests before deploy:** typecheck; lint (clean); unit (107); Python (204 + 10 subtests, with the new download and preview-image tests); build; `validate:portfolio` (65 projects, 9 articles, 114 routes); Playwright default (74, 0 skipped); export (40); 3D release (12, including a new verified-download test).
   - Homebrew's `python3` is now 3.15 without pytest. Run `PATH="$PWD/.venv/bin:$PATH" npm run test:python` (or install pytest for 3.15).
+- **Firebase Hosting storage quota (owner-approved fix).** The deploy of `e7527f8` ([run 48670782923](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48670782923)) failed: "exceeded the Hosting storage quota" (429).
+  - The live channel kept every release (`retainedReleaseCount` unlimited, more than 170 versions).
+  - It now keeps the 10 most recent; this was set through the Hosting API with the existing Firebase CLI login.
+  - Firebase pruned the rest at once: 11 versions remain finalized (2.61 GB), 126 deleted and 41 expired.
+  - The next deploy succeeded. Future deploys keep the latest 10 automatically.
+  - Five retained releases (deploys of `6c388b7` through `6b4e559` on December 9) still include old Idea Review screenshots. Only Firebase project members can roll back to them; they are not publicly addressable.
+- **Expired third-party image:** The Wolf Project article's Instagram link preview pointed at a signed `cdninstagram.com` URL that had expired, causing a 403 on every visit (found by the production suite). `lib/sync_articles.py` now drops images from expiring social CDNs and upgrades `http` preview images to `https`. `validate:portfolio` rejects both, with a unit test, and the published data was corrected.
+- **3D copy:** the collection overview said "35 printable designs with downloadable STL files". It now reads "35 printable designs, 11 with a downloadable STL", and staging computes both numbers. The download and product notes say STLs are offered only when closed and in millimetres, and that none has a recorded test print.
+- **Deploys:**
+
+  | Commit | Deploy | Result |
+  | --- | --- | --- |
+  | `f7e2df9` (rewritten history) | run 48667736147 | succeeded |
+  | `e7527f8` | run 48670782923 | failed on the quota |
+  | `cc055a4` (Grounded Memory session, contains `e7527f8`) | run 48672930280 | succeeded |
+  | `60f3508` (article preview fix) | run 48674169306 | succeeded |
+
+  The final docs and copy commit follows below.
+- **Live verification of `60f3508`:**
+  - **Crawl:** 84 pages, 541 media and download URLs, all 200. The 23 fewer URLs than before are the withheld downloads, which now return 404. All 346 versioned files are served `immutable`, and the 14 retired screenshot URLs return 410.
+  - **Production suite:** 24 passed, including the live 404 check.
+  - **3D release suite against production:** 12 passed. Robot offers no download; Wall Can Holder offers its STL and GLB.
+  - **Browser sweep:** every route at desktop (1440 × 900), iPad and iPhone 13, in light and dark, with analytics blocked: 91 routes and 546 loads, plus the 4 product sub-pages in all six modes. No broken images or videos, page errors, horizontal overflow, clipped text or missing theme backgrounds.
+  - **Flags that are not defects:**
+    - three guessed top-level paths that have only sub-pages (`/screenshot-to-calendar`, `/transactions`, `/grounded-memory`), which correctly return 404;
+    - Cloudflare Turnstile's token probes on `/contact` (401, expected in a headless browser);
+    - one permissions-policy message from inside the YouTube embed.
+  - `/projects` shows 34 **Work in progress** and 4 **Paused** badges.
+  - **Screenshots inspected:** Home Page (desktop light; approved-awaiting-release text), Screenshot to Calendar (iPhone dark; "Work in progress · Approved · awaiting release"), the 3D collection (iPad dark) and The Wolf Project (iPhone light). Every route was also captured in all six modes.
+- **Privacy inspection of this pass's changes:** the new docs contain no credentials; only blob and commit IDs and local backup paths in the owner's home folder, as before. App Store Connect output stayed in the session scratchpad, which is outside the repository. The scratch clones that contained the old images were deleted after the rewrite.
 
 ### Needs the owner
 
@@ -72,6 +102,7 @@ Ran alongside `idea-review-82` (Idea Review and Better Workspace repositories, n
   > Repository ZSturman/ZSDynamics-V5.0 (public). I rewrote `main` on 2026-12-10 to remove private screenshots and force-pushed (new tip f7e2df9d6b9535da5730acd02dfd2f6dd78d17e4). Please garbage-collect and purge cached views of these now-unreferenced commits: 386c76db297b92f83547ccbf04aae5cdfb1eba7b, 1c0c358d315c84a229a19b418f95f129fa1fb024, 6c388b77f38920f0abe33b6080dc95904a0841f0, 0b4b00a5146da58a7432128dec353e72c9b2edf8, 1feafab9e4fd3565b3d673f51538440b95cd5d87, 75945a9e9c117ad9d939ec824d42209daf9ca9bb, 2862088453e2ec5dc096004d1ee1803a1d6dda52, 6b4e55982b8b15ad410cdc8c4a6f41553c4d1b1e, 69e6374fac90d660cca86524fbac29c87257c3e7, 9b7e7cc2c3f74598a7181d27a2ef334de0761961, e362bf2e8508fa9cf0e1bd25ef009b04dd10fc11. Sensitive files were under content/projects/idea-review/images/ and public/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/. No pull requests or forks reference them.
 
   Actions run records for those commits remain in the Actions tab. They contain logs but no image data; deleting them is optional and irreversible, so it was not done.
+- **Firebase rollback copies (optional):** to delete the five retained December 9 releases that contain old Idea Review screenshots, lower the live channel's retention to 5: Firebase console → Hosting → ⋮ → Release storage settings → 5. This removes rollback to anything before `e362bf2`.
 - **Third-party copies:** unknown, and outside our control. The repository had no forks, but anyone who cloned or fetched it between December 9 and 10 has the images, as may web archives or code-search caches of GitHub. No way exists to recall those.
 - **App Store releases:** in App Store Connect, release Home Page 1.0 and Screenshot to Calendar 1.0 (and Top Note 2.0.0) when ready: App → version → **Release This Version**. Then set each phase to Released here and in Notion; the portfolio does not claim they are public until then.
 - **GA4 dimensions:** create the six rows yourself (least privilege, no permission change): [steps](analytics/anomalies.md#register-six-event-scoped-custom-dimensions). Alternatively, grant the reporting service account Editor, run the workflow, then return it to Viewer.
@@ -80,7 +111,7 @@ Ran alongside `idea-review-82` (Idea Review and Better Workspace repositories, n
 
 ### Repository and deployment status
 
-At the end of this pass, see the final commit and its deploy below. This repository has `main` only on GitHub, one worktree and no stashes. The local repository also holds hidden tool checkpoint refs (`refs/agents/6600f17e…` from October 19, and `refs/codex/*` from October 24 to November 23); they were never pushed and contain no withdrawn images. They were left in place because their tools' sessions may still use them. Delete them with `git update-ref -d <ref>` once you're sure.
+At the end of this pass, local `main` equals `origin/main`, and production serves the final commit of this section (see the deploy table above; the docs commit deploys the same way). This repository has `main` only on GitHub, one worktree and no stashes. The local repository also holds hidden tool checkpoint refs (`refs/agents/6600f17e…` from October 19, and `refs/codex/*` from October 24 to November 23); they were never pushed and contain no withdrawn images. They were left in place because their tools' sessions may still use them. Delete them with `git update-ref -d <ref>` once you're sure.
 
 ---
 

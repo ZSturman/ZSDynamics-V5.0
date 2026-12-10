@@ -370,13 +370,14 @@ hero = publish_image(lineup(['robot', 'vic', 'alien', 'main-character'], (2400, 
 card = publish_image(lineup(['robot', 'vic', 'alien', 'main-character'], (1920, 1080)), 'character-lineup-card')
 n_models = sum(1 for i in items.values() if i['type'] == '3d-model')
 n_anim = sum(1 for m in models if m['page'].get('card_loop'))
-n_print = sum(1 for i in items.values() if any(r['url'].endswith(('.stl', '.zip')) for r in i['resources']))
+n_stl = sum(1 for i in items.values() if any(r['url'].endswith(('.stl', '.zip')) for r in i['resources']))
+n_print = sum(1 for i in items.values() if 'stl' in by_id.get(i['id'], {}).get('page', {}).get('downloads', []))
 project.update({
     'title': 'Blender 3D Modeling', 'name': 'Blender 3D Modeling',
     'subtitle': 'Characters, animation, science models and printable product design in Blender.',
     'oneLiner': 'Original characters, animations, science models and printable designs, all viewable in 3D.',
-    'summary': f'{n_models} interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and {n_print} printable designs with downloadable STL files. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.',
-    'description': 'Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model; each clip plays, pauses, then repeats. Motion & simulation holds keyframed and physics studies. Product design and science tokens include the STL files used for printing.',
+    'summary': f'{n_models} interactive models: rigged characters with their animation sets, motion and physics studies, science-visualization pieces and {n_print} printable designs, {n_stl} with a downloadable STL. Every model can be orbited in the browser, and breakdowns show the wireframe behind each render.',
+    'description': 'Start with Characters: Robot, Main Character and Vic play their full animation sets, and you can switch clips above the model; each clip plays, pauses, then repeats. Motion & simulation holds keyframed and physics studies. Product designs with a verified millimetre STL offer it as a download; other print files are withheld until their dimensions, geometry or ownership are confirmed.',
     'story': 'I use Blender end to end: concept, modeling, rigging, animation, rendering and export to game engines and 3D printers. Vic began as a page of concept sketches and became a lattice-deformed character with an animation set exported for Unity. Robot and Main Character are skinned game characters with idle, locomotion, jump and death animations. Grumpy Old Man and Mantell are caricature sculpts. The science pieces turn particle physics and Earth history into printable tokens, and the product designs solve real problems around the house. Renders, topology passes and web models are produced by a scripted Blender pipeline that isolates each final model from its working scene. In December 2026 I added new animation cycles and two remakes together with Claude; those pieces are credited on each model.',
     'updatedAt': '2026-12-08', 'category': '3D Design',
     'tags': ['Blender', '3D Modeling', 'Character Modeling', 'Rigging', 'Animation', 'Topology', 'Hard Surface', '3D Printing', 'Science Visualization'],
@@ -409,6 +410,6 @@ for key, label_, summary in SECTIONS:
     sections_md.append(f'## {label_}\n\n{summary}\n\n' + ', '.join(names) + '.\n')
 (dest / 'README.md').write_text('# Blender 3D Modeling\n\nOriginal characters, animations, science models and printable designs modeled in Blender.\n\n'
                                 + '\n'.join(sections_md)
-                                + '\n## Downloads\n\nPrintable designs link the STL used for printing (or exported from the Blender source); '
-                                'dimensions have not been re-verified for every part. ' + DOWNLOAD_NOTE + '\n')
+                                + '\n## Downloads\n\nSTL downloads are offered only for designs whose file is a closed mesh in millimetres; others are withheld '
+                                'until their dimensions, geometry or ownership are confirmed. No STL has a recorded test print. ' + DOWNLOAD_NOTE + '\n')
 print(f'Prepared {sum(len(c["items"]) for c in collections.values())} items in {dest}. No deployment was performed.')

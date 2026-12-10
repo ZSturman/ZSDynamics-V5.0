@@ -34,10 +34,10 @@ Standard Model Disc, Up & Down Quark Tokens, Strange & Charm Quark Tokens, Carbo
 
 ## Product design
 
-Functional objects designed in Blender for FDM 3D printing. Download the STL to print one.
+Functional objects designed in Blender for FDM 3D printing. STL downloads are offered only where the file is in millimetres and its geometry checks out.
 
 Belt Holder, Purse Holder, Microscope Holder, Arduino Mega Controller Case (Claude × Zachary Sturman), Under Desk Drawer — Small, Keyboard Riser, Monitor Accessory Hook, Marble Run Holder, Honeycomb Pen Cup, Lip Balm & Pushpin Holder, Under-Desk Hook, Clothes Hanger Hook, Wall Hook Set, Sticky Note Holder, Wall Can Holder, Corkboard Shelf Bracket, Canvas Corner Bracket, Desk Pen Organizer, Locker Cubby Insert, Arduino Case (Work in progress), Whiteboard Easel Support (Work in progress), Sensor Drawer (Remix · in progress), Stackable Drawer Divider, Toilet Seat Riser, Picture Frame Back, Table Leg Extender, Triangle Brace, iPad Wall Mount — Remix (Remix), 3/8" Adapter Ring, Riser Feet.
 
 ## Downloads
 
-Printable designs link the STL used for printing (or exported from the Blender source); dimensions have not been re-verified for every part. Display GLBs are normalized to a common preview scale.
+STL downloads are offered only for designs whose file is a closed mesh in millimetres; others are withheld until their dimensions, geometry or ownership are confirmed. No STL has a recorded test print. Display GLBs are normalized to a common preview scale.
