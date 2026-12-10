@@ -217,6 +217,12 @@ export function validatePortfolio({ publicDir, outDir }) {
       }
       if (article?.href && !fs.existsSync(exportedFileForRoute(outDir, article.href))) errors.push(`Article route missing from static export: ${article.href}`);
       if (article?.coverImage?.startsWith("/") && !mediaExists(publicDir, article.coverImage)) errors.push(`Article ${name} references missing cover image ${article.coverImage}.`);
+      for (const preview of Array.isArray(article?.linkPreviews) ? article.linkPreviews : []) {
+        const image = preview?.image || "";
+        // Signed social-CDN links expire and then 403 (see lib/sync_articles.py EXPIRING_IMAGE_HOSTS).
+        if (/^https?:\/\/[^/]*(cdninstagram\.com|fbcdn\.net)\//i.test(image)) errors.push(`Article ${name} link preview uses an expiring CDN image ${image.slice(0, 80)}…; re-sync the article.`);
+        else if (image.startsWith("http://")) errors.push(`Article ${name} link preview image is not HTTPS: ${image}.`);
+      }
     }
   }
 

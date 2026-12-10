@@ -563,6 +563,23 @@ def _normalize_preview_display_url(url: str) -> str:
     return f"{hostname}{path}"
 
 
+# Signed CDN links from these hosts expire (Instagram's `oe=` parameter), after which the
+# published preview shows a broken image and a 403 console error. Drop such images.
+EXPIRING_IMAGE_HOSTS = ("cdninstagram.com", "fbcdn.net")
+
+
+def _durable_preview_image(image: Optional[str]) -> Optional[str]:
+    if not image:
+        return None
+    parsed = urlparse(image)
+    host = (parsed.hostname or "").lower()
+    if any(host == h or host.endswith("." + h) for h in EXPIRING_IMAGE_HOSTS):
+        return None
+    if parsed.scheme == "http":
+        return "https://" + image[len("http://"):]
+    return image
+
+
 def _build_generic_link_preview(url: str, warnings: List[str]) -> Dict[str, Any]:
     parsed = urlparse(url)
     hostname = (parsed.hostname or "").lower()
@@ -572,7 +589,7 @@ def _build_generic_link_preview(url: str, warnings: List[str]) -> Dict[str, Any]
     site_name = metadata.get("siteName")
     title = metadata.get("title")
     description = metadata.get("description")
-    image = metadata.get("image")
+    image = _durable_preview_image(metadata.get("image"))
     provider = hostname or "link"
 
     if hostname.startswith("www."):

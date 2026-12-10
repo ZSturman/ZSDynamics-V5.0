@@ -824,3 +824,14 @@ def test_publication_order_and_optional_source_dates_are_not_replaced_by_ingesti
     assert manifest[0]["updatedAt"] == "2024-01-01"
     assert manifest[0]["createdAt"] == "2023-01-01"
     assert manifest[0]["substantiallyRevisedAt"] == "2026-10-02"
+
+
+def test_link_preview_drops_expiring_cdn_images_and_upgrades_http():
+    import sync_articles as sa
+
+    signed = "https://scontent-sea5-1.cdninstagram.com/v/t51/x_n.jpg?oe=6AE29E71&oh=abc"
+    assert sa._durable_preview_image(signed) is None
+    assert sa._durable_preview_image("https://static.xx.fbcdn.net/p.jpg") is None
+    assert sa._durable_preview_image("http://example.com/a.png") == "https://example.com/a.png"
+    assert sa._durable_preview_image("https://i.ytimg.com/vi/x/hqdefault.jpg") == "https://i.ytimg.com/vi/x/hqdefault.jpg"
+    assert sa._durable_preview_image(None) is None
