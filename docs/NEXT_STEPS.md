@@ -1,3 +1,8 @@
+## Grounded Memory: physical iPhone results — December 10, 2026
+
+- Updated only `content/projects/grounded-memory/` (README status table and evidence, case-study validation and limitations) and the regenerated manifests. The badge stays **Work in progress** (phase "In development"); no other project's status changed.
+- New claims are limited to what ran on an iPhone 16 Pro Max with the licensed trial photos: identical outcomes to the Mac on 36 photos, about 53 ms per view, Neural Engine compute plan, relaunch persistence. Camera, Live mode and touch interaction on the phone are listed as not yet verified. Source: the Grounded Memory repo, `docs/ON_DEVICE.md`.
+
 ## Final privacy, ownership and verification pass — December 10, 2026
 
 Ran alongside `idea-review-82` (Idea Review and Better Workspace repositories, not touched here) and `grounded-memory-1a` (idle). The owner approved rewriting this repository's public history.

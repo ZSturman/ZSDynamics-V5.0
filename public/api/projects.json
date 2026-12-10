@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-10T23:06:30.298249+00:00",
+  "generated_at": "2026-12-10T23:21:54.050663+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -1075,7 +1075,7 @@
       "category": "Research prototype",
       "href": "/projects/grounded-memory",
       "primaryImageUrl": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/images/cover-v4292a154-optimized.webp",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "748b7fdb-3972-534d-be54-a7866995cda3",

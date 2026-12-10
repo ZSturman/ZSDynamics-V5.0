@@ -12,7 +12,7 @@
   "phase": "In development",
   "featured": false,
   "isPublic": true,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10",
   "tags": [
     "Computer Vision",
     "Machine Learning",
@@ -95,12 +95,13 @@
       "Swift and TypeScript ports matched the Python reference on all 56 probe views (decisions and probabilities to 1e-5).",
       "Never-taught kinds shown after 24 taught photos: no wrong namings under 12 lighting, angle and background conditions (27 before the December 2026 changes).",
       "Teaching 36 licensed photos as they arrive: no confident errors with either teacher; 23–25 of 30 familiar photos named without asking.",
-      "An automated test drove the real iPhone app on the simulator through teaching, validation, undoing a mistake and a relaunch with memory intact."
+      "An automated test drove the real iPhone app on the simulator through teaching, validation, undoing a mistake and a relaunch with memory intact.",
+      "On a physical iPhone 16 Pro Max, the same 36-photo trial gave the same outcome for every photo as on the Mac (feature cosine 0.9998), about 53 ms per view, with Core ML planning the model on the Neural Engine; memory survived a relaunch."
     ],
     "limitations": [
       "On 24 cluttered Open Images scenes never used for design, it still named 23 of 145 objects wrongly, mostly overlapping or fine-grained labels (a dress as clothing, coffee as tea).",
       "Fewer questions cost accuracy: the stricter evidence names fewer familiar photos without asking (23–25 of 30, from 27–29).",
-      "A camera session, Vision outlines and speed on a physical iPhone are not yet verified. Neighbouring objects and relations are not used as context on the phone."
+      "On the physical iPhone, the camera, Live mode and the touch interface have not been tested yet; the device checks used the licensed trial photos. Neighbouring objects and relations are not used as context on the phone."
     ]
   },
   "cardSummary": "Teach it what things are; it tests itself before every answer. Runs on iPhone and in the browser.",
