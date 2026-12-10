@@ -37,5 +37,36 @@ zone_name = "zacharysturman.com"
 pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v00f55e75*"
 zone_name = "zacharysturman.com"
 
+
+# Idea Review screenshots from 1feafab/75945a9 whose demo ideas were modelled on real ones
+# (replaced in the Idea Review session's 30478de; board and map withdrawn pending recapture).
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-vb076e7fe*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v31211f7c*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-vc8883638*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v37d28e2a*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-vf655e253*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v6a355eb0*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v35ad8e8a*"
+zone_name = "zacharysturman.com"
+
 [observability]
 enabled = false

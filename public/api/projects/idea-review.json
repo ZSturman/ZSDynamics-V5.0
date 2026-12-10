@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T21:00:42.184221+00:00",
+  "generated_at": "2026-12-10T01:15:42.690195+00:00",
   "data": {
     "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
     "slug": "idea-review",
@@ -41,45 +41,33 @@
         "label": "Reviewing an idea: the capture shown as it was saved, its Better Workspace score, priority and the next scoring question"
       },
       {
-        "id": "board",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-vb076e7fe-optimized.webp",
-        "label": "The board: every idea as a card that looks like what it is — sticky notes, pages, photo walls, code, links and bare titles"
-      },
-      {
-        "id": "map",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-vc8883638-optimized.webp",
-        "label": "The map: scored ideas plotted by value against ease, with a suggestion for each quadrant"
-      },
-      {
         "id": "scoring",
         "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v37d28e2a-optimized.webp",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v42810f98-optimized.webp",
         "label": "Scoring with Better Workspace's 21 questions, answered with the keyboard"
       },
       {
         "id": "widgets-large",
         "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-vf655e253-optimized.webp",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-v51d21f95-optimized.webp",
         "label": "Large desktop widgets: review an idea, answer a scoring question, and an overview"
       },
       {
         "id": "widgets-medium",
         "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v6a355eb0-optimized.webp",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v2a4ac2d9-optimized.webp",
         "label": "Medium widgets, sized so labels and buttons never clip"
       },
       {
         "id": "widgets-small",
         "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v35ad8e8a-optimized.webp",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v9a948d44-optimized.webp",
         "label": "Small widgets: quick decisions and one-tap ratings"
       },
       {
         "id": "iphone-ipad",
         "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v31211f7c-optimized.webp",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v436a366e-optimized.webp",
         "label": "The iPhone and iPad companion (simulator, sample data)"
       }
     ],
