@@ -153,15 +153,18 @@ export function getProjectStage(project: Pick<Project, "status" | "phase">): Pro
   return { key: "active", label: "Active development" };
 }
 
-/** A short development badge for unfinished work, styled like the 3D collection's "Work in progress" pill.
+/** The badge for unfinished work: always "Work in progress", styled like the 3D collection's pill,
+ * so every unfinished project reads the same way in lists. The detail banner shows the specific
+ * stage (prototype, in testing, ...) beside it. Paused work gets a quiet "Paused" badge instead.
  * Finished, released, maintained and archived work has none: more features to add is not "incomplete". */
 export function getProjectBadge(project: Pick<Project, "status" | "phase">): { label: string; tone: "progress" | "quiet" } | null {
   switch (getProjectStage(project).key) {
-    case "active": return { label: "Work in progress", tone: "progress" };
-    case "usable": return { label: "In development", tone: "progress" };
-    case "testing": return { label: "In testing", tone: "progress" };
-    case "prototype": return { label: "Prototype", tone: "progress" };
-    case "research": return { label: "Experimental", tone: "progress" };
+    case "active":
+    case "usable":
+    case "testing":
+    case "prototype":
+    case "research":
+      return { label: "Work in progress", tone: "progress" };
     case "paused": return { label: "Paused", tone: "quiet" };
     default: return null;
   }

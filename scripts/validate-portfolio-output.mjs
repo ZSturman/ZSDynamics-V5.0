@@ -190,6 +190,24 @@ export function validatePortfolio({ publicDir, outDir }) {
     }
   }
 
+  if (Array.isArray(projects)) {
+    // Captured link previews are saved under previews/ as PNG originals, which .gitignore keeps
+    // out of the repository and deploys; only their -optimized/-thumb variants are published.
+    const unpublished = new Set();
+    const visit = (node) => {
+      if (Array.isArray(node)) return node.forEach(visit);
+      if (!node || typeof node !== "object") return;
+      for (const value of Object.values(node)) {
+        if (typeof value === "string") {
+          if (value.startsWith("/projects/") && value.includes("/previews/") && /\.(png|jpe?g)$/i.test(value)
+            && !/-(optimized|thumb|placeholder|preview-\d+)\.[a-z0-9]+$/i.test(value)) unpublished.add(value);
+        } else visit(value);
+      }
+    };
+    visit(projects);
+    for (const image of unpublished) errors.push(`Project data names an unpublished link-preview original ${image}; use its -optimized.webp.`);
+  }
+
   if (Array.isArray(articles)) {
     validateUnique(articles, "slug", "article", errors);
     for (const article of articles) {

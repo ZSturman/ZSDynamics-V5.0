@@ -2115,11 +2115,8 @@
         "section": "products",
         "order": 1,
         "one_liner": "Designed for 3D printing",
-        "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part.",
-        "downloads": [
-          "stl",
-          "glb"
-        ],
+        "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. Not offered as a download until the source of its wall-hook geometry is confirmed.",
+        "downloads": [],
         "card_loop": false
       }
     },

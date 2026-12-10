@@ -1083,21 +1083,7 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-e7fe28f0.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/purse-holder-9b655abb-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. 3,418 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-stl-34ff65d3.stl"
-            },
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-e7fe28f0.glb"
-            }
-          ],
+          "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. Not offered as a download until the source of its wall-hook geometry is confirmed. 3,418 triangles.",
           "autoPlay": true,
           "loop": true,
           "order": 1

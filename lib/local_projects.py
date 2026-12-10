@@ -54,6 +54,31 @@ def merge_local_projects(projects: list[dict], destination: Path,
     return merged
 
 
+def publish_link_preview_images(node, public: Path) -> int:
+    """Point references to captured link previews at their published -optimized.webp.
+
+    Captures are saved under a project's previews/ folder as PNG originals, which
+    are git-ignored and never deployed; only their optimized variants are
+    published. Pages rendered the variant already, but the serialized data (a
+    linkPreview.image, or an item thumbnail reusing the capture) still named the
+    unpublished PNG. Returns the number of references changed.
+    """
+    if isinstance(node, list):
+        return sum(publish_link_preview_images(item, public) for item in node)
+    if not isinstance(node, dict):
+        return 0
+    changed = 0
+    for key, value in node.items():
+        if (isinstance(value, str) and value.startswith("/projects/") and "/previews/" in value
+                and value.lower().endswith((".png", ".jpg", ".jpeg"))):
+            optimized = value[: value.rfind(".")] + "-optimized.webp"
+            if (public / optimized.lstrip("/")).is_file():
+                node[key] = optimized
+                changed += 1
+        else:
+            changed += publish_link_preview_images(value, public)
+    return changed
+
 def main() -> None:
     from build_postprocess import _envelope, _slim_project
 
@@ -66,6 +91,8 @@ def main() -> None:
     articles_data, articles = load_articles(public)
     plan = version_media(projects, articles, public)
     print(report(plan, public))
+    if changed := publish_link_preview_images(projects, public):
+        print(f"Link previews: {changed} reference(s) now point at the published optimized image.")
     if articles_data is not None and (plan.renames or plan.stale):
         (public / "articles" / "articles.json").write_text(
             json.dumps(articles_data, ensure_ascii=False, indent=2) + "\n")

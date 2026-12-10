@@ -43,16 +43,18 @@ test("stage labels distinguish released, prototype, research, paused, and archiv
 
 test("unfinished work carries a development badge; finished work does not", () => {
   assert.equal(getProjectBadge({ status: "Active", phase: "In development" }).label, "Work in progress");
-  assert.equal(getProjectBadge({ status: "Active", phase: "Research" }).label, "Experimental");
-  assert.equal(getProjectBadge({ status: "Active", phase: "Prototype" }).label, "Prototype");
-  assert.equal(getProjectBadge({ status: "Active", phase: "Testing" }).label, "In testing");
-  assert.equal(getProjectBadge({ status: "Active", phase: "Waiting for App Review" }).label, "In development");
+  // Every unfinished stage reads "Work in progress"; the banner shows the specific stage beside it.
+  for (const phase of ["Research", "Prototype", "Testing", "Beta", "Waiting for App Review", "Private pilot", "Pre-release"]) {
+    assert.equal(getProjectBadge({ status: "Active", phase }).label, "Work in progress", phase);
+  }
+  assert.equal(getProjectBadge({ status: "Paused", phase: "Production" }).label, "Paused");
   assert.equal(getProjectBadge({ status: "Paused", phase: "Production" }).tone, "quiet");
   for (const p of [{ status: "Active", phase: "Released on iOS" }, { status: "Maintained", phase: "Maintenance" }, { status: "Complete", phase: "Release" }, { status: "Archived", phase: "" }]) {
     assert.equal(getProjectBadge(p), null, JSON.stringify(p));
   }
-  const gm = manifest.find((p) => p.slug === "grounded-memory");
-  assert.equal(getProjectBadge(gm).label, "Work in progress");
+  for (const slug of ["grounded-memory", "idea-review"]) {
+    assert.equal(getProjectBadge(manifest.find((p) => p.slug === slug)).label, "Work in progress", slug);
+  }
 });
 
 test("without a ranked list, selected work uses featuredOrder, then unranked featured, capped at six", () => {

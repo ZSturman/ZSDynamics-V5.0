@@ -1,0 +1,41 @@
+# Returns 410 Gone for retired media that Cloudflare still has cached.
+# Workers run in front of the Cloudflare cache, so these routes take effect
+# immediately without a cache purge (the Wrangler login has no purge scope).
+# Each route ends in * so every variant (-optimized, -thumb, …) is covered.
+# Deploy: cd worker/retired-media && npx wrangler deploy
+name = "zacharysturman-retired-media"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = false
+
+# Idea Review screenshots from 386c76d that showed real idea titles (replaced in 1feafab).
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-va221e0bc*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v844031c0*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-v3ae69049*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v224d2f10*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-v174a8613*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v714f2ebd*"
+zone_name = "zacharysturman.com"
+
+[[routes]]
+pattern = "zacharysturman.com/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v00f55e75*"
+zone_name = "zacharysturman.com"
+
+[observability]
+enabled = false

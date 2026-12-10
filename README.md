@@ -25,6 +25,7 @@ Home introduces the portfolio and highlights selected projects. Work includes th
 | Forms & mail | Cloudflare Worker + Resend | Saves contact messages, syncs private Notion trackers, confirms writing subscribers, and delivers updates/reports. |
 | Analytics | Firebase Analytics / GA4 + Cloudflare Worker and D1 | GA4 aggregates, short-lived anonymous session journeys, and a private daily engagement brief. |
 | Media | Repository files, optional Cloudflare R2 | Content-hashed file names (`lib/media_versions.py`) give every changed file a new URL, so Cloudflare never serves an old version; R2 is optional. |
+| Edge rules | Cloudflare Workers | `worker/www-redirect` sends `www` to the apex (301); `worker/retired-media` returns 410 for media withdrawn for privacy, ahead of Cloudflare's cache. See [deployment](docs/development-and-deployment.md). |
 | Quality gates | Firebase deploy + local Playwright | Confirms the exact live release from this Mac, tests it, and stores evidence. |
 
 ## Apps, writing, and development history

@@ -1,6 +1,6 @@
 # Permanent redirect from www.zacharysturman.com to the canonical apex domain.
 # Firebase Hosting serves only the apex, so www used to return "Site Not Found".
-# Deploy: cd worker/www-redirect && ../node_modules/.bin/wrangler deploy
+# Deploy: cd worker/www-redirect && npx wrangler deploy
 name = "zacharysturman-www-redirect"
 main = "src/index.js"
 compatibility_date = "2024-11-01"

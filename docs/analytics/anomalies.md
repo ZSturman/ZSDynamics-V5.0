@@ -18,7 +18,14 @@ The live metadata showed **35 of 50** event-scoped dimensions in use and **six**
 
 The reporting service account could list definitions, but its [authorized creation attempt](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/45293343552) returned **403 PERMISSION_DENIED** before creating any dimensions.
 
-Alternative after granting the reporting service account the **Editor** role on the property: run the **Analytics verify** workflow manually with **Register the six approved Portfolio GA4 event dimensions** checked. It creates only the missing rows below, skips ones already registered, and refuses any property other than 453629949.
+Rechecked December 9, 2026 ([run](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48445248704)): all six are still missing. The service account can still read definitions (HTTP 200), and it has only the `Viewer` role documented in `docs/setup/analytics.md`, so it cannot create them. No other credential available to automation has edit access.
+
+Alternative to the manual steps: give the reporting service account the **Editor** role, then let the workflow create the rows.
+
+1. In GA4, open **Admin → Property → Property access management** for property 453629949.
+2. Find the `…@….iam.gserviceaccount.com` member (its address is the `client_email` in the `GA_SERVICE_ACCOUNT_JSON` repository secret), change its role from Viewer to **Editor**, and save.
+3. Run `gh workflow run analytics-verify.yml -f days=3 -f register_dimensions=true`, or start **Analytics verification** in GitHub Actions with **Register the six approved Portfolio GA4 event dimensions** checked. It creates only the missing rows below, skips ones already registered, and refuses any property other than 453629949.
+4. Optionally set the role back to Viewer afterwards; reporting needs only Viewer.
 
 Manual steps: sign in with an Editor or Administrator role, open the **zacharysturman.com GA4 property 453629949** (web measurement ID `G-DGWTLKCFD9`), then go to **Admin → Data display → Custom definitions → Create custom dimension**. Set **Scope** to **Event** for each row.
 
