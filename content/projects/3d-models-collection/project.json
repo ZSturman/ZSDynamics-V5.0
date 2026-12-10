@@ -58,15 +58,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-08886602.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-loop-bd48d409-optimized.mp4",
           "oneLiner": "Rigged game character · 9 animations",
-          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature driven by bendy bones. Its game animations (walk, jump, duck, stretch, death and the full move reel) are joined into complete moves; the Idle, Wave and Dance cycles were added in December 2026 by Claude with Zachary Sturman. Animations: Walk, Idle, Wave, Dance, Jump, Duck, Stretch, All moves, Death. 28,948 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-08886602.glb"
-            }
-          ],
+          "summary": "A hard-surface cartoon robot built as a game player character: one skinned mesh on a 27-bone armature driven by bendy bones. Its game animations (walk, jump, duck, stretch, death and the full move reel) are joined into complete moves; the Idle, Wave and Dance cycles were added in December 2026 by Claude with Zachary Sturman. Not offered as a download while its ownership and redistribution rights are reviewed. Animations: Walk, Idle, Wave, Dance, Jump, Duck, Stretch, All moves, Death. 28,948 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-f2c8c6e0-optimized.webp",
@@ -79,15 +72,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-73a7f9b6.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-loop-a2bc2afd-optimized.mp4",
           "oneLiner": "Game character · 10 animations",
-          "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips. The Wave and Look Around clips were added in December 2026 by Claude with Zachary Sturman. Animations: Idle, Walk, Run, Sneak, Crouch, Jump, Wave, Look around, Death, Fall forward. 18,462 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/main-character-73a7f9b6.glb"
-            }
-          ],
+          "summary": "The game-ready version of a stylized human character: clothing, sunglasses, hair and accessories are one deforming mesh on a 40-bone rig, animated for Unity with idle, locomotion, crouch, jump and death clips. The Wave and Look Around clips were added in December 2026 by Claude with Zachary Sturman. Not offered as a download while its ownership and redistribution rights are reviewed. Animations: Idle, Walk, Run, Sneak, Crouch, Jump, Wave, Look around, Death, Fall forward. 18,462 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/main-character-57035d52-optimized.webp",
@@ -100,15 +86,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-remake-5ae49691.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-remake-loop-0b93b9a1-optimized.mp4",
           "oneLiner": "Hard-surface rebuild · 9 animations",
-          "summary": "A hard-surface rebuild of Robot made by Claude with Zachary Sturman in December 2026: the same design rebuilt as clean bevelled parts, skinned to the original armature so every one of the robot's animations plays on it. Animations: Walk, Idle, Wave, Dance, Jump, Duck, Stretch, All moves, Death. 43,616 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/robot-remake-5ae49691.glb"
-            }
-          ],
+          "summary": "A hard-surface rebuild of Robot made by Claude with Zachary Sturman in December 2026: the same design rebuilt as clean bevelled parts, skinned to the original armature so every one of the robot's animations plays on it. Not offered as a download while its ownership and redistribution rights are reviewed. Animations: Walk, Idle, Wave, Dance, Jump, Duck, Stretch, All moves, Death. 43,616 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/robot-remake-f77f5f47-optimized.webp",
@@ -203,15 +182,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-252fdda7.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/grumpy-old-man-bd07c904-optimized.webp",
           "oneLiner": "Character sculpt",
-          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so skin, sweater, trousers and shoes are painted as flat colors by region; the web model is decimated from about 213,000 triangles. 45,154 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/grumpy-old-man-252fdda7.glb"
-            }
-          ],
+          "summary": "An exaggerated caricature sculpt focused on facial expression: heavy brow, sagging cheeks and a pursed mouth. The original skin textures are missing, so skin, sweater, trousers and shoes are painted as flat colors by region; the web model is decimated from about 213,000 triangles. Not offered as a download while its ownership and redistribution rights are reviewed. 45,154 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "order": 7
@@ -533,15 +505,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mansion-fc5a1770.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mansion-ef7ae398-optimized.webp",
           "oneLiner": "Hard-surface architecture",
-          "summary": "A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts. 37,827 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mansion-fc5a1770.glb"
-            }
-          ],
+          "summary": "A multi-storey house modeled floor by floor, with basement, stairs, balconies, garage and window frames as separate, organized parts. Not offered as a download while its ownership and redistribution rights are reviewed. 37,827 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "order": 0
@@ -553,15 +518,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-ec9afa91.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mushrooms-407050c5-optimized.webp",
           "oneLiner": "Organic sculpt",
-          "summary": "A small organic study of a mushroom cluster on a sculpted base. 4,836 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mushrooms-ec9afa91.glb"
-            }
-          ],
+          "summary": "A small organic study of a mushroom cluster on a sculpted base. Not offered as a download while its ownership and redistribution rights are reviewed. 4,836 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "order": 1
@@ -653,15 +611,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sword-ae2f9440.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/sword-98580802-optimized.webp",
           "oneLiner": "Tutorial exercise",
-          "summary": "A longsword modeled while following a hard-surface tutorial: blade, guard, grip and pommel. 5,632 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/sword-ae2f9440.glb"
-            }
-          ],
+          "summary": "A longsword modeled while following a hard-surface tutorial: blade, guard, grip and pommel. Not offered as a download while its ownership and redistribution rights are reviewed. 5,632 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "status": "Tutorial",
@@ -680,14 +631,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/standard-model-disc-384194a3.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/standard-model-disc-b8747a59-optimized.webp",
           "oneLiner": "Printed particle-physics model",
-          "summary": "The Standard Model of particle physics as a printable disc, with concentric rings divided into compartments for the particle families. 32,188 triangles.",
+          "summary": "The Standard Model of particle physics as a printable disc, with concentric rings divided into compartments for the particle families. The STL is withheld until its print dimensions and geometry are verified. 32,188 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/standard-model-disc-stl-b421252d.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -706,14 +651,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/up-down-quarks-e47a9ed4.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/up-down-quarks-2473b6d0-optimized.webp",
           "oneLiner": "Printed science tokens",
-          "summary": "Printable tokens for the up and down quarks, each with a lettered particle sphere and its name around the base. 9,294 triangles.",
+          "summary": "Printable tokens for the up and down quarks, each with a lettered particle sphere and its name around the base. The STL is withheld until its print dimensions and geometry are verified. 9,294 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/up-down-quarks-stl-3299cd29.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -732,14 +671,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/heavy-quarks-7b4038a6.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/heavy-quarks-472b0bd9-optimized.webp",
           "oneLiner": "Printed science tokens",
-          "summary": "Printable tokens for the strange and charm quarks, matching the up and down set. 10,965 triangles.",
+          "summary": "Printable tokens for the strange and charm quarks, matching the up and down set. The STL is withheld until its print dimensions and geometry are verified. 10,965 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/heavy-quarks-stl-b76dc183.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -778,14 +711,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/quark-set-cc90b6e8.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/quark-set-03e4a42a-optimized.webp",
           "oneLiner": "Full printable set",
-          "summary": "The complete set of half-size quark tokens with its title plate, laid out as printed. 37,686 triangles.",
+          "summary": "The complete set of half-size quark tokens with its title plate, laid out as printed. The STL is withheld until its print dimensions and geometry are verified. 37,686 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/quark-set-stl-af7b69c2.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -804,14 +731,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hadean-tile-2e76c892.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/hadean-tile-c274e6f8-optimized.webp",
           "oneLiner": "Earth-history relief tile",
-          "summary": "A relief tile for the Hadean eon, the first chapter of an Earth-history series, with rugged terrain and a raised peak. 1,774 triangles.",
+          "summary": "A relief tile for the Hadean eon, the first chapter of an Earth-history series, with rugged terrain and a raised peak. The STL is withheld until its print dimensions and geometry are verified. 1,774 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hadean-tile-stl-861d3f2c.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -871,14 +792,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triceratops-token-3d4078de.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/triceratops-token-cefc9df6-optimized.webp",
           "oneLiner": "Printed science token",
-          "summary": "A round printable token with a triceratops relief and lettering, part of the Earth-history series. 6,528 triangles.",
+          "summary": "A round printable token with a triceratops relief and lettering, part of the Earth-history series. The STL is withheld until its print dimensions and geometry are verified. 6,528 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/triceratops-token-stl-25afc01b.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -952,14 +867,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mitochondria-token-a31a0e5e.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mitochondria-token-ac77f25c-optimized.webp",
           "oneLiner": "Printed science token",
-          "summary": "A round token for the bacterial ancestor of mitochondria, with relief lettering, from the printed tree-of-life series. 46,170 triangles.",
+          "summary": "A round token for the bacterial ancestor of mitochondria, with relief lettering, from the printed tree-of-life series. The STL is withheld until its print dimensions and geometry are verified. 46,170 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mitochondria-token-stl-1a5cfe24.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -978,14 +887,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hex-tokens-c1f78b18.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/hex-tokens-c0a8ebb9-optimized.webp",
           "oneLiner": "Printed token tray",
-          "summary": "A tray of hexagonal tokens, each with a raised sphere, designed to tile together. 8,040 triangles.",
+          "summary": "A tray of hexagonal tokens, each with a raised sphere, designed to tile together. The STL is withheld until its print dimensions and geometry are verified. 8,040 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/hex-tokens-stl-0abc6d93.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1004,21 +907,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/evolution-mold-ceb6d278.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/evolution-mold-665b8290-optimized.webp",
           "oneLiner": "Casting mold",
-          "summary": "A 5 cm mold for casting the evolution-of-life circles. 15,596 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/evolution-mold-stl-400a6abc.stl"
-            },
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/evolution-mold-ceb6d278.glb"
-            }
-          ],
+          "summary": "A mold for casting the evolution-of-life circles. Not offered as a download while its ownership and redistribution rights are reviewed. 15,596 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "order": 14
@@ -1048,7 +938,7 @@
     },
     "Product design": {
       "label": "Product design",
-      "summary": "Functional objects designed in Blender for FDM 3D printing. Download the STL to print one.",
+      "summary": "Functional objects designed in Blender for FDM 3D printing. STL downloads are offered only where the file is in millimetres and its geometry checks out.",
       "items": [
         {
           "id": "belt-holder",
@@ -1057,21 +947,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-22c2b631.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/belt-holder-298c9a42-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A wall-mounted organizer for hanging belts, modeled as a single printable part. 4,024 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-stl-7466dde6.stl"
-            },
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/belt-holder-22c2b631.glb"
-            }
-          ],
+          "summary": "A wall-mounted organizer for hanging belts, modeled as a single printable part. Not offered as a download while its ownership and redistribution rights are reviewed. 4,024 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "order": 0
@@ -1083,10 +960,11 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/purse-holder-e7fe28f0.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/purse-holder-9b655abb-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. Not offered as a download until the source of its wall-hook geometry is confirmed. 3,418 triangles.",
+          "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. Not offered as a download while its ownership and redistribution rights are reviewed. 3,418 triangles.",
           "autoPlay": true,
           "loop": true,
-          "order": 1
+          "order": 1,
+          "resources": []
         },
         {
           "id": "microscope-holder",
@@ -1108,21 +986,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mega-case-remake-exploded-abbde8af.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mega-case-remake-exploded-loop-fb622a09-optimized.mp4",
           "oneLiner": "Two-part printable enclosure · assembly animation",
-          "summary": "A finished two-part enclosure for an Arduino Mega with joystick and four arcade buttons, developed by Claude with Zachary Sturman in December 2026 from the unfinished Arduino Case. Modeled in millimetres; the animation shows the parts coming apart and back together. The download holds the base and lid STL files. Animations: Assemble. 23,102 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL files (zip)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mega-case-remake-exploded-stl-75432634.zip"
-            },
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/mega-case-remake-exploded-abbde8af.glb"
-            }
-          ],
+          "summary": "A finished two-part enclosure for an Arduino Mega with joystick and four arcade buttons, developed by Claude with Zachary Sturman in December 2026 from the unfinished Arduino Case. Modeled in millimetres; the animation shows the parts coming apart and back together. The download holds the base and lid STL files. Not offered as a download while its ownership and redistribution rights are reviewed. Animations: Assemble. 23,102 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/mega-case-remake-exploded-9d56831f-optimized.webp",
@@ -1136,21 +1001,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-70ea3dd9.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-loop-46dc455a-optimized.mp4",
           "oneLiner": "Multi-part printable assembly · animated",
-          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer. The open-and-close animation was added in December 2026 by Claude with Zachary Sturman. The download contains all four STL files. Animations: Open & close. 3,368 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL files (zip)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-stl-d48b6770.zip"
-            },
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB (animated)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/under-desk-drawer-70ea3dd9.glb"
-            }
-          ],
+          "summary": "A small under-desk drawer made of four printed parts: a top plate with screw holes, two rails and a sliding drawer. The open-and-close animation was added in December 2026 by Claude with Zachary Sturman. Not offered as a download while its ownership and redistribution rights are reviewed. Animations: Open & close. 3,368 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "poster": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/under-desk-drawer-95b1520c-optimized.webp",
@@ -1163,21 +1015,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-c4b9744f.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/keyboard-riser-267886be-optimized.webp",
           "oneLiner": "Keyboard / laptop riser top",
-          "summary": "A flat riser plate with mounting holes that lifts a keyboard or laptop to a better height. 620 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-stl-ea580b7d.stl"
-            },
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download GLB",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/keyboard-riser-c4b9744f.glb"
-            }
-          ],
+          "summary": "A flat riser plate with mounting holes that lifts a keyboard or laptop to a better height. Not offered as a download while its ownership and redistribution rights are reviewed. 620 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "order": 5
@@ -1189,14 +1028,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/monitor-hook-6d6d76c1.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/monitor-hook-8d8d3553-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A hook that clips onto a monitor to hang headphones or cables, with a hole for a wooden dowel. 508 triangles.",
+          "summary": "A hook that clips onto a monitor to hang headphones or cables, with a hole for a wooden dowel. The STL is withheld until its print dimensions and geometry are verified. 508 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/monitor-hook-stl-91ec0456.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1215,14 +1048,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/marble-holder-076ef645.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/marble-holder-946b6e98-optimized.webp",
           "oneLiner": "Wall-mounted marble storage",
-          "summary": "A wall-mounted rack of tubes that stores and displays marbles. 37,657 triangles.",
+          "summary": "A wall-mounted rack of tubes that stores and displays marbles. The STL is withheld until its print dimensions and geometry are verified. 37,657 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/marble-holder-stl-20334c7d.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1241,14 +1068,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/honeycomb-cup-6d666463.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/honeycomb-cup-55a4835f-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A pen cup with a honeycomb lattice wall and a solid base. 44,112 triangles.",
+          "summary": "A pen cup with a honeycomb lattice wall and a solid base. The STL is withheld until its print dimensions and geometry are verified. 44,112 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL (zip)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/honeycomb-cup-stl-c601f10c.zip"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1345,14 +1166,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/wall-hooks-2ea6cf36.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/wall-hooks-ce8dd4fb-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A set of curved wall hooks in four sizes, exported as separate parts. 27,952 triangles.",
+          "summary": "A set of curved wall hooks in four sizes, exported as separate parts. The STL is withheld until its print dimensions and geometry are verified. 27,952 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/wall-hooks-stl-47c6dad4.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1475,14 +1290,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pen-organizer-0ccca0af.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/pen-organizer-cf4208c9-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "A desk caddy with angled pen slots, a tray and divided compartments. 32,014 triangles.",
+          "summary": "A desk caddy with angled pen slots, a tray and divided compartments. The STL is withheld until its print dimensions and geometry are verified. 32,014 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL (zip)",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/pen-organizer-stl-68c204ab.zip"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1501,14 +1310,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/locker-cubbies-95e6e485.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/locker-cubbies-01b55bcb-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "An insert that divides a locker into cubby holes, with a rail for hanging. 428 triangles.",
+          "summary": "An insert that divides a locker into cubby holes, with a rail for hanging. The STL is withheld until its print dimensions and geometry are verified. 428 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/locker-cubbies-stl-1015eb31.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1527,15 +1330,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/arduino-case-741aed4c.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/arduino-case-8d61e958-optimized.webp",
           "oneLiner": "Electronics enclosure",
-          "summary": "A base frame with standoffs for mounting an Arduino board and channels around the edge. The lid and final fit are still in progress. 4,740 triangles.",
-          "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/arduino-case-stl-a26438c7.stl"
-            }
-          ],
+          "summary": "A base frame with standoffs for mounting an Arduino board and channels around the edge. The lid and final fit are still in progress. The STL is withheld until its print dimensions and geometry are verified. 4,740 triangles.",
+          "resources": [],
           "autoPlay": true,
           "loop": true,
           "status": "Work in progress",
@@ -1654,14 +1450,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/table-leg-extender-522daea6.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/table-leg-extender-818ab4ff-optimized.webp",
           "oneLiner": "Household fix",
-          "summary": "A sleeve that extends a table leg to level a wobbly table. 2,048 triangles.",
+          "summary": "A sleeve that extends a table leg to level a wobbly table. The STL is withheld until its print dimensions and geometry are verified. 2,048 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/table-leg-extender-stl-02085ebd.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1720,14 +1510,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/adapter-ring-1d71bcab.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/adapter-ring-2faf2828-optimized.webp",
           "oneLiner": "Designed for 3D printing",
-          "summary": "An adapter ring that steps a 3/8-inch fitting up to a larger mount. 14,916 triangles.",
+          "summary": "An adapter ring that steps a 3/8-inch fitting up to a larger mount. The STL is withheld until its print dimensions and geometry are verified. 14,916 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/adapter-ring-stl-cdbba47d.stl"
-            },
             {
               "type": "download",
               "category": "download",
@@ -1746,14 +1530,8 @@
           "path": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/riser-feet-bb7a83f6.glb",
           "thumbnail": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/images/riser-feet-4c96b525-optimized.webp",
           "oneLiner": "Household fix",
-          "summary": "Short round riser feet that lift a shelf or cabinet off the floor. 908 triangles.",
+          "summary": "Short round riser feet that lift a shelf or cabinet off the floor. The STL is withheld until its print dimensions and geometry are verified. 908 triangles.",
           "resources": [
-            {
-              "type": "download",
-              "category": "download",
-              "label": "Download STL",
-              "url": "/projects/3d_models_collection_312aec94-4d3c-817e-9295-e018716cf990/models/riser-feet-stl-53d73116.stl"
-            },
             {
               "type": "download",
               "category": "download",

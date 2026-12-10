@@ -145,6 +145,8 @@ export function getProjectStage(project: Pick<Project, "status" | "phase">): Pro
   if (status === "maintained" || phase === "maintenance") return { key: "maintained", label: "Released · maintained" };
   if (/paused|blocked|on hold|dormant/.test(status)) return { key: "paused", label: "Paused" };
   if (phase === "pre-release") return { key: "testing", label: "Pre-release" };
+  // Approved by App Review but not yet released to the public by the developer.
+  if (/approved|awaiting release|pending (developer )?release/.test(phase)) return { key: "testing", label: "Approved · awaiting release" };
   // Working and in use (privately, as a preview, or submitted for review), with development continuing.
   if (/app review|in use|deployed|pilot|preview/.test(phase)) return { key: "usable", label: "Working · still in development" };
   if (/beta|testing/.test(phase)) return { key: "testing", label: "In testing" };

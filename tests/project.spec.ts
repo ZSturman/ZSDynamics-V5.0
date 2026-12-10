@@ -262,13 +262,6 @@ test.describe("Project Details Page", () => {
     expect(mobileReadmeFontSize).toBeGreaterThanOrEqual(16);
     expect(desktopReadmeFontSize).toBeGreaterThanOrEqual(16);
   });
-
-  test("should show error for invalid project ID", async () => {
-    test.skip(
-      true,
-      "Static export on Firebase only ships generated project routes; unknown project paths are a hosting-level 404 rather than a stable in-app E2E contract."
-    );
-  });
 });
 
 function getProjectResources(project: CanonicalProject): Array<{ label: string }> {

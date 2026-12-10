@@ -100,7 +100,7 @@ test("breakdowns tab plays the turntable reel", async ({ request }) => {
   expect((await file.body()).toString("ascii", 4, 8)).toBe("ftyp");
 });
 
-test("robot viewer plays, switches clips and offers a download", async ({ page }, testInfo) => {
+test("robot viewer plays and switches clips; withheld models offer no download", async ({ page }, testInfo) => {
   await page.goto("/projects/3d-models-collection");
   await page.getByRole("tab", { name: "Characters", exact: true }).click();
   const loaded = page.waitForResponse(response => /robot-[^/]+\.glb/.test(response.url()) && response.ok());
@@ -112,8 +112,20 @@ test("robot viewer plays, switches clips and offers a download", async ({ page }
   await expect(viewer.getByRole("button", { name: "Pause animation" })).toBeVisible();
   await viewer.getByRole("button", { name: "Death", exact: true }).click();
   await expect(viewer.getByRole("button", { name: "Death", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(viewer.getByTestId("collection-model-viewer").getByRole("link", { name: /Download GLB/ })).toHaveAttribute("download", "");
+  // Robot's download is withheld while its ownership is reviewed (catalog page.download_hold).
+  await expect(viewer.getByTestId("collection-model-viewer").getByRole("link", { name: /Download/ })).toHaveCount(0);
   await page.screenshot({ path: `artifacts/3d-models-${testInfo.project.name}.png` });
   await viewer.getByRole("button", { name: "Close preview" }).click();
   await expect(viewer).toHaveCount(0);
+});
+
+test("a verified printable model offers its STL and GLB in the viewer", async ({ page }) => {
+  await page.goto("/projects/3d-models-collection");
+  await page.getByRole("tab", { name: "Product design", exact: true }).click();
+  await page.locator('[data-testid="collection-item-card"][data-collection-item-id="can-holder"]').click();
+  const viewer = page.getByTestId("collection-fullscreen");
+  await expect(viewer.getByRole("heading", { name: "Wall Can Holder", exact: true })).toBeVisible();
+  const links = viewer.getByTestId("collection-model-viewer");
+  await expect(links.getByRole("link", { name: "Download STL", exact: true })).toHaveAttribute("download", "");
+  await expect(links.getByRole("link", { name: "Download GLB", exact: true })).toHaveAttribute("download", "");
 });

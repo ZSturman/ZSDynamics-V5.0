@@ -119,7 +119,7 @@ The 3D collection is curated in `content/projects/3d-models-collection/`, with
 14 selected parts, assemblies, characters and studies, including two isolated walk
 cycles. Run `npm run sync:local-projects` before preview. Original Blender/STL files
 stay outside the site; only display GLBs, renders and approved photos are published.
-See [3D collection maintenance](docs/3D_MODELS.md) for curation and photo uploads.
+See [3D collection maintenance](docs/3D_MODELS.md) for curation and photo uploads, and the [ownership and download audit](docs/3d-models-download-audit.md) for which models offer downloads and why.
 
 ![Curated interactive robot walking preview](docs/images/3d-models/curated-desktop.png)
 

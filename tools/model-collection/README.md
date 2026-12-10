@@ -27,6 +27,8 @@ macOS `sips`. See `CURATION.md` for remaining print-release checks.
 `render_showcase.py` takes `--sequence` (action clips) or `--scene-frames` (timeline) to render
 the frames that `stage_portfolio.py` encodes into animated card loops. Page sections, copy,
 status badges and downloads come from each catalog entry's `page` block; see the archive README.
+`page.download_hold` withholds formats listed in `page.downloads` (ownership, units or geometry not yet confirmed); see
+[the download audit](../../docs/3d-models-download-audit.md). `tests_python/test_model_downloads.py` keeps the page in step.
 
 Effects shots whose look depends on particles, volumes or an animated camera (catalog `film`,
 for example Big Bang) render through the scene's own camera with `render_film.py`, and the

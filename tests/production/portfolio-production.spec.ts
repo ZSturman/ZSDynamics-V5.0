@@ -107,6 +107,12 @@ test.describe("Live portfolio production QA", () => {
     }
   });
 
+  test("unknown project paths return the 404 page", async ({ page }) => {
+    const response = await page.goto("/projects/definitely-not-a-project", { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(404);
+    await expect(page.getByText(/could not be found/i).first()).toBeVisible();
+  });
+
   test("visible primary images load", async ({ page }) => {
     const diagnostics = attachDiagnostics(page);
     const response = await page.goto("/", { waitUntil: "networkidle", timeout: 30_000 });

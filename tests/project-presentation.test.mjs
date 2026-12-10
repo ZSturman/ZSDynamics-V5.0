@@ -39,12 +39,14 @@ test("stage labels distinguish released, prototype, research, paused, and archiv
   assert.equal(getProjectStage({ status: "Paused", phase: "Production" }).key, "paused");
   assert.equal(getProjectStage({ status: "Deprecated", phase: "" }).key, "archived");
   assert.equal(getProjectStage({ status: "Maintained", phase: "Maintenance" }).key, "maintained");
+  // Approved by App Review but not yet released by the developer is not "Released".
+  assert.deepEqual(getProjectStage({ status: "Active", phase: "Approved, awaiting release" }), { key: "testing", label: "Approved · awaiting release" });
 });
 
 test("unfinished work carries a development badge; finished work does not", () => {
   assert.equal(getProjectBadge({ status: "Active", phase: "In development" }).label, "Work in progress");
   // Every unfinished stage reads "Work in progress"; the banner shows the specific stage beside it.
-  for (const phase of ["Research", "Prototype", "Testing", "Beta", "Waiting for App Review", "Private pilot", "Pre-release"]) {
+  for (const phase of ["Research", "Prototype", "Testing", "Beta", "Waiting for App Review", "Approved, awaiting release", "Private pilot", "Pre-release"]) {
     assert.equal(getProjectBadge({ status: "Active", phase }).label, "Work in progress", phase);
   }
   assert.equal(getProjectBadge({ status: "Paused", phase: "Production" }).label, "Paused");

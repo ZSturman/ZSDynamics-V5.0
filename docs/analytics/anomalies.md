@@ -20,12 +20,16 @@ The reporting service account could list definitions, but its [authorized creati
 
 Rechecked December 9, 2026 ([run](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48445248704)): all six are still missing. The service account can still read definitions (HTTP 200), and it has only the `Viewer` role documented in `docs/setup/analytics.md`, so it cannot create them. No other credential available to automation has edit access.
 
-Alternative to the manual steps: give the reporting service account the **Editor** role, then let the workflow create the rows.
+Rechecked December 10, 2026 ([run 48669010849](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48669010849), read-only): still missing; collection and reporting are healthy (63 page views, 33 sessions and every expected event over three days; the daily summary ran successfully that day). No automated credential can register them without a role change: the only Google credential on the development Mac is the Firebase CLI login, whose standard OAuth scopes do not include Google Analytics edit access (it was not repurposed), and the reporting service account is a Viewer.
+
+**Least-privilege path (recommended):** create the six rows yourself with your existing Administrator or Editor access using the manual steps below. No account's permissions change.
+
+Alternative: give the reporting service account the **Editor** role temporarily, let the workflow create the rows, then set it back to **Viewer** at once. Creating custom definitions requires the Editor role or above; the Viewer role cannot.
 
 1. In GA4, open **Admin → Property → Property access management** for property 453629949.
 2. Find the `…@….iam.gserviceaccount.com` member (its address is the `client_email` in the `GA_SERVICE_ACCOUNT_JSON` repository secret), change its role from Viewer to **Editor**, and save.
 3. Run `gh workflow run analytics-verify.yml -f days=3 -f register_dimensions=true`, or start **Analytics verification** in GitHub Actions with **Register the six approved Portfolio GA4 event dimensions** checked. It creates only the missing rows below, skips ones already registered, and refuses any property other than 453629949.
-4. Optionally set the role back to Viewer afterwards; reporting needs only Viewer.
+4. Set the role back to **Viewer** immediately afterwards; reporting needs only Viewer.
 
 Manual steps: sign in with an Editor or Administrator role, open the **zacharysturman.com GA4 property 453629949** (web measurement ID `G-DGWTLKCFD9`), then go to **Admin → Data display → Custom definitions → Create custom dimension**. Set **Scope** to **Event** for each row.
 

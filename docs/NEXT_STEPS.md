@@ -1,3 +1,84 @@
+## Final privacy, ownership and verification pass — December 10, 2026
+
+Ran alongside `idea-review-82` (Idea Review and Better Workspace repositories, not touched here) and `grounded-memory-1a` (idle). The owner approved rewriting this repository's public history.
+
+### Completed and independently verified
+
+- **Git history rewritten (owner-approved).** The 14 withdrawn Idea Review screenshots (7 that showed real idea titles, 7 whose demo ideas were modelled on real ones) are no longer reachable from any branch, tag or pull-request ref of `ZSturman/ZSDynamics-V5.0`.
+  - **Before the rewrite:** the refs were `main` and `refs/pull/1-5/head`, with no tags, releases, forks, Actions artifacts or GitHub deployments. The GitHub Pages site returns 404. All five PR refs predate the images. This repository was the only clone with work, with no stashes or other worktrees. The Idea Review session agreed not to touch it.
+  - **Backup:** `~/Workspace/Backups/zacharysturman-portfolio/pre-history-rewrite-2026-12-10.bundle` (710 MB, mode 600, folder mode 700, not cloud-synced). It verifies as complete history, and a test restore checked out `e362bf2` with a clean `git fsck`. It still contains the images. Keep it private, and delete it once you no longer need the old history.
+  - **Method:** only commits from `386c76d` onward contain the images. git-filter-repo would have rewritten 224 commits, because it drops the GitHub signatures on older merge commits. Instead, `git filter-branch --index-filter` was run on the range `e4064ac..main` only. Every older commit, its signature included, is byte-identical. Each of the 11 rewritten commits differs only by the removed image paths, with author, dates and message unchanged. The final tree is byte-identical to the deployed `e362bf2` (`3ad6fba`). Pushed with `--force-with-lease=main:e362bf2`.
+  - **Old → new commits:**
+
+    | Old | New |
+    | --- | --- |
+    | `386c76d` | `bbaffe3` |
+    | `1c0c358` | `9ef59e5` |
+    | `6c388b7` | `7269a80` |
+    | `0b4b00a` | `021e972` |
+    | `1feafab` | `d9616f1` |
+    | `75945a9` | `c6ca972` |
+    | `2862088` | `69de08a` |
+    | `6b4e559` | `1f3dba9` |
+    | `69e6374` | `d72623b` |
+    | `9b7e7cc` | `322ebe9` |
+    | `e362bf2` | `f7e2df9` |
+
+    Older notes below still use the old IDs.
+  - **After:** `git rev-list --objects main` contains none of the 14 blobs. This checkout was reset to the new `main` and garbage-collected, and the blobs are gone locally. The deploy of the new tip ([run 48667736147](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48667736147)) is live, and `deployment.json` reports `f7e2df9`.
+- **Other copies:**
+  - The `retired-media` Worker still answers all 14 image URLs with 410 at Cloudflare. Rechecked after this deploy.
+  - Firebase Hosting keeps earlier releases for rollback; only project members can see them.
+  - No Actions artifacts or caches exist.
+  - Deploy logs contain no image data.
+- **3D ownership and downloads:** all 79 catalog entries audited. Report: [3d-models-download-audit.md](3d-models-download-audit.md).
+  - Each source was scanned in Blender, and every published GLB, STL and zip was parsed.
+  - Downloads are withheld for the nine "pending review" entries, Purse Holder, the two Claude remakes derived from them, Sword (tutorial textures and HDRI) and Evolution Mold (an unofficial Arial Narrow font file).
+  - 17 STLs are withheld because their source scenes are in metres or have unverifiable scale, or because the files are not closed. The Triceratops Token exported flat.
+  - 11 STLs and 49 GLBs are still offered, and every model stays viewable.
+  - No GLB embeds a texture.
+  - "Animated" labels and clip counts match every file.
+  - Evolution Mold's copy said "5 cm"; its file is 4 cm, so the size was removed.
+  - Holds are recorded as `page.download_hold` in both catalogs. Staging honours them; staging reads the archive catalog, so the December 9 Purse Holder withdrawal would otherwise have been undone. `tests_python/test_model_downloads.py` enforces this.
+  - A license proposal is in the report. No license was published.
+- **App Store Connect:** read with the existing API key, via Screenshot to Calendar's own `Scripts/app-store-connect.py`, using GET requests only; nothing was changed or exposed.
+  - **Home Page** (Mac 1.0) and **Screenshot to Calendar** (iOS 1.0) are approved by App Review and in *Pending Developer Release*: both were submitted November 20 and neither is public. The portfolio said "Waiting for App Review", and the Home Page page said the submission "was rejected". Both now read "Approved, awaiting release", with a new stage label "Approved · awaiting release" (badge still **Work in progress**).
+  - **Top Note** 2.0.0 is also pending developer release; 1.10.3 is live.
+  - **Bench Lens:** Mac 1.1 and iOS Camera 1.1 are *Rejected* with unresolved issues, matching the portfolio.
+  - **Live and matching the portfolio and its links:** Recallable 1.0.4 (Mac), Trackables 1.0.1, Transactions 1.0.0, Better Workspace iOS 1.0.5, Better Signals 1.5.2, MediLedger 1.2.1, Chew Sense 1.0 and Folio Studio 1.0.2.
+  - **Not submitted:** Content Manager, Camera Monitor, Files & Backups, Casino Exit, Opportunity Review and Trackables for Mac, all consistent with their "Testing", "Beta" or "Private" phases.
+  - Better Workspace's Mac App Store version was withdrawn by the developer; the portfolio offers the GitHub release zip, which resolves.
+- **GA4:** read-only verification ([run 48669010849](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48669010849)) shows collection and reporting working, and the daily summary succeeded today. The six dimensions are still missing; no automated credential can create them without a role change (see below).
+- **Lint:** the 5 warnings are fixed, and `npm run lint` is clean.
+  - Three helpers in the daily analytics script were unused since the email redesign (`MANUAL_UTM_DIMENSIONS`, `renderScorecards`, `renderHighlights`) and were removed, along with an unused `warnings` parameter.
+  - Home Page's `<img>` keeps the plain element with the same annotated disable as other static-export pages.
+- **Skipped browser test restored.** "Invalid project ID" had been permanently skipped, because `next dev` answers ungenerated static-export paths with 500.
+  - `scripts/serve-export.py` now serves `404.html` with status 404, as Firebase does.
+  - `tests/export-404.spec.ts` checks unknown project and article paths on all four export browsers.
+  - The production spec checks the live 404.
+  - The default suite now runs 74 tests with 0 skipped.
+- **Tests before deploy:** typecheck; lint (clean); unit (107); Python (203 + 10 subtests, with the new download tests); build; `validate:portfolio` (65 projects, 9 articles, 114 routes); Playwright default (74, 0 skipped); export (40); 3D release (12, including a new verified-download test).
+  - Homebrew's `python3` is now 3.15 without pytest. Run `PATH="$PWD/.venv/bin:$PATH" npm run test:python` (or install pytest for 3.15).
+
+### Needs the owner
+
+- **GitHub Support purge:** GitHub still serves the old commits by exact ID (for example `raw.githubusercontent.com/ZSturman/ZSDynamics-V5.0/386c76d…/content/projects/idea-review/images/board-optimized.webp` returns 200) until GitHub garbage-collects them. Only GitHub Support can purge them. File the request at https://support.github.com/request ("Remove sensitive data" / cached views) while signed in as the repository owner:
+
+  > Repository ZSturman/ZSDynamics-V5.0 (public). I rewrote `main` on 2026-12-10 to remove private screenshots and force-pushed (new tip f7e2df9d6b9535da5730acd02dfd2f6dd78d17e4). Please garbage-collect and purge cached views of these now-unreferenced commits: 386c76db297b92f83547ccbf04aae5cdfb1eba7b, 1c0c358d315c84a229a19b418f95f129fa1fb024, 6c388b77f38920f0abe33b6080dc95904a0841f0, 0b4b00a5146da58a7432128dec353e72c9b2edf8, 1feafab9e4fd3565b3d673f51538440b95cd5d87, 75945a9e9c117ad9d939ec824d42209daf9ca9bb, 2862088453e2ec5dc096004d1ee1803a1d6dda52, 6b4e55982b8b15ad410cdc8c4a6f41553c4d1b1e, 69e6374fac90d660cca86524fbac29c87257c3e7, 9b7e7cc2c3f74598a7181d27a2ef334de0761961, e362bf2e8508fa9cf0e1bd25ef009b04dd10fc11. Sensitive files were under content/projects/idea-review/images/ and public/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/. No pull requests or forks reference them.
+
+  Actions run records for those commits remain in the Actions tab. They contain logs but no image data; deleting them is optional and irreversible, so it was not done.
+- **Third-party copies:** unknown, and outside our control. The repository had no forks, but anyone who cloned or fetched it between December 9 and 10 has the images, as may web archives or code-search caches of GitHub. No way exists to recall those.
+- **App Store releases:** in App Store Connect, release Home Page 1.0 and Screenshot to Calendar 1.0 (and Top Note 2.0.0) when ready: App → version → **Release This Version**. Then set each phase to Released here and in Notion; the portfolio does not claim they are public until then.
+- **GA4 dimensions:** create the six rows yourself (least privilege, no permission change): [steps](analytics/anomalies.md#register-six-event-scoped-custom-dimensions). Alternatively, grant the reporting service account Editor, run the workflow, then return it to Viewer.
+- **3D ownership, units and license:** for each held model, confirm ownership or keep it withheld. Give one real dimension for each metre-scale printable so it can be re-exported in millimetres. Choose a download license; CC BY 4.0 for printables is proposed in [the report](3d-models-download-audit.md#licensing-proposal-not-published). Nothing is published until you decide.
+- **Hue Light Control hardware:** no controller was connected over USB, so no hardware regression ran. The remaining checks are physical: dial feel, OLED, unplug/replug and factory-reset onboarding (device checklist in that repository's `docs/BUILD.md`).
+
+### Repository and deployment status
+
+At the end of this pass, see the final commit and its deploy below. This repository has `main` only on GitHub, one worktree and no stashes. The local repository also holds hidden tool checkpoint refs (`refs/agents/6600f17e…` from October 19, and `refs/codex/*` from October 24 to November 23); they were never pushed and contain no withdrawn images. They were left in place because their tools' sessions may still use them. Delete them with `git update-ref -d <ref>` once you're sure.
+
+---
+
 ## Privacy, cleanup and completeness pass — December 9, 2026 (evening)
 
 Ran alongside the active Idea Review session (`idea-review-82`), which owns the Idea Review and Better Workspace repositories; neither was touched here.
@@ -24,7 +105,7 @@ Ran alongside the active Idea Review session (`idea-review-82`), which owns the 
 
 ### Remaining, deferred or needing the owner
 
-- **Owner decision, Git history:** the seven old screenshots remain in this public repository's history, in commit `386c76d` under `content/projects/idea-review/images/` and `public/projects/idea-review_…/images/` (blobs `01d524f`, `f0362a1`, `6b78a3b`, `135f56b`, `b06448d`, `cee0a6c`, `172ea22`). Removing them needs a history rewrite of `main` and a force push, which was not done without approval. The repository has no forks and no CI artifacts. Safe procedure if approved:
+- **Owner decision, Git history (done December 10: history rewritten, see the section above):** the seven old screenshots remained in this public repository's history, in commit `386c76d` under `content/projects/idea-review/images/` and `public/projects/idea-review_…/images/` (blobs `01d524f`, `f0362a1`, `6b78a3b`, `135f56b`, `b06448d`, `cee0a6c`, `172ea22`). Removing them needs a history rewrite of `main` and a force push, which was not done without approval. The repository has no forks and no CI artifacts. Safe procedure if approved:
   1. Pause other sessions on this repository and take a mirror backup (`git clone --mirror`).
   2. Run `git filter-repo --invert-paths --path-glob '*idea-review*/images/*-optimized.webp'` on a fresh clone, then re-add the current images in one commit. A narrower option is `--strip-blobs-with-ids` with the seven blob IDs, which keeps the current images.
   3. Force-push `main` with `--force-with-lease`, then reset every local clone and worktree to the new `main`.
@@ -33,8 +114,8 @@ Ran alongside the active Idea Review session (`idea-review-82`), which owns the 
   This changes every commit SHA after `386c76d`, including the deployment records in these notes. The Idea Review session identified 14 blobs in total: the seven above, plus seven from `1feafab`/`75945a9` whose demo ideas were modelled on real ones. For `--strip-blobs-with-ids`: `01d524f3937b7d690247fcbb3e1d1077f1270eb9 135f56bd60a033bb59ed477678afa2c5f58e9714 172ea22ba94a1b19605f47928533eff88fbce1d8 2341375fb7074c22fdd7bd01606a5486eaf2e143 65141066cef733c0427751546cfc7d799d94cf76 66e5d470c5eb2322bf1019f12c8a6c18a65fc44e 6b78a3b97a28e91abb1d35bed0fee60316647a81 7f3b4ebf6fc623e44f1582bd9471e577dba9a0ca 8966e647b5c64ebf6fc68d0cd50116303e2c5492 b06448df2de2e7f73c0358be0518eb32b33e3996 cee0a6c6ebf9eb69d85c38dd8a553f07c35f4002 ddac2fb4800bc0d015fa82f62c1d5ef6658030d9 e430d44fab89fbdf23c65b6479e0310f1934335e f0362a1c91baba0adabeb58591eeaf9c4325633a`. All 14 of their URLs return 410.
 - **Idea Review demo data (interim):** the Idea Review session confirmed that eight demo ideas were modelled on real ones: Hear-the-gaps, Lab notebook, Why do cats knead, the gutter pair, Stop-motion explainer, Kitchen timer, Diagram tool like Canva and the widgets' short-film premise. It replaced them with fictional ones. Until the recaptures arrive, the seven screenshots that show them (board, map, scoring, iphone-ipad, widgets-large/medium/small) are withdrawn from the page and repository. Their generation-2 URLs are added to `worker/retired-media` (410). Cover and review-idea show only the Tide-pool idea, which has no real counterpart, and stay. Resolved the same evening: the seven recaptures (Idea Review session branch `claude/idea-review-invented-samples`, `30478de` and `00996d9`; reviewed here, every title invented) shipped in `69e6374` (five) and the following commit (board and map). Cover and review-idea are kept as they are.
 - **Deferred to the Idea Review session:** only its own verification (home-screen widgets need the owner). Idea Review keeps **Work in progress** until that session says it is done. The demo-data replacement and recaptures are complete (see above).
-- **Owner decision, 3D downloads:** no license is stated for the downloadable STLs and GLBs. STL dimensions exported from `.blend` scene units are not re-measured. The catalog (`tools/model-collection/models.json`) marks ownership "unreviewed" for 77 of 79 entries. Nine further entries flagged "preview-only-pending-review" still offer downloads: Robot, Main Character, Grumpy Old Man, Mansion, Mushrooms, Belt Holder, Under-desk Drawer, Arduino Case and Keyboard Riser. Confirm ownership and choose a license (or withdraw their downloads) before calling them releases.
-- **Owner check, App Review:** open App Store Connect for Home Page and Screenshot to Calendar, then update the Notion phase if either was approved or rejected.
+- **Owner decision, 3D downloads (audited December 10; downloads now withheld where unconfirmed, see the section above):** no license is stated for the downloadable STLs and GLBs. STL dimensions exported from `.blend` scene units are not re-measured. The catalog (`tools/model-collection/models.json`) marks ownership "unreviewed" for 77 of 79 entries. Nine further entries flagged "preview-only-pending-review" still offer downloads: Robot, Main Character, Grumpy Old Man, Mansion, Mushrooms, Belt Holder, Under-desk Drawer, Arduino Case and Keyboard Riser. Confirm ownership and choose a license (or withdraw their downloads) before calling them releases.
+- **Owner check, App Review (resolved December 10):** both are approved and pending developer release; see the section above.
 - **Owner action, GA4:** grant Editor and run the workflow, or create the six dimensions by hand ([steps](analytics/anomalies.md#register-six-event-scoped-custom-dimensions)).
 
 ---

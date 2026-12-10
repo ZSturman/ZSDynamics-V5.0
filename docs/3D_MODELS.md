@@ -58,7 +58,9 @@ The standard pre-push media smoke checks remain required.
 
 - Add real print/use photos and identify the versions actually printed. File dates
   establish export recency; no printer-job history was found in the source archive.
-- Confirm authorship/remix sources and choose a license per downloadable release.
+- Confirm authorship/remix sources and choose a license per downloadable release. The
+  [December 10 audit](3d-models-download-audit.md) withholds downloads (`page.download_hold`)
+  until ownership, millimetre units and closed geometry are confirmed, and proposes licenses.
 - Verify millimeter dimensions and fit. Inspect the six edges flagged by the basic
   welded-edge check on the selected Small Drawer top before releasing its STL.
 - Optionally restore missing textures and repair four legacy shape-key files;

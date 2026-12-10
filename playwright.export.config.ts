@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /** Exercise the built files with Firebase-style clean URLs, without Next dev. */
 export default defineConfig({
   testDir: "tests",
-  testMatch: "reliability.spec.ts",
+  testMatch: ["reliability.spec.ts", "export-404.spec.ts"],
   workers: 2,
   timeout: 30000,
   reporter: "list",

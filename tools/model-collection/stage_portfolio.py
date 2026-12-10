@@ -44,10 +44,25 @@ SECTIONS = [  # tab key, label, summary
     ('motion', 'Motion & simulation', 'Keyframed motion studies and physics simulations, playable in the viewer.'),
     ('environments', 'Environments & props', 'Hard-surface architecture, props and lettering studies.'),
     ('science', 'Science visualization', 'Particle physics and Earth-history models, many designed as printed teaching tokens.'),
-    ('products', 'Product design', 'Functional objects designed in Blender for FDM 3D printing. Download the STL to print one.'),
+    ('products', 'Product design', 'Functional objects designed in Blender for FDM 3D printing. STL downloads are offered only where the file is in millimetres and its geometry checks out.'),
 ]
 CHARACTERS = ['robot', 'vic', 'main-character', 'alien', 'grumpy-old-man', 'mantell']  # turntable reel + breakdowns
 DOWNLOAD_NOTE = 'Display GLBs are normalized to a common preview scale.'
+
+
+def offered_downloads(pg: dict) -> list[str]:
+    """Formats the page offers: `page.downloads` minus any `page.download_hold` (ownership, units or geometry review)."""
+    held = set((pg.get('download_hold') or {}).get('formats', []))
+    return [f for f in pg.get('downloads', []) if f not in held]
+
+
+def hold_note(pg: dict) -> str:
+    held = set((pg.get('download_hold') or {}).get('formats', [])) & set(pg.get('downloads', []))
+    if not held:
+        return ''
+    if 'glb' in held:
+        return ' Not offered as a download while its ownership and redistribution rights are reviewed.'
+    return ' The STL is withheld until its print dimensions and geometry are verified.'
 
 
 def copy_download(src: Path, stem: str, suffix: str) -> str:
@@ -219,7 +234,8 @@ def preview_frames(video_url: str, stem: str, count: int = 6) -> list[str]:
 items, thumbs = {}, {}
 for m in models:
     mid, pg = m['id'], m['page']
-    summary = pg.get('summary', '')
+    offered = offered_downloads(pg)
+    summary = pg.get('summary', '') + hold_note(pg)
     resources = []
     if m.get('video'):  # simulations that cannot be exported, shown as their original render
         clip = ROOT / m['source']
@@ -259,7 +275,7 @@ for m in models:
         poster = SHOW / mid / 'film' / f"{m['film'].get('poster', a):04d}.png"
         thumb = publish_image(Image.open(poster), mid, width=1280)
         glb = ROOT / 'docs/inspection' / mid / 'model.glb'
-        if 'glb' in pg.get('downloads', []) and glb.exists():
+        if 'glb' in offered and glb.exists():
             resources.append({'type': 'download', 'category': 'download', 'label': 'Download GLB (animated geometry)',
                               'url': copy_download(glb, mid, '.glb')})
         items[mid] = {'id': mid, 'label': m['title'], 'type': 'video', 'path': f'{base_url}/images/{name}',
@@ -284,7 +300,7 @@ for m in models:
         if not m.get('export_apply'):  # subdivided previews would overstate the base mesh
             summary += f' {tris:,} triangles.'
         path, kind = copy_download(glb, mid, '.glb'), '3d-model'
-        if 'stl' in pg.get('downloads', []):
+        if 'stl' in offered:
             stl = stl_download(m)
             if stl is None:
                 raise ValueError(f'No print file for {mid}')
@@ -292,7 +308,7 @@ for m in models:
             resources.append({'type': 'download', 'category': 'download',
                               'label': ('Download STL files (zip)' if len(m.get('sources_stl') or m.get('sources', [])) > 1 else 'Download STL (zip)') if suffix == '.zip' else 'Download STL',
                               'url': copy_download(stl, f'{mid}-stl', suffix)})
-        if 'glb' in pg.get('downloads', []):
+        if 'glb' in offered:
             resources.append({'type': 'download', 'category': 'download',
                               'label': 'Download GLB (animated)' if clips else 'Download GLB', 'url': path})
     still = thumb

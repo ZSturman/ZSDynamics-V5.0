@@ -143,14 +143,6 @@ export const OPTIONAL_CUSTOM_PARAMETERS = [
   "source_section",
 ];
 
-const MANUAL_UTM_DIMENSIONS = [
-  { key: "source", label: "Manual source", dimension: "sessionManualSource" },
-  { key: "medium", label: "Manual medium", dimension: "sessionManualMedium" },
-  { key: "campaign", label: "Manual campaign", dimension: "sessionManualCampaignName" },
-  { key: "content", label: "Manual content", dimension: "sessionManualAdContent" },
-  { key: "term", label: "Manual term", dimension: "sessionManualTerm" },
-];
-
 export const EVENT_CATALOG = {
   portfolio_route_view: {
     label: "Route view",
@@ -1081,7 +1073,7 @@ function buildHighlights(report) {
   return highlights.slice(0, 5);
 }
 
-async function fetchCustomDimensionBreakdowns(client, propertyId, dateIso, metadata, warnings) {
+async function fetchCustomDimensionBreakdowns(client, propertyId, dateIso, metadata) {
   const availability = getCustomDimensionAvailability(metadata.dimensions);
   const breakdowns = {};
 
@@ -1855,7 +1847,7 @@ export async function buildDailyAnalyticsReport(options) {
     fetchContent(resilientClient, propertyId, dateIso, catalog, warnings),
     fetchEvents(resilientClient, propertyId, dateIso, warnings),
     fetchAudience(resilientClient, propertyId, dateIso, metadata, warnings),
-    fetchCustomDimensionBreakdowns(resilientClient, propertyId, dateIso, metadata, warnings),
+    fetchCustomDimensionBreakdowns(resilientClient, propertyId, dateIso, metadata),
     fetchJourneyInsights(resilientClient, propertyId, dateIso, metadata, warnings),
     fetchAttentionInsights(resilientClient, propertyId, dateIso, metadata, warnings),
     fetchMediaInsights(resilientClient, propertyId, dateIso, metadata, warnings),
@@ -1992,37 +1984,6 @@ function renderTable(headers, rows) {
       .join("")}</tr>`)
     .join("");
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden">${`<thead><tr style="background:#f8fafc">${head}</tr></thead><tbody>${body}</tbody>`}</table>`;
-}
-
-function renderScorecards(scorecards) {
-  const cells = scorecards
-    .map((card) => {
-      const prevColor = card.previousTone === "positive" ? "#047857" : card.previousTone === "negative" ? "#b91c1c" : "#64748b";
-      const avgColor = card.prior7Tone === "positive" ? "#047857" : card.prior7Tone === "negative" ? "#b91c1c" : "#64748b";
-      return `<td width="33.333%" style="padding:8px;vertical-align:top">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #e2e8f0;border-radius:8px;background:#ffffff">
-          <tr><td style="padding:14px">
-            <div style="color:#64748b;font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.04em">${escapeHtml(card.label)}</div>
-            <div style="margin-top:6px;color:#0f172a;font-size:26px;line-height:32px;font-weight:700">${escapeHtml(card.display)}</div>
-            <div style="margin-top:8px;color:${prevColor};font-size:12px;line-height:17px">Prev day: ${escapeHtml(card.previousDelta)}</div>
-            <div style="color:${avgColor};font-size:12px;line-height:17px">7-day avg: ${escapeHtml(card.prior7Delta)}</div>
-          </td></tr>
-        </table>
-      </td>`;
-    });
-
-  const rows = [];
-  for (let i = 0; i < cells.length; i += 3) {
-    rows.push(`<tr>${cells.slice(i, i + 3).join("")}</tr>`);
-  }
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${rows.join("")}</table>`;
-}
-
-function renderHighlights(highlights) {
-  if (highlights.length === 0) return renderEmpty("No highlights available yet.");
-  return `<ul style="margin:0;padding:0 0 0 18px;color:#0f172a;font-size:14px;line-height:21px">${highlights
-    .map((highlight) => `<li style="margin:0 0 7px">${escapeHtml(highlight)}</li>`)
-    .join("")}</ul>`;
 }
 
 function getRenderableTrafficQuality(report) {

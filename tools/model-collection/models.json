@@ -137,7 +137,15 @@
         "downloads": [
           "glb"
         ],
-        "card_loop": "seq:Walking:1-25x2,Robot Wave:1-62,Robot Dance:1-49"
+        "card_loop": "seq:Walking:1-25x2,Robot Wave:1-62,Robot Dance:1-49",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       },
       "authored_clips": [
         {
@@ -1504,7 +1512,15 @@
         "downloads": [
           "glb"
         ],
-        "card_loop": "seq:Walk:1-25x2,MC Wave:1-62,Run:1-14x2"
+        "card_loop": "seq:Walk:1-25x2,MC Wave:1-62,Run:1-14x2",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       },
       "clean_scene": true,
       "authored_clips": [
@@ -1850,7 +1866,15 @@
         "downloads": [
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       },
       "look_zones": {
         "Character": [
@@ -2007,7 +2031,15 @@
         "downloads": [
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -2049,7 +2081,15 @@
         "downloads": [
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -2084,7 +2124,15 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -2115,9 +2163,20 @@
         "section": "products",
         "order": 1,
         "one_liner": "Designed for 3D printing",
-        "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part. Not offered as a download until the source of its wall-hook geometry is confirmed.",
-        "downloads": [],
-        "card_loop": false
+        "summary": "A compact wall hook with a curved support, refined from a taller earlier version to this shorter printable part.",
+        "downloads": [
+          "stl",
+          "glb"
+        ],
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: source contains GeometricWallHook_V1 objects of unconfirmed origin.",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -2203,7 +2262,15 @@
           "stl",
           "glb"
         ],
-        "card_loop": "scene:1-96:2"
+        "card_loop": "scene:1-96:2",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       },
       "explode": {
         "frames": 96
@@ -2252,7 +2319,15 @@
           "stl"
         ],
         "card_loop": false,
-        "status": "Work in progress"
+        "status": "Work in progress",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review; STL is also not in millimetres (0.59 x 1.09 x 0.16 units).",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -2319,7 +2394,15 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: catalog publication is preview-only-pending-review.",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -3813,7 +3896,15 @@
           "glb"
         ],
         "card_loop": "seq:Walking:1-25x2,Robot Dance:1-49",
-        "status": "Claude × Zachary Sturman"
+        "status": "Claude × Zachary Sturman",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: remake of Robot, which is pending review.",
+          "since": "2026-12-10"
+        }
       },
       "append_actions": [
         {
@@ -4050,7 +4141,15 @@
           "glb"
         ],
         "card_loop": "scene:1-96:2",
-        "status": "Claude × Zachary Sturman"
+        "status": "Claude × Zachary Sturman",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: remake of Arduino Case, which is pending review.",
+          "since": "2026-12-10"
+        }
       }
     },
     {
@@ -4670,7 +4769,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.2 x 0.2 x 0.02 units.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Circle",
@@ -4708,7 +4814,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.13 x 0.04 x 0.06 units.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "DownQuarkFinal"
@@ -4745,7 +4858,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, so the file is 0.12 x 0.05 x 0.04 units (a slicer reads millimetres); 26 open edges.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "CharmQuark"
@@ -4829,7 +4949,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL not printable as is: 322 open edges; units unverified (scene in metres, 11 x 11 x 4.98 units).",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "001. Base",
@@ -5319,7 +5446,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL not printable: the exported token has zero thickness (0.03 x 0.03 x 0.0 units).",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Circle"
@@ -5726,7 +5860,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units unverified: scene in metres, file is 0.43 x 2.48 x 1.05 units, implausible at either scale.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Cube"
@@ -5763,7 +5904,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.03 x 0.14 x 0.10 units; 4,890 non-manifold edges.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "NeeeewTuuuubes"
@@ -5800,7 +5948,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units unverified: scene in metres but the file is 200 x 200 x 309 units, implausible for a pen cup at either scale.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "FULL_Honey_Body_separate_atomic_symbol"
@@ -5949,7 +6104,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.18 x 0.04 x 0.14 units.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Export1.001",
@@ -6137,7 +6299,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL not watertight: 15 open edges.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Printable/new"
@@ -6175,7 +6344,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units unverified: scene in metres, file is 16.25 x 18.27 x 7.24 units.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Structure"
@@ -6320,7 +6496,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units unverified: scene in metres, file is 0.55 x 0.55 x 1.64 units, implausible at either scale.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "untitled-Circle"
@@ -6474,7 +6657,15 @@
           "glb"
         ],
         "card_loop": false,
-        "status": "Tutorial"
+        "status": "Tutorial",
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: made from a tutorial; the source uses the BlenderFastTrack_Sword tutorial textures and a starter-kit HDRI.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Cube",
@@ -6608,7 +6799,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.08 x 0.07 x 0.01 units; 24 open edges.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "QuarksHALFSIZEDTITLE",
@@ -6684,7 +6882,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.04 x 0.04 x 0.01 units; 11 open edges.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Ancestor of Mitochondria?.001"
@@ -6721,7 +6926,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.24 x 0.14 x 0.02 units; 8 open edges.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Circle"
@@ -6753,12 +6965,20 @@
         "section": "science",
         "order": 14,
         "one_liner": "Casting mold",
-        "summary": "A 5 cm mold for casting the evolution-of-life circles.",
+        "summary": "A mold for casting the evolution-of-life circles.",
         "downloads": [
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl",
+            "glb"
+          ],
+          "reason": "Ownership or redistribution rights not established: lettering uses an Arial Narrow font file downloaded from an unofficial source; STL is also in metres (0.04 x 0.04 x 0.01).",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Molds-3 5cm"
@@ -6951,7 +7171,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL geometry: 11,060 of 14,916 triangles are degenerate and 2,212 edges are non-manifold.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "3/8 adapter.003"
@@ -6988,7 +7215,14 @@
           "stl",
           "glb"
         ],
-        "card_loop": false
+        "card_loop": false,
+        "download_hold": {
+          "formats": [
+            "stl"
+          ],
+          "reason": "STL units: scene in metres, file is 0.07 x 0.07 x 0.03 units.",
+          "since": "2026-12-10"
+        }
       },
       "objects": [
         "Circle"
