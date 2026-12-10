@@ -6965,6 +6965,18 @@
         "label": "Reviewing an idea: the capture shown as it was saved, its Better Workspace score, priority and the next scoring question"
       },
       {
+        "id": "board",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-vbd3075ea-optimized.webp",
+        "label": "The board: every idea as a card that looks like what it is — sticky notes, pages, photo walls, code, links and bare titles"
+      },
+      {
+        "id": "map",
+        "type": "image",
+        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-vb723424a-optimized.webp",
+        "label": "The map: scored ideas plotted by value against ease, with a suggestion for each quadrant"
+      },
+      {
         "id": "scoring",
         "type": "image",
         "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v42810f98-optimized.webp",
