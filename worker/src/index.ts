@@ -1,3 +1,4 @@
+import { checkMissedPosts, type MissedPostsEnv } from "./missed-posts";
 import { sendEmail, escapeHtml } from "./mail";
 import {
   handleIntake,
@@ -34,7 +35,7 @@ import { handleAppApi, type AppApiEnv } from "./app-api";
  * subscribers receive new-writing emails. Request bodies are never logged.
  */
 
-export interface Env extends IntakeEnv, SessionEnv, AppApiEnv {
+export interface Env extends IntakeEnv, SessionEnv, AppApiEnv, MissedPostsEnv {
   // vars
   ALLOWED_ORIGINS: string;
   CONTACT_FROM_EMAIL: string;
@@ -352,5 +353,13 @@ export default {
   async scheduled(event: ScheduledController, env: Env): Promise<void> {
     await runIntakeJobs(env, event.cron === "0 * * * *");
     if (event.cron === "0 * * * *") await pruneSessionData(env);
+    // Every 15 minutes; independent of the Pi publisher and the Content Manager apps.
+    if (event.cron === "*/5 * * * *" && new Date(event.scheduledTime).getUTCMinutes() % 15 < 5) {
+      try {
+        console.log(JSON.stringify({ event: "missed_posts_check", ...(await checkMissedPosts(env, new Date(event.scheduledTime))) }));
+      } catch (error) {
+        console.log(JSON.stringify({ event: "missed_posts_check", status: "error", error: String(error) }));
+      }
+    }
   },
 } satisfies ExportedHandler<Env>;
