@@ -15,6 +15,20 @@ Every model stays viewable: the page still shows its render, card loop and inter
 
 Holds live in each catalog entry as `page.download_hold` (`formats`, `reason`, `since`). `page.downloads` keeps the intended formats, so lifting a hold is one deletion. `stage_portfolio.py` offers only `downloads` minus held formats and appends a short visitor-facing note. Both catalogs were updated: this repository's copy and the archive's `catalog/models.json`, which staging reads (the archive copy before this change is `catalog/models.before-2026-12-10.json`). The December 9 Purse Holder withdrawal had only been made in the repository copy, so a re-stage would have restored its downloads. `tests_python/test_model_downloads.py` now fails if a page offers a held format, a pending-review model offers anything, a held model lacks the note, or an offered STL is flat, under 10 mm across or has open edges.
 
+## December 11 follow-up
+
+The local 3D archive has a private per-model release review and two millimetre STL
+candidates. The Standard Model Disc uses an exact union of two intersecting
+shells. Its exterior bounds are unchanged at 199.87 × 199.87 × 16.42 mm. Riser Feet
+measure 67.69 × 67.69 × 28.72 mm from the saved metric scene. Both are bed-aligned,
+single-shell meshes with consistent winding and zero measured open edges,
+non-manifold edges, degenerate triangles or non-adjacent triangle intersections.
+Print fit and licensing remain open.
+
+The current local Triceratops Token STL is 0.002591 m thick and has open edges. That
+observed revision supersedes the earlier flat-export observation for the local
+archive. The holds and public download catalog stayed in effect.
+
 ## Method
 
 - **Provenance:** every `.blend` source was opened headless in Blender 5.3 (`--factory-startup --disable-autoexec`, never saved). The scan recorded linked libraries, marked assets, image paths, fonts, text blocks, object, material, node-group, collection and action names, armature bone names (looking for Mixamo's `mixamorig` prefix) and custom properties. Names were matched against known stock sources (Mixamo, Thingiverse, Sketchfab, Poly Haven, BlenderKit, tutorials, "remix", "_V1" suffixes). Source folders were checked for README, license, URL and attribution files. The `_Third-Party Assets/` folder (Blender asset library, downloaded models, geometry-node demos, Mixamo Xbot, Thingiverse 1997048) is not used by any published entry.

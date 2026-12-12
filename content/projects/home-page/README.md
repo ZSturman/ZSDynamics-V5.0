@@ -8,6 +8,6 @@ Today keeps configured cards together. Updates provides a searchable action cent
 
 Participating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.
 
-App Review approved Home Page 1.0 for the Mac App Store (submitted November 20, 2026); it has not been released to the public yet. Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.
+[Home Page 1.0 is available on the Mac App Store](https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12). Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.
 
 [Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)

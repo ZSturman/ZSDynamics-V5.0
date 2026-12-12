@@ -214,7 +214,7 @@ The report serializes GA4 Data API calls, memoizes identical requests for one ru
 
 ## Recommended GA4 custom dimensions
 
-The site forwards event parameters with every custom analytics event, but GA4 Data API can only break them out if they are registered as event-scoped custom dimensions. Register these parameter names in GA4 Admin -> Custom definitions for the richest daily email:
+The site forwards event parameters with every custom analytics event, but GA4 Data API can only break them out if they are registered as event-scoped custom dimensions. Manage these parameters in GA4 Admin → Custom definitions for the daily email. The six rollout dimensions were registered and verified on December 11, 2026. [Registration evidence](../analytics/anomalies.md#six-ga4-event-scoped-custom-dimensions).
 
 | Parameter | Why it helps |
 | --- | --- |
@@ -226,6 +226,7 @@ The site forwards event parameters with every custom analytics event, but GA4 Da
 | `previous_page_group`, `previous_page_slug`, `route_step`, `viewport_category`, `route_surface`, `modal_context` | Aggregate visitor journey paths and modal/full-page browsing context. |
 | `section_key`, `section_label`, `item_id`, `item_type`, `item_label`, `collection_key`, `media_role` | Section, collection item, asset, work-log, related article, and media exposure. |
 | `scroll_percent`, `engagement_bucket`, `visible_time_sec`, `progress_percent`, `interaction_type` | Scroll depth, dwell-time buckets, media progress, and action-flow detail. |
+| `product_slug`, `action_type` | Product views and store, demo, download and repository actions. |
 | `filter_type`, `filter_value` | Which archive filters and search keywords visitors use. |
 | `destination_category`, `source_section` | What an action opened (repository, App Store, download, demo…) and which section contained the clicked link. New November 23, 2026. |
 | `qa_run` | Isolating a controlled QA visit in the verification workflow. |
@@ -235,7 +236,7 @@ If these dimensions are missing, the daily email still sends. It will show built
 
 ## Product and content reliability cycle
 
-No additional environment variables are required. Register Event-scoped `product_id`, `product_slug`, `action_type`, and `log_id` in GA4 Admin alongside `surface`. Product IDs are existing project IDs from the Workspace-generated manifest. Missing product dimensions produce one actionable unavailable-section warning; the email still includes other available data.
+The product-activity table uses the registered Event-scoped `product_slug`, `action_type`, and `surface`. The implementation also sends existing project IDs and work-log IDs where applicable. The email still includes other available data if a custom breakdown is temporarily unavailable.
 
 - `product_view`: product landing/demo route visit, with stable ID/slug and surface.
 - `project_resource_click`: one canonical action event, enhanced with `action_type` (`store`, `download`, `demo`, `source`, `external`, `internal`), product context when applicable, and surface. Generic outbound tracking does not emit a second event for the same product action.

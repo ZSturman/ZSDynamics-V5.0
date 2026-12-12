@@ -3577,7 +3577,7 @@
     "featured": true,
     "featuredOrder": 1,
     "createdAt": "2025-07-03",
-    "updatedAt": "2026-03-08",
+    "updatedAt": "2026-12-11",
     "isPublic": true,
     "tags": [
       "iOS",
@@ -3595,7 +3595,7 @@
     "genres": [],
     "topics": [],
     "subjects": [],
-    "description": "",
+    "description": "Top Note 2.0.0 is available on the App Store. Up Next brings notes, flashcards and to-dos together, with spaced repetition for study and optional Apple Reminders sync for to-dos.",
     "story": "",
     "images": {
       "hero": "hero-vcde9bc6f.png",
@@ -3645,6 +3645,13 @@
     "readme": {
       "content": "# Top Note\n\nTop Note is a widget-first productivity app that keeps you focused on what’s next—literally one thing at a time. Instead of endless to‑do lists you never look at, Top Note presents a single reminder, flashcard, or note right on your Home Screen widget.\n\nDownload on the App Store:\nhttps://apps.apple.com/us/app/top-note/id6742725271\n\n## Why it works\nTop Note introduces gentle friction: there’s no long list to cherry-pick from. You must either complete the next item or see it again soon, keeping important tasks and knowledge top-of-mind without overwhelming you.\n\n## Core features\n- One-at-a-time reminders — No scrolling, no distraction.  \n- Skip & repeat — Skipped items return sooner so you can’t forget them.  \n- Spaced repetition flashcards — Boost memory and recall with confidence-rated reviews.  \n- Widget-first design — Most interactions happen directly from the Home Screen.  \n- Flexible notes — Keep quotes, mantras, micro-goals, or short reminders visible all day.  \n- Simple setup — Configure everything in the main app; use it primarily from the widget.\n\n## Perfect for\n- People who ignore traditional reminders.  \n- Habit building and routine reinforcement.  \n- Quick study sessions with spaced repetition.  \n- Keeping a short note or mantra in plain sight.\n\n## Quick start\n1. Install Top Note from the App Store.  \n2. Open the app and create a note, reminder, or flashcard.  \n3. Add the Top Note widget to your Home Screen.  \n4. Use the widget to complete, skip, or review the single item it shows.\n\n## Privacy\nTop Note is designed for simplicity; local-first storage is preferred where possible. Consult the app’s privacy settings for details on syncing and backups.\n\n## Feedback & support\nFor bugs, feature requests, or support, use the contact option inside the app or submit feedback through the App Store page.",
       "sourceUrl": "https://github.com/ZSturman/TopNote/blob/main/README.md"
+    },
+    "application": {
+      "landingPath": "/projects/top-note",
+      "platforms": [
+        "iPhone",
+        "iPad"
+      ]
     }
   },
   {
@@ -6603,18 +6610,23 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Approved, awaiting release",
+    "phase": "Released",
     "featured": false,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-11-19",
+    "updatedAt": "2026-12-11",
     "application": {
       "landingPath": "/home-page",
       "platforms": [
-        "macOS 14.4+ (private beta)"
+        "macOS 14.4+"
       ]
     },
     "resources": [
+      {
+        "type": "apple",
+        "label": "Mac App Store",
+        "url": "https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12"
+      },
       {
         "type": "visit",
         "label": "Explore Home Page",
@@ -6635,7 +6647,7 @@
       "icon": "images/app-icon-vdb1072b4.png"
     },
     "readme": {
-      "content": "# Home Page\n\nA native macOS 14.4+ workspace for app updates, configurable cards, Shortcuts, and small source-owned actions.\n\n![Actual first-run screen from an isolated preview; no live source data](/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup-v03538104.jpg)\n\nToday keeps configured cards together. Updates provides a searchable action center; Apps & Setup guides connection access and verification. Create multiple cards for a source, choose their height and visible actions, or add simple application, website and Shortcut launchers.\n\nParticipating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.\n\nApp Review approved Home Page 1.0 for the Mac App Store (submitted November 20, 2026); it has not been released to the public yet. Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.\n\n[Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)\n",
+      "content": "# Home Page\n\nA native macOS 14.4+ workspace for app updates, configurable cards, Shortcuts, and small source-owned actions.\n\n![Actual first-run screen from an isolated preview; no live source data](/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup-v03538104.jpg)\n\nToday keeps configured cards together. Updates provides a searchable action center; Apps & Setup guides connection access and verification. Create multiple cards for a source, choose their height and visible actions, or add simple application, website and Shortcut launchers.\n\nParticipating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.\n\n[Home Page 1.0 is available on the Mac App Store](https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12). Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.\n\n[Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)\n",
       "sourceUrl": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/README.md"
     }
   },
@@ -7320,15 +7332,15 @@
     "subtitle": "From a screenshot. Into your day.",
     "summary": "A private iPhone app that turns screenshots into editable Calendar events and Reminders, with on-device text recognition and remembered corrections.",
     "oneLiner": "Turn captured details into reviewed plans on iPhone.",
-    "description": "Import screenshots, files or text, review dates and destinations, then save to Calendar or Reminders. Native TipKit guidance reveals the next step as you work. Title and location corrections are remembered locally. App Review approved the first App Store release (version 1.0, submitted November 20, 2026); it has not been released to the public yet.",
+    "description": "Import screenshots, files or text, review dates and destinations, then save to Calendar or Reminders. Native TipKit guidance reveals the next step as you work. Title and location corrections are remembered locally. Version 1.0 is available on the App Store.",
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Approved, awaiting release",
+    "phase": "Released",
     "isPublic": true,
     "featured": false,
     "createdAt": "2026-11-01",
-    "updatedAt": "2026-11-20",
+    "updatedAt": "2026-12-11",
     "tags": [
       "SwiftUI",
       "iOS",
@@ -7353,6 +7365,11 @@
       "banner": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-v8b264ca9-optimized.webp"
     },
     "resources": [
+      {
+        "type": "apple",
+        "label": "App Store",
+        "url": "https://apps.apple.com/us/app/screenshot-to-calendar/id6829432860"
+      },
       {
         "type": "website",
         "label": "Setup & support",
@@ -7435,7 +7452,7 @@
       }
     ],
     "readme": {
-      "content": "# Screenshot to Calendar\n\nFrom a screenshot. Into your day. A private iPhone app for turning captured schedules, appointments and tasks into Calendar events and Reminders.\n\nRequires iOS 17 or later. App Review approved the first App Store release, version 1.0 (submitted November 20, 2026); it has not been released to the public yet.\n\n## Bring it in, make it yours\n\nChoose up to 20 screenshots from Photos or Files, paste text, or add an item manually. Apple Vision reads screenshots on the iPhone. Review dates, overnight times, the time zone and destination before saving. Uncertain suggestions stay in Needs review until checked.\n\nA first-launch introduction and native TipKit guidance reveal import, review, remembered corrections and saving at the relevant stage. Rename a matching title or add a location, leave Remember enabled and tap Done to suggest those details next time. Dates are always read again.\n\nNothing is added to Calendar or Reminders until you tap Save. Duplicate checks protect against repeated imports. Preferences and drafts stay local. Optional place search connects directly to Apple Maps; Calendar and Reminders use the sync settings of your chosen accounts.\n\n## Limits\n\nEnglish recognition and deterministic parsing do not understand every layout. Check all suggestions. There is no share extension, background screenshot monitoring, recurrence extraction or automatic reconciliation of changed schedules. Local preferences do not sync across devices.\n\n[Setup & support](/screenshot-to-calendar/support) · [Privacy policy](/screenshot-to-calendar/privacy)\n",
+      "content": "# Screenshot to Calendar\n\nFrom a screenshot. Into your day. A private iPhone app for turning captured schedules, appointments and tasks into Calendar events and Reminders.\n\nRequires iOS 17 or later. [Version 1.0 is available on the App Store](https://apps.apple.com/us/app/screenshot-to-calendar/id6829432860).\n\n## Bring it in, make it yours\n\nChoose up to 20 screenshots from Photos or Files, paste text, or add an item manually. Apple Vision reads screenshots on the iPhone. Review dates, overnight times, the time zone and destination before saving. Uncertain suggestions stay in Needs review until checked.\n\nA first-launch introduction and native TipKit guidance reveal import, review, remembered corrections and saving at the relevant stage. Rename a matching title or add a location, leave Remember enabled and tap Done to suggest those details next time. Dates are always read again.\n\nNothing is added to Calendar or Reminders until you tap Save. Duplicate checks protect against repeated imports. Preferences and drafts stay local. Optional place search connects directly to Apple Maps; Calendar and Reminders use the sync settings of your chosen accounts.\n\n## Limits\n\nEnglish recognition and deterministic parsing do not understand every layout. Check all suggestions. There is no share extension, background screenshot monitoring, recurrence extraction or automatic reconciliation of changed schedules. Local preferences do not sync across devices.\n\n[Setup & support](/screenshot-to-calendar/support) · [Privacy policy](/screenshot-to-calendar/privacy)\n",
       "sourceUrl": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/README.md"
     }
   },

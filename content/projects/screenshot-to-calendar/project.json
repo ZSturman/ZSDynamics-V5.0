@@ -7,15 +7,15 @@
   "subtitle": "From a screenshot. Into your day.",
   "summary": "A private iPhone app that turns screenshots into editable Calendar events and Reminders, with on-device text recognition and remembered corrections.",
   "oneLiner": "Turn captured details into reviewed plans on iPhone.",
-  "description": "Import screenshots, files or text, review dates and destinations, then save to Calendar or Reminders. Native TipKit guidance reveals the next step as you work. Title and location corrections are remembered locally. App Review approved the first App Store release (version 1.0, submitted November 20, 2026); it has not been released to the public yet.",
+  "description": "Import screenshots, files or text, review dates and destinations, then save to Calendar or Reminders. Native TipKit guidance reveals the next step as you work. Title and location corrections are remembered locally. Version 1.0 is available on the App Store.",
   "domain": "Technology",
   "category": "Application",
   "status": "Active",
-  "phase": "Approved, awaiting release",
+  "phase": "Released",
   "isPublic": true,
   "featured": false,
   "createdAt": "2026-11-01",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-11",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -40,6 +40,11 @@
     "banner": "/projects/screenshot-to-calendar_e8bdde7e-5fc7-5443-b0ce-321f3b697fd3/images/cover-optimized.webp"
   },
   "resources": [
+    {
+      "type": "apple",
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/screenshot-to-calendar/id6829432860"
+    },
     {
       "type": "website",
       "label": "Setup & support",

@@ -32,7 +32,7 @@ Home introduces the portfolio and highlights selected projects. Work includes th
 
 `/apps` reads application membership, platforms, and actions from the same Workspace-generated project manifest used by the archive. Authored entries and reviewed additions remain in `content/projects/` and `content/project-updates.json`; there is no separate product catalog. Preserve stable project IDs when updating these records.
 
-The October 31 app refresh adds Trackables, iPhone Microscope, Camera Monitor, Files & Backups and Casino Exit, and updates Home Page, ChewSense and existing app availability. Public Store releases, pending reviews and private TestFlight builds are described separately. Source content and public JSON output stay synchronized.
+Home Page 1.0, Screenshot to Calendar 1.0 and Top Note 2.0.0 are available on the App Store. The Apps directory links to each listing. [Native app release record](docs/NATIVE_APP_RELEASES.md).
 
 Articles support shareable search, series/tag/project filters, view and sort state. Work-log links use `/work-logs?project=<slug>&tab=activity&log=<existing-id>` and preserve browser history. Durations distinguish recorded, calculated, estimated, and unavailable values. The shared primary navigation works across indexes, products, demos, and professional pages.
 

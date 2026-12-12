@@ -2,7 +2,7 @@
 
 From a screenshot. Into your day. A private iPhone app for turning captured schedules, appointments and tasks into Calendar events and Reminders.
 
-Requires iOS 17 or later. App Review approved the first App Store release, version 1.0 (submitted November 20, 2026); it has not been released to the public yet.
+Requires iOS 17 or later. [Version 1.0 is available on the App Store](https://apps.apple.com/us/app/screenshot-to-calendar/id6829432860).
 
 ## Bring it in, make it yours
 

@@ -12,26 +12,22 @@ The [requested three-day workflow run](https://github.com/ZSturman/ZSDynamics-V5
 
 Historical GA4 aggregates remain available. Individual paths, engagement and traffic-quality classification start at the first-party rollout. No first-party evidence exists for November 22.
 
-## Register six event-scoped custom dimensions
+## Six GA4 event-scoped custom dimensions
 
-The live metadata showed **35 of 50** event-scoped dimensions in use and **six** missing from the recommended list. The previous list of seven mixed scope: `product_id`, `log_id` and `qa_run` are optional parameters outside this registration set, while `destination_category` and `source_section` belong in it. `product_slug` and `action_type` enable the product-activity table. The other four improve click and filter breakdowns. First-party collection does not depend on these definitions.
+All six definitions below were registered on December 11, 2026 in the
+zacharysturman.com property **453629949** (account **324710512**, web measurement
+ID `G-DGWTLKCFD9`). An existing signed-in administrator performed the change.
+The reporting account kept its Viewer role.
 
-The reporting service account could list definitions, but its [authorized creation attempt](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/45293343552) returned **403 PERMISSION_DENIED** before creating any dimensions.
-
-Rechecked December 9, 2026 ([run](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48445248704)): all six are still missing. The service account can still read definitions (HTTP 200), and it has only the `Viewer` role documented in `docs/setup/analytics.md`, so it cannot create them. No other credential available to automation has edit access.
-
-Rechecked December 10, 2026 ([run 48669010849](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48669010849), read-only): still missing; collection and reporting are healthy (63 page views, 33 sessions and every expected event over three days; the daily summary ran successfully that day). No automated credential can register them without a role change: the only Google credential on the development Mac is the Firebase CLI login, whose standard OAuth scopes do not include Google Analytics edit access (it was not repurposed), and the reporting service account is a Viewer.
-
-**Least-privilege path (recommended):** create the six rows yourself with your existing Administrator or Editor access using the manual steps below. No account's permissions change.
-
-Alternative: give the reporting service account the **Editor** role temporarily, let the workflow create the rows, then set it back to **Viewer** at once. Creating custom definitions requires the Editor role or above; the Viewer role cannot.
-
-1. In GA4, open **Admin → Property → Property access management** for property 453629949.
-2. Find the `…@….iam.gserviceaccount.com` member (its address is the `client_email` in the `GA_SERVICE_ACCOUNT_JSON` repository secret), change its role from Viewer to **Editor**, and save.
-3. Run `gh workflow run analytics-verify.yml -f days=3 -f register_dimensions=true`, or start **Analytics verification** in GitHub Actions with **Register the six approved Portfolio GA4 event dimensions** checked. It creates only the missing rows below, skips ones already registered, and refuses any property other than 453629949.
-4. Set the role back to **Viewer** immediately afterwards; reporting needs only Viewer.
-
-Manual steps: sign in with an Editor or Administrator role, open the **zacharysturman.com GA4 property 453629949** (web measurement ID `G-DGWTLKCFD9`), then go to **Admin → Data display → Custom definitions → Create custom dimension**. Set **Scope** to **Event** for each row.
+The signed-in Custom definitions list and the
+[read-only verification run](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48914009306)
+both confirmed **41 of 50** active event-scoped definitions. The workflow's
+recommended list is complete and the Admin API read returned HTTP 200. GA4
+reported 51 page views, 29 sessions, and the expected filter, resource and product
+events in the three-day check. Automated QA continued to suppress production
+traffic. New dimension values need fresh visitor events and up to 48 hours of
+processing. This run verifies registration and aggregate collection. The November 22
+data cannot be backfilled with these dimensions.
 
 | Display name | Event parameter | Description |
 | --- | --- | --- |
@@ -42,4 +38,13 @@ Manual steps: sign in with an Editor or Administrator role, open the **zacharyst
 | Filter type | `filter_type` | Type of portfolio filter changed, such as category, tag, year or search. |
 | Filter value | `filter_value` | Instrumented value of the selected portfolio filter. |
 
-After saving, confirm the six rows in Custom definitions. Allow 24–48 hours for reporting, then run `gh workflow run analytics-verify.yml -f days=3` and check that **Recommended but missing** is empty. Definitions apply to newly processed event data and cannot provide the custom breakdown for November 22. [Google’s custom dimension guidance](https://support.google.com/analytics/answer/14240153).
+Run `gh workflow run analytics-verify.yml -f days=3 -f check_admin=true` after
+processing. Expect no missing recommended dimensions. Compare the relevant
+breakdowns once eligible events have occurred. The first-party collector continues
+to record these event values independently. [Google Analytics guidance](https://support.google.com/analytics/answer/14240153)
+
+Earlier read-only checks found 35 definitions on
+[December 9](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48445248704)
+and [December 10](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48669010849).
+The previous attempt with the Viewer reporting account returned
+[HTTP 403](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/45293343552).

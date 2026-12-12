@@ -9,18 +9,23 @@
   "domain": "Technology",
   "category": "Application",
   "status": "Active",
-  "phase": "Approved, awaiting release",
+  "phase": "Released",
   "featured": false,
   "isPublic": true,
   "createdAt": null,
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-11",
   "application": {
     "landingPath": "/home-page",
     "platforms": [
-      "macOS 14.4+ (private beta)"
+      "macOS 14.4+"
     ]
   },
   "resources": [
+    {
+      "type": "apple",
+      "label": "Mac App Store",
+      "url": "https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12"
+    },
     {
       "type": "visit",
       "label": "Explore Home Page",
