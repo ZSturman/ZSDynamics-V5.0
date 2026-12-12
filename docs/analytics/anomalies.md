@@ -25,7 +25,7 @@ both confirmed **41 of 50** active event-scoped definitions. The workflow's
 recommended list is complete and the Admin API read returned HTTP 200. GA4
 reported 51 page views, 29 sessions, and the expected filter, resource and product
 events in the three-day check. Automated QA continued to suppress production
-traffic. New dimension values need fresh visitor events and up to 48 hours of
+traffic. The [daily report dry run](https://github.com/ZSturman/ZSDynamics-V5.0/actions/runs/48914662606) rendered both reports with first-party coverage and zero warnings. New dimension values need fresh visitor events and up to 48 hours of
 processing. This run verifies registration and aggregate collection. The November 22
 data cannot be backfilled with these dimensions.
 
