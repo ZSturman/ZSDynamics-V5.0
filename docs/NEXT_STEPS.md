@@ -15,8 +15,9 @@ before deploying with `npm run deploy`.
 
 Use a Notion internal integration with only Read content enabled and access
 granted at the Social Posts database. From the repository root run
-`bash worker/scripts/configure-missed-post-alerts.sh` and paste the secret
-at its hidden prompt. Watch `npx --no-install wrangler tail zacharysturman-api`
+`bash worker/scripts/configure-missed-post-alerts.sh` and paste the database link
+and integration secret at the hidden prompts. Both Worker bindings are stored
+as Cloudflare secrets. Watch `npx --no-install wrangler tail zacharysturman-api`
 from `worker/` for `missed_posts_check`. A successful query reports `none`,
 `emailed`, or `deduplicated`. The contact-form Notion health flag is separate.
 

@@ -33,8 +33,6 @@ PUBLIC_API_URL = "https://api.zacharysturman.com"
 NOTION_MESSAGES_DATABASE_ID = "72ce9e577255443a85a9abda87af675b"
 NOTION_MESSAGES_DATA_SOURCE_ID = "cf02a9bf-bd99-411c-8452-abb5d68d7ccb"
 NOTION_SUBSCRIBERS_DATA_SOURCE_ID = "22e3b233-380e-4f23-963a-1510bd0ceb43"
-# Content Manager Social Posts (read with the separate read-only SOCIAL_NOTION_TOKEN secret).
-SOCIAL_POSTS_DATA_SOURCE_ID = "9d4aec94-4d3c-8278-af03-0765521ce505"
 # First-party session analytics (worker/src/sessions.ts). Session rows and
 # events are deleted after this many days by the hourly cron.
 SESSION_RETENTION_DAYS = "30"
@@ -48,6 +46,8 @@ SESSION_DAILY_SESSION_CAP = "3000"
 #   CONTACT_TO_EMAIL    where contact-form messages are delivered
 #   TURNSTILE_SECRET    Cloudflare Turnstile server secret
 #   NOTION_API_KEY     Notion integration connected to both private trackers
+#   SOCIAL_NOTION_DATA_SOURCE_ID  private Social Posts data source
+#   SOCIAL_NOTION_TOKEN           read-only connection scoped to that database
 #   INTERNAL_TOKEN      shared bearer for /internal/* endpoints (GH Actions)
 #   ANALYTICS_ADMIN_PASSWORD  unrelated 256-bit owner password for /analytics/*
 #   GA_PROPERTY_ID / GA_SERVICE_ACCOUNT_JSON  read-only GA4 reporting account for

@@ -69,7 +69,7 @@ function page(id, due, extra = {}) {
     },
   };
 }
-const env = { INTAKE_DB: d1(), SOCIAL_NOTION_TOKEN: "read-only", SOCIAL_POSTS_DATA_SOURCE_ID: "ds", RESEND_API_KEY: "k", CONTACT_TO_EMAIL: "owner@example.com", CONTACT_FROM_EMAIL: "from@example.com" };
+const env = { INTAKE_DB: d1(), SOCIAL_NOTION_TOKEN: "read-only", SOCIAL_NOTION_DATA_SOURCE_ID: "ds", RESEND_API_KEY: "k", CONTACT_TO_EMAIL: "owner@example.com", CONTACT_FROM_EMAIL: "from@example.com" };
 
 test("only approved, unpublished posts past the grace period are missed", () => {
   const pages = [

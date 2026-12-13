@@ -5,11 +5,25 @@
 set +x
 set -euo pipefail
 cd "$(dirname "$0")/.."
-data_source="$(sed -n 's/^SOCIAL_POSTS_DATA_SOURCE_ID = "\(.*\)"/\1/p' wrangler.toml)"
-[[ -n "$data_source" ]] || { echo "SOCIAL_POSTS_DATA_SOURCE_ID is missing from wrangler.toml" >&2; exit 2; }
+read -r -s -p "Paste the private Social Posts database link or ID: " database; echo
+database="${database%%[?#]*}"
+database="${database%/}"
+[[ "$database" =~ ([[:xdigit:]]{32}|[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12})$ ]] ||
+  { echo "Use the link to the full-page Social Posts database." >&2; exit 2; }
+database_id="${BASH_REMATCH[1]}"
 
 read -r -s -p "Paste the read-only Notion integration secret: " token; echo
 [[ "$token" =~ ^(ntn_|secret_)[[:alnum:]_-]+$ ]] || { echo "That does not look like a Notion integration secret." >&2; exit 2; }
+
+if ! data_source="$(printf 'Authorization: Bearer %s\n' "$token" |
+  curl -fsS --max-time 15 -H @- -H "Notion-Version: 2025-09-03" "https://api.notion.com/v1/databases/$database_id" |
+  node -e 'const db = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+    const id = db.data_sources?.length === 1 && db.data_sources[0].id;
+    if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) process.exit(1);
+    process.stdout.write(id);' 2>/dev/null)"; then
+  echo "Open the full-page Social Posts database and grant the read-only connection access. The database must contain one data source." >&2
+  exit 1
+fi
 
 # Pass Authorization on stdin so it is absent from curl's process arguments.
 status="$(printf 'Authorization: Bearer %s\n' "$token" | curl -sS --max-time 15 -o /dev/null -w '%{http_code}' \
@@ -23,6 +37,7 @@ case "$status" in
   *) echo "Unexpected Notion response: HTTP $status" >&2; exit 1 ;;
 esac
 
+printf '%s' "$data_source" | npx --no-install wrangler secret put SOCIAL_NOTION_DATA_SOURCE_ID
 printf '%s' "$token" | npx --no-install wrangler secret put SOCIAL_NOTION_TOKEN
 unset token
 echo "Stored. Look for missed_posts_check in the Worker logs at the next 15-minute tick."

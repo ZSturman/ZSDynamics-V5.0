@@ -14,7 +14,7 @@ export interface MissedPostsEnv {
   INTAKE_DB?: D1Database;
   /** A read-only Notion integration shared with the Social Posts database only. */
   SOCIAL_NOTION_TOKEN?: string;
-  SOCIAL_POSTS_DATA_SOURCE_ID?: string;
+  SOCIAL_NOTION_DATA_SOURCE_ID?: string;
   RESEND_API_KEY: string;
   CONTACT_TO_EMAIL: string;
   CONTACT_FROM_EMAIL: string;
@@ -62,7 +62,7 @@ async function queryReadyUnposted(env: MissedPostsEnv): Promise<NotionPage[]> {
   const pages: NotionPage[] = [];
   let cursor: string | undefined;
   do {
-    const res = await fetch(`https://api.notion.com/v1/data_sources/${env.SOCIAL_POSTS_DATA_SOURCE_ID}/query`, {
+    const res = await fetch(`https://api.notion.com/v1/data_sources/${env.SOCIAL_NOTION_DATA_SOURCE_ID}/query`, {
       method: "POST",
       signal: AbortSignal.timeout(10000),
       headers: {
@@ -157,7 +157,7 @@ async function deliverMissedPosts(env: MissedPostsEnv, db: D1Database, missed: M
 }
 
 export async function checkMissedPosts(env: MissedPostsEnv, now = new Date()): Promise<AlertResult> {
-  if (!env.INTAKE_DB || !env.SOCIAL_NOTION_TOKEN || !env.SOCIAL_POSTS_DATA_SOURCE_ID || !env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {
+  if (!env.INTAKE_DB || !env.SOCIAL_NOTION_TOKEN || !env.SOCIAL_NOTION_DATA_SOURCE_ID || !env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {
     return { status: "unconfigured" };
   }
   const missed = missedPosts(await queryReadyUnposted(env), now);
