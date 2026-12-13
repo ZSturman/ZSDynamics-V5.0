@@ -574,3 +574,15 @@ Future maintenance: edit source links in local project metadata/overrides; run `
 - Committed and deployed with the December 9 consolidation (see the section at the top of this file). Seven images were
   recaptured the same day (`1feafab`, deployed in `75945a9`) because the first set showed titles of real ideas; the new set
   uses invented titles and shows the app's DEMO title. Old copies still need a Cloudflare purge (URLs at the top of this file).
+
+## December 13, 2026 · app distribution links and media
+
+Better Workspace now points its product page, support, project card and public
+project manifests to notarized Mac 1.0.6 (83). The scoring widget image is an
+actual SwiftUI render with the Atlas test fixture, labeled as an iPhone preview.
+Content Manager's landing page reflects its first iPhone and iPad review.
+
+Run `npm run build && npm run validate:portfolio`. Expect the static export to
+include the image and the current Mac ZIP link on the product and support pages.
+After deployment, compare /deployment.json to the release commit. Check the live
+App Store before changing public install links for releases still in review.

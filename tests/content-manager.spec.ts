@@ -10,7 +10,7 @@ for (const width of [390, 1280]) {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto("/content-manager");
     await expect(page.getByRole("heading", { level: 1, name: "Social Posts Content Manager", exact: true })).toBeVisible();
-    await expect(page.getByTestId("beta-status")).toContainText("No public beta invitation");
+    await expect(page.getByTestId("beta-status")).toContainText("awaiting App Review");
     for (const image of await page.locator("main img").all()) {
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
