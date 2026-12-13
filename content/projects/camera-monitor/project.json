@@ -32,6 +32,15 @@
   "workLogs": [],
   "images": {
     "thumbnail": "images/thumbnail.svg",
-    "icon": "images/app-icon.png"
-  }
+    "icon": "images/app-icon.png",
+    "hero": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-optimized.webp"
+  },
+  "assets": [
+    {
+      "id": "mac-hls-sample",
+      "type": "image",
+      "path": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-optimized.webp",
+      "label": "Camera Monitor for Mac playing an HLS test pattern"
+    }
+  ]
 }
