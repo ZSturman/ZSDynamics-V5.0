@@ -10,13 +10,17 @@ for (const width of [390, 1280]) {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto("/content-manager");
     await expect(page.getByRole("heading", { level: 1, name: "Social Posts Content Manager", exact: true })).toBeVisible();
-    await expect(page.getByTestId("beta-status")).toContainText("awaiting App Review");
+    await expect(page.getByTestId("beta-status").getByRole("link", { name: "App Store for iPhone and iPad" })).toBeVisible();
     for (const image of await page.locator("main img").all()) {
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole("link", { name: "Setup & support", exact: true }).first().click();
     await expect(page.getByRole("heading", { level: 1, name: "Setup & Support" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Create a private database in your workspace" })).toBeVisible();
+    await expect(page.getByRole("table", { name: "Notion properties for text-only social review" })).toContainText("Approved Payload Fingerprint");
+    await expect(page.getByRole("link", { name: "Notion internal connection" })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole("link", { name: "Privacy policy", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeVisible();
     await page.goto("/projects/content-manager");

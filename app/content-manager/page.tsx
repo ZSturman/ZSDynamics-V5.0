@@ -23,7 +23,7 @@ export default async function ContentManagerPage() {
         <p className="max-w-2xl text-2xl">Review the exact post.<br />Make a clear decision. Move on.</p>
         <p className="max-w-2xl text-muted-foreground">Compare LinkedIn and Bluesky drafts, check the publication image, and approve the saved version. Start article preparation from iPhone or iPad and follow the job while your Mac does the generation.</p>
         <div className="flex flex-wrap gap-4"><Link href="/content-manager/demo" className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground">Try the demo</Link><Link href="/projects/content-manager" className="rounded-lg border px-5 py-3 font-medium">Project story</Link></div>
-        <p data-testid="beta-status" className="text-sm text-muted-foreground">Available to existing TestFlight testers on iPhone, iPad and Mac. The first iPhone and iPad release is awaiting App Review.</p>
+        <p data-testid="beta-status" className="text-sm text-muted-foreground">Available on the <a href="https://apps.apple.com/us/app/social-posts-content-manager/id6825601148" className="underline">App Store for iPhone and iPad</a>. Mac is available to existing TestFlight testers.</p>
       </header>
       <section className="grid items-start gap-8 md:grid-cols-2" aria-labelledby="review-heading">
         <div className="space-y-5"><h2 id="review-heading" className="text-2xl font-semibold">The content comes first</h2><p>The internal title stays separate from the text that will be posted. Each destination has its own preview and a clear “Will post” or “Preview only” label.</p><p>Decision controls stay visible as you scroll. Reject &amp; Next declines the current draft and opens the next one; a confirmed Mark Ready approves the saved version and advances the queue.</p><p className="text-sm text-muted-foreground">Real simulator capture with fictional, in-memory drafts. Platform typography, cropping and link cards may differ from the preview.</p></div>
@@ -32,7 +32,7 @@ export default async function ContentManagerPage() {
       <section className="grid gap-4 sm:grid-cols-3" aria-label="Review features">{[
         ["Approve deliberately", "Confirmation and a content fingerprint bind approval to the reviewed version. Later text edits withdraw approval."],
         ["Keep the queue moving", "Reject a draft and move straight to the next. Restore declined posts from Calendar when you want to reconsider."],
-        ["Pick up across devices", "Mac, iPhone and iPad use the same Notion Social Posts data. A separate Mac connection lets the phone start generation jobs and follow their progress."],
+        ["Pick up across devices", "Connect your own private Notion database on each device to see the same drafts. A separate Mac connection lets the phone start generation jobs and follow their progress."],
       ].map(([title, body]) => <article key={title} className="space-y-3 rounded-xl border p-5"><h2 className="text-lg font-semibold">{title}</h2><p className="text-sm text-muted-foreground">{body}</p></article>)}</section>
       <section className="space-y-4 rounded-xl border p-6"><h2 className="text-2xl font-semibold">Generation and approval are separate steps</h2><p>Article Studio can send selected context to your Mac and open the resulting draft on mobile. Social review uses an existing Notion workspace. Mark Ready gives the separate publishing automation approval for the saved version.</p></section>
       <ProductActions slug="content-manager" />
