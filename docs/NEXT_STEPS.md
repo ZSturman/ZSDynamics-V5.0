@@ -1,3 +1,40 @@
+## Content Manager missed-post email
+
+The API Worker reads the Social Posts data source every 15 minutes and sends the
+configured owner a Resend digest. The Mac, mobile apps and Pi do not participate
+in email delivery. An unresolved post/date can get one reminder per UTC day.
+New misses can produce another digest without repeating earlier entries. D1
+keeps the pending batch stable across restarts so Resend can deduplicate retries
+after a lost acknowledgement. A batch that becomes stale during an ambiguous
+send is closed for the rest of that day. Unresolved entries can appear the next
+day.
+
+From `worker/`, run `npm run typecheck` and `npm test`. Apply the additive
+migration with `npx --no-install wrangler d1 migrations apply portfolio-intake --remote`
+before deploying with `npm run deploy`.
+
+Use a Notion internal integration with only Read content enabled and access
+granted at the Social Posts database. From the repository root run
+`bash worker/scripts/configure-missed-post-alerts.sh` and paste the secret
+at its hidden prompt. Watch `npx --no-install wrangler tail zacharysturman-api`
+from `worker/` for `missed_posts_check`. A successful query reports `none`,
+`emailed`, or `deduplicated`. The contact-form Notion health flag is separate.
+
+To send one synthetic email to the configured owner, queue the current UTC day
+from `worker/` with Cloudflare account access:
+
+```sh
+npx --no-install wrangler d1 execute portfolio-intake --remote --command \
+  "INSERT INTO missed_post_email (day_stream, state) VALUES (date('now') || ':test', json_object('sent', json_array())) ON CONFLICT DO NOTHING"
+```
+
+The next quarter-hour check logs `missed_posts_test` as `emailed` and later
+checks log `deduplicated`. Verify exactly one message titled
+**[Content Manager test] Missed social post** in the owner's inbox. This
+fixture does not query or write Notion and uses its own D1 row. The production
+query continues on its normal schedule. Check the installed apps' Calendar
+after opening the test message's app link.
+
 ## Portfolio handoff — December 11, 2026
 
 - **App Store:** Home Page 1.0 (7), Screenshot to Calendar 1.0 (5), and Top Note 2.0.0 (41) are listed in the US App Store. App Store Connect accepted their manual releases and shows Ready for Distribution. Portfolio app records and the corresponding Notion Projects records have the verified availability. [Release evidence](NATIVE_APP_RELEASES.md#app-store-releases--december-11-2026).

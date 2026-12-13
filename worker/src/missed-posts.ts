@@ -5,12 +5,13 @@
  * are more than an hour past their time without publishing. It never writes to
  * Notion; the publisher itself holds such posts instead of posting them late.
  *
- * Resend idempotency keys make the same set of missed posts email at most once
- * per UTC day (a daily reminder while unresolved), with no extra storage.
+ * D1 records the post/date pairs accepted for delivery each UTC day. A frozen
+ * pending batch gives overlapping runs and retries the same Resend request.
  */
 import { escapeHtml, sendEmail } from "./mail";
 
 export interface MissedPostsEnv {
+  INTAKE_DB?: D1Database;
   /** A read-only Notion integration shared with the Social Posts database only. */
   SOCIAL_NOTION_TOKEN?: string;
   SOCIAL_POSTS_DATA_SOURCE_ID?: string;
@@ -54,7 +55,7 @@ export function missedPosts(pages: NotionPage[], now: Date): MissedPost[] {
       missed.push({ id: page.id, name: text(p["Name"]) || "Untitled post", due, url: page.url ?? "" });
     }
   }
-  return missed.sort((a, b) => Date.parse(a.due) - Date.parse(b.due) || a.name.localeCompare(b.name));
+  return missed.sort((a, b) => Date.parse(a.due) - Date.parse(b.due) || a.id.localeCompare(b.id));
 }
 
 async function queryReadyUnposted(env: MissedPostsEnv): Promise<NotionPage[]> {
@@ -102,14 +103,69 @@ export function missedEmail(missed: MissedPost[]) {
   return { subject, text, html };
 }
 
-export async function checkMissedPosts(env: MissedPostsEnv, now = new Date()): Promise<{ status: string; missed?: number }> {
-  if (!env.SOCIAL_NOTION_TOKEN || !env.SOCIAL_POSTS_DATA_SOURCE_ID || !env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {
+type AlertState = { sent: string[]; pending?: MissedPost[]; receipt?: string };
+type AlertResult = { status: string; missed?: number; receipt?: string };
+const postKey = (post: MissedPost) => `${post.id}|${post.due}`;
+
+async function deliverMissedPosts(env: MissedPostsEnv, db: D1Database, missed: MissedPost[], now: Date, stream: "production" | "test"): Promise<AlertResult> {
+  const day = now.toISOString().slice(0, 10);
+  const stateKey = `${day}:${stream}`;
+  // A day is shorter than Resend's idempotency window. Do not retry a frozen
+  // batch on a later day, when its recipient or set of missed posts may differ.
+  const retention = new Date(now.getTime() - 2 * 86400_000).toISOString().slice(0, 10);
+  await db.prepare("DELETE FROM missed_post_email WHERE day_stream < ?").bind(retention).run();
+  if (!missed.length) return { status: "none", missed: 0 };
+  const row = await db.prepare("SELECT state FROM missed_post_email WHERE day_stream = ?").bind(stateKey).first<{ state: string }>();
+  if (stream === "test" && !row) return { status: "not_requested" };
+  const state: AlertState = row ? JSON.parse(row.state) : { sent: [] };
+  const replace = (next: AlertState, expected: string) => db.prepare(
+    "UPDATE missed_post_email SET state = ? WHERE day_stream = ? AND state = ?",
+  ).bind(JSON.stringify(next), stateKey, expected).run();
+
+  const sent = new Set(state.sent);
+  const fresh = missed.filter((post) => !sent.has(postKey(post)));
+  if (!fresh.length) return { status: "deduplicated", missed: missed.length, ...(state.receipt ? { receipt: state.receipt } : {}) };
+
+  let pending = state.pending;
+  if (!pending) {
+    pending = fresh;
+    const next = { sent: state.sent, pending };
+    const claim = row
+      ? await replace(next, row.state)
+      : await db.prepare("INSERT INTO missed_post_email (day_stream, state) VALUES (?, ?) ON CONFLICT DO NOTHING")
+        .bind(stateKey, JSON.stringify(next)).run();
+    if (!claim.meta.changes) return { status: "in_progress", missed: missed.length };
+  }
+
+  const frozen = JSON.stringify({ sent: state.sent, pending });
+  const outcome: AlertState = { sent: [...state.sent, ...pending.map(postKey)] };
+  const current = new Set(fresh.map(postKey));
+  if (pending.some((post) => !current.has(postKey(post)))) {
+    // An earlier send may have reached Resend. Skip its batch for the rest of
+    // this day rather than retrying resolved rows or re-emailing remaining rows.
+    await replace(outcome, frozen);
+    return { status: "stale_batch_closed", missed: missed.length };
+  }
+  const key = `missed-posts-${day}-${stream}-${await sha256(frozen)}`;
+  const message = missedEmail(pending);
+  if (stream === "test") message.subject = "[Content Manager test] Missed social post";
+  const receipt = await sendEmail(env, { to: env.CONTACT_TO_EMAIL, ...message, idempotencyKey: key });
+  if (!receipt) return { status: "email_failed", missed: missed.length };
+  if (stream === "test") outcome.receipt = receipt.id;
+  await replace(outcome, frozen);
+  return { status: "emailed", missed: pending.length, ...(stream === "test" ? { receipt: receipt.id } : {}) };
+}
+
+export async function checkMissedPosts(env: MissedPostsEnv, now = new Date()): Promise<AlertResult> {
+  if (!env.INTAKE_DB || !env.SOCIAL_NOTION_TOKEN || !env.SOCIAL_POSTS_DATA_SOURCE_ID || !env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {
     return { status: "unconfigured" };
   }
   const missed = missedPosts(await queryReadyUnposted(env), now);
-  if (!missed.length) return { status: "none", missed: 0 };
-  const day = now.toISOString().slice(0, 10);
-  const key = `missed-posts-${day}-${await sha256(missed.map((m) => `${m.id}|${m.due}`).join(","))}`;
-  const receipt = await sendEmail(env as any, { to: env.CONTACT_TO_EMAIL, ...missedEmail(missed), idempotencyKey: key });
-  return { status: receipt ? "emailed" : "email_failed", missed: missed.length };
+  return deliverMissedPosts(env, env.INTAKE_DB, missed, now, "production");
+}
+
+export async function sendMissedPostsTest(env: MissedPostsEnv, now = new Date()): Promise<AlertResult> {
+  if (!env.INTAKE_DB || !env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) return { status: "unconfigured" };
+  const due = `${now.toISOString().slice(0, 10)}T00:00:00Z`;
+  return deliverMissedPosts(env, env.INTAKE_DB, [{ id: "synthetic", name: "Synthetic test post (no action needed)", due, url: "" }], now, "test");
 }

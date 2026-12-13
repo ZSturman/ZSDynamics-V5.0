@@ -1,5 +1,3 @@
-import type { Env } from "./index";
-
 export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
@@ -14,7 +12,7 @@ export function escapeHtml(s: string): string {
 // ---------------------------------------------------------------------------
 
 export async function sendEmail(
-  env: Env,
+  env: { RESEND_API_KEY: string; CONTACT_FROM_EMAIL: string },
   payload: {
     to: string;
     subject: string;

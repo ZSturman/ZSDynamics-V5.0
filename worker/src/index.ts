@@ -1,4 +1,4 @@
-import { checkMissedPosts, type MissedPostsEnv } from "./missed-posts";
+import { checkMissedPosts, sendMissedPostsTest, type MissedPostsEnv } from "./missed-posts";
 import { sendEmail, escapeHtml } from "./mail";
 import {
   handleIntake,
@@ -350,16 +350,25 @@ export default {
       { status: 404, origin, env },
     );
   },
-  async scheduled(event: ScheduledController, env: Env): Promise<void> {
-    await runIntakeJobs(env, event.cron === "0 * * * *");
-    if (event.cron === "0 * * * *") await pruneSessionData(env);
+  async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     // Every 15 minutes; independent of the Pi publisher and the Content Manager apps.
     if (event.cron === "*/5 * * * *" && new Date(event.scheduledTime).getUTCMinutes() % 15 < 5) {
-      try {
-        console.log(JSON.stringify({ event: "missed_posts_check", ...(await checkMissedPosts(env, new Date(event.scheduledTime))) }));
-      } catch (error) {
-        console.log(JSON.stringify({ event: "missed_posts_check", status: "error", error: String(error) }));
-      }
+      const now = new Date(event.scheduledTime);
+      ctx.waitUntil(checkMissedPosts(env, now).then(
+        (result) => console.log(JSON.stringify({ event: "missed_posts_check", ...result })),
+        (error: unknown) => {
+          const code = error instanceof Error && /^notion_\d{3}$/.test(error.message) ? error.message : "check_failed";
+          console.log(JSON.stringify({ event: "missed_posts_check", status: "error", error: code }));
+        },
+      ));
+      ctx.waitUntil(sendMissedPostsTest(env, now).then(
+        ({ status }) => {
+          if (status !== "not_requested") console.log(JSON.stringify({ event: "missed_posts_test", status }));
+        },
+        () => console.log(JSON.stringify({ event: "missed_posts_test", status: "error" })),
+      ));
     }
+    await runIntakeJobs(env, event.cron === "0 * * * *");
+    if (event.cron === "0 * * * *") await pruneSessionData(env);
   },
 } satisfies ExportedHandler<Env>;
