@@ -265,3 +265,74 @@ export function getProjectCardSummary(project: Project): string {
   if (project.cardSummary?.trim()) return project.cardSummary.trim();
   return (project.oneLiner || project.summary || "").trim();
 }
+
+// ----- Archive categories ----------------------------------------------------
+
+export type ProjectCategoryKey =
+  | "released" | "beta" | "web" | "devtools" | "hardware" | "creative" | "writing" | "lab" | "archive";
+
+export interface ProjectCategory {
+  key: ProjectCategoryKey;
+  label: string;
+  description: string;
+}
+
+/** Display order is the array order. `portfolioCategory` on a project overrides derivation. */
+export const PROJECT_CATEGORIES: ProjectCategory[] = [
+  { key: "released", label: "Released software", description: "Apps you can install today." },
+  { key: "beta", label: "Beta software", description: "Working apps in testing or awaiting review." },
+  { key: "web", label: "Interactive web apps", description: "Runs in your browser; nothing to install." },
+  { key: "devtools", label: "Developer tools", description: "Command-line tools and packages." },
+  { key: "hardware", label: "Hardware", description: "Physical builds with firmware and build guides." },
+  { key: "creative", label: "3D, animation & design", description: "Models, animation and visual work." },
+  { key: "writing", label: "Writing", description: "Stories, screenplays and long-form writing." },
+  { key: "lab", label: "Lab", description: "Research, experiments and work in progress." },
+  { key: "archive", label: "Earlier work", description: "Retired versions and archived projects." },
+];
+
+const CATEGORY_BY_KEY = new Map(PROJECT_CATEGORIES.map((category) => [category.key, category]));
+
+const WRITING_TERMS = ["novel", "screenplay", "short story", "story", "television", "screenwriting", "fiction", "sitcom", "book"];
+const DEVTOOL_TERMS = ["cli", "developer tools", "python package", "command line", "pypi", "library", "sdk"];
+
+function hasStoreOrDownload(project: Project): boolean {
+  return (project.resources || []).some((resource) => Boolean(resource?.url) && isInstall(resource) && !isSecondaryResource(resource));
+}
+
+export function getProjectCategory(project: Project): ProjectCategory {
+  const explicit = CATEGORY_BY_KEY.get((project.portfolioCategory || "").trim().toLowerCase() as ProjectCategoryKey);
+  if (explicit) return explicit;
+
+  const stage = getProjectStage(project).key;
+  const domain = (project.domain || "").trim().toLowerCase();
+  const terms = new Set(lower([...toList(project.tags), ...toList(project.category), ...toList(project.mediums)]));
+  const focus = getProjectFocusAreas(project);
+  const evidence = getProjectEvidence(project);
+  const installable = hasStoreOrDownload(project);
+
+  if (stage === "archived") return CATEGORY_BY_KEY.get("archive")!;
+  if (domain === "narrative" || WRITING_TERMS.some((term) => terms.has(term))) return CATEGORY_BY_KEY.get("writing")!;
+  if (focus.includes("hardware") && !focus.includes("creative")) return CATEGORY_BY_KEY.get("hardware")!;
+  if (domain === "artistic" || (focus.includes("creative") && !focus.includes("software"))) return CATEGORY_BY_KEY.get("creative")!;
+  if (installable && DEVTOOL_TERMS.some((term) => terms.has(term))) return CATEGORY_BY_KEY.get("devtools")!;
+  if (installable && ["released", "maintained", "complete"].includes(stage)) return CATEGORY_BY_KEY.get("released")!;
+  if (installable && ["testing", "usable"].includes(stage)) return CATEGORY_BY_KEY.get("beta")!;
+  if ((evidence.demo || evidence.liveSite) && ["released", "maintained", "complete", "testing", "usable"].includes(stage)) {
+    return CATEGORY_BY_KEY.get("web")!;
+  }
+  if (installable) return CATEGORY_BY_KEY.get("released")!;
+  return CATEGORY_BY_KEY.get("lab")!;
+}
+
+export function groupProjectsByCategory(projects: Project[]): Array<{ key: string; label: string; projects: Project[] }> {
+  const buckets = new Map<ProjectCategoryKey, Project[]>();
+  for (const project of projects) {
+    const key = getProjectCategory(project).key;
+    buckets.set(key, [...(buckets.get(key) || []), project]);
+  }
+  return PROJECT_CATEGORIES.filter((category) => buckets.has(category.key)).map((category) => ({
+    key: category.key,
+    label: category.label,
+    projects: buckets.get(category.key)!,
+  }));
+}

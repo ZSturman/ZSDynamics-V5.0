@@ -25,6 +25,8 @@ export default async function ProjectsPage() {
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 text-sm text-link underline underline-offset-4">
           <a href="#projects" className="inline-flex min-h-11 items-center font-medium">Browse the complete archive</a>
+          <Link href="/software" className="inline-flex min-h-11 items-center">Get my software</Link>
+          <Link href="/lab" className="inline-flex min-h-11 items-center">Lab</Link>
           <Link href="/apps" className="inline-flex min-h-11 items-center">Apps and demos</Link>
         </div>
       </header>

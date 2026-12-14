@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.244086+00:00",
+  "generated_at": "2026-12-14T12:34:04.633612+00:00",
   "data": {
     "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
     "slug": "hue-light-control",
@@ -17,7 +17,7 @@
     "phase": "Release",
     "featured": false,
     "createdAt": "2026-10-09",
-    "updatedAt": "2026-10-24",
+    "updatedAt": "2026-12-14",
     "isPublic": true,
     "tags": [
       "Hardware",
@@ -44,8 +44,28 @@
     },
     "resources": [
       {
+        "type": "download",
+        "label": "Install firmware",
+        "url": "https://zsturman.github.io/Hue-Light-Control/"
+      },
+      {
+        "type": "website",
+        "label": "View build guide",
+        "url": "https://github.com/ZSturman/Hue-Light-Control#hardware"
+      },
+      {
+        "type": "download",
+        "label": "Download firmware 2.4.3",
+        "url": "https://github.com/ZSturman/Hue-Light-Control/releases/tag/fw-v2.4.3"
+      },
+      {
+        "type": "website",
+        "label": "Setup and error-code help",
+        "url": "https://hue-light-control.pages.dev/"
+      },
+      {
         "type": "github",
-        "label": "Source & build guide",
+        "label": "Source code",
         "url": "https://github.com/ZSturman/Hue-Light-Control"
       }
     ],
@@ -135,10 +155,11 @@
       ],
       "limitations": [
         "Controls one Hue room or zone and requires a Hue bridge and 2.4 GHz Wi-Fi.",
-        "Credentials are configured at build time; there is no web provisioning interface.",
         "Bridge HTTPS uses the firmware's existing certificate behavior, not certificate pinning.",
-        "Project images are technical illustrations of the documented wiring, not photographs of the device."
+        "Project images are technical illustrations of the documented wiring, not photographs of the device.",
+        "Firmware 2.4.3 is set up from a phone over the board's own setup Wi-Fi; flashing the generic image from the browser installer has been verified to load and serve, but not yet on physical hardware from that page."
       ]
-    }
+    },
+    "portfolioCategory": "hardware"
   }
 }

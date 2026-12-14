@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.253043+00:00",
+  "generated_at": "2026-12-14T12:34:04.641507+00:00",
   "data": {
     "id": "85c162ef-910e-5f81-a7cf-f5e82af9181c",
     "slug": "casino-exit",
@@ -77,6 +77,7 @@
     "readme": {
       "content": "# Casino Exit\n\nCasino Exit brings discovery, fit review and application preparation together. It builds application materials from verified facts and approved answers and lets the reviewer inspect the employer form before submitting. The phone can use a private Raspberry Pi runner when the Mac is unavailable.\n\nAssisted flows pause for missing answers, account steps and final confirmation. The app keeps a recorded submission receipt separate from an attempt it could not confirm. Screenshots use fictional jobs and applications. The native app is in private testing.\n",
       "sourceUrl": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/README.md"
-    }
+    },
+    "portfolioCategory": "lab"
   }
 }

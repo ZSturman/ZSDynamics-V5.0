@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-13T12:08:04.624360+00:00",
+  "generated_at": "2026-12-14T12:35:29.912149+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -23,7 +23,7 @@
       "category": "Device",
       "href": "/projects/hue-light-control",
       "primaryImageUrl": "/projects/hue_light_control_3f5aec94-4d3c-8116-99d5-c9752bb4af87/thumbnail-vfe3a30ff-optimized.webp",
-      "updatedAt": "2026-10-24"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "35eaec94-4d3c-809c-a0f4-ff355a7a6d21",
@@ -101,7 +101,7 @@
       "slug": "the-wolf-project",
       "title": "The Wolf Project",
       "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
-      "oneLiner": "A recreation of the existing Wolf Pack site with more custom features and modernization",
+      "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website (yourdogcanstay.com) in Next.js. It is not the organization's live site.",
       "tags": [
         "web",
         "Next.js",
@@ -336,12 +336,12 @@
       "slug": "folio",
       "title": "Folio",
       "summary": "Folio Studio is the branch where the project stops trying to organize an entire filesystem first and instead treats each portfolio item as a document with its own portable package. It is still ambitious, but the ambition is finally bounded. The app is focused on authoring and maintaining .folio documents rather than being a full project-management operating system.",
-      "oneLiner": "An archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.",
+      "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
       "tags": [
         "macOS",
         "Productivity"
       ],
-      "status": "Deprecated",
+      "status": "Complete",
       "featured": false,
       "domain": "Technology",
       "category": "Application",
@@ -482,7 +482,7 @@
       "slug": "lost-and-hound",
       "title": "Lost & Hound",
       "summary": "October 7, 2026 functional audit: isolated Expo web registration/local OTP/report/photo/profile/filter/cold persistence partially PASS (21 client/56 API checks); archived Swift iPad simulator sign-in/profile/JPEG pet/immediate and cold persistence PASS after repair. Primary Expo iOS blocked legacy SDK; Android build/install/render only; Mac build PASS but runtime blocked; physical flows USER deferred. Shared backend auth exposes prior account to unauthenticated clients; status action and CV config/matching fail. No live provider, sync or production claim. Existing Archived status retained; USER choose archive retention or maintained Expo/Swift revival.\n\nHistorical project description (deployment/model claims not verified in this audit):\nLost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.The app currently only works in Australia, reflecting where the initial rollout and testing took place. The project was built as a full-stack React Native application with a Node backend and Firebase for data and authentication. One team extended the system further by integrating computer vision, allowing uploaded images of spotted animals to be compared against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person.",
-      "oneLiner": "A community-driven mobile app that helps reunite lost pets with their owners by turning scattered, offline sightings into a shared, searchable system. The live app currently operates in Australia.",
+      "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system.",
       "tags": [
         "React",
         "React Native",
@@ -847,6 +847,28 @@
       "updatedAt": "2026-12-08"
     },
     {
+      "id": "fc76b462-5675-53c8-883d-4bc93325902d",
+      "slug": "agvm",
+      "title": "Adaptive Generative Visual Memory",
+      "summary": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+      "oneLiner": "A Python CLI that stores images as compact trees of parametric primitives you can re-render, decay and annotate.",
+      "tags": [
+        "Python",
+        "CLI",
+        "Computer vision",
+        "Research",
+        "Generative models",
+        "PyPI"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Tool",
+      "href": "/projects/agvm",
+      "primaryImageUrl": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+      "updatedAt": "2026-12-14"
+    },
+    {
       "id": "3fad34b4-d2bb-5b67-a13f-db9aa05923c2",
       "slug": "analyze-speech",
       "title": "Analyze Speech",
@@ -986,13 +1008,13 @@
         "Notion API",
         "Editorial workflows"
       ],
-      "status": "In Progress",
+      "status": "Active",
       "featured": true,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/content-manager",
       "primaryImageUrl": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
-      "updatedAt": "2026-11-08"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
@@ -1195,6 +1217,50 @@
       "updatedAt": "2026-10-15"
     },
     {
+      "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
+      "slug": "mac-pulse",
+      "title": "Mac Pulse",
+      "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+      "oneLiner": "A free native macOS dashboard for CPU, memory and storage, with a menu bar monitor and desktop widgets.",
+      "tags": [
+        "SwiftUI",
+        "macOS",
+        "Swift Charts",
+        "WidgetKit",
+        "Developer tools",
+        "Local-first"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Application",
+      "href": "/projects/mac-pulse",
+      "primaryImageUrl": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-v1f90cfcd-optimized.webp",
+      "updatedAt": "2026-12-14"
+    },
+    {
+      "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
+      "slug": "math-atlas",
+      "title": "Math Atlas",
+      "summary": "Eighteen interactive lessons with visual explorations, quick checks and a plain-English glossary. A static site with no accounts or tracking.",
+      "oneLiner": "A free, visual, beginner-first path into calculus and linear algebra that runs in your browser.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Education",
+        "Mathematics",
+        "Static site"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Web Application",
+      "href": "/projects/math-atlas",
+      "primaryImageUrl": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-v5640aee1-optimized.webp",
+      "updatedAt": "2026-12-14"
+    },
+    {
       "id": "77904de9-4d29-58f5-8eec-a79cbf23f3c4",
       "slug": "multi-context-memory-system",
       "title": "Multi-Context Memory System",
@@ -1343,6 +1409,28 @@
       "updatedAt": "2026-11-12"
     },
     {
+      "id": "4727196b-862c-5d6e-845e-d1d932975534",
+      "slug": "welfaretrace",
+      "title": "WelfareTrace",
+      "summary": "Import pose-tracking CSVs, annotate behavior on a timeline, surface low-confidence tracking, and generate a report linted for unsupported clinical language. Everything stays in your browser.",
+      "oneLiner": "A local-first browser workbench for annotating animal behavior from SLEAP, DeepLabCut and SimBA pose data and producing cautious, citable reports.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "IndexedDB",
+        "Research",
+        "Animal behavior",
+        "Local-first"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Web Application",
+      "href": "/projects/welfaretrace",
+      "primaryImageUrl": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+      "updatedAt": "2026-12-14"
+    },
+    {
       "id": "71c0905b-270a-510c-b632-b6615918bda7",
       "slug": "workspace-telemetry",
       "title": "Workspace Telemetry",
@@ -1364,5 +1452,5 @@
       "updatedAt": "2026-11-12"
     }
   ],
-  "count": 65
+  "count": 69
 }

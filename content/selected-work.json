@@ -2,9 +2,10 @@
   "_comment": "Ordered portfolio Selected Work (4–6 public slugs). If empty, fall back to Notion Featured. See docs/setup/portfolio-presentation.md.",
   "projects": [
     "better-workspace",
-    "grounded-memory",
-    "hue-light-control",
     "recallable",
-    "3d-models-collection"
+    "mac-pulse",
+    "top-note",
+    "grounded-memory",
+    "hue-light-control"
   ]
 }

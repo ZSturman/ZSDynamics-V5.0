@@ -24,6 +24,7 @@ import {
   projectMatchesFocus,
   type EvidenceFilter,
   type FocusKey,
+  groupProjectsByCategory,
 } from "@/lib/project-presentation";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
@@ -86,7 +87,7 @@ const DEFAULT_HOME_STATE: PersistedHomeDiscoveryState = {
   searchScope: "all",
   sort: "newest",
   viewMode: "list",
-  group: "none",
+  group: "category",
   focus: null,
   evidence: [],
 };
@@ -168,7 +169,7 @@ function isViewMode(value: string | undefined): value is ViewMode {
 }
 
 function isGroupOption(value: string | undefined): value is HomeProjectGroupOption {
-  return value === "status" || value === "none";
+  return value === "category" || value === "status" || value === "none";
 }
 
 function parseFocus(value: unknown): FocusKey | null {
@@ -513,7 +514,7 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
     return () => window.clearTimeout(timer);
   }, [filters.search, initialized, visibleProjectCount]);
   const groupedProjects = useMemo(
-    () => (group === "status" ? groupProjectsByStatus(sortedProjects) : []),
+    () => (group === "status" ? groupProjectsByStatus(sortedProjects) : group === "category" ? groupProjectsByCategory(sortedProjects) : []),
     [group, sortedProjects]
   );
 
@@ -613,7 +614,7 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
 
       {sortedProjects.length === 0 ? (
         <p className="border-t border-border py-5 text-sm text-muted-foreground">No projects match these filters.</p>
-      ) : group === "status" ? (
+      ) : group === "status" || group === "category" ? (
         <div data-testid="project-group-list" className="space-y-8">
           {groupedProjects.map((section) => (
             <section

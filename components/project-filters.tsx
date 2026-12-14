@@ -577,6 +577,14 @@ export function ProjectFilters({
                 {openSections.group ? (
                   <div className="space-y-1 pl-2">
                     <MenuRadioItem
+                      label="Category"
+                      checked={group === "category"}
+                      onClick={() => {
+                        onGroupChange?.("category");
+                        setOpenMenu(null);
+                      }}
+                    />
+                    <MenuRadioItem
                       label="Status"
                       checked={group === "status"}
                       onClick={() => {

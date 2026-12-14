@@ -228,6 +228,7 @@ export interface Project {
   disciplines?: string[];   // overrides derived focus areas (e.g. ["hardware"])
   application?: { landingPath: string; platforms?: string[] };
   cardSummary?: string;     // shorter Selected Work summary
+  portfolioCategory?: string; // overrides the derived archive category (see PROJECT_CATEGORIES)
   caseStudy?: ProjectCaseStudy;
 }
 

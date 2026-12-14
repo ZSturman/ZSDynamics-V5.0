@@ -7,7 +7,8 @@ import { ThemeToggle } from "@/components/global-ui/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const PRIMARY_NAV = [
-  { label: "Work", href: "/projects", paths: ["/projects", "/apps", "/explore"] },
+  { label: "Work", href: "/projects", paths: ["/projects", "/explore", "/lab"] },
+  { label: "Software", href: "/software", paths: ["/software", "/apps"] },
   { label: "About", href: "/about", paths: ["/about", "/experience", "/resume"] },
   { label: "Writing", href: "/articles", paths: ["/articles", "/work-logs"] },
   { label: "Contact", href: "/contact", paths: ["/contact"] },

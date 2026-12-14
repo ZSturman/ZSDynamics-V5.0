@@ -20,9 +20,10 @@ export function getProjectResources(resources: Resource[] = []): Resource[] {
 /** A project may have one prominent action and still expose every resource below. */
 export function getPrimaryProjectResource(project: Project): Resource | undefined {
   const resources = getProjectResources(project.resources).filter((resource) => !isSecondaryResource(resource));
+  // Something a visitor can install, launch or use comes first; source code is the fallback.
   const order = project.application
     ? ["store", "download", "demo"]
-    : ["demo", "source", "store", "download"];
+    : ["store", "download", "demo", "external", "internal", "source"];
   for (const action of order) {
     const match = resources.find((resource) => resourceAction(resource) === action);
     if (match) return match;

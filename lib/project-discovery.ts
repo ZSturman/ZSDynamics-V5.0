@@ -10,7 +10,7 @@ export function isLegacyHomeArchive(params: URLSearchParams) {
 }
 
 export type HomeProjectSortOption = "newest" | "oldest" | "title-asc" | "title-desc";
-export type HomeProjectGroupOption = "status" | "none";
+export type HomeProjectGroupOption = "category" | "status" | "none";
 
 export interface ProjectStatusGroup {
   key: string;
@@ -99,6 +99,8 @@ export function getProjectSortLabel(sort: HomeProjectSortOption): string {
 
 export function getProjectGroupLabel(group: HomeProjectGroupOption): string {
   switch (group) {
+    case "category":
+      return "Category";
     case "status":
       return "Status";
     case "none":

@@ -9,6 +9,9 @@ import {
   getProjectStage,
   getSelectedWork,
   isSecondaryResource,
+  getProjectCategory,
+  groupProjectsByCategory,
+  PROJECT_CATEGORIES,
 } from "../lib/project-presentation.ts";
 
 const manifest = JSON.parse(readFileSync(new URL("../public/projects/projects.json", import.meta.url), "utf8"));
@@ -93,4 +96,32 @@ test("current selected-work list resolves to 4-6 projects covering software, AI/
 test("support and privacy links are secondary actions", () => {
   assert.equal(isSecondaryResource({ type: "website", label: "Support", url: "/x/support" }), true);
   assert.equal(isSecondaryResource({ type: "apple", label: "Install from App Store", url: "https://apps.apple.com" }), false);
+});
+
+test("archive categories: explicit override, installable apps, writing, lab fallback", () => {
+  const base = { id: "c", slug: "c", href: "/projects/c", title: "C", summary: "", domain: "Technology", createdAt: null, updatedAt: null };
+  assert.equal(getProjectCategory({ ...base, portfolioCategory: "hardware" }).key, "hardware");
+  assert.equal(getProjectCategory({ ...base, status: "Active", phase: "Released",
+    resources: [{ type: "apple", label: "App Store", url: "https://apps.apple.com/app/id1" }] }).key, "released");
+  assert.equal(getProjectCategory({ ...base, domain: "Narrative", status: "Complete" }).key, "writing");
+  assert.equal(getProjectCategory({ ...base, status: "Active", phase: "Prototype",
+    resources: [{ type: "github", label: "Repo", url: "https://github.com/x/y" }] }).key, "lab");
+  assert.equal(getProjectCategory({ ...base, status: "Deprecated" }).key, "archive");
+});
+
+test("every public project lands in exactly one known category, in display order", () => {
+  const groups = groupProjectsByCategory(manifest);
+  const order = PROJECT_CATEGORIES.map((category) => category.key);
+  assert.deepEqual(groups.map((group) => group.key), order.filter((key) => groups.some((group) => group.key === key)));
+  assert.equal(groups.reduce((sum, group) => sum + group.projects.length, 0), manifest.length);
+});
+
+test("software catalog entries point at known projects and use free distribution", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../content/software-catalog.json", import.meta.url), "utf8"));
+  const slugs = new Set(manifest.map((project) => project.slug));
+  for (const group of catalog.groups) for (const item of group.items) {
+    assert.ok(slugs.has(item.slug), `${item.name}: unknown slug ${item.slug}`);
+    assert.ok(item.url && item.action, `${item.name}: missing primary action`);
+    assert.ok(!/testflight|appstoreconnect/i.test(item.url), `${item.name}: catalog must link public destinations`);
+  }
 });

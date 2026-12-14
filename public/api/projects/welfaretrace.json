@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "projects.detail",
+  "generated_at": "2026-12-14T12:34:04.644490+00:00",
+  "data": {
+    "id": "4727196b-862c-5d6e-845e-d1d932975534",
+    "slug": "welfaretrace",
+    "href": "/projects/welfaretrace",
+    "folderName": "welfaretrace_4727196b-862c-5d6e-845e-d1d932975534",
+    "title": "WelfareTrace",
+    "name": "WelfareTrace",
+    "subtitle": "Behavior review for animal pose data.",
+    "summary": "Import pose-tracking CSVs, annotate behavior on a timeline, surface low-confidence tracking, and generate a report linted for unsupported clinical language. Everything stays in your browser.",
+    "oneLiner": "A local-first browser workbench for annotating animal behavior from SLEAP, DeepLabCut and SimBA pose data and producing cautious, citable reports.",
+    "domain": "Technology",
+    "category": "Web Application",
+    "status": "Active",
+    "phase": "Testing",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-05-19",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "React",
+      "TypeScript",
+      "IndexedDB",
+      "Research",
+      "Animal behavior",
+      "Local-first"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "software",
+      "research"
+    ],
+    "portfolioCategory": "web",
+    "description": "Import pose-tracking CSVs, annotate behavior on a timeline, surface low-confidence tracking, and generate a report linted for unsupported clinical language. Everything stays in your browser.",
+    "images": {
+      "thumbnail": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+      "banner": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+      "hero": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "Open web app",
+        "url": "https://zsturman.github.io/WelfareTrace/"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/WelfareTrace"
+      }
+    ],
+    "assets": [
+      {
+        "id": "annotate",
+        "type": "image",
+        "path": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+        "label": "Annotating the CalMS21 demo session"
+      },
+      {
+        "id": "session",
+        "type": "image",
+        "path": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/session-v7be7aa9c-optimized.webp",
+        "label": "Session dashboard after loading the CalMS21 demo"
+      },
+      {
+        "id": "report",
+        "type": "image",
+        "path": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/report-v6f1b28e7-optimized.webp",
+        "label": "Behavior review report"
+      }
+    ],
+    "readme": {
+      "content": "# WelfareTrace\n\n**[Open WelfareTrace](https://zsturman.github.io/WelfareTrace/)** — runs entirely in your browser; data stays in this browser's IndexedDB.\n\nA research prototype that sits downstream of pose-estimation tools (SLEAP, DeepLabCut, SimBA, idtracker.ai). It helps a qualified reviewer annotate behavior, summarize it with an ethogram, see low-confidence tracking, and produce a structured report. It is descriptive, not diagnostic.\n\nTry the bundled demos: real CalMS21 mouse social-interaction data (CC-BY-4.0), the DeepLabCut openfield example, and a synthetic uncertainty showcase.\n\nDecember 2026: untrusted input is validated before storage and rendering (reversed intervals rejected, failed imports write nothing, report HTML escaped). Its scientific and ethical framing has not had independent expert review. MIT licensed.\n",
+      "sourceUrl": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/README.md"
+    }
+  }
+}

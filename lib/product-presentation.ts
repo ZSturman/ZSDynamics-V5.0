@@ -14,7 +14,7 @@ export function productForPath(products: ProductContext[], pathname: string): Pr
 }
 export function resourceAction(resource: Pick<Resource, "url" | "label" | "type">): string {
   if (/^https:\/\/apps\.apple\.com\//i.test(resource.url)) return "store";
-  if (/\.(zip|dmg|pkg|exe|apk)(?:[?#]|$)/i.test(resource.url) || resource.type === "download") return "download";
+  if (/\.(zip|dmg|pkg|exe|apk|whl|bin)(?:[?#]|$)/i.test(resource.url) || resource.type === "download") return "download";
   if (/\/demo(?:[/?#]|$)/.test(resource.url) || /demo/i.test(resource.label)) return "demo";
   if (/github\.com\//.test(resource.url)) return "source";
   if (/^https?:/.test(resource.url)) return "external";

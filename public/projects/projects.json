@@ -14,7 +14,7 @@
     "phase": "Release",
     "featured": false,
     "createdAt": "2026-10-09",
-    "updatedAt": "2026-10-24",
+    "updatedAt": "2026-12-14",
     "isPublic": true,
     "tags": [
       "Hardware",
@@ -41,8 +41,28 @@
     },
     "resources": [
       {
+        "type": "download",
+        "label": "Install firmware",
+        "url": "https://zsturman.github.io/Hue-Light-Control/"
+      },
+      {
+        "type": "website",
+        "label": "View build guide",
+        "url": "https://github.com/ZSturman/Hue-Light-Control#hardware"
+      },
+      {
+        "type": "download",
+        "label": "Download firmware 2.4.3",
+        "url": "https://github.com/ZSturman/Hue-Light-Control/releases/tag/fw-v2.4.3"
+      },
+      {
+        "type": "website",
+        "label": "Setup and error-code help",
+        "url": "https://hue-light-control.pages.dev/"
+      },
+      {
         "type": "github",
-        "label": "Source & build guide",
+        "label": "Source code",
         "url": "https://github.com/ZSturman/Hue-Light-Control"
       }
     ],
@@ -132,11 +152,12 @@
       ],
       "limitations": [
         "Controls one Hue room or zone and requires a Hue bridge and 2.4 GHz Wi-Fi.",
-        "Credentials are configured at build time; there is no web provisioning interface.",
         "Bridge HTTPS uses the firmware's existing certificate behavior, not certificate pinning.",
-        "Project images are technical illustrations of the documented wiring, not photographs of the device."
+        "Project images are technical illustrations of the documented wiring, not photographs of the device.",
+        "Firmware 2.4.3 is set up from a phone over the board's own setup Wi-Fi; flashing the generic image from the browser installer has been verified to load and serve, but not yet on physical hardware from that page."
       ]
-    }
+    },
+    "portfolioCategory": "hardware"
   },
   {
     "id": "35eaec94-4d3c-809c-a0f4-ff355a7a6d21",
@@ -465,7 +486,7 @@
     "name": "The Wolf Project",
     "subtitle": "",
     "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
-    "oneLiner": "A recreation of the existing Wolf Pack site with more custom features and modernization",
+    "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website (yourdogcanstay.com) in Next.js. It is not the organization's live site.",
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
@@ -495,7 +516,7 @@
     "resources": [
       {
         "type": "web",
-        "label": "Visit project",
+        "label": "Open prototype",
         "url": "https://the-wolf-pack.vercel.app",
         "linkPreview": {
           "provider": "the-wolf-pack.vercel.app",
@@ -516,7 +537,7 @@
       },
       {
         "type": "web",
-        "label": "Original Site",
+        "label": "Original site (The Wolf Project)",
         "url": "https://yourdogcanstay.com",
         "linkPreview": {
           "provider": "yourdogcanstay.com",
@@ -1155,8 +1176,13 @@
     },
     "resources": [
       {
+        "type": "download",
+        "label": "Install with pipx",
+        "url": "https://pypi.org/project/tot-agent/"
+      },
+      {
         "type": "github",
-        "label": "Repo",
+        "label": "Source code",
         "url": "https://github.com/ZSturman/Train-of-Thought-Agent"
       }
     ],
@@ -1196,7 +1222,8 @@
     "readme": {
       "content": "# Tree-of-Thought Location Agent\n\nA small learning agent that remembers places through observation, correction, and inspection.\n\nThe project starts with a simple idea: if an agent is going to build useful memory, it should be able to learn from direct experience, accept correction, preserve where its knowledge came from, and show what it thinks it knows. Right now that learning is anchored in locations. You can teach it a numeric observation, connect a media file to a place, rename labels, add aliases, and describe how places relate to each other.\n\nIt is not trying to be a finished vision model yet. The current version is a careful scaffold for one, with each sensor input normalized into an `ObservationBundle` before it reaches learning and memory.\n\n| Status | Detail |\n| --- | --- |\n| Current phase | Phase 8, Modality-Neutral Observation Bundle |\n| Last validated state | 177 automated tests passing |\n| Next phase | Phase 9, Region Descriptors and Primitive Feature Extraction |\n| Runtime style | Local interactive CLI |\n| Dependencies | Python standard library only |\n\n## Preview\n\nThe agent runs in a terminal. You can give it a value, ask it to sense a local media file, correct its guesses, and inspect what it has learned.\n\n```text\nagent online\nobservation[0.0-1.0|quit]: sense /path/to/bedroom.png\nsensor: new image\nlabel: bedroom\nobservation[0.0-1.0|quit]: sense /path/to/bedroom.png\nsensor: recognized image\nguess: bedroom (confidence=1.00)\ncorrect?[1/0]: 1\nobservation[0.0-1.0|quit]: quit\ngoodbye\n```\n\nBehind that short exchange, the project stores a label node, a location model, sensor evidence, and an event log. If the same place later gets renamed or connected to a larger context such as a house, the old label and the enclosing context remain inspectable instead of disappearing.\n\n## What This Project Does\n\nThe agent learns location memory from two kinds of input:\n\n- A grayscale-style value between `0.0` and `1.0`, which gives the agent a small controlled observation space.\n- A local media file passed through `sense /path/to/file`, which currently uses an image adapter and stores a normalized observation bundle.\n\nWhen the agent recognizes something, it asks for confirmation. When it is wrong, you can correct it. When a label needs to change, you can rename it while keeping the old name as an alias. When one place contains or overlaps another, you can teach that relationship and later ask the agent to show the active context.\n\nThe important part is not that the first observation space is simple. The important part is that the memory is persistent, correctable, and visible.\n\n## Why It Exists\n\nThis project explores how a memory system can grow from grounded, inspectable pieces instead of starting as a sealed model that already claims to know the world.\n\nThe long-range direction is a synthetic memory-and-attention engine. Location learning is the entry point because it gives the system something concrete to anchor on: a place, a label, a correction, a relationship, and a record of evidence. Later phases expand that into region attention, primitive percepts, experience frames, memory units, replay, resurfacing, and reconsolidation.\n\nOne rule carries through the project: persisted memory should come from explicit user input or direct sensor input. The language model may help structure the interaction, but it is not treated as the source of truth.\n\n## Who It Is For\n\nThis repository may be useful if you are interested in:\n\n- Learning systems that accept correction instead of treating the first answer as final.\n- Memory that can be inspected, renamed, and repaired.\n- Small agent architectures that grow in visible phases.\n- Sensor and perception work that starts with a stable input contract before adding richer recognition.\n- A local Python project that can be read without installing a framework.\n\nFor a non-technical reader, the project is easiest to understand as a working notebook for agent memory. For a technical reader, it is a compact Python implementation with tests, schema migrations, media fixtures, and roadmap documents.\n\n## Key Features\n\n| Feature | What it means in practice |\n| --- | --- |\n| Persistent memory | Learned locations, labels, aliases, relations, sensor bindings, and observation bundles are stored under `runtime/`. |\n| Correctable guesses | The agent asks whether a guess is right, then reinforces or corrects memory based on the answer. |\n| Label history | Renames preserve the previous canonical name as an alias, so older vocabulary still resolves. |\n| Nested context | `contain` can teach relationships such as `house contains bedroom`. |\n| Overlapping context | `overlap` can record places that can be active together without forcing one parent-child shape. |\n| Concept scaffold | `concept`, `relate`, and `concepts` let the project begin separating named ideas from locations. |\n| Sensor preview | `sense /path/to/file` routes local media through an adapter and stores a bundle-backed sensor binding. |\n| Inspectable state | `inspect`, `context`, persisted JSON, and JSONL event logs make the learned state visible. |\n\n## Visual Walkthrough\n\nThe current visuals are small generated fixtures used by tests and sensor examples. They are not polished screenshots, and that is intentional for now. They keep the project deterministic and easy to run offline while the perception layer is still being built.\n\n| House context | Bedroom | Living room | Unknown scene |\n| --- | --- | --- | --- |\n| <img alt=\"Generated house fixture\" src=\"https://raw.githubusercontent.com/ZSturman/Train-of-Thought-Agent/main/media/core_images/phase05_house_scene.png\" width=\"160\"> | <img alt=\"Generated bedroom fixture\" src=\"https://raw.githubusercontent.com/ZSturman/Train-of-Thought-Agent/main/media/core_images/phase04_bedroom_scene.png\" width=\"160\"> | <img alt=\"Generated living room fixture\" src=\"https://raw.githubusercontent.com/ZSturman/Train-of-Thought-Agent/main/media/core_images/phase04_living_room_scene.png\" width=\"160\"> | <img alt=\"Generated unknown fixture\" src=\"https://raw.githubusercontent.com/ZSturman/Train-of-Thought-Agent/main/media/core_images/phase04_unknown_scene.png\" width=\"160\"> |\n\nThese files are registered in [`media/catalog.json`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/media/catalog.json), explained in [`media/README.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/media/README.md), and staged through scenario files in [`media/scenarios/`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/media/scenarios/). Notes for future screenshots, GIFs, or demo videos live in [`docs/assets/README.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/assets/README.md).\n\n## What Can I Do With This?\n\nYou can run the agent locally, teach it a few places, correct it, and inspect how its memory changes. A simple session might look like this:\n\n1. Teach `0.25` as `kitchen`.\n2. Enter `0.253` and confirm that it is still `kitchen`.\n3. Rename `kitchen` to a better label if needed.\n4. Teach `house`, `bedroom`, and `living room` from the included media fixtures.\n5. Use `contain` to say that `house` contains `bedroom` and `living room`.\n6. Use `inspect` or `context` to see what the agent now believes.\n\nThe current sensor recognition is still a temporary exact-file preview at the binding layer. Phase 8 changes the interface around it, so media now enters as an `ObservationBundle`, but content-based visual understanding is still planned work.\n\n## Quick Start\n\nRequirements: Python 3.12+ is preferred. No external packages are required.\n\n```bash\n# Run the interactive agent\npython3 -m location_agent.cli\n\n# Run in quiet mode for scripting or tests\npython3 -m location_agent.cli --quiet\n\n# Clear learned memory and exit\npython3 -m location_agent.cli --reset\n\n# Run the automated test suite\npython3 -B -m unittest discover -s tests -v\n```\n\nDuring an interactive session, use `sense /absolute/path/to/file` to route a local media file through the sensor flow.\n\nFor fuller setup notes, memory isolation tips, and command examples, see [`docs/SETUP.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/SETUP.md).\n\n## SDK Quickstart\n\n`location_agent` also ships as a programmatic SDK. The `Agent` facade is the recommended entry point for embedding the learning loop in another application:\n\n```python\nfrom location_agent import Agent\n\nagent = Agent()                             # writes to ./runtime/\nagent.learn_scalar(0.25, \"kitchen\")\nresult = agent.recognize_scalar(0.253)\nprint(result.is_known, result.label, result.confidence)\n# True kitchen 0.94\n\nsnapshot = agent.inspect()                  # JSON-serializable\n```\n\nPublic names are listed in [`docs/api.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/api.md) and follow SemVer. Sensor adapters can be added via Python entry points — see [`docs/plugins.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/plugins.md).\n\n## Technical Notes\n\nThe README keeps the technical surface brief so the project remains readable from the outside. These supporting files hold the deeper details:\n\n| Topic | Where to read more |\n| --- | --- |\n| Setup, local runs, reset behavior, commands | [`docs/SETUP.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/SETUP.md) |\n| Architecture, schema v7, data flow, project structure | [`docs/TECHNICAL.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/TECHNICAL.md) |\n| Common errors and likely fixes | [`docs/TROUBLESHOOTING.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/TROUBLESHOOTING.md) |\n| Contribution workflow | [`docs/CONTRIBUTING.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/CONTRIBUTING.md) |\n| Media fixture and demo capture notes | [`docs/assets/README.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/assets/README.md) |\n| Current phase validation | [`CURRENT_PHASE.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/CURRENT_PHASE.md) and [`VALIDATION.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/VALIDATION.md) |\n| Long-range roadmap | [`PROJECT_ROADMAP.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/PROJECT_ROADMAP.md) and [`MEDIA_PLAN.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/MEDIA_PLAN.md) |\n\n## Contributing\n\nThe repository remote is [`https://github.com/ZSturman/Train-of-Thought-Agent.git`](https://github.com/ZSturman/Train-of-Thought-Agent.git).\n\nBefore changing behavior, run the test suite and check the current phase notes. The project is intentionally phase-driven, so documentation, media scenarios, and validation notes matter alongside code changes. See [`docs/CONTRIBUTING.md`](https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/docs/CONTRIBUTING.md) for the local workflow.",
       "sourceUrl": "https://github.com/ZSturman/Train-of-Thought-Agent/blob/main/README.md"
-    }
+    },
+    "portfolioCategory": "devtools"
   },
   {
     "id": "332aec94-4d3c-8040-87a1-e4f349ef0994",
@@ -1351,11 +1378,11 @@
     "name": "Folio",
     "subtitle": "",
     "summary": "Folio Studio is the branch where the project stops trying to organize an entire filesystem first and instead treats each portfolio item as a document with its own portable package. It is still ambitious, but the ambition is finally bounded. The app is focused on authoring and maintaining .folio documents rather than being a full project-management operating system.",
-    "oneLiner": "An archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.",
+    "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
     "domain": "Technology",
     "category": "Application",
-    "status": "Deprecated",
-    "phase": "",
+    "status": "Complete",
+    "phase": "Release",
     "featured": false,
     "createdAt": "2026-03-18",
     "updatedAt": "2026-01-29",
@@ -1423,7 +1450,8 @@
     "readme": {
       "content": "# Folio Archive\n\n![Folio app icon](https://raw.githubusercontent.com/ZSturman/Folio-Studio/main/Reference/AppIcon/AppIcon.png)\n\nThis repository is an archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.\n\nThe important thing to know is that this is not a neat release train. It is closer to a shelf of short stories with a family resemblance. Some branches are polished enough to run. Some are prototypes that taught a single lesson. Some are abandoned sketches that still explain why the later work looks the way it does.\n\nDates are approximate when they come from filesystem timestamps instead of Git history. The full narrative source is in [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md).\n\nThe current visual identity for the project lives in [Reference/AppIcon/AppIcon-v84f4f04c.png](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/AppIcon/AppIcon.png), which is included here so the repo front page has a clear visual anchor instead of reading like a raw filesystem dump.\n\n## Start Here\n\n| If you want to... | Go here |\n| --- | --- |\n| Understand the overall arc | [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) |\n| See the organization system of the repo | [Current/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md), [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md), [Experiments/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md) |\n| Open the most complete app | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| Explore the historical branches | [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md) |\n| Browse supporting assets and legacy workspace material | [Reference/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md) |\n\n## Organization System\n\nEvery major branch in this repository follows the same documentation pattern.\n\n- `Dates`: the span of time the branch seems to belong to.\n- `Status`: active, archived, prototype, abandoned, spike, or reference-only.\n- `Question`: the problem that branch was trying to answer.\n- `What survives here`: the code, notes, or assets that still matter.\n- `What it led to`: the next branch, if one exists.\n\nAt the repo level, the structure is intentionally simple.\n\n- [Current](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md): the most complete product path.\n- [Archive](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md): historical versions, concept families, and abandoned attempts.\n- [Experiments](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md): side branches and spikes that mattered enough to keep.\n- [Reference](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md): app icons, setup captures, and legacy workspace material.\n- [docs](https://github.com/ZSturman/Folio-Studio/blob/main/docs/README.md): long-form narrative and archive notes.\n\n## Map Of The Archive\n\n| Storyline | Dates | Status | What it is | Read more |\n| --- | --- | --- | --- | --- |\n| Current Folio Studio | Nov 2025 to Mar 2026 | Active snapshot | The clearest, most complete macOS document-based portfolio editor in the archive | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| IdeasApp | Sep 2025 to Oct 2025 | Archived prototype | Idea capture, triage, and project scaffolding separated from long-term project management | [Archive/IdeasApp/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/IdeasApp/README.md) |\n| OPE Metadata Systems | Sep 2022 to Jan 2026 | Archived concept family | The broadest thinking branch: wireframes, notes, filesystem-first organizers, and schema experiments | [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md) |\n| Obsidian Project Management App | Jul 2024 to Sep 2024 | Abandoned prototype | A Tauri desktop attempt to bridge local projects, ideas, and markdown tools like Obsidian | [Archive/Obsidian-Project-Management-App/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/Obsidian-Project-Management-App/README.md) |\n| PortfolioEditor | Oct 2025 to Dec 2025 | Archived prototype | A simpler document-based JSON editor that narrowed the scope before current Folio | [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) |\n| RPOVault | Oct 2025 to Dec 2025 | Archived spike | A very small SwiftUI and SwiftData experiment kept as context rather than as a product | [Experiments/RPOVault/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/RPOVault/README.md) |\n\n## How To Read This Repo\n\nIf you want the shortest path, start with [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) and then jump backward into [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) and [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md).\n\nIf you want the full story, read [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) and then use the README files in each branch as chapter cards for the surviving folders.\n\nIf you are here for technical context more than narrative, the most useful branches are current Folio, PortfolioEditor, Portfolio Organizer, and the browser editor in the OPE family.",
       "sourceUrl": "https://github.com/ZSturman/Folio-Studio/blob/main/README.md"
-    }
+    },
+    "portfolioCategory": "released"
   },
   {
     "id": "31faec94-4d3c-80a8-9ab6-e791da057b67",
@@ -2141,7 +2169,8 @@
       "software",
       "ai-data",
       "research"
-    ]
+    ],
+    "portfolioCategory": "released"
   },
   {
     "id": "306aec94-4d3c-807e-a7ef-db0aa63a2ec7",
@@ -2326,7 +2355,7 @@
     "name": "Lost & Hound",
     "subtitle": "Find your Furry Friend",
     "summary": "October 7, 2026 functional audit: isolated Expo web registration/local OTP/report/photo/profile/filter/cold persistence partially PASS (21 client/56 API checks); archived Swift iPad simulator sign-in/profile/JPEG pet/immediate and cold persistence PASS after repair. Primary Expo iOS blocked legacy SDK; Android build/install/render only; Mac build PASS but runtime blocked; physical flows USER deferred. Shared backend auth exposes prior account to unauthenticated clients; status action and CV config/matching fail. No live provider, sync or production claim. Existing Archived status retained; USER choose archive retention or maintained Expo/Swift revival.\n\nHistorical project description (deployment/model claims not verified in this audit):\nLost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.The app currently only works in Australia, reflecting where the initial rollout and testing took place. The project was built as a full-stack React Native application with a Node backend and Firebase for data and authentication. One team extended the system further by integrating computer vision, allowing uploaded images of spotted animals to be compared against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person.",
-    "oneLiner": "A community-driven mobile app that helps reunite lost pets with their owners by turning scattered, offline sightings into a shared, searchable system. The live app currently operates in Australia.",
+    "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system.",
     "domain": "Technology",
     "category": "Mobile App",
     "status": "Archived",
@@ -3722,7 +3751,8 @@
     "readme": {
       "content": "# Broken Time Machine\n\nBroken Time Machine is now organized as a two-track repo:\n\n- `BTM_3D_Browser/`: the active Babylon.js + TypeScript browser game.\n- `V1_SideScroller/`: the preserved Python/Pygame side-scrolling prototype.\n- `docs/`: architecture, gameplay, schema, and migration notes.\n- `_original_design/`: archived concept writing and legacy Unity reference material.\n\n## Active Build: `BTM_3D_Browser`\n\nThis is the current vertical-slice target: a third-person 3D browser adventure where an underqualified lab assistant fixes history one prehistoric retrieval job at a time.\n\n### Features in the current 3D slice\n\n- main menu and browser boot flow\n- lab intro tutorial\n- evolving present-day hub with staged corruption\n- Archean retrieval mission with lava escape sequence\n- hub creature capture loop with research-point upgrades\n- Cambrian dive mission with oxygen pressure and oversized creature aggro\n- HTML/CSS overlays for HUD, dialogue, field log, pause, and upgrade station\n- local save persistence with manifest validation and gameplay logic tests\n\n### Run locally\n\n```bash\ncd BTM_3D_Browser\nnpm install\nnpm run dev\n```\n\n### Build and test\n\n```bash\ncd BTM_3D_Browser\nnpm run test\nnpm run build\n```\n\n## Legacy Build: `V1_SideScroller`\n\nThis is the frozen 2D Python prototype preserved for reference and comparison. It is still runnable as its own self-contained prototype.\n\n```bash\ncd V1_SideScroller\npip install -r requirements.txt\npython main.py\n```\n\n## Docs\n\n- `docs/architecture.md`: runtime layout, scene flow, and major systems\n- `docs/gameplay-loop.md`: story beats, progression rhythm, and player-facing flow\n- `docs/content-schema.md`: data contracts for eras, creatures, missions, and saves\n- `docs/migration-notes.md`: what changed from the side scroller to the browser version\n\n## Project direction\n\nThe browser game is intentionally a polished vertical slice rather than a full content-complete campaign. The repo is now set up so more eras, hazards, upgrades, and hub corruption stages can be added without changing the core data contracts.",
       "sourceUrl": "https://github.com/ZSturman/Broken-Time-Machine/blob/main/README.md"
-    }
+    },
+    "portfolioCategory": "lab"
   },
   {
     "id": "306aec94-4d3c-8005-97ab-d4572f1ab679",
@@ -5644,6 +5674,76 @@
     }
   },
   {
+    "id": "fc76b462-5675-53c8-883d-4bc93325902d",
+    "slug": "agvm",
+    "href": "/projects/agvm",
+    "folderName": "agvm_fc76b462-5675-53c8-883d-4bc93325902d",
+    "title": "Adaptive Generative Visual Memory",
+    "name": "Adaptive Generative Visual Memory",
+    "subtitle": "Images remembered as small generative programs.",
+    "summary": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+    "oneLiner": "A Python CLI that stores images as compact trees of parametric primitives you can re-render, decay and annotate.",
+    "domain": "Technology",
+    "category": "Tool",
+    "status": "Active",
+    "phase": "Research",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-04-20",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "Python",
+      "CLI",
+      "Computer vision",
+      "Research",
+      "Generative models",
+      "PyPI"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "ai-data",
+      "research"
+    ],
+    "portfolioCategory": "devtools",
+    "description": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+    "images": {
+      "thumbnail": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+      "banner": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+      "hero": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "download",
+        "label": "Install with pipx or uv",
+        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
+      },
+      {
+        "type": "download",
+        "label": "Download wheel",
+        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory"
+      }
+    ],
+    "assets": [
+      {
+        "id": "gallery",
+        "type": "image",
+        "path": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+        "label": "Target, reconstruction and difference for three sample images, rendered by agvm gallery"
+      }
+    ],
+    "readme": {
+      "content": "# Adaptive Generative Visual Memory\n\nA research prototype and command-line tool that stores still images as small generative programs instead of pixels.\n\n## Install\n\n```sh\nuv tool install https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl\n# or\npipx install https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl\n```\n\n```sh\nagvm encode photo.png\nagvm render memories/photo.json --size 512x512\nagvm gallery --samples sample_images --memories memories -o gallery.png\n```\n\nFree and MIT licensed. Local only: NumPy and Pillow, with no API keys, network access or pretrained models. 70 automated tests.\n",
+      "sourceUrl": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/README.md"
+    }
+  },
+  {
     "id": "3fad34b4-d2bb-5b67-a13f-db9aa05923c2",
     "slug": "analyze-speech",
     "href": "/projects/analyze-speech",
@@ -6169,7 +6269,8 @@
     "readme": {
       "content": "# Casino Exit\n\nCasino Exit brings discovery, fit review and application preparation together. It builds application materials from verified facts and approved answers and lets the reviewer inspect the employer form before submitting. The phone can use a private Raspberry Pi runner when the Mac is unavailable.\n\nAssisted flows pause for missing answers, account steps and final confirmation. The app keeps a recorded submission receipt separate from an attempt it could not confirm. Screenshots use fictional jobs and applications. The native app is in private testing.\n",
       "sourceUrl": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/README.md"
-    }
+    },
+    "portfolioCategory": "lab"
   },
   {
     "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",
@@ -6183,12 +6284,12 @@
     "oneLiner": "Review social drafts and run Mac-backed article workflows from iPhone and iPad.",
     "domain": "Technology",
     "category": "Application",
-    "status": "In Progress",
-    "phase": "Beta",
+    "status": "Active",
+    "phase": "Released",
     "featured": true,
     "isPublic": true,
     "createdAt": "2026-10-21",
-    "updatedAt": "2026-11-08",
+    "updatedAt": "2026-12-14",
     "tags": [
       "SwiftUI",
       "iOS",
@@ -6212,6 +6313,11 @@
         "type": "website",
         "label": "Try demo",
         "url": "/content-manager/demo"
+      },
+      {
+        "type": "apple",
+        "label": "Install for iPhone and iPad",
+        "url": "https://apps.apple.com/us/app/social-posts-content-manager/id6825601148"
       },
       {
         "type": "website",
@@ -6257,7 +6363,7 @@
       ]
     },
     "readme": {
-      "content": "# Social Posts Content Manager\n\nReview LinkedIn and Bluesky drafts with separate destination previews. Inspect the publication image, edit the copy, then decline the draft or confirm Mark Ready. Approval is bound to the saved version. A later content edit withdraws that approval.\n\nA paired Mac can also run longer generation jobs for social posts and Markdown articles. The phone can submit an Article Studio request and follow its progress. Social review works with an existing Notion Social Posts database. Publication remains a separate, explicitly configured step.\n\nVersion 1.0 (17) is in private TestFlight on iPhone, iPad and Mac. [Try the browser demo](/content-manager/demo) to compare destinations and make a review decision with fictional drafts.\n",
+      "content": "# Social Posts Content Manager\n\nReview LinkedIn and Bluesky drafts with separate destination previews. Inspect the publication image, edit the copy, then decline the draft or confirm Mark Ready. Approval is bound to the saved version. A later content edit withdraws that approval.\n\nA paired Mac can also run longer generation jobs for social posts and Markdown articles. The phone can submit an Article Studio request and follow its progress. Social review works with an existing Notion Social Posts database. Publication remains a separate, explicitly configured step.\n\nVersion 1.0 is available on the [App Store for iPhone and iPad](https://apps.apple.com/us/app/social-posts-content-manager/id6825601148). The Mac app is available to existing TestFlight testers. [Try the browser demo](/content-manager/demo) to compare destinations and make a review decision with fictional drafts.\n",
       "sourceUrl": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/README.md"
     },
     "application": {
@@ -6268,6 +6374,7 @@
         "Mac (private beta)"
       ]
     },
+    "portfolioCategory": "released",
     "workLogs": [
       {
         "id": "71df55ea-2f53-5eb6-8768-4284c64052e6",
@@ -6426,7 +6533,9 @@
     "readme": {
       "content": "# Finder Workspace Extensions\n\nBrowse project folders in Finder and open an overview, add a task, or start a work session from the project menu. Project View adds sortable columns for metadata Finder cannot display, such as priority, phase and open tasks. Export a project card to inspect a snapshot with Quick Look.\n\nFinder Workspace Extensions owns linked project status, phase, domain, priority and maintenance. Better Workspace mirrors those values and owns tasks and ideas. Neither app reads the other’s database. The recordings show the native workflow in a sample collection before the November status expansion.\n\n## Capture an idea without losing its draft\n\nFinder’s Capture Idea opens Better Workspace’s shared composer. The 1.0.5 capture\nupdate keeps file-picker navigation active, copies Finder-pasted movies as\noriginal attachments, shows full errors, and keeps text when removing a file.\nCompleted idea saves request a Better Workspace notification. Save before quitting:\ndrafts remain in memory.\n\nFinder Workspace Extensions 0.1.1 (2) is a signed, notarized development preview for\nmacOS 14.4 or later, with Apple silicon and Intel binaries. It remains a separate\nMac download; it has no TestFlight or App Store edition. Enable only the extensions\nand workspace roots you want. Clean-user installation, Intel runtime and broader\nFinder/Services acceptance remain follow-ups.\n\n[Download the preview and read setup instructions](https://github.com/ZSturman/Finder-Workspace-Extensions-Public/releases/tag/v0.1.1).\n",
       "sourceUrl": "/projects/finder-workspace-extensions_99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c/README.md"
-    }
+    },
+    "portfolioCategory": "beta",
+    "workLogs": []
   },
   {
     "id": "c37f744d-b793-54e4-9f3d-da80625f40fc",
@@ -6606,7 +6715,9 @@
     "readme": {
       "content": "# Grounded Memory\n\n[Try the learner in your browser](/grounded-memory/demo) · [Public source and tests](https://github.com/ZSturman/grounded-memory-public)\n\nWhat should a machine do when it sees something it was never taught? Grounded Memory is a research prototype for a future robot that learns by observing, asking and revising. Nothing about particular objects or places is built in. A person names things; the learner recognizes them again with stated uncertainty, asks when it is unsure, and keeps every correction as evidence rather than overwriting what it was told.\n\n## On the iPhone, with no server\n\nThe iPhone app now runs the learner entirely on the phone. DINOv2-small, the Mac learner's image encoder, is converted to Core ML and runs on the Neural Engine. Apple Vision outlines objects in a photo; you tap one and answer at most one question: *What is this?*, *Is this a stapler?*, *Is this a mug or an electric kettle?* A paired Mac remains available for the full world console with audio, video replay and place learning.\n\n## Training, testing and validation in one loop\n\n1. **Test.** Before you answer, the learner's guess is recorded, so every teaching is also an out-of-sample measurement. The Loop tab plots how often the first guess was right and how often it named something without asking, and marks every confident mistake.\n2. **Teach.** Your reply becomes evidence: an example, where it was seen, and for a correction a counterexample. Earlier evidence is never edited. A teaching can be withdrawn without being deleted.\n3. **Validate.** Every five teachings, the learner rebuilds itself without some of the individual things you taught and checks whether it recognizes them. Three confidence policies are compared. A different one is deployed only if it names more held-out views without adding confident errors.\n\n## Status: work in progress\n\n| | |\n|---|---|\n| **Implemented and tested** | On-device recognition, teaching, corrections, withdrawal and the test → teach → validate loop; persistence across restarts; the browser demo. Checked by unit tests, a parity fixture shared by the Python, Swift and TypeScript versions, real-photo trials and an automated run of the iPhone app on the simulator. |\n| **Experimental** | How the learner decides something is new. It is measured on a few dozen licensed photos, not calibrated; on cluttered scenes with fine-grained labels it still names things wrongly (see below). |\n| **Verified on a physical iPhone** | On an iPhone 16 Pro Max, run from the Mac with the licensed trial photos: the same outcome as the Mac for all 36 photos, Apple Vision outlines, a never-taught kettle asked about rather than named, a correction, an undo, and memory intact after relaunch. About 53 ms per view; Core ML plans the model on the Neural Engine. |\n| **Not yet verified** | Taking photos with the iPhone camera, Live mode, and tapping through the interface on the phone itself (tested only on the simulator). |\n\n## What changed in December 2026: reinforcing versus learning something new\n\nConfirming what the learner had recognized used to be stored as one more example every time. Repeated confirmations then outweighed everything else it had been taught, and a never-taught electric kettle was named a mug. Now:\n\n- **A confirmation that repeats what memory already holds is a passed test, not an example.** If the view looks as alike as two views of one object, nothing is added. Saying \"That's right\" 25 times to the same mug changes no other recognition. Stored as examples, the same replies cut correct namings from 25 to 8.\n- **Evidence counts independent things.** The learner measures how alike things are from pairs of individuals and pairs of kinds, not from every photo, so many views of one thing cannot sharpen its sense of what a kind looks like.\n- **The whole category must agree.** A view that resembles one taught mug but none of the others gains less than one that resembles all of them.\n- **\"Something else\" includes related kinds.** Similarity to a different kind is a mixture of unrelated and related kinds (a kettle and a mug), measured on a separate development photo set rather than tuned on the trial photos.\n\n## Evidence\n\n- The Python, Swift and TypeScript versions agree on all 56 probe views of a shared test fixture, to five decimal places.\n- **Never-taught kinds** (scissors, kettles and padlocks shown after 24 photos of staplers, mugs and hammers, with the teacher confirming what was recognized): no wrong namings under any of 12 conditions (lighting, tilt, mirroring, framing, background), against 27 before.\n- **Teaching as photos arrive** (36 photos): no confident errors with either kind of teacher. The cost is more questions: 23–25 of 30 familiar photos are named without asking, against 27–29 before.\n- **Look-alike rolls** (paper towels and toilet paper in their places): 9 of 23 named, none wrongly.\n- **Corrections** do not degrade other kinds. On held-out photos, named correctly went from 14 to 18 after the learner's mistakes were corrected; kinds that were never corrected were unchanged. A teacher's own mistake can be withdrawn, which restores every recognition exactly.\n- **Independent check** (24 cluttered Open Images scenes, 145 objects of 63 labels, never used for design): wrong namings of new kinds fell from 15 to 12. It still made 23 confident errors, mostly overlapping or fine-grained labels: a dress as clothing, coffee as tea, shorts as trousers. That is the main open problem.\n- **On a physical iPhone 16 Pro Max**: the categories trial gave the same outcome for all 36 photos as on the Mac, whether the teacher only answered or also confirmed. Features per view took about 53 ms, recognition 0.2 ms, and the app used 65 MB after launch. The checks used the trial photos, not the camera.\n- **Far away**: with an object only 40 pixels across, it named 2 of 18 new individuals and none wrongly; it asks instead, and the app now suggests a closer photo.\n- **The app on the iPhone simulator**: an automated test teaches 12 photos, validates, undoes a mistaken teaching, and relaunches the app to check memory survived. On this Mac, DINOv2 features take about 10 ms per crop and recognition under 1 ms against 5,000 examples.\n\nThe [browser demo](/grounded-memory/demo) runs the same recognizer on the same photos. You act as the teacher, or let the answer key play: it names 24 of 30 familiar photos and none wrongly, even confirming everything.\n",
       "sourceUrl": "/projects/grounded-memory_156a988f-d557-5f7e-9b25-7591231987e3/README.md"
-    }
+    },
+    "portfolioCategory": "web",
+    "workLogs": []
   },
   {
     "id": "748b7fdb-3972-534d-be54-a7866995cda3",
@@ -6724,7 +6835,9 @@
     "readme": {
       "content": "# Home Services\n\n[Public source and tests](https://github.com/ZSturman/Home-Services-Public)\n\nA small server runs continuously on a Raspberry Pi. It handles managed camera recordings, backup status and recovery, and selected app handoffs. The Mac status console shows disk space, schedules and recent jobs.\n\nMobile clients use scoped access for the services they need. When the Mac is asleep, the Pi can hold selected edits or encrypted captures for later processing. Publication and other source-owned decisions stay with the apps that own them.\n\nThe architecture diagram shows how the apps connect to this private deployment.\n",
       "sourceUrl": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/README.md"
-    }
+    },
+    "portfolioCategory": "lab",
+    "workLogs": []
   },
   {
     "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
@@ -6963,19 +7076,19 @@
     },
     "resources": [
       {
-        "type": "github",
-        "label": "Repo",
-        "url": "https://github.com/ZSturman/job-search-hub"
+        "type": "download",
+        "label": "Install with pipx or uv",
+        "url": "https://github.com/ZSturman/job-search-hub#installation"
       },
       {
         "type": "download",
-        "label": "Download",
+        "label": "Download 0.1.0",
         "url": "https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0"
       },
       {
-        "type": "website",
-        "label": "Install",
-        "url": "https://github.com/ZSturman/job-search-hub#installation"
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/job-search-hub"
       }
     ],
     "assets": [
@@ -6989,6 +7102,154 @@
     "readme": {
       "content": "# Job Search Hub\n\nFind, evaluate, and track jobs through Notion and the CLI.\n\n![Job Search Hub CLI Demonstration](/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-v2206f43c-optimized.webp)\n\n## Overview\n\n**Job Search Hub** is an open-source workflow engine designed for software engineers who want a structured, private, and automated system to manage their job search pipeline.\n\nInstead of relying on third-party SaaS platforms that harvest personal data or manual spreadsheets that easily drift out of date, Job Search Hub bridges two complementary surfaces:\n1. **Notion**: Acts as the visual front-end where you review matches, edit search preferences, approve reusable answers, and track interview progress across dedicated, structured views.\n2. **The `jobhub` CLI**: An autonomous local tool that handles job board ingestion, candidate fact extraction, application lifecycle reconciliation, SQLite deduplication, and secure credential storage.\n\n---\n\n## Key Features\n\n- **Scoped Notion Integration**: Provisions 10 dedicated databases and numbered step-by-step navigation pages (`1 — My search`, `2 — Review jobs`, `3 — Resolve questions`, `4 — Apply`, `5 — Track progress`) underneath an isolated parent page without searching or touching other workspace pages.\n- **Multi-Source Job Ingestion**: Supports discovery across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS feeds, Remotive, and direct manual job capture.\n- **Privacy & Local Ownership**: Credentials (Notion integration tokens, source API keys) are stored in your operating system's native keychain (via `keyring`), never in plaintext files, Git history, or Notion. Resumes and raw PDFs stay exclusively on your local machine.\n- **Resume Fact Catalog & Reusable Answer Bank**: Extracts verified facts from your resume PDFs deterministically with a local human approval queue before syncing approved facts and reusable answers to Notion.\n- **Lifecycle Reconciliation**: Translates decisions made in Notion (`Shortlist`, `Apply`, `Skip`) into structured application records, tracking stages from `Planned` to `Submitted`, `Interviewing`, and `Offer`.\n- **Scheduled Background Refresh**: Native macOS `launchd` automation for hands-free discovery and status updates.\n\n---\n\n## Technologies Used\n\n- **Python 3.11+**: Built as an installable CLI (`jobhub`) using modern packaging standards (`pyproject.toml`, Hatchling).\n- **Notion REST API (2025-09-03)**: Schema validation, root-page discovery, page/database CRUD, and relation rollups.\n- **HTTPX & Tenacity**: Robust HTTP client with exponential backoff and request pacing coordinator respecting Notion rate limits.\n- **SQLite**: Local relational database for fingerprint deduplication and notification delivery ledgers.\n- **PyPDF**: Local document text extraction for candidate resume fact parsing.\n- **Keyring**: Native OS credential storage (macOS Keychain).\n- **Rich**: Terminal output formatting, diagnostics, and table rendering.\n\n---\n\n## Engineering Highlights\n\n### 1. Zero Personal Data Leakage & Scoped Access\nJob Search Hub implements strict isolation rules:\n- Discovery searches *only* descend from the user-selected root page, guaranteeing that personal databases elsewhere in Notion are never read, migrated, or touched.\n- Secrets are stored exclusively in the OS keychain. Inspection and preview modes (`--preview`) are strictly read-only and enforce zero write side-effects.\n\n### 2. Request Pacing & Write Concurrency Coordinator\nTo ensure stability against Notion API rate limits and transient 529 overloads, all API interactions pass through a centralized `NotionRequestCoordinator`. Writes are serialized via a bounded semaphore with adaptive exponential backoff and jitter.\n\n### 3. Idempotent Template Provisioning\nSetting up the workspace is fully restartable: `jobhub setup --create-template` creates missing schemas, validates existing databases, and seeds default profiles and scoring criteria without duplication.\n\n---\n\n## Installation & Quick Start\n\n### Quick Install\n\nDownload the latest wheel from the [GitHub Releases](https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0) and install via pip:\n\n```bash\n# Install with optional resume parsing extra\npip install notion_job_search_hub-0.1.0-py3-none-any.whl[resume]\n```\n\n### Initial Setup\n\n```bash\n# 1. Connect Notion and provision your workspace\njobhub setup --create-template --root-url \"https://www.notion.so/your-page-id\"\n\n# 2. Verify configuration and connectivity\njobhub doctor\n\n# 3. Import your resume PDF locally\njobhub resumes add ~/Documents/Resume.pdf --title \"Software Engineer\" --tag backend\n\n# 4. Review and approve candidate facts\njobhub profile extract <DOC_ID>\njobhub profile pending\njobhub profile approve <FACT_ID>\n\n# 5. Run a refresh to ingest jobs\njobhub run --preview\njobhub run\n```\n\n---\n\n## Links\n\n- **Repository**: [github.com/ZSturman/job-search-hub](https://github.com/ZSturman/job-search-hub)\n- **Releases & Downloads**: [github.com/ZSturman/job-search-hub/releases](https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0)\n- **License**: MIT License\n",
       "sourceUrl": "/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/README.md"
+    },
+    "portfolioCategory": "devtools",
+    "workLogs": []
+  },
+  {
+    "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
+    "slug": "mac-pulse",
+    "href": "/projects/mac-pulse",
+    "folderName": "mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
+    "title": "Mac Pulse",
+    "name": "Mac Pulse",
+    "subtitle": "Know what your Mac is doing.",
+    "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+    "oneLiner": "A free native macOS dashboard for CPU, memory and storage, with a menu bar monitor and desktop widgets.",
+    "domain": "Technology",
+    "category": "Application",
+    "status": "Active",
+    "phase": "Released",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-11-20",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "SwiftUI",
+      "macOS",
+      "Swift Charts",
+      "WidgetKit",
+      "Developer tools",
+      "Local-first"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "software"
+    ],
+    "portfolioCategory": "released",
+    "description": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+    "images": {
+      "thumbnail": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-v1f90cfcd-optimized.webp",
+      "banner": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-v1f90cfcd-optimized.webp",
+      "hero": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-v1f90cfcd-optimized.webp",
+      "icon": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/app-icon-v75f9a90d-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "download",
+        "label": "Download for Mac",
+        "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip"
+      },
+      {
+        "type": "download",
+        "label": "Install with Homebrew",
+        "url": "https://github.com/ZSturman/homebrew-tap#readme"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Mac-Pulse"
+      },
+      {
+        "type": "website",
+        "label": "Release notes",
+        "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.0"
+      }
+    ],
+    "assets": [
+      {
+        "id": "overview",
+        "type": "image",
+        "path": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-v1f90cfcd-optimized.webp",
+        "label": "Mac Pulse Overview: live CPU and memory with memory-pressure-first summary"
+      }
+    ],
+    "readme": {
+      "content": "# Mac Pulse\n\nFree native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that explains what your CPU, memory and storage are doing.\n\n## Install\n\n- **Download:** [MacPulse-1.0.0.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip) — signed with Developer ID and notarized by Apple.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/mac-pulse\n  ```\n\n## What it does\n\n- Live CPU and memory dashboard that leads with memory *pressure*, not RAM percentage\n- Searchable process list and a background-task (launch agent) audit\n- Storage advisor: what fills the disk, large and old files, confirmed duplicates, and reviewed cleanup of regenerable folders such as Xcode DerivedData\n- Optional menu bar readout, attention alerts and small/medium/large desktop widgets\n\nNo account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).\n",
+      "sourceUrl": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/README.md"
+    }
+  },
+  {
+    "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
+    "slug": "math-atlas",
+    "href": "/projects/math-atlas",
+    "folderName": "math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
+    "title": "Math Atlas",
+    "name": "Math Atlas",
+    "subtitle": "Calculus and linear algebra, beginner first.",
+    "summary": "Eighteen interactive lessons with visual explorations, quick checks and a plain-English glossary. A static site with no accounts or tracking.",
+    "oneLiner": "A free, visual, beginner-first path into calculus and linear algebra that runs in your browser.",
+    "domain": "Technology",
+    "category": "Web Application",
+    "status": "Active",
+    "phase": "Released",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-04-02",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Education",
+      "Mathematics",
+      "Static site"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "software",
+      "creative"
+    ],
+    "portfolioCategory": "web",
+    "description": "Eighteen interactive lessons with visual explorations, quick checks and a plain-English glossary. A static site with no accounts or tracking.",
+    "images": {
+      "thumbnail": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-v5640aee1-optimized.webp",
+      "banner": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-v5640aee1-optimized.webp",
+      "hero": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-v5640aee1-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "Open web app",
+        "url": "https://zsturman.github.io/Learn-Math-Web-App/"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Learn-Math-Web-App"
+      }
+    ],
+    "assets": [
+      {
+        "id": "home",
+        "type": "image",
+        "path": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-v5640aee1-optimized.webp",
+        "label": "Math Atlas home page"
+      },
+      {
+        "id": "lesson",
+        "type": "image",
+        "path": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/lesson-vfe507482-optimized.webp",
+        "label": "Foundations lessons"
+      }
+    ],
+    "readme": {
+      "content": "# Math Atlas\n\n**[Open Math Atlas](https://zsturman.github.io/Learn-Math-Web-App/)** — free, in your browser.\n\nA calm, visual curriculum that helps beginners build intuition for calculus and linear algebra: 18 lesson routes with 17 kinds of interactive exploration, quick checks with feedback, a roadmap and a plain-English glossary.\n\nBuilt with Next.js as a static export and hosted on GitHub Pages. No accounts, analytics or tracking. The curriculum has not yet had an external teacher review.\n",
+      "sourceUrl": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/README.md"
     }
   },
   {
@@ -7200,7 +7461,7 @@
     "mediums": [
       "Software"
     ],
-    "description": "Recallable is a flashcard app for iPhone, iPad, Mac, and Apple Watch. Open it and a card is waiting: show the answer, rate it Hard, Good, or Easy, and the next card is ready, with no session to set up.\n\nThe problem it solves. Spaced-repetition apps tend to turn into an overdue backlog: miss a few days and a wall of \"due\" cards greets you. In Recallable the queue is an ordering, never an obligation. Cards whose time has come are shown first, everything else follows, and nothing is ever \"due\". There are no due counts, return dates, or badges.\n\nFeatures\n\n• Quick study on Home, the widget, and the Watch: the best next card, answered in place. Focused rounds of 10 from one deck when you want them.\n• A spaced scheduler. Easy and Good lengthen a card's interval, Hard and Skip shorten it, within one day to one year. New cards are introduced gradually through a daily allowance.\n• Discover: search or browse by category. Nine built-in starter decks work offline, and community decks people publish have filtering, reporting, publisher blocking, and moderation.\n• A card editor with pictures on either side, hints, explanations, links, and LaTeX math typeset everywhere, including on the Watch.\n• CSV import and export to share decks or move them to and from a spreadsheet.\n• AI drafts from a topic, text, a web page, a PDF, or a photo of notes. They're made with Apple's on-device Foundation Models, LM Studio on your Mac, or your own Gemini key, and you review every draft before it's saved.\n• Widgets: an interactive Home Screen widget to flip and rate cards, Lock Screen widgets, and a Control Center control. Also App Intents for Shortcuts and Siri.\n• Reminders at times you choose. They never show card text.\n• iCloud sync across devices. Reviews from every device are kept, never lost.\n\nAvailability\n\nRecallable is available on the App Store for iPhone, iPad and Mac. Version 1.0.2 (18) is the latest private beta, with editor character guidance, readable long-card widget excerpts and current Connected Apps support. New public updates require Apple approval.",
+    "description": "Recallable is a flashcard app for iPhone, iPad, Mac, and Apple Watch. Open it and a card is waiting: show the answer, rate it Hard, Good, or Easy, and the next card is ready, with no session to set up.\n\nThe problem it solves. Spaced-repetition apps tend to turn into an overdue backlog: miss a few days and a wall of \"due\" cards greets you. In Recallable the queue is an ordering, never an obligation. Cards whose time has come are shown first, everything else follows, and nothing is ever \"due\". There are no due counts, return dates, or badges.\n\nFeatures\n\n• Quick study on Home, the widget, and the Watch: the best next card, answered in place. Focused rounds of 10 from one deck when you want them.\n• A spaced scheduler. Easy and Good lengthen a card's interval, Hard and Skip shorten it, within one day to one year. New cards are introduced gradually through a daily allowance.\n• Discover: search or browse by category. Nine built-in starter decks work offline, and community decks people publish have filtering, reporting, publisher blocking, and moderation.\n• A card editor with pictures on either side, hints, explanations, links, and LaTeX math typeset everywhere, including on the Watch.\n• CSV import and export to share decks or move them to and from a spreadsheet.\n• AI drafts from a topic, text, a web page, a PDF, or a photo of notes. They're made with Apple's on-device Foundation Models, LM Studio on your Mac, or your own Gemini key, and you review every draft before it's saved.\n• Widgets: an interactive Home Screen widget to flip and rate cards, Lock Screen widgets, and a Control Center control. Also App Intents for Shortcuts and Siri.\n• Reminders at times you choose. They never show card text.\n• iCloud sync across devices. Reviews from every device are kept, never lost.\n\nAvailability\n\nRecallable 1.0.5 is available on the App Store for iPhone, iPad and Mac.",
     "story": "I built Recallable to make reviewing feel like opening a message instead of facing a backlog. The design rule was that studying should always be possible and never be a debt.\n\nArchitecture. A pure, unit-tested RecallableDomain package holds the QueueScheduler, the card and deck model, card strength, CSV parsing, rich text and math parsing, and the SwiftData store. Protocols keep the clock, persistence, networking, CloudKit, and Foundation Models out of the scheduling logic. The SwiftUI app, widget extension, and watchOS app build on that package, and the Mac app is the same code through Mac Catalyst. Math is typeset with SwiftUIMath.\n\nEngineering challenges.\n\n• A schema built for CloudKit mirroring: no unique constraints, every attribute defaulted, and JSON columns instead of relationships. Review events are immutable, UUID-keyed, and insert-only, so merges are unions: ratings from two devices both count, and saving never drops another device's cards.\n• Bounded payloads: a full library (about 2 MB) was too large to send to the Watch, so the Watch and widget get the next 200 cards as a file, and the Watch keeps an offline outbox that replays over WatchConnectivity.\n• Testing on real devices without touching real data: UI tests run on the physical iPhone, iPad, and Mac with disposable stores, preferences, and TipKit data, isolated from the owner's own library.\n• Safe migrations: removing an earlier Notion integration dropped columns through SwiftData lightweight migration without losing a card or review.\n\nProcess. It was built iteratively and verified on a physical iPhone 16 Pro Max, an iPad Pro 12.9-inch, a Mac, and an Apple Watch. It has 94 domain unit tests (Swift Testing) and XCTest UI suites covering first run, everyday study, persistence, layout, and App Store screenshot capture.",
     "images": {
       "thumbnail": "images/thumbnail-vb6a41c61.jpg",
@@ -7296,7 +7557,7 @@
       }
     ],
     "readme": {
-      "content": "# Recallable\n\nSpaced-repetition flashcards that fit into your day, on iPhone, iPad, Mac, and Apple Watch.\n\n![Recallable on iPad, iPhone, and Apple Watch](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/hero-vd6e395e7.jpg)\n\n## What it does\n\nOpen Recallable and a card is waiting. Show the answer, rate it Hard, Good, or Easy, and the next one is ready. Every rating spaces that card: ones you know drift further apart, and hard ones come back sooner. Unlike most spaced-repetition apps, nothing is ever \"due\". The queue only decides what to show first, so a few days away never leaves you with a backlog.\n\n- **Quick study** on Home, the Home Screen widget, and Apple Watch, plus focused rounds of 10.\n- **Discover:** built-in starter decks that work offline, and community decks with reporting, blocking, and moderation.\n- **Your own cards** with pictures, hints, explanations, links, and LaTeX math typeset on every device.\n- **CSV import and export.**\n- **AI drafts** from a topic, text, a web page, a PDF, or a photo of notes, using on-device Apple Intelligence, LM Studio, or your own Gemini key. Every draft is reviewed before it's saved.\n- **Widgets, a Control Center control, Shortcuts and Siri,** and reminders that never show card text.\n- **iCloud sync** across devices, where reviews from every device are kept.\n\n## Screenshots\n\nThese are unedited captures of the real app, using its built-in starter decks with study history from the app's own scheduler.\n\n| Home | Answer | Progress | Discover |\n|---|---|---|---|\n| ![Home](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-01-home-v281a0678-optimized.webp) | ![Answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-02-answer-vf50d9e0f-optimized.webp) | ![Progress](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-03-progress-v0139c181-optimized.webp) | ![Discover](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-04-discover-v446c0611-optimized.webp) |\n\n![Apple Watch: a question](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-01-question-veb8acaae-optimized.webp) ![Apple Watch: the answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-02-answer-ved2a40c6-optimized.webp)\n\n## How it's built\n\n- **RecallableDomain:** a pure Swift package with the scheduler, models, CSV, rich text and math, and the SwiftData store, covered by 94 unit tests.\n- **Apps:** SwiftUI for iPhone and iPad, the Mac through Mac Catalyst, a WidgetKit extension, and a watchOS app.\n- **Sync:** SwiftData with CloudKit mirroring. Review events are immutable and insert-only, so merges from several devices are unions.\n- **Watch:** gets a bounded set of upcoming cards and replays offline ratings over WatchConnectivity.\n- **Technologies:** Swift 6, SwiftUI, SwiftData, CloudKit, WidgetKit, App Intents, WatchConnectivity, Foundation Models, TipKit, and XCTest and Swift Testing.\n\n## Availability\n\nRecallable 1.0.4 is available on the App Store for iPhone, iPad and Mac. Apple Watch reminders can show a card, flip it and record a rating. It needs iOS, iPadOS, or watchOS 26, or macOS 26.\n\n## Help and privacy\n\n[Support](/recallable/support) · [Privacy policy](/recallable/privacy)\n\nCopyright © 2026 Zachary Sturman.\n\n## Install or try\n\n[Get Recallable on the App Store](https://apps.apple.com/us/app/recallable-flashcards/id6822919785) · [Try the browser demo](/recallable/demo)\n\nOn Apple Watch, study reminders can reveal answers and let you rate a card. Display notices identify cards that exceed the limits of a particular widget or Watch screen.\n",
+      "content": "# Recallable\n\nSpaced-repetition flashcards that fit into your day, on iPhone, iPad, Mac, and Apple Watch.\n\n![Recallable on iPad, iPhone, and Apple Watch](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/hero-vd6e395e7.jpg)\n\n## What it does\n\nOpen Recallable and a card is waiting. Show the answer, rate it Hard, Good, or Easy, and the next one is ready. Every rating spaces that card: ones you know drift further apart, and hard ones come back sooner. Unlike most spaced-repetition apps, nothing is ever \"due\". The queue only decides what to show first, so a few days away never leaves you with a backlog.\n\n- **Quick study** on Home, the Home Screen widget, and Apple Watch, plus focused rounds of 10.\n- **Discover:** built-in starter decks that work offline, and community decks with reporting, blocking, and moderation.\n- **Your own cards** with pictures, hints, explanations, links, and LaTeX math typeset on every device.\n- **CSV import and export.**\n- **AI drafts** from a topic, text, a web page, a PDF, or a photo of notes, using on-device Apple Intelligence, LM Studio, or your own Gemini key. Every draft is reviewed before it's saved.\n- **Widgets, a Control Center control, Shortcuts and Siri,** and reminders that never show card text.\n- **iCloud sync** across devices, where reviews from every device are kept.\n\n## Screenshots\n\nThese are unedited captures of the real app, using its built-in starter decks with study history from the app's own scheduler.\n\n| Home | Answer | Progress | Discover |\n|---|---|---|---|\n| ![Home](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-01-home-v281a0678-optimized.webp) | ![Answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-02-answer-vf50d9e0f-optimized.webp) | ![Progress](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-03-progress-v0139c181-optimized.webp) | ![Discover](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/iphone-04-discover-v446c0611-optimized.webp) |\n\n![Apple Watch: a question](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-01-question-veb8acaae-optimized.webp) ![Apple Watch: the answer](/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/images/watch-02-answer-ved2a40c6-optimized.webp)\n\n## How it's built\n\n- **RecallableDomain:** a pure Swift package with the scheduler, models, CSV, rich text and math, and the SwiftData store, covered by 94 unit tests.\n- **Apps:** SwiftUI for iPhone and iPad, the Mac through Mac Catalyst, a WidgetKit extension, and a watchOS app.\n- **Sync:** SwiftData with CloudKit mirroring. Review events are immutable and insert-only, so merges from several devices are unions.\n- **Watch:** gets a bounded set of upcoming cards and replays offline ratings over WatchConnectivity.\n- **Technologies:** Swift 6, SwiftUI, SwiftData, CloudKit, WidgetKit, App Intents, WatchConnectivity, Foundation Models, TipKit, and XCTest and Swift Testing.\n\n## Availability\n\nRecallable 1.0.5 is available on the App Store for iPhone, iPad and Mac. Apple Watch reminders can show a card, flip it and record a rating. It needs iOS, iPadOS, or watchOS 26, or macOS 26.\n\n## Help and privacy\n\n[Support](/recallable/support) · [Privacy policy](/recallable/privacy)\n\nCopyright © 2026 Zachary Sturman.\n\n## Install or try\n\n[Get Recallable on the App Store](https://apps.apple.com/us/app/recallable-flashcards/id6822919785) · [Try the browser demo](/recallable/demo)\n\nOn Apple Watch, study reminders can reveal answers and let you rate a card. Display notices identify cards that exceed the limits of a particular widget or Watch screen.\n",
       "sourceUrl": "/projects/recallable_5031ef4c-2724-54a4-92ca-42d270a59716/README.md"
     },
     "application": {
@@ -7582,6 +7843,83 @@
     "readme": {
       "content": "# Warehouse Wanderer\n\nAn Android/iOS warehouse-visit passport with local visit tracking, wishlists and targeted UI tests.\n\n## Implementation\n\nExpo/React Native screens use local persistence and warehouse data providers. Config plugins preserve native setup when Expo regenerates Android and iOS hosts.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Warehouse-Wanderer)\n\n[Validation and next steps](https://github.com/ZSturman/Warehouse-Wanderer/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nIndependent, unofficial prototype with no retailer affiliation. Prior Android emulator flows passed; no physical Android acceptance is established. Native builds require a compatible JDK/Android SDK. Optional map features need your own API key.\n",
       "sourceUrl": "/projects/warehouse-wanderer_366db058-5aae-5db3-a3f4-5674df96fa94/README.md"
+    }
+  },
+  {
+    "id": "4727196b-862c-5d6e-845e-d1d932975534",
+    "slug": "welfaretrace",
+    "href": "/projects/welfaretrace",
+    "folderName": "welfaretrace_4727196b-862c-5d6e-845e-d1d932975534",
+    "title": "WelfareTrace",
+    "name": "WelfareTrace",
+    "subtitle": "Behavior review for animal pose data.",
+    "summary": "Import pose-tracking CSVs, annotate behavior on a timeline, surface low-confidence tracking, and generate a report linted for unsupported clinical language. Everything stays in your browser.",
+    "oneLiner": "A local-first browser workbench for annotating animal behavior from SLEAP, DeepLabCut and SimBA pose data and producing cautious, citable reports.",
+    "domain": "Technology",
+    "category": "Web Application",
+    "status": "Active",
+    "phase": "Testing",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-05-19",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "React",
+      "TypeScript",
+      "IndexedDB",
+      "Research",
+      "Animal behavior",
+      "Local-first"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "software",
+      "research"
+    ],
+    "portfolioCategory": "web",
+    "description": "Import pose-tracking CSVs, annotate behavior on a timeline, surface low-confidence tracking, and generate a report linted for unsupported clinical language. Everything stays in your browser.",
+    "images": {
+      "thumbnail": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+      "banner": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+      "hero": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "Open web app",
+        "url": "https://zsturman.github.io/WelfareTrace/"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/WelfareTrace"
+      }
+    ],
+    "assets": [
+      {
+        "id": "annotate",
+        "type": "image",
+        "path": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/annotate-v56fafdb7-optimized.webp",
+        "label": "Annotating the CalMS21 demo session"
+      },
+      {
+        "id": "session",
+        "type": "image",
+        "path": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/session-v7be7aa9c-optimized.webp",
+        "label": "Session dashboard after loading the CalMS21 demo"
+      },
+      {
+        "id": "report",
+        "type": "image",
+        "path": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/images/report-v6f1b28e7-optimized.webp",
+        "label": "Behavior review report"
+      }
+    ],
+    "readme": {
+      "content": "# WelfareTrace\n\n**[Open WelfareTrace](https://zsturman.github.io/WelfareTrace/)** — runs entirely in your browser; data stays in this browser's IndexedDB.\n\nA research prototype that sits downstream of pose-estimation tools (SLEAP, DeepLabCut, SimBA, idtracker.ai). It helps a qualified reviewer annotate behavior, summarize it with an ethogram, see low-confidence tracking, and produce a structured report. It is descriptive, not diagnostic.\n\nTry the bundled demos: real CalMS21 mouse social-interaction data (CC-BY-4.0), the DeepLabCut openfield example, and a synthetic uncertainty showcase.\n\nDecember 2026: untrusted input is validated before storage and rendering (reversed intervals rejected, failed imports write nothing, report HTML escaped). Its scientific and ethical framing has not had independent expert review. MIT licensed.\n",
+      "sourceUrl": "/projects/welfaretrace_4727196b-862c-5d6e-845e-d1d932975534/README.md"
     }
   },
   {

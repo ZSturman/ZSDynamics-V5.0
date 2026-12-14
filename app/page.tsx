@@ -11,6 +11,15 @@ import { loadProjectsManifest } from "@/lib/load-projects";
 import { loadSelectedWorkSlugs } from "@/lib/load-selected-work";
 import { getSelectedWork } from "@/lib/project-presentation";
 import { profile } from "@/lib/site-content";
+import softwareCatalog from "@/content/software-catalog.json";
+
+const SOFTWARE_NOUNS: Record<string, string> = {
+  ios: "iPhone and iPad apps",
+  mac: "Mac apps",
+  cli: "command-line tools",
+  web: "browser apps",
+  firmware: "firmware installer",
+};
 
 const textLink = "inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4";
 
@@ -28,6 +37,19 @@ export default async function PortfolioPage() {
       <PortfolioHeader />
       <div className="space-y-12 sm:space-y-16">
         <SelectedWork projects={getSelectedWork(projects, undefined, selectedSlugs)} />
+        <section aria-labelledby="software-heading" data-analytics-section="home_software" className="border-t border-border pt-5 sm:grid sm:grid-cols-[1fr_2fr] sm:gap-8">
+          <h2 id="software-heading" className="text-2xl font-semibold tracking-tight md:text-3xl">Get my software</h2>
+          <div>
+            <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground sm:mt-0">
+              Free apps and tools you can use today:{" "}
+              {softwareCatalog.groups.map((group) => `${group.items.length} ${SOFTWARE_NOUNS[group.key] ?? group.title.toLowerCase()}`).join(", ")}.
+            </p>
+            <div className="flex flex-wrap gap-x-5">
+              <Link href="/software" className={textLink}>Browse by platform</Link>
+              <Link href="/lab" className={textLink}>Research and experiments</Link>
+            </div>
+          </div>
+        </section>
         <section id="projects" aria-labelledby="areas-heading" className="scroll-mt-6 border-t border-border pt-5">
           <div className="sm:grid sm:grid-cols-[1fr_2fr] sm:gap-8">
             <div>

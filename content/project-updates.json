@@ -2,12 +2,32 @@
   "hue-light-control": {
     "resources": [
       {
+        "type": "download",
+        "label": "Install firmware",
+        "url": "https://zsturman.github.io/Hue-Light-Control/"
+      },
+      {
+        "type": "website",
+        "label": "View build guide",
+        "url": "https://github.com/ZSturman/Hue-Light-Control#hardware"
+      },
+      {
+        "type": "download",
+        "label": "Download firmware 2.4.3",
+        "url": "https://github.com/ZSturman/Hue-Light-Control/releases/tag/fw-v2.4.3"
+      },
+      {
+        "type": "website",
+        "label": "Setup and error-code help",
+        "url": "https://hue-light-control.pages.dev/"
+      },
+      {
         "type": "github",
-        "label": "Source & build guide",
+        "label": "Source code",
         "url": "https://github.com/ZSturman/Hue-Light-Control"
       }
     ],
-    "updatedAt": "2026-10-24",
+    "updatedAt": "2026-12-14",
     "workLogs": [
       {
         "id": "403aec94-4d3c-8148-8a64-d1e3b8376f3e",
@@ -47,11 +67,12 @@
       ],
       "limitations": [
         "Controls one Hue room or zone and requires a Hue bridge and 2.4 GHz Wi-Fi.",
-        "Credentials are configured at build time; there is no web provisioning interface.",
         "Bridge HTTPS uses the firmware's existing certificate behavior, not certificate pinning.",
-        "Project images are technical illustrations of the documented wiring, not photographs of the device."
+        "Project images are technical illustrations of the documented wiring, not photographs of the device.",
+        "Firmware 2.4.3 is set up from a phone over the board's own setup Wi-Fi; flashing the generic image from the browser installer has been verified to load and serve, but not yet on physical hardware from that page."
       ]
-    }
+    },
+    "portfolioCategory": "hardware"
   },
   "transactions": {
     "subtitle": "Shared expenses on web, iPhone, iPad and Android.",
@@ -237,7 +258,8 @@
         "whatHappened": "Evaluated development recordings by sitting, examined the vibration signal and resampling sensitivity, and recorded one forward test of the frozen detector. Added reproducible validity and prospective-scoring commands. The locked test was not rescored and no replacement detector was deployed.",
         "url": "https://github.com/ZSturman/Chew-Sense/blob/main/docs/VALIDITY_2026-11-10.md"
       }
-    ]
+    ],
+    "portfolioCategory": "released"
   },
   "folio": {
     "resources": [
@@ -251,7 +273,11 @@
         "label": "Repo",
         "url": "https://github.com/ZSturman/Folio-Studio"
       }
-    ]
+    ],
+    "status": "Complete",
+    "phase": "Release",
+    "portfolioCategory": "released",
+    "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development."
   },
   "mediledger": {
     "resources": [
@@ -285,7 +311,7 @@
     "resources": [
       {
         "type": "web",
-        "label": "Visit project",
+        "label": "Open prototype",
         "url": "https://the-wolf-pack.vercel.app",
         "linkPreview": {
           "provider": "the-wolf-pack.vercel.app",
@@ -306,7 +332,7 @@
       },
       {
         "type": "web",
-        "label": "Original Site",
+        "label": "Original site (The Wolf Project)",
         "url": "https://yourdogcanstay.com",
         "linkPreview": {
           "provider": "yourdogcanstay.com",
@@ -319,7 +345,8 @@
           "imageSource": "capture"
         }
       }
-    ]
+    ],
+    "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website (yourdogcanstay.com) in Next.js. It is not the organization's live site."
   },
   "production-scheduling-web-app": {
     "resources": [
@@ -503,7 +530,8 @@
         "iPad (private beta)",
         "Mac (private beta)"
       ]
-    }
+    },
+    "portfolioCategory": "released"
   },
   "3d-models-collection": {
     "workLogs": [
@@ -564,5 +592,58 @@
         "iPad"
       ]
     }
+  },
+  "lost-and-hound": {
+    "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system."
+  },
+  "train-of-thought-agent": {
+    "portfolioCategory": "devtools",
+    "resources": [
+      {
+        "type": "download",
+        "label": "Install with pipx",
+        "url": "https://pypi.org/project/tot-agent/"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Train-of-Thought-Agent"
+      }
+    ]
+  },
+  "job-search-hub": {
+    "portfolioCategory": "devtools",
+    "resources": [
+      {
+        "type": "download",
+        "label": "Install with pipx or uv",
+        "url": "https://github.com/ZSturman/job-search-hub#installation"
+      },
+      {
+        "type": "download",
+        "label": "Download 0.1.0",
+        "url": "https://github.com/ZSturman/job-search-hub/releases/tag/v0.1.0"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/job-search-hub"
+      }
+    ]
+  },
+  "casino-exit": {
+    "portfolioCategory": "lab"
+  },
+  "grounded-memory": {
+    "portfolioCategory": "web"
+  },
+  "finder-workspace-extensions": {
+    "portfolioCategory": "beta"
+  },
+  "broken-time-machine": {
+    "portfolioCategory": "lab"
+  },
+  "home-services": {
+    "portfolioCategory": "lab"
   }
 }

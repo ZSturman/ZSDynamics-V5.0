@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "projects.detail",
+  "generated_at": "2026-12-14T12:34:04.640665+00:00",
+  "data": {
+    "id": "fc76b462-5675-53c8-883d-4bc93325902d",
+    "slug": "agvm",
+    "href": "/projects/agvm",
+    "folderName": "agvm_fc76b462-5675-53c8-883d-4bc93325902d",
+    "title": "Adaptive Generative Visual Memory",
+    "name": "Adaptive Generative Visual Memory",
+    "subtitle": "Images remembered as small generative programs.",
+    "summary": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+    "oneLiner": "A Python CLI that stores images as compact trees of parametric primitives you can re-render, decay and annotate.",
+    "domain": "Technology",
+    "category": "Tool",
+    "status": "Active",
+    "phase": "Research",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-04-20",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "Python",
+      "CLI",
+      "Computer vision",
+      "Research",
+      "Generative models",
+      "PyPI"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "ai-data",
+      "research"
+    ],
+    "portfolioCategory": "devtools",
+    "description": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+    "images": {
+      "thumbnail": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+      "banner": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+      "hero": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "download",
+        "label": "Install with pipx or uv",
+        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
+      },
+      {
+        "type": "download",
+        "label": "Download wheel",
+        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory"
+      }
+    ],
+    "assets": [
+      {
+        "id": "gallery",
+        "type": "image",
+        "path": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
+        "label": "Target, reconstruction and difference for three sample images, rendered by agvm gallery"
+      }
+    ],
+    "readme": {
+      "content": "# Adaptive Generative Visual Memory\n\nA research prototype and command-line tool that stores still images as small generative programs instead of pixels.\n\n## Install\n\n```sh\nuv tool install https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl\n# or\npipx install https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl\n```\n\n```sh\nagvm encode photo.png\nagvm render memories/photo.json --size 512x512\nagvm gallery --samples sample_images --memories memories -o gallery.png\n```\n\nFree and MIT licensed. Local only: NumPy and Pillow, with no API keys, network access or pretrained models. 70 automated tests.\n",
+      "sourceUrl": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/README.md"
+    }
+  }
+}
