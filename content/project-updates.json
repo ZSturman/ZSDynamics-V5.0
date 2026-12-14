@@ -464,6 +464,11 @@
         "url": "/content-manager/demo"
       },
       {
+        "type": "apple",
+        "label": "Install for iPhone and iPad",
+        "url": "https://apps.apple.com/us/app/social-posts-content-manager/id6825601148"
+      },
+      {
         "type": "website",
         "label": "Explore the app",
         "url": "/content-manager"
