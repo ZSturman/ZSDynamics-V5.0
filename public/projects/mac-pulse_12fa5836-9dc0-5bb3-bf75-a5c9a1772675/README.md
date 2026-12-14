@@ -20,3 +20,5 @@ Free native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that e
 - Optional menu bar readout, attention alerts and small/medium/large desktop widgets
 
 No account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).
+
+Open source under the MIT license.

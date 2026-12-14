@@ -67,7 +67,7 @@
         {
           "name": "Social Posts Content Manager",
           "slug": "content-manager",
-          "blurb": "Review social drafts and article workflows. Also on Mac.",
+          "blurb": "Review social drafts and article workflows on iPhone and iPad.",
           "version": "1.0",
           "action": "Download on the App Store",
           "url": "https://apps.apple.com/us/app/social-posts-content-manager/id6825601148"
@@ -103,7 +103,11 @@
           "action": "Download for Mac",
           "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip",
           "install": "brew trust --tap zsturman/tap\nbrew install --cask zsturman/tap/mac-pulse",
-          "source": "https://github.com/ZSturman/Mac-Pulse"
+          "license": "MIT",
+          "secondary": {
+            "label": "Source code",
+            "url": "https://github.com/ZSturman/Mac-Pulse"
+          }
         },
         {
           "name": "Better Workspace for Mac",
@@ -180,7 +184,11 @@
           "blurb": "Beginner-first calculus and linear algebra with interactive lessons.",
           "action": "Open web app",
           "url": "https://zsturman.github.io/Learn-Math-Web-App/",
-          "source": "https://github.com/ZSturman/Learn-Math-Web-App"
+          "license": "MIT",
+          "secondary": {
+            "label": "Source code",
+            "url": "https://github.com/ZSturman/Learn-Math-Web-App"
+          }
         },
         {
           "name": "WelfareTrace",
@@ -196,7 +204,11 @@
           "blurb": "A learner that asks what things are and tests itself before answering.",
           "action": "Launch demo",
           "url": "/grounded-memory/demo",
-          "source": "https://github.com/ZSturman/grounded-memory-public"
+          "license": "MIT",
+          "secondary": {
+            "label": "Source code",
+            "url": "https://github.com/ZSturman/grounded-memory-public"
+          }
         },
         {
           "name": "Transactions",
@@ -211,7 +223,11 @@
           "blurb": "NOAA marine forecasts summarized for a departure decision.",
           "action": "Open web app",
           "url": "https://marina-departure-noaa-risk-checker.vercel.app",
-          "source": "https://github.com/ZSturman/Marina-Departure-NOAA-Risk-Checker"
+          "license": "MIT",
+          "secondary": {
+            "label": "Source code",
+            "url": "https://github.com/ZSturman/Marina-Departure-NOAA-Risk-Checker"
+          }
         },
         {
           "name": "3D model collection",

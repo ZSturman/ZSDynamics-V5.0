@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T12:34:04.643352+00:00",
+  "generated_at": "2026-12-14T13:15:26.263955+00:00",
   "data": {
     "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
     "slug": "mac-pulse",
@@ -73,7 +73,7 @@
       }
     ],
     "readme": {
-      "content": "# Mac Pulse\n\nFree native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that explains what your CPU, memory and storage are doing.\n\n## Install\n\n- **Download:** [MacPulse-1.0.0.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip) — signed with Developer ID and notarized by Apple.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/mac-pulse\n  ```\n\n## What it does\n\n- Live CPU and memory dashboard that leads with memory *pressure*, not RAM percentage\n- Searchable process list and a background-task (launch agent) audit\n- Storage advisor: what fills the disk, large and old files, confirmed duplicates, and reviewed cleanup of regenerable folders such as Xcode DerivedData\n- Optional menu bar readout, attention alerts and small/medium/large desktop widgets\n\nNo account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).\n",
+      "content": "# Mac Pulse\n\nFree native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that explains what your CPU, memory and storage are doing.\n\n## Install\n\n- **Download:** [MacPulse-1.0.0.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip) — signed with Developer ID and notarized by Apple.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/mac-pulse\n  ```\n\n## What it does\n\n- Live CPU and memory dashboard that leads with memory *pressure*, not RAM percentage\n- Searchable process list and a background-task (launch agent) audit\n- Storage advisor: what fills the disk, large and old files, confirmed duplicates, and reviewed cleanup of regenerable folders such as Xcode DerivedData\n- Optional menu bar readout, attention alerts and small/medium/large desktop widgets\n\nNo account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).\n\nOpen source under the MIT license.\n",
       "sourceUrl": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/README.md"
     }
   }

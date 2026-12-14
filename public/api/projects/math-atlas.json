@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T12:34:04.643420+00:00",
+  "generated_at": "2026-12-14T13:15:26.264320+00:00",
   "data": {
     "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
     "slug": "math-atlas",
@@ -69,7 +69,7 @@
       }
     ],
     "readme": {
-      "content": "# Math Atlas\n\n**[Open Math Atlas](https://zsturman.github.io/Learn-Math-Web-App/)** — free, in your browser.\n\nA calm, visual curriculum that helps beginners build intuition for calculus and linear algebra: 18 lesson routes with 17 kinds of interactive exploration, quick checks with feedback, a roadmap and a plain-English glossary.\n\nBuilt with Next.js as a static export and hosted on GitHub Pages. No accounts, analytics or tracking. The curriculum has not yet had an external teacher review.\n",
+      "content": "# Math Atlas\n\n**[Open Math Atlas](https://zsturman.github.io/Learn-Math-Web-App/)** — free, in your browser.\n\nA calm, visual curriculum that helps beginners build intuition for calculus and linear algebra: 18 lesson routes with 17 kinds of interactive exploration, quick checks with feedback, a roadmap and a plain-English glossary.\n\nBuilt with Next.js as a static export and hosted on GitHub Pages. No accounts, analytics or tracking. The curriculum has not yet had an external teacher review.\n\nOpen source under the MIT license.\n",
       "sourceUrl": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/README.md"
     }
   }
