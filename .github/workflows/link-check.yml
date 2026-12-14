@@ -1,0 +1,19 @@
+# Weekly check that every "Get my software" and project install/open link still resolves.
+# Public repository: GitHub-hosted runner minutes are free. No secrets, no deploy.
+name: Software link check
+on:
+  schedule:
+    - cron: "17 15 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-software-links.mjs
