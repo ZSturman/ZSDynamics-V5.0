@@ -1,0 +1,67 @@
+{
+  "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
+  "slug": "math-atlas",
+  "href": "/projects/math-atlas",
+  "folderName": "math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
+  "title": "Math Atlas",
+  "name": "Math Atlas",
+  "subtitle": "Calculus and linear algebra, beginner first.",
+  "summary": "Eighteen interactive lessons with visual explorations, quick checks and a plain-English glossary. A static site with no accounts or tracking.",
+  "oneLiner": "A free, visual, beginner-first path into calculus and linear algebra that runs in your browser.",
+  "domain": "Technology",
+  "category": "Web Application",
+  "status": "Active",
+  "phase": "Released",
+  "isPublic": true,
+  "featured": false,
+  "createdAt": "2026-04-02",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "React",
+    "Education",
+    "Mathematics",
+    "Static site"
+  ],
+  "mediums": [
+    "Software"
+  ],
+  "disciplines": [
+    "software",
+    "creative"
+  ],
+  "portfolioCategory": "web",
+  "description": "Eighteen interactive lessons with visual explorations, quick checks and a plain-English glossary. A static site with no accounts or tracking.",
+  "images": {
+    "thumbnail": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-optimized.webp",
+    "banner": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-optimized.webp",
+    "hero": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-optimized.webp"
+  },
+  "resources": [
+    {
+      "type": "website",
+      "label": "Open web app",
+      "url": "https://zsturman.github.io/Learn-Math-Web-App/"
+    },
+    {
+      "type": "github",
+      "label": "Source code",
+      "url": "https://github.com/ZSturman/Learn-Math-Web-App"
+    }
+  ],
+  "assets": [
+    {
+      "id": "home",
+      "type": "image",
+      "path": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/home-optimized.webp",
+      "label": "Math Atlas home page"
+    },
+    {
+      "id": "lesson",
+      "type": "image",
+      "path": "/projects/math-atlas_0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b/images/lesson-optimized.webp",
+      "label": "Foundations lessons"
+    }
+  ]
+}

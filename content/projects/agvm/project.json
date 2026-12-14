@@ -1,0 +1,66 @@
+{
+  "id": "fc76b462-5675-53c8-883d-4bc93325902d",
+  "slug": "agvm",
+  "href": "/projects/agvm",
+  "folderName": "agvm_fc76b462-5675-53c8-883d-4bc93325902d",
+  "title": "Adaptive Generative Visual Memory",
+  "name": "Adaptive Generative Visual Memory",
+  "subtitle": "Images remembered as small generative programs.",
+  "summary": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+  "oneLiner": "A Python CLI that stores images as compact trees of parametric primitives you can re-render, decay and annotate.",
+  "domain": "Technology",
+  "category": "Tool",
+  "status": "Active",
+  "phase": "Research",
+  "isPublic": true,
+  "featured": false,
+  "createdAt": "2026-04-20",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "Python",
+    "CLI",
+    "Computer vision",
+    "Research",
+    "Generative models",
+    "PyPI"
+  ],
+  "mediums": [
+    "Software"
+  ],
+  "disciplines": [
+    "ai-data",
+    "research"
+  ],
+  "portfolioCategory": "devtools",
+  "description": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+  "images": {
+    "thumbnail": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-optimized.webp",
+    "banner": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-optimized.webp",
+    "hero": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-optimized.webp"
+  },
+  "resources": [
+    {
+      "type": "download",
+      "label": "Install with pipx or uv",
+      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
+    },
+    {
+      "type": "download",
+      "label": "Download wheel",
+      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl"
+    },
+    {
+      "type": "github",
+      "label": "Source code",
+      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory"
+    }
+  ],
+  "assets": [
+    {
+      "id": "gallery",
+      "type": "image",
+      "path": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-optimized.webp",
+      "label": "Target, reconstruction and difference for three sample images, rendered by agvm gallery"
+    }
+  ]
+}

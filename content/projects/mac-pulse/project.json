@@ -1,0 +1,71 @@
+{
+  "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
+  "slug": "mac-pulse",
+  "href": "/projects/mac-pulse",
+  "folderName": "mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
+  "title": "Mac Pulse",
+  "name": "Mac Pulse",
+  "subtitle": "Know what your Mac is doing.",
+  "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+  "oneLiner": "A free native macOS dashboard for CPU, memory and storage, with a menu bar monitor and desktop widgets.",
+  "domain": "Technology",
+  "category": "Application",
+  "status": "Active",
+  "phase": "Released",
+  "isPublic": true,
+  "featured": false,
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "SwiftUI",
+    "macOS",
+    "Swift Charts",
+    "WidgetKit",
+    "Developer tools",
+    "Local-first"
+  ],
+  "mediums": [
+    "Software"
+  ],
+  "disciplines": [
+    "software"
+  ],
+  "portfolioCategory": "released",
+  "description": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+  "images": {
+    "thumbnail": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-optimized.webp",
+    "banner": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-optimized.webp",
+    "hero": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-optimized.webp",
+    "icon": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/app-icon-optimized.webp"
+  },
+  "resources": [
+    {
+      "type": "download",
+      "label": "Download for Mac",
+      "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip"
+    },
+    {
+      "type": "download",
+      "label": "Install with Homebrew",
+      "url": "https://github.com/ZSturman/homebrew-tap#readme"
+    },
+    {
+      "type": "github",
+      "label": "Source code",
+      "url": "https://github.com/ZSturman/Mac-Pulse"
+    },
+    {
+      "type": "website",
+      "label": "Release notes",
+      "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "overview",
+      "type": "image",
+      "path": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-optimized.webp",
+      "label": "Mac Pulse Overview: live CPU and memory with memory-pressure-first summary"
+    }
+  ]
+}

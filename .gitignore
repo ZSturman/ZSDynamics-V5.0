@@ -40,8 +40,17 @@ yarn-error.log*
 /content/*
 !/content/project-updates.json
 !/content/selected-work.json
+!/content/software-catalog.json
 !/content/projects/
 /content/projects/*
+!/content/projects/mac-pulse/
+!/content/projects/mac-pulse/**
+!/content/projects/math-atlas/
+!/content/projects/math-atlas/**
+!/content/projects/welfaretrace/
+!/content/projects/welfaretrace/**
+!/content/projects/agvm/
+!/content/projects/agvm/**
 !/content/projects/better-workspace/
 !/content/projects/better-workspace/**
 !/content/projects/job-search-hub/
@@ -204,4 +213,5 @@ coverage/
 
 # macOS custom folder icon (the file name is "Icon" plus a carriage return).
 # "Icon?" also matched public/icons on case-insensitive file systems.
-Icon
+Icon
+

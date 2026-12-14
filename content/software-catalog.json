@@ -1,0 +1,246 @@
+{
+  "_comment": "Get My Software catalog. Every url was verified on the verifiedAt date; scripts/check-software-links.mjs re-checks them. Keep entries to software anyone can install or open for free.",
+  "verifiedAt": "2026-12-14",
+  "groups": [
+    {
+      "key": "ios",
+      "title": "iPhone and iPad",
+      "method": "Free on the App Store",
+      "items": [
+        {
+          "name": "Better Workspace",
+          "slug": "better-workspace",
+          "blurb": "Projects, tasks and ideas across iPhone, iPad and Mac.",
+          "version": "1.0.6",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/better-workspace/id6822519097",
+          "license": "MIT"
+        },
+        {
+          "name": "Recallable",
+          "slug": "recallable",
+          "blurb": "Spaced-repetition flashcards with no overdue backlog. Also on Mac and Apple Watch.",
+          "version": "1.0.5",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/recallable-flashcards/id6822919785"
+        },
+        {
+          "name": "Top Note",
+          "slug": "top-note",
+          "blurb": "A widget-first note that stays on your Home Screen.",
+          "version": "2.0.0",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/top-note/id6742725271"
+        },
+        {
+          "name": "Trackables",
+          "slug": "trackables",
+          "blurb": "Record counts, choices, amounts and durations with one tap.",
+          "version": "1.0.1",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/trackables-personal-recorder/id6826155743"
+        },
+        {
+          "name": "Screenshot to Calendar",
+          "slug": "screenshot-to-calendar",
+          "blurb": "Turn screenshots into reviewed Calendar events and Reminders, on device.",
+          "version": "1.0",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/screenshot-to-calendar/id6829432860"
+        },
+        {
+          "name": "Better Signals",
+          "slug": "better-signals",
+          "blurb": "Quick observations you can chart and export.",
+          "version": "1.5.2",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/better-signals/id6824696184"
+        },
+        {
+          "name": "Transactions",
+          "slug": "transactions",
+          "blurb": "Shared expenses, approvals and balances. Also on the web.",
+          "version": "1.0.0",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/transactions-shared-ledger/id6826151834"
+        },
+        {
+          "name": "Social Posts Content Manager",
+          "slug": "content-manager",
+          "blurb": "Review social drafts and article workflows. Also on Mac.",
+          "version": "1.0",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/social-posts-content-manager/id6825601148"
+        },
+        {
+          "name": "MediLedger",
+          "slug": "mediledger",
+          "blurb": "Medication and supplement logging from Home Screen widgets.",
+          "version": "1.2.1",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/mediledger/id6744004933"
+        },
+        {
+          "name": "ChewSense Collect",
+          "slug": "chewsense",
+          "blurb": "Research data collection: paired AirPods motion and video.",
+          "version": "1.0",
+          "action": "Download on the App Store",
+          "url": "https://apps.apple.com/us/app/chew-sense-collect-and-label/id6755277802"
+        }
+      ]
+    },
+    {
+      "key": "mac",
+      "title": "Mac",
+      "method": "Mac App Store, notarized download or Homebrew",
+      "items": [
+        {
+          "name": "Mac Pulse",
+          "slug": "mac-pulse",
+          "blurb": "CPU, memory and storage dashboard with a menu bar monitor and widgets.",
+          "version": "1.0.0",
+          "action": "Download for Mac",
+          "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip",
+          "install": "brew trust --tap zsturman/tap\nbrew install --cask zsturman/tap/mac-pulse",
+          "source": "https://github.com/ZSturman/Mac-Pulse"
+        },
+        {
+          "name": "Better Workspace for Mac",
+          "slug": "better-workspace",
+          "blurb": "The advanced Mac edition with Finder-backed workspaces.",
+          "version": "1.0.6",
+          "action": "Download for Mac",
+          "url": "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.6/BetterWorkspace-1.0.6-83-mac.zip",
+          "license": "MIT"
+        },
+        {
+          "name": "Home Page: App Dashboard",
+          "slug": "home-page",
+          "blurb": "Your apps in one place to begin.",
+          "version": "1.0",
+          "action": "Download on the Mac App Store",
+          "url": "https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12"
+        },
+        {
+          "name": "Folio Studio",
+          "slug": "folio",
+          "blurb": "Author portable .folio portfolio documents. No longer in active development.",
+          "version": "1.0.2",
+          "action": "Download on the Mac App Store",
+          "url": "https://apps.apple.com/us/app/folio-studio/id6755154786"
+        }
+      ]
+    },
+    {
+      "key": "cli",
+      "title": "Command line and Python",
+      "method": "Install with pipx or uv",
+      "items": [
+        {
+          "name": "tot-agent",
+          "slug": "train-of-thought-agent",
+          "blurb": "A location-learning agent you teach from the terminal.",
+          "version": "0.7.0",
+          "action": "View on PyPI",
+          "url": "https://pypi.org/project/tot-agent/",
+          "install": "pipx install tot-agent",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "agvm",
+          "slug": "agvm",
+          "blurb": "Store images as small generative programs; re-render, decay and recall them.",
+          "version": "0.1.0",
+          "action": "Download wheel",
+          "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl",
+          "install": "pipx install https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl",
+          "license": "MIT"
+        },
+        {
+          "name": "Job Search Hub",
+          "slug": "job-search-hub",
+          "blurb": "Find, evaluate and track jobs through Notion and the CLI (free Notion account).",
+          "version": "0.1.0",
+          "action": "Download wheel",
+          "url": "https://github.com/ZSturman/job-search-hub/releases/download/v0.1.0/notion_job_search_hub-0.1.0-py3-none-any.whl",
+          "install": "pipx install --python python3.12 https://github.com/ZSturman/job-search-hub/releases/download/v0.1.0/notion_job_search_hub-0.1.0-py3-none-any.whl",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "key": "web",
+      "title": "In your browser",
+      "method": "Nothing to install",
+      "items": [
+        {
+          "name": "Math Atlas",
+          "slug": "math-atlas",
+          "blurb": "Beginner-first calculus and linear algebra with interactive lessons.",
+          "action": "Open web app",
+          "url": "https://zsturman.github.io/Learn-Math-Web-App/",
+          "source": "https://github.com/ZSturman/Learn-Math-Web-App"
+        },
+        {
+          "name": "WelfareTrace",
+          "slug": "welfaretrace",
+          "blurb": "Annotate animal behavior from pose data; everything stays in your browser.",
+          "action": "Open web app",
+          "url": "https://zsturman.github.io/WelfareTrace/",
+          "license": "MIT"
+        },
+        {
+          "name": "Grounded Memory",
+          "slug": "grounded-memory",
+          "blurb": "A learner that asks what things are and tests itself before answering.",
+          "action": "Launch demo",
+          "url": "/grounded-memory/demo",
+          "source": "https://github.com/ZSturman/grounded-memory-public"
+        },
+        {
+          "name": "Transactions",
+          "slug": "transactions",
+          "blurb": "Shared ledger in the browser; the demo needs no account.",
+          "action": "Launch demo",
+          "url": "/transactions/demo"
+        },
+        {
+          "name": "Marina Departure Risk Checker",
+          "slug": "marina-departure-noaa-risk-checker",
+          "blurb": "NOAA marine forecasts summarized for a departure decision.",
+          "action": "Open web app",
+          "url": "https://marina-departure-noaa-risk-checker.vercel.app",
+          "source": "https://github.com/ZSturman/Marina-Departure-NOAA-Risk-Checker"
+        },
+        {
+          "name": "3D model collection",
+          "slug": "3d-models-collection",
+          "blurb": "Interactive Blender models, with printable STL downloads.",
+          "action": "Explore models",
+          "url": "/projects/3d-models-collection#collection"
+        }
+      ]
+    },
+    {
+      "key": "firmware",
+      "title": "Hardware and firmware",
+      "method": "Flash from Chrome or Edge",
+      "items": [
+        {
+          "name": "Hue Light Control",
+          "slug": "hue-light-control",
+          "blurb": "ESP32 + rotary encoder + OLED dimmer for a Philips Hue room.",
+          "version": "2.4.3",
+          "action": "Install firmware",
+          "url": "https://zsturman.github.io/Hue-Light-Control/",
+          "secondary": {
+            "label": "View build guide",
+            "url": "https://github.com/ZSturman/Hue-Light-Control#hardware"
+          },
+          "license": "MIT"
+        }
+      ]
+    }
+  ]
+}
