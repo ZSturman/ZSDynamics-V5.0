@@ -6035,7 +6035,7 @@
       {
         "type": "website",
         "label": "Launch demo",
-        "url": "/demos/better-work-sessions/"
+        "url": "/demos/better-work-sessions"
       }
     ],
     "assets": [
@@ -6047,7 +6047,7 @@
       }
     ],
     "readme": {
-      "content": "# Better Work Sessions\n\n**[Launch the demo](/demos/better-work-sessions/)** — a prototype that runs in your browser with synthetic data.\n\nCheck in, choose how much time you have, pick candidate work, arrange a plan, simulate the session and review what happened. Calendar events, tasks and resources are deterministic mock data; nothing connects to a real account, and sessions are stored only in this browser.\n\nThis is an active prototype, not a released product. 43 automated tests cover the core flows.\n",
+      "content": "# Better Work Sessions\n\n**[Launch the demo](/demos/better-work-sessions)** — a prototype that runs in your browser with synthetic data.\n\nCheck in, choose how much time you have, pick candidate work, arrange a plan, simulate the session and review what happened. Calendar events, tasks and resources are deterministic mock data; nothing connects to a real account, and sessions are stored only in this browser.\n\nThis is an active prototype, not a released product. 43 automated tests cover the core flows.\n",
       "sourceUrl": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/README.md"
     }
   },
