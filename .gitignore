@@ -43,6 +43,8 @@ yarn-error.log*
 !/content/software-catalog.json
 !/content/projects/
 /content/projects/*
+!/content/projects/better-work-sessions/
+!/content/projects/better-work-sessions/**
 !/content/projects/mac-pulse/
 !/content/projects/mac-pulse/**
 !/content/projects/math-atlas/

@@ -5993,6 +5993,65 @@
     }
   },
   {
+    "id": "0d9dbd8c-1a47-534c-a938-f1f6f583ba24",
+    "slug": "better-work-sessions",
+    "href": "/projects/better-work-sessions",
+    "folderName": "better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24",
+    "title": "Better Work Sessions",
+    "name": "Better Work Sessions",
+    "subtitle": "Plan a session, work it, then see what happened.",
+    "oneLiner": "A browser prototype for planning, running and reviewing focused work sessions, using synthetic calendar and task data.",
+    "summary": "An interaction laboratory: check in on how you are arriving, choose how much time you have, pick candidate work, arrange a plan, simulate the session and review outcomes. Calendar, tasks and resources are deterministic mock data; sessions are saved only in your browser.",
+    "description": "An interaction laboratory for work sessions. All data is synthetic; nothing connects to a real calendar or task service. 43 automated tests cover selection, timeline edits, check-in styles, simulation, wrap-up and persistence.",
+    "domain": "Technology",
+    "category": "Web Application",
+    "status": "Active",
+    "phase": "Prototype",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Productivity",
+      "Prototype"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "software",
+      "research"
+    ],
+    "portfolioCategory": "lab",
+    "images": {
+      "thumbnail": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/images/checkin-v31ac46fe-optimized.webp",
+      "banner": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/images/checkin-v31ac46fe-optimized.webp",
+      "hero": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/images/checkin-v31ac46fe-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "Launch demo",
+        "url": "/demos/better-work-sessions/"
+      }
+    ],
+    "assets": [
+      {
+        "id": "checkin",
+        "type": "image",
+        "path": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/images/checkin-v31ac46fe-optimized.webp",
+        "label": "Check-in step: how are you arriving?"
+      }
+    ],
+    "readme": {
+      "content": "# Better Work Sessions\n\n**[Launch the demo](/demos/better-work-sessions/)** — a prototype that runs in your browser with synthetic data.\n\nCheck in, choose how much time you have, pick candidate work, arrange a plan, simulate the session and review what happened. Calendar events, tasks and resources are deterministic mock data; nothing connects to a real account, and sessions are stored only in this browser.\n\nThis is an active prototype, not a released product. 43 automated tests cover the core flows.\n",
+      "sourceUrl": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/README.md"
+    }
+  },
+  {
     "id": "210b2324-2bdf-5751-a101-9c334db91f8c",
     "slug": "better-workspace",
     "href": "/projects/better-workspace",

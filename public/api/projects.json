@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-14T12:35:29.912149+00:00",
+  "generated_at": "2026-12-14T12:44:19.865191+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -937,6 +937,27 @@
       "updatedAt": "2026-11-01"
     },
     {
+      "id": "0d9dbd8c-1a47-534c-a938-f1f6f583ba24",
+      "slug": "better-work-sessions",
+      "title": "Better Work Sessions",
+      "summary": "An interaction laboratory: check in on how you are arriving, choose how much time you have, pick candidate work, arrange a plan, simulate the session and review outcomes. Calendar, tasks and resources are deterministic mock data; sessions are saved only in your browser.",
+      "oneLiner": "A browser prototype for planning, running and reviewing focused work sessions, using synthetic calendar and task data.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Productivity",
+        "Prototype"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Web Application",
+      "href": "/projects/better-work-sessions",
+      "primaryImageUrl": "/projects/better-work-sessions_0d9dbd8c-1a47-534c-a938-f1f6f583ba24/images/checkin-v31ac46fe-optimized.webp",
+      "updatedAt": "2026-12-14"
+    },
+    {
       "id": "210b2324-2bdf-5751-a101-9c334db91f8c",
       "slug": "better-workspace",
       "title": "Better Workspace",
@@ -1452,5 +1473,5 @@
       "updatedAt": "2026-11-12"
     }
   ],
-  "count": 69
+  "count": 70
 }
