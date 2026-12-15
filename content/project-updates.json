@@ -334,47 +334,6 @@
     ],
     "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared."
   },
-  "the-wolf-project": {
-    "resources": [
-      {
-        "type": "web",
-        "label": "Open prototype",
-        "url": "https://the-wolf-pack.vercel.app",
-        "linkPreview": {
-          "provider": "the-wolf-pack.vercel.app",
-          "title": "The Wolf Project | Your Dog Can Stay",
-          "siteName": "The-Wolf-Pack Vercel App",
-          "hostname": "the-wolf-pack.vercel.app",
-          "displayUrl": "the-wolf-pack.vercel.app",
-          "description": "When treatment exists but access to care doesn't, The Wolf Project exists to help families keep dogs where they belong - at home.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/the-wolf-pack.vercel.app-23526c25a9c2.png",
-          "imageSource": "capture"
-        },
-        "iconUrl": "/icons/favicons/the-wolf-pack.vercel.app.ico"
-      },
-      {
-        "type": "github",
-        "label": "View source",
-        "url": "https://github.com/ZSturman/The-Wolf-Project"
-      },
-      {
-        "type": "web",
-        "label": "Original site (The Wolf Project)",
-        "url": "https://yourdogcanstay.com",
-        "linkPreview": {
-          "provider": "yourdogcanstay.com",
-          "title": "The WOLF PROJECT",
-          "siteName": "YOUR DOG CAN STAY",
-          "hostname": "yourdogcanstay.com",
-          "displayUrl": "yourdogcanstay.com",
-          "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac.png",
-          "imageSource": "capture"
-        }
-      }
-    ],
-    "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website (yourdogcanstay.com) in Next.js. It is not the organization's live site."
-  },
   "production-scheduling-web-app": {
     "resources": [
       {

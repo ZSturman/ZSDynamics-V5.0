@@ -132,3 +132,24 @@ def test_excluded_projects_are_dropped_and_their_outputs_removed(tmp_path):
     assert remove_excluded_outputs(public, previous, merged) == ["old-site"]
     assert not (public / "projects" / "old-site_x").exists()
     assert not (public / "api" / "projects" / "old-site.json").exists()
+
+
+def test_wolf_project_local_entry_replaces_stale_notion_record(tmp_path):
+    """A Notion refresh must not duplicate The Wolf Project or restore its old copy."""
+    root = Path(__file__).resolve().parents[1]
+    stale = {"id": "346aec94-4d3c-801e-851f-c7e727f0e186", "slug": "the-wolf-project",
+             "title": "The Wolf Project",
+             "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website.",
+             "featured": True, "workLogs": []}
+    merged = merge_local_projects([stale], tmp_path / "public", root / "content" / "projects")
+    wolf = [p for p in merged if p.get("slug") == "the-wolf-project" or p.get("id") == stale["id"]]
+    assert len(wolf) == 1
+    entry = wolf[0]
+    assert "unofficial" not in json.dumps(entry).lower()
+    assert "independent rebuild" not in json.dumps(entry).lower()
+    assert entry["resources"][0]["url"] == "https://the-wolf-pack.vercel.app"
+    assert entry["featured"] is False
+    exclusions = json.loads((root / "content" / "project-exclusions.json").read_text())
+    assert "the-wolf-project" not in exclusions["slugs"]
+    updates = json.loads((root / "content" / "project-updates.json").read_text())
+    assert "the-wolf-project" not in updates  # no stale overlay re-applied after merge

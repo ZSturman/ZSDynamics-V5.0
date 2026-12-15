@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "projects.detail",
+  "generated_at": "2026-12-15T12:02:24.096675+00:00",
+  "data": {
+    "id": "346aec94-4d3c-801e-851f-c7e727f0e186",
+    "slug": "the-wolf-project",
+    "href": "/projects/the-wolf-project",
+    "folderName": "the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186",
+    "title": "The Wolf Project",
+    "name": "The Wolf Project",
+    "subtitle": "Case-funding platform for The Wolf Project's emergency vet-care lifeline.",
+    "summary": "I'm building The Wolf Project's case-funding platform as part of its team. The Wolf Project is an Access to Care Lifeline under the non-profit SGT Canines that helps families cover emergency veterinary deposits. The platform covers public case pages, a validated application workflow, an admin review queue, a private family update portal and a transparency dashboard. Until the lifeline launches, the public deployment is a demonstration with labelled sample data, and production features stay switched off until the organization approves them.",
+    "oneLiner": "The web platform I'm building for The Wolf Project, the emergency vet-care charity I work with. Try the live demonstration; it runs on sample data until the lifeline launches.",
+    "domain": "Technology",
+    "category": "Web Application",
+    "status": "Active",
+    "phase": "Testing",
+    "isPublic": true,
+    "featured": false,
+    "createdAt": "2026-04-17",
+    "updatedAt": "2026-12-14",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Firebase",
+      "Nonprofit",
+      "Accessibility",
+      "Testing"
+    ],
+    "mediums": [
+      "Software"
+    ],
+    "disciplines": [
+      "software"
+    ],
+    "portfolioCategory": "web",
+    "description": "I'm building The Wolf Project's case-funding platform as part of its team. The Wolf Project is an Access to Care Lifeline under the non-profit SGT Canines that helps families cover emergency veterinary deposits. The platform covers public case pages, a validated application workflow, an admin review queue, a private family update portal and a transparency dashboard. Until the lifeline launches, the public deployment is a demonstration with labelled sample data, and production features stay switched off until the organization approves them.",
+    "images": {
+      "thumbnail": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/home-v3c768e8a-optimized.webp",
+      "banner": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/home-v3c768e8a-optimized.webp",
+      "hero": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/home-v3c768e8a-optimized.webp"
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "Open live demonstration",
+        "url": "https://the-wolf-pack.vercel.app"
+      },
+      {
+        "type": "github",
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/The-Wolf-Project"
+      },
+      {
+        "type": "website",
+        "label": "The Wolf Project (official site)",
+        "url": "https://yourdogcanstay.com"
+      }
+    ],
+    "assets": [
+      {
+        "id": "home",
+        "type": "image",
+        "path": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/home-v3c768e8a-optimized.webp",
+        "label": "Home page: The Wolf Project's mission and Wolf's story"
+      },
+      {
+        "id": "review-queue",
+        "type": "image",
+        "path": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/review-queue-v6f2b0eee-optimized.webp",
+        "label": "Admin review queue (sample applications)"
+      },
+      {
+        "id": "transparency",
+        "type": "image",
+        "path": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/transparency-vf030f3aa-optimized.webp",
+        "label": "Transparency dashboard (sample figures)"
+      },
+      {
+        "id": "case-page",
+        "type": "image",
+        "path": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/case-page-v43734bb3-optimized.webp",
+        "label": "Case page (sample case)"
+      },
+      {
+        "id": "about",
+        "type": "image",
+        "path": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/images/about-vdf0e2e6e-optimized.webp",
+        "label": "About page and Wolf's portrait"
+      }
+    ],
+    "articles": [
+      {
+        "title": "The Wolf Project - Reworking a Real-World Project",
+        "slug": "the-wolf-project-reworking-a-real-world-project",
+        "href": "/articles/the-wolf-project-reworking-a-real-world-project",
+        "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-wolf-project-reworking-a-real-world-project/index.md"
+      }
+    ],
+    "readme": {
+      "content": "# The Wolf Project\n\n**[Open the live demonstration](https://the-wolf-pack.vercel.app)** · [Source code](https://github.com/ZSturman/The-Wolf-Project) · [The Wolf Project's official site](https://yourdogcanstay.com)\n\nThe Wolf Project is an Access to Care Lifeline, an initiative under the non-profit SGT Canines. It helps families cover the upfront deposits that emergency veterinary hospitals require before treatment begins, so dogs can stay at home. I work with The Wolf Project and am building the web platform the lifeline will run on.\n\n## What's operational, demonstrated, or waiting\n\n| Feature | Status |\n|---|---|\n| Case pages, transparency dashboard, admin dashboard, case and story editors | Built; ready once production is configured |\n| Application review and approval (approving creates a case and a private family portal link) | Built; ready once production is configured |\n| Family update portal, admin access by role | Built; ready once production is configured |\n| Live applications from families | Built, switched off until the organization approves intake |\n| Donations | Simulated in the demonstration; in production the site links to the organization's existing donation form and never processes payments |\n| Email notifications, photo uploads | Not built yet |\n\nThe lifeline itself is not yet operational, so the public site runs in **demonstration mode**. Cases, applications, clinics and donation figures are sample data and are labelled as such. Every workflow is interactive, but forms save only to the visitor's browser, and a server-side request proxy rejects every write. Production mode connects to Firebase, requires an admin role for staff, and keeps intake and donation links behind explicit settings.\n\n## How it's built\n\n- Next.js 16 (App Router, React 19), TypeScript, Zod and Tailwind CSS\n- One set of pure business rules runs in the browser sandbox and behind the authenticated Firestore API\n- Deterministic sample dataset with integrity tests; Firebase emulator integration tests\n- Accessibility tested with axe (WCAG 2.1 AA) across 15 pages, plus keyboard and mobile layout checks\n- 216 automated tests: 41 unit, 5 integration and 170 end-to-end (Chromium, Firefox, WebKit, mobile)\n\nDecember 2026: I audited and hardened the earlier prototype, closing its public forms and tightening admin access, then rebuilt the platform with the protections above.\n\nThe software is open source under the MIT license. The Wolf Project's name, logo, photographs and organizational content are excluded from the license.\n",
+      "sourceUrl": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/README.md"
+    }
+  }
+}

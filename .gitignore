@@ -52,6 +52,8 @@ yarn-error.log*
 !/content/projects/math-atlas/**
 !/content/projects/welfaretrace/
 !/content/projects/welfaretrace/**
+!/content/projects/the-wolf-project/
+!/content/projects/the-wolf-project/**
 !/content/projects/agvm/
 !/content/projects/agvm/**
 !/content/projects/better-workspace/

@@ -10,8 +10,7 @@
     "zsdynamics-11",
     "zsdynamics-20",
     "zsdynamics-30",
-    "zsdynamics-40",
-    "the-wolf-project"
+    "zsdynamics-40"
   ],
   "reasons": {
     "casino-exit": "private personal tool (owner decision)",
@@ -23,7 +22,6 @@
     "zsdynamics-11": "merged into frontend-collection",
     "zsdynamics-20": "merged into frontend-collection",
     "zsdynamics-30": "merged into frontend-collection",
-    "zsdynamics-40": "merged into frontend-collection",
-    "the-wolf-project": "live prototype under remediation in a separate session; do not promote until it is verified safe"
+    "zsdynamics-40": "merged into frontend-collection"
   }
 }
