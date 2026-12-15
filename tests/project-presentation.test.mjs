@@ -125,3 +125,10 @@ test("software catalog entries point at known projects and use free distribution
     assert.ok(!/testflight|appstoreconnect/i.test(item.url), `${item.name}: catalog must link public destinations`);
   }
 });
+
+test("projects excluded from the portfolio never reach the published manifest", () => {
+  const { slugs } = JSON.parse(readFileSync(new URL("../content/project-exclusions.json", import.meta.url), "utf8"));
+  assert.ok(slugs.includes("casino-exit") && slugs.includes("opportunity-discovery"));
+  const published = new Set(manifest.map((project) => project.slug));
+  assert.deepEqual(slugs.filter((slug) => published.has(slug)), []);
+});

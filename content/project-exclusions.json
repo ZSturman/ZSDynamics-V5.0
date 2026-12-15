@@ -1,0 +1,29 @@
+{
+  "_comment": "Slugs kept off the public portfolio. Applied by lib/local_projects.py after every Notion export. Reasons in ~/Workspace/Release Operations/PORTFOLIO_REVIEW.md (approved 2026-12-14).",
+  "slugs": [
+    "casino-exit",
+    "opportunity-discovery",
+    "inbox-review",
+    "idea-review",
+    "files-backups",
+    "zsdynamics-10",
+    "zsdynamics-11",
+    "zsdynamics-20",
+    "zsdynamics-30",
+    "zsdynamics-40",
+    "the-wolf-project"
+  ],
+  "reasons": {
+    "casino-exit": "private personal tool (owner decision)",
+    "opportunity-discovery": "private personal tool (owner decision)",
+    "inbox-review": "personal tool, nothing for visitors to use",
+    "idea-review": "personal tool, nothing for visitors to use",
+    "files-backups": "depends on private storage; summarized under Home Services",
+    "zsdynamics-10": "merged into frontend-collection",
+    "zsdynamics-11": "merged into frontend-collection",
+    "zsdynamics-20": "merged into frontend-collection",
+    "zsdynamics-30": "merged into frontend-collection",
+    "zsdynamics-40": "merged into frontend-collection",
+    "the-wolf-project": "live prototype under remediation in a separate session; do not promote until it is verified safe"
+  }
+}

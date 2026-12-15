@@ -39,6 +39,7 @@ yarn-error.log*
 !.env.example
 /content/*
 !/content/project-updates.json
+!/content/project-exclusions.json
 !/content/selected-work.json
 !/content/software-catalog.json
 !/content/projects/
@@ -182,6 +183,7 @@ coverage/
 !/content/projects/screenshot-to-calendar/**
 
 !/content/project-updates.json
+!/content/project-exclusions.json
 
 !/content/projects/better-signals/
 
