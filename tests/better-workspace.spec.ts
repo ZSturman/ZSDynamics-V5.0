@@ -25,7 +25,7 @@ for (const width of [1280, 390]) {
     await page.waitForLoadState("networkidle");
     await page.goto("/better-workspace");
     await expect(page.getByRole("heading", { name: "Better Workspace", exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Download for Mac", exact: true }).first()).toHaveAttribute("href", "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.6/BetterWorkspace-1.0.6-83-mac.zip");
+    await expect(page.getByRole("link", { name: "Download for Mac", exact: true }).first()).toHaveAttribute("href", "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.7/BetterWorkspace-1.0.7-88-mac.zip");
     await expect(page.getByRole("link", { name: "View Source", exact: true }).first()).toHaveAttribute("href", "https://github.com/ZSturman/Better-Workspace-Public");
     await expect(page.getByTestId("store-status")).toContainText(/App Store/);
     await expect(page.getByRole("link", { name: "Install for iPhone & iPad", exact: true }).first()).toHaveAttribute("href", /apps\.apple\.com.*6822519097/);

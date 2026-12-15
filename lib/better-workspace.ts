@@ -1,8 +1,8 @@
 export const workspaceRelease = {
-  version: "1.0.6 (83)",
-  filename: "BetterWorkspace-1.0.6-83-mac.zip",
-  download: "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.6/BetterWorkspace-1.0.6-83-mac.zip",
-  release: "https://github.com/ZSturman/Better-Workspace-Public/releases/tag/mac-v1.0.6",
+  version: "1.0.7 (88)",
+  filename: "BetterWorkspace-1.0.7-88-mac.zip",
+  download: "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.7/BetterWorkspace-1.0.7-88-mac.zip",
+  release: "https://github.com/ZSturman/Better-Workspace-Public/releases/tag/mac-v1.0.7",
   source: "https://github.com/ZSturman/Better-Workspace-Public",
   demo: "/better-workspace/demo",
   store: "https://apps.apple.com/us/app/better-workspace/id6822519097",
