@@ -792,5 +792,5 @@ def main():
 
 if __name__ == "__main__":
     print("DONT FORGET TO UPDATE THE PACKAGE.JSON TO BE THE CORRECT PATH LATER:")
-    print("python3 lib/folio-prebuild.py /Users/zacharysturman/Desktop/PORTFOLIO")
+    print("python3 lib/folio-prebuild.py ~/Desktop/PORTFOLIO")
     main()

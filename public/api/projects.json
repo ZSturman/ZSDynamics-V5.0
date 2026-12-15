@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-14T13:15:26.252800+00:00",
+  "generated_at": "2026-12-15T01:14:50.346410+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -35,8 +35,7 @@
         "Next.js",
         "TypeScript",
         "NOAA",
-        "Happiness",
-        "Data Vizualization",
+        "Data Visualization",
         "Recharts",
         "Tailwind CSS"
       ],
@@ -95,26 +94,6 @@
       "href": "/projects/production-scheduling-web-app",
       "primaryImageUrl": "/projects/production_scheduling_web_app_34faec94-4d3c-80bf-928b-e0e32ba51cc8/thumb-vc5321058-optimized.webp",
       "updatedAt": "2024-09-30"
-    },
-    {
-      "id": "346aec94-4d3c-801e-851f-c7e727f0e186",
-      "slug": "the-wolf-project",
-      "title": "The Wolf Project",
-      "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
-      "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website (yourdogcanstay.com) in Next.js. It is not the organization's live site.",
-      "tags": [
-        "web",
-        "Next.js",
-        "Firebase",
-        "Dogs"
-      ],
-      "status": "Active",
-      "featured": true,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/the-wolf-project",
-      "primaryImageUrl": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/Wolf-hero-v1cad7140-optimized.webp",
-      "updatedAt": "2026-04-27"
     },
     {
       "id": "33baec94-4d3c-80d2-8a69-deb2a742f972",
@@ -251,8 +230,8 @@
       "id": "332aec94-4d3c-80be-a40c-ce5b6cd6ff56",
       "slug": "bias-detecting-ai",
       "title": "Bias Detecting AI",
-      "summary": "2026-10-05 FULL functional audit: web + real FastAPI/LiteLLM/local HTTP provider and isolated SQLite. Five built-in suites147prompts37results; custom6prompts2results; comparison, rewrite/suggestions/templates, threshold recommendations, actual Safari CSV37rows and full restart persistence passed. Eight bounded repairs;25targeted backend tests/frontend build passed. Active incomplete prototype, REPAIR; no duplicate/archive determination. Synthetic plumbing only: no real-provider fairness or rewrite effectiveness validation. Results7 vs Compare13 exposes inconsistent aggregation; recommendation coverage/MaxBias and heuristic interpretation require work before production.",
-      "oneLiner": "Research prototype for comparing LLM demographic prompt variants, inspecting scores and exploring prompt rewrites.",
+      "summary": "A research prototype for measuring how language models treat people differently when only a name or demographic detail in a prompt changes. It runs name-swap, counterfactual, stereotype, resume-screening and sentiment suites against OpenAI, Anthropic, local Ollama or custom endpoints, scores disparities from 0 to 100, compares models side by side and stores every run in SQLite.",
+      "oneLiner": "Measure and compare demographic bias across language models with repeatable prompt suites.",
       "tags": [
         "LLM",
         "Model comparison",
@@ -335,7 +314,7 @@
       "id": "324aec94-4d3c-8068-a8a7-ed6d1d4d1790",
       "slug": "folio",
       "title": "Folio",
-      "summary": "Folio Studio is the branch where the project stops trying to organize an entire filesystem first and instead treats each portfolio item as a document with its own portable package. It is still ambitious, but the ambition is finally bounded. The app is focused on authoring and maintaining .folio documents rather than being a full project-management operating system.",
+      "summary": "Folio Studio is a free Mac app for authoring portable .folio documents: one package per portfolio item, holding its description, media and links, so a project can be moved, versioned and published without a central database. It remains on the Mac App Store but is no longer updated; its ideas continue in Better Workspace.",
       "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
       "tags": [
         "macOS",
@@ -396,7 +375,7 @@
       "slug": "frontend-collection",
       "title": "Frontend Collection",
       "summary": "Across these versions, you can see me going from basic experiments with servers and deployment to paying more attention to how things actually feel to use. What started as me trying to learn the fundamentals turned into a steady process of trying something, seeing what worked, and adjusting. Each version added a small piece—a backend tweak, a visual idea, a different layout—and the whole set basically shows how I learn by building, fixing, and trying again.",
-      "oneLiner": "This collection brings together different versions of my portfolio, each one capturing how my design sense, presentation choices, technical skill, and even career direction have shifted and sharpened over time.",
+      "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared.",
       "tags": [
         "Flask",
         "Portfolio",
@@ -435,27 +414,6 @@
       "href": "/projects/chewsense",
       "primaryImageUrl": "/projects/chewsense_306aec94-4d3c-808d-9ada-f0ccca484d3b/thumbnail-vc308a05a-optimized.webp",
       "updatedAt": "2026-11-10"
-    },
-    {
-      "id": "306aec94-4d3c-807e-a7ef-db0aa63a2ec7",
-      "slug": "zsdynamics-40",
-      "title": "ZSDynamics 4.0",
-      "summary": "In the latest version, I focused on making the site feel more refined. I experimented with parallax effects and smoother animations to understand how small design choices change the overall experience. I also created an SVG character of myself that shifts colors in light and dark mode, which made the site feel a bit more personal. At this point, the portfolio wasn’t just about showing projects—it was a way to see how my design and development skills had grown.",
-      "oneLiner": "A design-driven update centered on smoother motion, subtle parallax effects, and an adaptive SVG avatar. Combined earlier technical and design skills into a more polished, cohesive, and expressive version of the portfolio.",
-      "tags": [
-        "web",
-        "React",
-        "Next.js",
-        "TS",
-        "Portfolio"
-      ],
-      "status": "Deprecated",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Web",
-      "href": "/projects/zsdynamics-40",
-      "primaryImageUrl": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/thumbnail-v6c3bc22a-optimized.webp",
-      "updatedAt": "2025-11-07"
     },
     {
       "id": "306aec94-4d3c-8064-9e5a-c59f1df02bee",
@@ -520,64 +478,6 @@
       "updatedAt": "2024-07-01"
     },
     {
-      "id": "306aec94-4d3c-80d4-a8bd-d83a8832ebf8",
-      "slug": "zsdynamics-30",
-      "title": "ZSDynamics 3.0",
-      "summary": "After I got more comfortable with React, I wanted to see how design choices and small interactions could change the experience. I built a feature that let users switch between themes and font styles. It wasn’t the most practical feature, but it taught me a lot and pushed me to pay more attention to how design decisions show up in real use. That curiosity drove most of what I built during this stage.",
-      "oneLiner": "Added interactive features such as a live theme and font selector to experiment with frontend flexibility. Focused on React state management, component communication, and styling behavior. Served as a small sandbox for improving overall frontend fluency.",
-      "tags": [
-        "Portfolio",
-        "React",
-        "TS"
-      ],
-      "status": "Deprecated",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Web",
-      "href": "/projects/zsdynamics-30",
-      "primaryImageUrl": "/projects/zsdynamics_30_306aec94-4d3c-80d4-a8bd-d83a8832ebf8/thumbnail-v896747ba-optimized.webp",
-      "updatedAt": "2024-07-23"
-    },
-    {
-      "id": "306aec94-4d3c-800b-9d7d-ed0c879ab5b3",
-      "slug": "zsdynamics-20",
-      "title": "ZSDynamics 2.0",
-      "summary": "While I was in Australia on a working holiday visa, I started noticing how often React showed up in job descriptions. I didn’t want to throw away the Python knowledge I already had, so I rebuilt my portfolio using Python on the backend and React on the frontend. It helped me connect what I knew with what I needed to learn and gave me a better sense of how a modern stack actually fits together.",
-      "oneLiner": "Full-stack rebuild with a Python backend and React frontend to modernize the stack while leveraging Python experience. Built during a working holiday in Australia with a component-based design, and a structure for showcasing data projects.",
-      "tags": [
-        "Portfolio",
-        "React",
-        "Next.js",
-        "TS"
-      ],
-      "status": "Deprecated",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Web",
-      "href": "/projects/zsdynamics-20",
-      "primaryImageUrl": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/thumbnail-v8e946c2e-optimized.webp",
-      "updatedAt": "2023-11-13"
-    },
-    {
-      "id": "306aec94-4d3c-80ff-a96a-c3c51900e249",
-      "slug": "zsdynamics-11",
-      "title": "ZSDynamics 1.1",
-      "summary": "After digging deeper into data science, I wanted the portfolio to be more than a place to drop my work. So I added a simple email subscription so visitors could get updates, and I integrated Dashly for some lightweight analytics and visualization. It was a noticeable step forward for me—not just in the code, but in how I was thinking about the people visiting the site.",
-      "oneLiner": "This version turned the portfolio from a static project list into an interactive site with email subscriptions and built-in analytics to better understand user engagement.",
-      "tags": [
-        "Flask",
-        "Portfolio",
-        "Python"
-      ],
-      "status": "Deprecated",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Web",
-      "href": "/projects/zsdynamics-11",
-      "primaryImageUrl": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/thumbnail-v8b4ac345-optimized.webp",
-      "updatedAt": "2022-04-10"
-    },
-    {
       "id": "306aec94-4d3c-80b0-b478-e070bcd1d517",
       "slug": "greenhorn",
       "title": "Greenhorn",
@@ -594,25 +494,6 @@
       "href": "/projects/greenhorn",
       "primaryImageUrl": "/projects/greenhorn_306aec94-4d3c-80b0-b478-e070bcd1d517/thumbnail-vccb5a5d4-optimized.webp",
       "updatedAt": "2021-11-05"
-    },
-    {
-      "id": "306aec94-4d3c-803d-8230-fe06337c4a51",
-      "slug": "zsdynamics-10",
-      "title": "ZSDynamics 1.0",
-      "summary": "The first version of my portfolio came from following Corey Schafer’s Flask tutorials and trying to understand how a real web app fits together. I set up my own server, configured Nginx, and handled deployment myself—mostly because I didn’t know there were easier options. It took a lot of trial and error, but it taught me how everything actually works behind the scenes. I added some of my own SVG graphics and simple animations to make it feel personal. It wasn’t perfect, but it ran, and I learned a lot from getting it there.",
-      "oneLiner": "Flask portfolio deployed manually with Nginx on a self-hosted server. Features custom SVGs, simple animations, and hand-configured routing. Early full-stack project demonstrating web app structure, hosting, and deployment fundamentals.",
-      "tags": [
-        "Flask",
-        "Python",
-        "Portfolio"
-      ],
-      "status": "Deprecated",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Web",
-      "href": "/projects/zsdynamics-10",
-      "primaryImageUrl": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/thumbnail-v77ff532b-optimized.webp",
-      "updatedAt": "2021-07-10"
     },
     {
       "id": "306aec94-4d3c-8091-876a-f028b4c582c4",
@@ -790,7 +671,7 @@
         "Machine Learning"
       ],
       "status": "Active",
-      "featured": true,
+      "featured": false,
       "domain": "Technology",
       "category": "AI Model",
       "href": "/projects/episodic-memory-agent",
@@ -814,7 +695,7 @@
         "Next.js"
       ],
       "status": "Active",
-      "featured": true,
+      "featured": false,
       "domain": "Personal",
       "category": "Organization",
       "href": "/projects/my-notion-pipeline",
@@ -934,7 +815,7 @@
       "category": "Application",
       "href": "/projects/better-signals",
       "primaryImageUrl": "/projects/better_signals_33baec94-4d3c-805b-aa92-e0d16cc8a3f1/images/hero-v8d403e2c-optimized.webp",
-      "updatedAt": "2026-11-01"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "0d9dbd8c-1a47-534c-a938-f1f6f583ba24",
@@ -985,36 +866,23 @@
       "title": "Camera Monitor",
       "summary": "A native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.",
       "oneLiner": "A native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.",
-      "tags": [],
+      "tags": [
+        "SwiftUI",
+        "iOS",
+        "iPadOS",
+        "macOS",
+        "AVFoundation",
+        "RTSP",
+        "HLS",
+        "ONVIF"
+      ],
       "status": "Active",
       "featured": false,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/camera-monitor",
       "primaryImageUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/thumbnail-v40161c6b.svg",
-      "updatedAt": "2026-11-12"
-    },
-    {
-      "id": "85c162ef-910e-5f81-a7cf-f5e82af9181c",
-      "slug": "casino-exit",
-      "title": "Casino Exit",
-      "summary": "Review job fit, prepare source-backed applications, and follow assisted application progress from iPhone and iPad.",
-      "oneLiner": "A job-search companion that keeps application preparation and approval in one place.",
-      "tags": [
-        "SwiftUI",
-        "iOS",
-        "Python",
-        "Notion API",
-        "Raspberry Pi",
-        "Automation"
-      ],
-      "status": "Active",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/casino-exit",
-      "primaryImageUrl": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-v46a5fa37-optimized.webp",
-      "updatedAt": "2026-11-09"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",
@@ -1036,21 +904,6 @@
       "href": "/projects/content-manager",
       "primaryImageUrl": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
       "updatedAt": "2026-12-14"
-    },
-    {
-      "id": "1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
-      "slug": "files-backups",
-      "title": "Files & Backups",
-      "summary": "A native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.",
-      "oneLiner": "A native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.",
-      "tags": [],
-      "status": "Active",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/files-backups",
-      "primaryImageUrl": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/thumbnail-vfd187c67.svg",
-      "updatedAt": "2026-11-12"
     },
     {
       "id": "99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c",
@@ -1126,7 +979,13 @@
       "title": "Home Page",
       "summary": "A native Mac starting point for app updates, configurable cards, Shortcuts, and separately approved actions in participating apps.",
       "oneLiner": "Your apps. One place to begin.",
-      "tags": [],
+      "tags": [
+        "SwiftUI",
+        "macOS",
+        "WidgetKit",
+        "App Intents",
+        "Shortcuts"
+      ],
       "status": "Active",
       "featured": false,
       "domain": "Technology",
@@ -1139,7 +998,7 @@
       "id": "d4ea7bc6-6816-5397-867d-289ba6d1518f",
       "slug": "home-services",
       "title": "Home Services",
-      "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps.",
+      "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps. Camera Monitor uses it for recordings and alerts; a companion Files & Backups client for iPhone, iPad and Mac browses its storage and is in private testing.",
       "oneLiner": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps.",
       "tags": [
         "Raspberry Pi",
@@ -1157,62 +1016,26 @@
       "updatedAt": "2026-11-12"
     },
     {
-      "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
-      "slug": "idea-review",
-      "title": "Idea Review",
-      "summary": "A Mac app, desktop widgets and iPhone/iPad companion for deciding what happens to each saved idea: keep, snooze, score, merge, move, promote or delete.",
-      "oneLiner": "Review, score and organize saved ideas from the Mac, its desktop and an iPhone, as another window onto Better Workspace.",
+      "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",
+      "slug": "iphone-microscope",
+      "title": "Bench Lens",
+      "summary": "A Mac workbench viewer with an iPhone camera companion for inspecting, capturing and measuring small mounted objects. Not yet on the App Store: version 1.1 was declined under guideline 4.3(a), and a revised version is being prepared for resubmission.",
+      "oneLiner": "A Mac workbench viewer with an iPhone camera companion for close inspection of small mounted objects. Not yet on the App Store.",
       "tags": [
         "SwiftUI",
         "macOS",
         "iOS",
-        "WidgetKit",
-        "App Intents",
-        "Local-first",
-        "Productivity"
+        "AVFoundation",
+        "Network",
+        "Camera"
       ],
-      "status": "Active",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/idea-review",
-      "primaryImageUrl": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp",
-      "updatedAt": "2026-12-09"
-    },
-    {
-      "id": "b4a3e690-11a9-53b7-a758-0363d95571f3",
-      "slug": "inbox-review",
-      "title": "Inbox Review",
-      "summary": "A native Mac dashboard that resurfaces saved items from six folders and gives each one an action.",
-      "oneLiner": "A native Mac dashboard that resurfaces saved items from six folders and gives each one an action.",
-      "tags": [
-        "SwiftUI",
-        "macOS",
-        "Productivity",
-        "Local-first"
-      ],
-      "status": "Active",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/inbox-review",
-      "primaryImageUrl": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp",
-      "updatedAt": "2026-10-27"
-    },
-    {
-      "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",
-      "slug": "iphone-microscope",
-      "title": "iPhone Microscope",
-      "summary": "A native Mac workbench viewer with a paired iPhone camera companion for inspecting, capturing, and measuring small objects.",
-      "oneLiner": "A native Mac workbench viewer with a paired iPhone camera companion for inspecting, capturing, and measuring small objects.",
-      "tags": [],
       "status": "Active",
       "featured": false,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/iphone-microscope",
-      "primaryImageUrl": "/projects/iphone_microscope_ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1/images/thumbnail-vccfb8b92.svg",
-      "updatedAt": "2026-11-17"
+      "primaryImageUrl": "/projects/iphone_microscope_ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1/images/thumbnail-vc402686a.svg",
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "04827feb-2508-51d8-ba15-ed7738b57f7e",
@@ -1227,15 +1050,15 @@
         "Automation",
         "Local-first",
         "SQLite",
-        "Open Source"
+        "MIT"
       ],
-      "status": "Complete",
-      "featured": true,
+      "status": "Active",
+      "featured": false,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/job-search-hub",
       "primaryImageUrl": "/projects/job_search_hub_04827feb-2508-51d8-ba15-ed7738b57f7e/images/terminal-demo-v2206f43c-optimized.webp",
-      "updatedAt": "2026-10-15"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
@@ -1252,7 +1075,7 @@
         "Local-first"
       ],
       "status": "Active",
-      "featured": false,
+      "featured": true,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/mac-pulse",
@@ -1274,7 +1097,7 @@
         "Static site"
       ],
       "status": "Active",
-      "featured": false,
+      "featured": true,
       "domain": "Technology",
       "category": "Web Application",
       "href": "/projects/math-atlas",
@@ -1301,28 +1124,6 @@
       "href": "/projects/multi-context-memory-system",
       "primaryImageUrl": "/projects/multi-context-memory-system_77904de9-4d29-58f5-8eec-a79cbf23f3c4/images/thumbnail-v79196f1a-optimized.webp",
       "updatedAt": "2026-11-12"
-    },
-    {
-      "id": "40447ad7-01c5-5e55-aed7-8dbeee469f9b",
-      "slug": "opportunity-discovery",
-      "title": "Opportunity Discovery",
-      "summary": "A research and review tool for finding organizations, checking public evidence and preparing a specific offer before outreach.",
-      "oneLiner": "A research and review tool for finding organizations, checking public evidence and preparing a specific offer before outreach.",
-      "tags": [
-        "Python",
-        "SQLite",
-        "SwiftUI",
-        "Raspberry Pi",
-        "Data Provenance",
-        "Automation"
-      ],
-      "status": "Active",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/opportunity-discovery",
-      "primaryImageUrl": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-v1457f6f7-optimized.webp",
-      "updatedAt": "2026-11-09"
     },
     {
       "id": "792d83a1-3d1c-5dd6-ac0a-52fd5adf1bbf",
@@ -1386,7 +1187,7 @@
         "Productivity"
       ],
       "status": "Active",
-      "featured": false,
+      "featured": true,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/screenshot-to-calendar",
@@ -1399,14 +1200,22 @@
       "title": "Trackables",
       "summary": "A personal recorder for counts, choices, amounts, and duration, with widgets and an offline-capable Watch companion.",
       "oneLiner": "A personal recorder for counts, choices, amounts, and duration, with widgets and an offline-capable Watch companion.",
-      "tags": [],
+      "tags": [
+        "SwiftUI",
+        "iOS",
+        "iPadOS",
+        "watchOS",
+        "WidgetKit",
+        "App Intents",
+        "Local-first"
+      ],
       "status": "Active",
-      "featured": false,
+      "featured": true,
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/trackables",
       "primaryImageUrl": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp",
-      "updatedAt": "2026-11-01"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "366db058-5aae-5db3-a3f4-5674df96fa94",
@@ -1473,5 +1282,5 @@
       "updatedAt": "2026-11-12"
     }
   ],
-  "count": 70
+  "count": 59
 }

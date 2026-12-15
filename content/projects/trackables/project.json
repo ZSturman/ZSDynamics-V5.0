@@ -10,17 +10,17 @@
   "category": "Application",
   "status": "Active",
   "phase": "Released on iOS",
-  "featured": false,
+  "featured": true,
   "isPublic": true,
   "createdAt": null,
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "application": {
     "landingPath": "/projects/trackables",
     "platforms": [
       "iPhone",
       "iPad",
       "Apple Watch",
-      "Mac with Apple silicon"
+      "Mac with Apple silicon (iPad app)"
     ]
   },
   "resources": [
@@ -55,5 +55,15 @@
       "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-optimized.webp",
       "label": "Home Screen widget with sample coffee choices"
     }
-  ]
+  ],
+  "tags": [
+    "SwiftUI",
+    "iOS",
+    "iPadOS",
+    "watchOS",
+    "WidgetKit",
+    "App Intents",
+    "Local-first"
+  ],
+  "description": "Trackables records counts, choices, amounts and durations with a single tap, from the app, from Home Screen widgets, or from an Apple Watch that keeps recording offline. Each trackable keeps its own history, and backups and exports keep the data portable.\n\nVersion 1.0.2 is on the App Store for iPhone, iPad and Apple Watch, and runs on Apple silicon Macs as the iPad app. It improves migration backup and export, fixes Settings on the Mac, and adds quick entries and daily checks through an explicit Home Page connection."
 }

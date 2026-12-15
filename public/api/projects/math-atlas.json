@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T13:15:26.264320+00:00",
+  "generated_at": "2026-12-15T01:04:10.638860+00:00",
   "data": {
     "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
     "slug": "math-atlas",
@@ -17,7 +17,7 @@
     "status": "Active",
     "phase": "Released",
     "isPublic": true,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-04-02",
     "updatedAt": "2026-12-14",
     "tags": [

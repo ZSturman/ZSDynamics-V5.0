@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.244622+00:00",
+  "generated_at": "2026-12-15T01:04:10.610256+00:00",
   "data": {
     "id": "35eaec94-4d3c-80bc-9273-c1403b6c02ad",
     "slug": "transactions",
@@ -47,19 +47,19 @@
     },
     "resources": [
       {
-        "type": "github",
-        "label": "Mobile & web source",
-        "url": "https://github.com/ZSturman/Transactions-Mobile-Public"
-      },
-      {
         "type": "website",
-        "label": "Open web app",
-        "url": "https://transactions-lmct.vercel.app/login"
-      },
-      {
-        "type": "website",
-        "label": "Try demo",
+        "label": "Try the browser demo",
         "url": "/transactions/demo"
+      },
+      {
+        "type": "apple",
+        "label": "Download on the App Store",
+        "url": "https://apps.apple.com/app/id6826151834"
+      },
+      {
+        "type": "website",
+        "label": "Web app (account required)",
+        "url": "https://transactions-lmct.vercel.app/login"
       },
       {
         "type": "github",
@@ -67,9 +67,9 @@
         "url": "https://github.com/ZSturman/Transactions"
       },
       {
-        "type": "apple",
-        "label": "Install for iPhone and iPad",
-        "url": "https://apps.apple.com/app/id6826151834"
+        "type": "github",
+        "label": "Mobile source",
+        "url": "https://github.com/ZSturman/Transactions-Mobile-Public"
       }
     ],
     "assets": [

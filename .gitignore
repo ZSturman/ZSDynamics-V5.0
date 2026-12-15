@@ -217,3 +217,9 @@ coverage/
 # "Icon?" also matched public/icons on case-insensitive file systems.
 Icon
 
+
+# Local workflow records (kept on disk, never published)
+docs/APP_FLOW*
+docs/WORKSPACE_RECONCILIATION*
+docs/history/
+Project.betterproject

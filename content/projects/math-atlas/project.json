@@ -13,7 +13,7 @@
   "status": "Active",
   "phase": "Released",
   "isPublic": true,
-  "featured": false,
+  "featured": true,
   "createdAt": "2026-04-02",
   "updatedAt": "2026-12-14",
   "tags": [

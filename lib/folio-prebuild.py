@@ -21,7 +21,7 @@ from pathlib import Path
 from projects_pipeline import build_projects_from_json, root_path_health_warning
 from local_projects import merge_local_projects
 
-DEFAULT_INPUT_JSON = Path("/Users/zacharysturman/n8n-files/exports/new_projects.json")
+DEFAULT_INPUT_JSON = Path.home() / "n8n-files" / "exports" / "new_projects.json"
 
 
 def load_build_environment() -> None:

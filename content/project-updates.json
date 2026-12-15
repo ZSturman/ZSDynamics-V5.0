@@ -81,19 +81,19 @@
     "description": "Transactions records shared expenses, requests, approvals, disputes and settlements between people. Native Expo/React Native clients share Firebase Authentication and Firestore records with the Next.js web app. iOS 1.0.0 (1), Transactions: Shared Ledger, is publicly available on the App Store. Android store publication remains deferred. CSV import/export and native sharing keep records portable. Transactions records obligations; it does not transfer money or connect to bank accounts.",
     "resources": [
       {
-        "type": "github",
-        "label": "Mobile & web source",
-        "url": "https://github.com/ZSturman/Transactions-Mobile-Public"
-      },
-      {
         "type": "website",
-        "label": "Open web app",
-        "url": "https://transactions-lmct.vercel.app/login"
-      },
-      {
-        "type": "website",
-        "label": "Try demo",
+        "label": "Try the browser demo",
         "url": "/transactions/demo"
+      },
+      {
+        "type": "apple",
+        "label": "Download on the App Store",
+        "url": "https://apps.apple.com/app/id6826151834"
+      },
+      {
+        "type": "website",
+        "label": "Web app (account required)",
+        "url": "https://transactions-lmct.vercel.app/login"
       },
       {
         "type": "github",
@@ -101,9 +101,9 @@
         "url": "https://github.com/ZSturman/Transactions"
       },
       {
-        "type": "apple",
-        "label": "Install for iPhone and iPad",
-        "url": "https://apps.apple.com/app/id6826151834"
+        "type": "github",
+        "label": "Mobile source",
+        "url": "https://github.com/ZSturman/Transactions-Mobile-Public"
       }
     ],
     "updatedAt": "2026-11-12",
@@ -277,7 +277,8 @@
     "status": "Complete",
     "phase": "Release",
     "portfolioCategory": "released",
-    "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development."
+    "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
+    "summary": "Folio Studio is a free Mac app for authoring portable .folio documents: one package per portfolio item, holding its description, media and links, so a project can be moved, versioned and published without a central database. It remains on the Mac App Store but is no longer updated; its ideas continue in Better Workspace."
   },
   "mediledger": {
     "resources": [
@@ -304,8 +305,34 @@
         "type": "github",
         "label": "View source",
         "url": "https://github.com/ZSturman/React-Component-Collection"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 1.0 (2021)",
+        "url": "https://zsturman.github.io/ZSDynamics-V1.0/"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 1.1 (2022)",
+        "url": "https://zsturman.github.io/ZSDynamics-V1.1/"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 2.0 (2023)",
+        "url": "https://zsturman.github.io/ZSDynamics-V2.0/"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 4.0 (2025)",
+        "url": "https://zsturman.github.io/ZSDynamics-V4.0/"
+      },
+      {
+        "type": "github",
+        "label": "Portfolio 3.0 source (2024)",
+        "url": "https://github.com/ZSturman/ZSDynamics-V3.0"
       }
-    ]
+    ],
+    "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared."
   },
   "the-wolf-project": {
     "resources": [
@@ -609,7 +636,8 @@
         "label": "Source code",
         "url": "https://github.com/ZSturman/Train-of-Thought-Agent"
       }
-    ]
+    ],
+    "phase": "Research"
   },
   "job-search-hub": {
     "portfolioCategory": "devtools",
@@ -644,6 +672,60 @@
     "portfolioCategory": "lab"
   },
   "home-services": {
-    "portfolioCategory": "lab"
+    "portfolioCategory": "lab",
+    "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps. Camera Monitor uses it for recordings and alerts; a companion Files & Backups client for iPhone, iPad and Mac browses its storage and is in private testing.",
+    "resources": [
+      {
+        "type": "website",
+        "label": "Explore Camera Monitor",
+        "url": "/projects/camera-monitor"
+      },
+      {
+        "type": "github",
+        "label": "View source & tests",
+        "url": "https://github.com/ZSturman/Home-Services-Public"
+      },
+      {
+        "type": "github",
+        "label": "Files & Backups client source",
+        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
+      }
+    ]
+  },
+  "bias-detecting-ai": {
+    "phase": "Prototype",
+    "summary": "A research prototype for measuring how language models treat people differently when only a name or demographic detail in a prompt changes. It runs name-swap, counterfactual, stereotype, resume-screening and sentiment suites against OpenAI, Anthropic, local Ollama or custom endpoints, scores disparities from 0 to 100, compares models side by side and stores every run in SQLite.",
+    "oneLiner": "Measure and compare demographic bias across language models with repeatable prompt suites."
+  },
+  "marina-departure-noaa-risk-checker": {
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "NOAA",
+      "Data Visualization",
+      "Recharts",
+      "Tailwind CSS"
+    ]
+  },
+  "psyche-agent": {
+    "phase": "Prototype"
+  },
+  "media-organizer": {
+    "phase": "Prototype"
+  },
+  "math-and-happiness": {
+    "phase": "Prototype"
+  },
+  "runtime-storyboard-debugger": {
+    "phase": "Prototype"
+  },
+  "testing-traits": {
+    "phase": "Prototype"
+  },
+  "episodic-memory-agent": {
+    "featured": false
+  },
+  "my-notion-pipeline": {
+    "featured": false
   }
 }

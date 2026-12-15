@@ -13,7 +13,7 @@
   "featured": false,
   "isPublic": true,
   "createdAt": null,
-  "updatedAt": "2026-11-12",
+  "updatedAt": "2026-12-14",
   "application": {
     "landingPath": "/projects/camera-monitor",
     "platforms": [
@@ -42,5 +42,15 @@
       "path": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-optimized.webp",
       "label": "Camera Monitor for Mac playing an HLS test pattern"
     }
+  ],
+  "tags": [
+    "SwiftUI",
+    "iOS",
+    "iPadOS",
+    "macOS",
+    "AVFoundation",
+    "RTSP",
+    "HLS",
+    "ONVIF"
   ]
 }

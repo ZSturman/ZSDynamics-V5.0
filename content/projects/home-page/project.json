@@ -44,5 +44,12 @@
   "images": {
     "thumbnail": "images/thumbnail.svg",
     "icon": "images/app-icon.png"
-  }
+  },
+  "tags": [
+    "SwiftUI",
+    "macOS",
+    "WidgetKit",
+    "App Intents",
+    "Shortcuts"
+  ]
 }

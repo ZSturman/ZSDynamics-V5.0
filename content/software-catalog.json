@@ -36,7 +36,7 @@
           "name": "Trackables",
           "slug": "trackables",
           "blurb": "Record counts, choices, amounts and durations with one tap.",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "action": "Download on the App Store",
           "url": "https://apps.apple.com/us/app/trackables-personal-recorder/id6826155743"
         },
@@ -52,7 +52,7 @@
           "name": "Better Signals",
           "slug": "better-signals",
           "blurb": "Quick observations you can chart and export.",
-          "version": "1.5.2",
+          "version": "1.5.4",
           "action": "Download on the App Store",
           "url": "https://apps.apple.com/us/app/better-signals/id6824696184"
         },
@@ -119,6 +119,14 @@
           "license": "MIT"
         },
         {
+          "name": "Recallable",
+          "slug": "recallable",
+          "blurb": "Spaced-repetition flashcards on the Mac, synced privately through iCloud.",
+          "version": "1.0.4",
+          "action": "Download on the Mac App Store",
+          "url": "https://apps.apple.com/us/app/recallable-flashcards/id6822919785"
+        },
+        {
           "name": "Home Page: App Dashboard",
           "slug": "home-page",
           "blurb": "Your apps in one place to begin.",
@@ -164,7 +172,7 @@
         {
           "name": "Job Search Hub",
           "slug": "job-search-hub",
-          "blurb": "Find, evaluate and track jobs through Notion and the CLI (free Notion account).",
+          "blurb": "Preview: find, evaluate and track jobs through Notion and the CLI (free Notion account).",
           "version": "0.1.0",
           "action": "Download wheel",
           "url": "https://github.com/ZSturman/job-search-hub/releases/download/v0.1.0/notion_job_search_hub-0.1.0-py3-none-any.whl",

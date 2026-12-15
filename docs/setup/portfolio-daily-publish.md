@@ -148,7 +148,7 @@ refuses a second simultaneous process.
 3. Confirm the local checkout can use the normal GitHub remote credentials:
 
    ```bash
-   git -C /Users/zacharysturman/Projects/zacharysturman.com/zacharysturman fetch origin main
+   git -C <portfolio-repo> fetch origin main
    ```
 
    The publisher automatically uses `.venv/bin/python3` when that project
@@ -167,7 +167,7 @@ refuses a second simultaneous process.
    To enable (or override) it on a machine/checkout where the tracked default
    has been changed, or to intentionally diverge from the tracked defaults
    without editing them, create
-   `/Users/zacharysturman/.hammerspoon/config.local.lua`
+   `~/.hammerspoon/config.local.lua`
    (see `config.local.lua.example` for the template) with:
 
    ```lua
@@ -237,7 +237,7 @@ The Worker supports optional Base64 JPEG/PNG preview attachments and an
 idempotency key for these reports. Deploy it once after reviewing the code:
 
 ```bash
-cd /Users/zacharysturman/Projects/zacharysturman.com/zacharysturman/worker
+cd <portfolio-repo>/worker
 npm ci
 npm run typecheck
 npx wrangler login

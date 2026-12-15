@@ -111,3 +111,24 @@ def test_public_project_cover_falls_back_to_existing_derivative(tmp_path, monkey
     image.write_bytes(b"fixture")
     project = {"folderName": "example", "images": {"thumbnail": "images/cover.tiff"}}
     assert _slim_project(project, {})["primaryImageUrl"] == "/projects/example/images/cover-optimized.webp"
+
+
+def test_excluded_projects_are_dropped_and_their_outputs_removed(tmp_path):
+    from local_projects import remove_excluded_outputs
+    content = tmp_path / "content" / "projects"
+    (content / "private-app").mkdir(parents=True)
+    (content / "private-app" / "project.json").write_text(json.dumps(
+        {"id": "local", "slug": "private-app", "folderName": "private-app_local"}))
+    (content / "private-app" / "README.md").write_text("# Private")
+    (content.parent / "project-exclusions.json").write_text(json.dumps({"slugs": ["private-app", "old-site"]}))
+    public = tmp_path / "public"
+    (public / "projects" / "old-site_x").mkdir(parents=True)
+    (public / "api" / "projects").mkdir(parents=True)
+    (public / "api" / "projects" / "old-site.json").write_text("{}")
+    previous = [{"slug": "old-site", "folderName": "old-site_x"}, {"slug": "kept", "folderName": "kept_y"}]
+    merged = merge_local_projects(previous, public / "projects", content)
+    assert [p["slug"] for p in merged] == ["kept"]
+    assert not (public / "projects" / "private-app_local").exists()
+    assert remove_excluded_outputs(public, previous, merged) == ["old-site"]
+    assert not (public / "projects" / "old-site_x").exists()
+    assert not (public / "api" / "projects" / "old-site.json").exists()

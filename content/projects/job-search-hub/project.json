@@ -10,12 +10,12 @@
   "oneLiner": "Find, evaluate, and track jobs through Notion and the CLI.",
   "domain": "Technology",
   "category": "Application",
-  "status": "Complete",
-  "phase": "Release",
-  "featured": true,
+  "status": "Active",
+  "phase": "Preview",
+  "featured": false,
   "isPublic": true,
   "createdAt": "2026-10-15",
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-12-14",
   "tags": [
     "Python",
     "CLI",
@@ -23,12 +23,12 @@
     "Automation",
     "Local-first",
     "SQLite",
-    "Open Source"
+    "MIT"
   ],
   "mediums": [
     "Software"
   ],
-  "description": "Job Search Hub connects job discovery, candidate qualification facts, reusable application answers, and lifecycle tracking into a single private workflow controlled through Notion and the jobhub CLI.\n\nKey features:\n• Notion-Centered Workspace: Scoped root-page discovery provisions 10 dedicated databases and numbered workflow views (1 — My search, 2 — Review jobs, 3 — Resolve questions, 4 — Apply, 5 — Track progress).\n• Multi-Board Job Discovery: Automated ingestion across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS, Remotive, and manual job capture.\n• Privacy & Local Security: Credentials stay in the operating system credential store (macOS Keychain) and never touch Git or Notion. Resumes and raw PDFs stay local.\n• Candidate Facts & Answer Bank: Deterministic extraction from resume PDFs with human approval queue before syncing facts or reusable answers to Notion.\n• Application Lifecycle Tracking: Reconciles decisions (Shortlist, Apply, Skip) and advances stages from Planned to Submitted, Interviewing, and Offer with automated timestamps and audit trails.\n• Automated Scheduling & Resilient Sync: Launchd background scheduling, SQLite deduplication and rate-limiting request coordinator for Notion API limits.",
+  "description": "Job Search Hub connects job discovery, candidate qualification facts, reusable application answers, and lifecycle tracking into a single private workflow controlled through Notion and the jobhub CLI.\n\nKey features:\n• Notion-Centered Workspace: Scoped root-page discovery provisions 10 dedicated databases and numbered workflow views (1 — My search, 2 — Review jobs, 3 — Resolve questions, 4 — Apply, 5 — Track progress).\n• Multi-Board Job Discovery: Automated ingestion across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS, Remotive, and manual job capture.\n• Privacy & Local Security: Credentials stay in the operating system credential store (macOS Keychain) and never touch Git or Notion. Resumes and raw PDFs stay local.\n• Candidate Facts & Answer Bank: Deterministic extraction from resume PDFs with human approval queue before syncing facts or reusable answers to Notion.\n• Application Lifecycle Tracking: Reconciles decisions (Shortlist, Apply, Skip) and advances stages from Planned to Submitted, Interviewing, and Offer with automated timestamps and audit trails.\n• Automated Scheduling & Resilient Sync: Launchd background scheduling, SQLite deduplication and rate-limiting request coordinator for Notion API limits.\n\nStatus: preview release 0.1.0, installable from GitHub. The PyPI package and public Notion template are not published yet; they follow live-service acceptance testing.",
   "story": "Job search tooling often forces a false choice between closed web scrapers that hoard personal data and disjointed spreadsheets that take constant manual upkeep. I built Job Search Hub to give software engineers full ownership of their job search pipeline: the database and decision views live entirely in the user's private Notion workspace, while all document processing, API credentials, and network operations execute strictly on the local machine through a fast command-line interface.",
   "images": {
     "thumbnail": "images/terminal-demo.png",

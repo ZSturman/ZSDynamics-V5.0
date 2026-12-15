@@ -57,7 +57,7 @@ test("unfinished work carries a development badge; finished work does not", () =
   for (const p of [{ status: "Active", phase: "Released on iOS" }, { status: "Maintained", phase: "Maintenance" }, { status: "Complete", phase: "Release" }, { status: "Archived", phase: "" }]) {
     assert.equal(getProjectBadge(p), null, JSON.stringify(p));
   }
-  for (const slug of ["grounded-memory", "idea-review"]) {
+  for (const slug of ["grounded-memory", "camera-monitor"]) {
     assert.equal(getProjectBadge(manifest.find((p) => p.slug === slug)).label, "Work in progress", slug);
   }
 });

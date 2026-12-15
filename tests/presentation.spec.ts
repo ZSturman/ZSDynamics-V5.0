@@ -36,7 +36,7 @@ test.describe("Professional presentation", () => {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
         await expect(page.getByTestId("site-nav")).toBeVisible();
-        await expect(page.getByTestId("site-nav").getByRole("link")).toHaveCount(4);
+        await expect(page.getByTestId("site-nav").getByRole("link")).toHaveCount(5);
         await expectNoHorizontalOverflow(page);
         // WebKit can surface canceled export prefetches as page errors if a
         // test replaces the document immediately after checking its heading.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T12:34:04.635864+00:00",
+  "generated_at": "2026-12-15T01:04:10.616159+00:00",
   "data": {
     "id": "332aec94-4d3c-807a-ba3b-d0950cd03a66",
     "slug": "train-of-thought-agent",
@@ -14,7 +14,7 @@
     "domain": "Technology",
     "category": "AI Model",
     "status": "Active",
-    "phase": "Production",
+    "phase": "Research",
     "featured": false,
     "createdAt": "2026-03-30",
     "updatedAt": "2026-04-05",

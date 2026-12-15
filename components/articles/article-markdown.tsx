@@ -236,7 +236,9 @@ export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLink
           },
           a: ({ href, children, ...props }) => {
             const resolvedHref = resolveMarkdownHref(href, slug, relativeLinkBaseUrl);
-            if (!resolvedHref) {
+            // Setup instructions in READMEs mention local development servers; they are
+            // addresses on the reader's own machine, not destinations on this site.
+            if (!resolvedHref || /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:|\/|$)/i.test(resolvedHref)) {
               return <span {...props}>{children}</span>;
             }
 

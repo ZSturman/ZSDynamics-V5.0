@@ -13,7 +13,7 @@ test("the homepage presents a complete, curated overview", async ({ page }) => {
   await gotoHomeReady(page);
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Zachary Sturman");
-  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Selected work", "Areas of work", "Background", "Selected writing", "Contact"]);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Selected work", "Get my software", "Areas of work", "Background", "Selected writing", "Contact"]);
   await expect(page.getByTestId("profile-headline")).toContainText("Python automation");
   await expect(page.getByTestId("profile-availability")).toContainText("Seattle");
   await expect(page.getByTestId("hero-resume-download")).toHaveAttribute("href", "/Zachary Sturman Resume.pdf");
@@ -28,7 +28,8 @@ test("the complete archive starts with all domains and supports search, list, gr
   await page.goto("/projects#projects");
   await expect(page.getByTestId("project-archive-scope")).toContainText(`${projects.length} of ${projects.length} projects`);
   await expect(page.locator(archiveRows)).toHaveCount(projects.length);
-  await expect(page.getByTestId("project-group-list")).toHaveCount(0);
+  // The archive opens grouped by category (Released, Lab, Archive, ...).
+  await expect(page.getByTestId("project-group-list")).toHaveCount(1);
 
   await page.getByRole("searchbox", { name: "Search projects" }).or(page.getByRole("textbox", { name: "Search projects" })).fill(firstFeatured.title);
   // Other projects may mention the title (Idea Review's summary names Better

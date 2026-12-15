@@ -61,7 +61,7 @@ export const metadata: Metadata = {
       { url: "/favicon.ico?v=2", sizes: "any" },
       { url: "/icon0.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=2" }],
+    apple: [{ url: "/apple-icon.png?v=2" }],
   },
   manifest: "/manifest.json",
   appleWebApp: {

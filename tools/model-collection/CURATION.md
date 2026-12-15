@@ -66,7 +66,7 @@ The uploader stages and syncs locally; it never commits or deploys.
 Restart the picker from the collection directory if needed:
 
 ```sh
-"/Users/zacharysturman/Workspace/Projects/zacharysturman/.venv/bin/python" scripts/photo_upload.py
+.venv/bin/python scripts/photo_upload.py
 ```
 
 Validation: all 11 active GLBs loaded in Three.js. Each walking export contains

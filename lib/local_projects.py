@@ -8,11 +8,44 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def excluded_slugs(content_dir: Path = ROOT / "content") -> set[str]:
+    """Slugs deliberately kept off the public portfolio (private, superseded or merged).
+
+    Applied after every Notion export, so an excluded project cannot reappear."""
+    path = content_dir / "project-exclusions.json"
+    if not path.exists():
+        return set()
+    return set(json.loads(path.read_text(encoding="utf-8")).get("slugs", []))
+
+
+def remove_excluded_outputs(public: Path, previous: list[dict], kept: list[dict]) -> list[str]:
+    """Delete published media folders and API endpoints of projects no longer in the manifest."""
+    kept_slugs = {p.get("slug") for p in kept}
+    kept_folders = {p.get("folderName") for p in kept}
+    removed = []
+    for project in previous:
+        slug, folder = project.get("slug"), project.get("folderName")
+        if slug in kept_slugs:
+            continue
+        if folder and Path(folder).name == folder and folder not in kept_folders:
+            target = public / "projects" / folder
+            if target.is_dir():
+                shutil.rmtree(target)
+        endpoint = public / "api" / "projects" / f"{slug}.json"
+        if slug and Path(slug).name == slug and endpoint.exists():
+            endpoint.unlink()
+        removed.append(slug)
+    return removed
+
+
 def merge_local_projects(projects: list[dict], destination: Path,
                          content_root: Path = ROOT / "content" / "projects") -> list[dict]:
-    merged = list(projects)
+    excluded = excluded_slugs(content_root.parent)
+    merged = [p for p in projects if p.get("slug") not in excluded]
     for source in sorted(content_root.glob("*/project.json")):
         project = json.loads(source.read_text(encoding="utf-8"))
+        if project.get("slug") in excluded:
+            continue
         folder = project["folderName"]
         if not folder or Path(folder).name != folder or folder in (".", ".."):
             raise ValueError(f"Invalid local project folder: {folder}")
@@ -84,7 +117,10 @@ def main() -> None:
 
     public = ROOT / "public"
     manifest = public / "projects" / "projects.json"
-    projects = merge_local_projects(json.loads(manifest.read_text()), manifest.parent)
+    previous = json.loads(manifest.read_text())
+    projects = merge_local_projects(previous, manifest.parent)
+    if removed := remove_excluded_outputs(public, previous, projects):
+        print(f"Excluded from the portfolio: {', '.join(sorted(removed))}")
     # Content-hashed media names: a changed file always gets a new URL, so
     # Cloudflare's edge cache can never serve an old version (see media_versions.py).
     from media_versions import load_articles, report, version_media

@@ -11,8 +11,6 @@ const palettes = {
   trackables: ['#0d4037', '#17745d'],
   'iphone-microscope': ['#081f2c', '#154550'],
   'camera-monitor': ['#123a51', '#197c89'],
-  'files-backups': ['#12365b', '#14758b'],
-  'casino-exit': ['#103b33', '#176a56'],
 };
 const xml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 for (const [slug, colors] of Object.entries(palettes)) {

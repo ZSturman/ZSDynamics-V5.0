@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.251253+00:00",
+  "generated_at": "2026-12-15T01:04:10.626634+00:00",
   "data": {
     "id": "306aec94-4d3c-8005-97ab-d4572f1ab679",
     "slug": "episodic-memory-agent",
@@ -15,7 +15,7 @@
     "category": "AI Model",
     "status": "Active",
     "phase": "Prototype",
-    "featured": true,
+    "featured": false,
     "featuredOrder": 3,
     "createdAt": "2026-01-18",
     "updatedAt": "2026-03-16",

@@ -180,8 +180,7 @@
       "Next.js",
       "TypeScript",
       "NOAA",
-      "Happiness",
-      "Data Vizualization",
+      "Data Visualization",
       "Recharts",
       "Tailwind CSS"
     ],
@@ -310,19 +309,19 @@
     },
     "resources": [
       {
-        "type": "github",
-        "label": "Mobile & web source",
-        "url": "https://github.com/ZSturman/Transactions-Mobile-Public"
-      },
-      {
         "type": "website",
-        "label": "Open web app",
-        "url": "https://transactions-lmct.vercel.app/login"
-      },
-      {
-        "type": "website",
-        "label": "Try demo",
+        "label": "Try the browser demo",
         "url": "/transactions/demo"
+      },
+      {
+        "type": "apple",
+        "label": "Download on the App Store",
+        "url": "https://apps.apple.com/app/id6826151834"
+      },
+      {
+        "type": "website",
+        "label": "Web app (account required)",
+        "url": "https://transactions-lmct.vercel.app/login"
       },
       {
         "type": "github",
@@ -330,9 +329,9 @@
         "url": "https://github.com/ZSturman/Transactions"
       },
       {
-        "type": "apple",
-        "label": "Install for iPhone and iPad",
-        "url": "https://apps.apple.com/app/id6826151834"
+        "type": "github",
+        "label": "Mobile source",
+        "url": "https://github.com/ZSturman/Transactions-Mobile-Public"
       }
     ],
     "assets": [
@@ -476,162 +475,6 @@
     "readme": {
       "content": "# Manufacturing Production Scheduling System\n\nA web-based manufacturing scheduling application built with Next.js, Firebase, and Google Sheets integration.\n\n## Quick Start\n\n```bash\n# Install dependencies\nnpm install\n\n# Copy environment file and configure\ncp .env.example .env.local\n\n# Start development server\nnpm run dev\n```\n\n## Environment Setup\n\n### Required Environment Variables\n\nCreate a `.env.local` file with the following variables:\n\n```env\n# Firebase (get from Firebase Console > Project Settings)\nNEXT_PUBLIC_FIREBASE_API_KEY=...\nNEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=...\nNEXT_PUBLIC_FIREBASE_PROJECT_ID=...\nNEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=...\nNEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...\nNEXT_PUBLIC_FIREBASE_APP_ID=...\n\n# Firebase Admin (service account JSON, base64 encoded)\nGOOGLE_APPLICATION_CREDENTIALS_JSON=...\n\n# Encryption key for Google Sheets credentials\nENCRYPTION_KEY=...\n```\n\n### Generate Encryption Key\n\n```bash\nnode -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"\n```\n\n### Base64 Encode Service Account\n\n```bash\ncat service-account.json | base64\n```\n\n## Features\n\n- **Multi-tenant Organizations** - Each organization has isolated data\n- **Google Sheets Integration** - Read/write production data from Google Sheets\n- **Production Scheduling** - Automatic schedule calculation with work center capacity\n- **Gantt Chart View** - Visual timeline of production jobs\n- **Job Locking** - Lock jobs to fixed time slots\n- **Holiday Management** - Configure holidays that affect scheduling\n- **Role-Based Access** - Admin, Planner, and Viewer roles\n\n## Architecture\n\nThis is a unified Next.js application that handles both frontend and API routes:\n\n```\nclient-next/\n├── src/\n│   ├── app/                 # Next.js App Router pages\n│   │   ├── api/             # API route handlers (server-side)\n│   │   ├── (auth)/          # Authentication pages\n│   │   ├── (dashboard)/     # Main application pages\n│   │   └── (onboarding)/    # Setup/onboarding pages\n│   ├── contexts/            # React contexts (Auth, Data)\n│   ├── lib/\n│   │   ├── server/          # Server-only code (Firebase Admin, Sheets API)\n│   │   └── firebase.ts      # Client-side Firebase\n│   └── types/               # TypeScript type definitions\n```\n\n## Deployment\n\n### Firebase Hosting + Cloud Run\n\n1. Build the Docker image:\n```bash\ndocker build -t manufacturing-scheduler .\n```\n\n2. Deploy to Cloud Run:\n```bash\ngcloud run deploy manufacturing-scheduler \\\n  --image gcr.io/YOUR_PROJECT/manufacturing-scheduler \\\n  --platform managed \\\n  --region us-central1 \\\n  --allow-unauthenticated\n```\n\n3. Configure Firebase Hosting to route to Cloud Run:\n```bash\nfirebase deploy --only hosting\n```\n\n### Environment Variables in Cloud Run\n\nSet these in the Cloud Run console or via CLI:\n- `ENCRYPTION_KEY`\n- `GOOGLE_APPLICATION_CREDENTIALS_JSON` (optional if using Cloud Run service account)\n\n## Google Sheets Setup\n\n### Prerequisites\n\n1. **Enable Google Sheets API** in your Google Cloud project:\n   - Go to [Google Cloud Console](https://console.cloud.google.com/)\n   - Navigate to **APIs & Services** > **Library**\n   - Search for \"Google Sheets API\" and click **Enable**\n   - ⚠️ **This step is REQUIRED** - the service account won't work without it!\n\n2. **Create a Service Account**:\n   - Go to **IAM & Admin** > **Service Accounts**\n   - Create a new service account with Editor role\n   - Download the JSON key file\n\n3. **Create and Share Google Sheet**:\n   - Create a Google Sheet with these tabs:\n     - **Products** - Production job data\n     - **WorkCenters** - Manufacturing work centers and schedules\n     - **Holidays** - Company holidays\n     - **Settings** - Application settings (optional)\n   - Share the sheet with your service account email (from JSON file)\n   - Grant Editor access\n\nSee [SHEETS_TEMPLATE.md](https://github.com/ZSturman/Production-Scheduling-Web-App/blob/main/docs/SHEETS_TEMPLATE.md) for detailed setup instructions and column requirements.\n\n## Development\n\n```bash\n# Run development server\nnpm run dev\n\n# Type checking\nnpm run typecheck\n\n# Linting\nnpm run lint\n\n# Build for production\nnpm run build\n```\n\n## License\n\nPrivate - All rights reserved.",
       "sourceUrl": "https://github.com/ZSturman/Production-Scheduling-Web-App/blob/main/README.md"
-    }
-  },
-  {
-    "id": "346aec94-4d3c-801e-851f-c7e727f0e186",
-    "slug": "the-wolf-project",
-    "href": "/projects/the-wolf-project",
-    "title": "The Wolf Project",
-    "name": "The Wolf Project",
-    "subtitle": "",
-    "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
-    "oneLiner": "An unofficial, independent rebuild prototype of The Wolf Project's website (yourdogcanstay.com) in Next.js. It is not the organization's live site.",
-    "domain": "Technology",
-    "category": "Application",
-    "status": "Active",
-    "phase": "Testing",
-    "featured": true,
-    "featuredOrder": 1,
-    "createdAt": "2026-04-17",
-    "updatedAt": "2026-04-27",
-    "isPublic": true,
-    "tags": [
-      "web",
-      "Next.js",
-      "Firebase",
-      "Dogs"
-    ],
-    "mediums": [],
-    "genres": [],
-    "topics": [],
-    "subjects": [],
-    "description": "",
-    "story": "",
-    "images": {
-      "hero": "Screenshot_2026-04-18_at_17.29.59-v1dc3056b.png",
-      "icon": "Wolf-hero-v1cad7140.webp",
-      "thumbnail": "Wolf-hero-v1cad7140.webp"
-    },
-    "resources": [
-      {
-        "type": "web",
-        "label": "Open prototype",
-        "url": "https://the-wolf-pack.vercel.app",
-        "linkPreview": {
-          "provider": "the-wolf-pack.vercel.app",
-          "title": "The Wolf Project | Your Dog Can Stay",
-          "siteName": "The-Wolf-Pack Vercel App",
-          "hostname": "the-wolf-pack.vercel.app",
-          "displayUrl": "the-wolf-pack.vercel.app",
-          "description": "When treatment exists but access to care doesn't, The Wolf Project exists to help families keep dogs where they belong - at home.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/the-wolf-pack.vercel.app-23526c25a9c2-v1c236128-optimized.webp",
-          "imageSource": "capture"
-        },
-        "iconUrl": "/icons/favicons/the-wolf-pack.vercel.app.ico"
-      },
-      {
-        "type": "github",
-        "label": "View source",
-        "url": "https://github.com/ZSturman/The-Wolf-Project"
-      },
-      {
-        "type": "web",
-        "label": "Original site (The Wolf Project)",
-        "url": "https://yourdogcanstay.com",
-        "linkPreview": {
-          "provider": "yourdogcanstay.com",
-          "title": "The WOLF PROJECT",
-          "siteName": "YOUR DOG CAN STAY",
-          "hostname": "yourdogcanstay.com",
-          "displayUrl": "yourdogcanstay.com",
-          "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb-optimized.webp",
-          "imageSource": "capture"
-        }
-      }
-    ],
-    "assets": [
-      {
-        "id": "348aec94-4d3c-80e3-a593-fd72a46bf93c",
-        "label": "Original Site",
-        "order": 20,
-        "type": "url-link",
-        "summary": "The original site does what it needs to do in a fairly direct way. It explains the mission, shares the stories behind the dogs, and gives people a way to understand what the organization is about. That part works, and it is clear why it was enough for a while. The focus is on communication rather than structure, which makes sense for something that grew out of real work rather than a planned system.\n\nWhere it starts to fall short is in how the content is organized and extended over time. Most of what is there is static, so adding things like individual case tracking, specific funding goals, or ongoing updates becomes harder than it should be. There is no real system underneath it to support those layers. It works as a place to land and learn, but not as something that can actively support the day to day needs of the project as it grows.",
-        "oneLiner": "A shift toward a structured, data-driven platform where cases, content, and updates are managed dynamically, making it a more usable foundation for real operations as it grows.",
-        "url": "https://yourdogcanstay.com",
-        "linkPreview": {
-          "provider": "yourdogcanstay.com",
-          "title": "The WOLF PROJECT",
-          "siteName": "YOUR DOG CAN STAY",
-          "hostname": "yourdogcanstay.com",
-          "displayUrl": "yourdogcanstay.com",
-          "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-          "image": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb-optimized.webp",
-          "imageSource": "capture"
-        },
-        "thumbnail": "/projects/the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186/previews/yourdogcanstay.com-98da4ec0bcac-vbfe5c0cb-optimized.webp"
-      },
-      {
-        "id": "348aec94-4d3c-800c-aaad-c539680bc5b2",
-        "label": "Dev Site",
-        "order": 10,
-        "type": "url-link",
-        "summary": "The rebuilt version shifts the site into something closer to a system rather than just a set of pages. Instead of static content, the core pieces like cases, posts, and shared site data are structured and stored in Firestore, which means they can be updated and reflected immediately. That changes how the site can be used, since it is no longer tied to manual edits or local files.\n\nIt is still early, but the direction is clearer. Cases can be treated as real entities, images are handled through Cloudinary instead of being bundled into the project, and there is enough seeded data to make the site usable without setup. There are still gaps, especially around polish and some of the workflows, but the foundation is in place. It is now something that can be built on, rather than something that needs to be worked around.",
-        "oneLiner": "A clear, story-driven site that explains the mission and builds awareness, but relies on mostly static content that makes it harder to support ongoing, structured work.",
-        "thumbnail": "Vercel App-v4cac551b.png",
-        "url": "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-        "linkPreview": {
-          "provider": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-          "title": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-          "siteName": "The-Wolf-Project-14Stqkkgr-Zsturmans-Projects Vercel App",
-          "hostname": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-          "displayUrl": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app"
-        }
-      }
-    ],
-    "collection": {
-      "Collection": {
-        "label": "Collection",
-        "summary": "",
-        "images": {},
-        "items": []
-      }
-    },
-    "workLogs": [
-      {
-        "id": "346aec94-4d3c-80b5-8de8-df50825de900",
-        "title": "Created new project entry for The Wolf Pack",
-        "entry": "Created new project entry for The Wolf Pack",
-        "url": "https://app.notion.com/p/Created-new-project-entry-for-The-Wolf-Pack-346aec944d3c80b58de8df50825de900",
-        "startTime": "2026-04-17",
-        "endTime": "2026-04-17T01:00:00.000-07:00",
-        "date": "2026-04-18T01:51:00.000-07:00",
-        "sessionType": [
-          "Planning",
-          "Organizing"
-        ],
-        "whatHappened": "Created new project entry for The Wolf Pack and added the 'Project Starter' milestones and tasks.",
-        "problems": null,
-        "nextStep": "Complete to do items",
-        "feelGoodAboutWork": 100.0,
-        "accomplishedWhatYouWanted": 100.0,
-        "durationMinutes": 60
-      }
-    ],
-    "articles": [
-      {
-        "title": "The Wolf Project - Reworking a Real-World Project",
-        "slug": "the-wolf-project-reworking-a-real-world-project",
-        "href": "/articles/the-wolf-project-reworking-a-real-world-project",
-        "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-wolf-project-reworking-a-real-world-project/index.md",
-        "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero-vc50fbd77.webp"
-      }
-    ],
-    "folderName": "the_wolf_project_346aec94-4d3c-801e-851f-c7e727f0e186",
-    "readme": {
-      "content": "# The Wolf Project\n\nThe Wolf Project site is a Next.js + Firebase marketing and content platform for an access-to-care initiative under SGT Canines. The site explains the mission, publishes stories and case updates, tracks fundraising progress, and includes a custom admin panel for non-technical content editing.\n\n## What The Site Does\n\nThe public site currently covers these jobs:\n\n- Explains the mission behind The Wolf Project and Wolf's founding story.\n- Publishes informational pages about access to care, trust, transparency, and how the lifeline works.\n- Displays case pages with fundraising goals, progress, and status updates.\n- Displays blog posts and an RSS feed at `/feed.xml`.\n- Collects email signups through the `/api/subscribe` endpoint.\n- Promotes merchandise and donation pathways.\n- Provides a custom admin panel at `/admin` for content management.\n\n## Stack\n\n- Next.js 16 App Router\n- React 19\n- TypeScript\n- Tailwind CSS 4\n- Firebase Auth + Firestore for content persistence\n- Cloudinary for image uploads\n- Markdoc for long-form case and blog content\n\n## Content Model\n\nAll content is stored in Firestore with the following collections:\n\n### Collections\n\n- `cases/{slug}` — Dog cases with fundraising goals, status, updates, and stories\n- `posts/{slug}` — Blog posts with Markdoc body content\n\n### Singletons (`singletons/{key}`)\n\n- `donationProgress` — Fundraising goal and amount raised\n- `applicationConfig` — Application open/closed state and messaging\n- `siteSettings` — Phase label, operational state, fund allocation\n- `homeContent` — Homepage hero, mission, CTA copy\n- `storyContent` — Our Story page sections and statistics\n- `processContent` — How It Works page steps and conditions\n- `trustContent` — Trust, impact, and transparency copy\n- `donationContent` — Donate and Join the Pack page messaging\n- `shopContent` — Shop page and product storytelling copy\n\nThe runtime adapter in `lib/site-content.ts` reads Firestore first and falls back to `data/site-content.ts` defaults if a singleton entry is missing.\n\n### Still code-managed\n\n- Navigation and footer links\n- Social links\n- Some merch/product metadata and outbound product URLs\n- Support option cards\n- Asset registry data in `data/assets.ts`\n\n## Admin Panel\n\nThe admin panel at `/admin` provides a full content management interface:\n\n- **Dashboard** — Overview of cases, posts, and singletons with a \"Reset Demo Data\" button\n- **Cases** — List, create, edit, and delete dog cases\n- **Blog Posts** — List, create, edit, and delete blog posts\n- **Site Settings** — Edit all 9 singletons through structured forms\n\nAuthentication uses Firebase Auth (email/password). All mutations are protected by token verification.\n\n## Demo Banner\n\nA dismissible demo banner appears at the top of the site linking to the admin panel. It can be dismissed via the close button and uses localStorage to remember the dismissal.\n\n## Seed Data\n\nThe seed system at `POST /api/seed` (auth-protected) resets all Firestore content to demo data. This can also be triggered from the admin dashboard's \"Reset Demo Data\" button.\n\nSeeded cases: Wolf (completed), Luna (active), Juniper (in-treatment), Scout (funded), Remy (memorial).\n\nSeeded posts: 5 editorial posts covering emergency care, case updates, and community stories.\n\nSeeded singletons: donationProgress, applicationConfig, siteSettings.\n\n## Local Setup\n\n1. Install dependencies.\n\n```bash\npnpm install\n```\n\n2. Create a local env file.\n\n```bash\ncp .env.example .env.local\n```\n\n3. Start the app.\n\n```bash\npnpm dev\n```\n\n4. Open the site at `http://localhost:3000`.\n\n5. Open the admin panel at `http://localhost:3000/admin`.\n\n## Environment Variables\n\nThe checked-in template is `.env.example`.\n\n### Firebase (required)\n\n- `NEXT_PUBLIC_FIREBASE_API_KEY` — Firebase client API key\n- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` — Firebase auth domain\n- `NEXT_PUBLIC_FIREBASE_PROJECT_ID` — Firebase project ID\n- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` — Firebase storage bucket\n- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` — Firebase messaging sender ID\n- `NEXT_PUBLIC_FIREBASE_APP_ID` — Firebase app ID\n- `FIREBASE_PROJECT_ID` — Firebase project ID (server)\n- `FIREBASE_CLIENT_EMAIL` — Service account email\n- `FIREBASE_PRIVATE_KEY` — Service account private key\n\n### Cloudinary (required for image uploads)\n\n- `CLOUDINARY_CLOUD_NAME` — Cloudinary cloud name\n- `CLOUDINARY_API_KEY` — Cloudinary API key\n- `CLOUDINARY_API_SECRET` — Cloudinary API secret\n\n### Site\n\n- `NEXT_PUBLIC_SITE_URL` — Used for metadata and RSS feed URLs\n- `KIT_API_KEY` — Optional. Enables newsletter signup proxy to Kit\n- `KIT_FORM_ID` — Optional. The Kit form that receives subscriptions\n\nIf the Kit variables are omitted, the subscribe endpoint returns success and logs the submitted email server-side.\n\n## Editing Workflow\n\n1. Sign in at `/admin/login` with your Firebase Auth credentials.\n2. Create, edit, or delete cases and blog posts from the admin panel.\n3. Edit site settings, donation progress, and other singletons from the Settings tab.\n4. Upload images via Cloudinary integration.\n5. Changes are persisted immediately to Firestore and reflected on the public site.\n\n## Repo Map\n\n- `app/` — Route files, API endpoints, and admin panel\n- `app/admin/` — Admin panel pages (login, dashboard, CRUD editors, settings)\n- `app/api/` — API routes for cases, posts, singletons, upload, seed, subscribe\n- `components/` — Reusable UI components\n- `components/admin/` — Admin-specific components (form-field, save-button, etc.)\n- `content/` — Legacy content files (kept for reference, not used at runtime)\n- `data/` — Code-managed defaults and assets\n- `lib/db/` — Firebase/Firestore data access layer\n- `lib/auth/` — Auth context and token verification\n- `lib/site-content.ts` — Server-side content adapter\n- `lib/site-url.ts` — Canonical site URL helper\n- `public/assets/` — Local media\n- `types/` — Shared TypeScript types\n\n## Production Requirements\n\nBefore shipping to production, verify all of the following:\n\n1. Set `NEXT_PUBLIC_SITE_URL` to the canonical production domain.\n2. Decide whether email signup should be live.\n3. If email signup should be live, set `KIT_API_KEY` and `KIT_FORM_ID`.\n4. Confirm the public domain used for metadata, RSS, and social sharing is correct.\n5. Review every seeded dummy case, post, and singleton entry and replace or remove anything not meant for public launch.\n6. Confirm remote merch images from `yourdogcanstay.com` still resolve and are permitted by `next.config.ts`.\n7. Confirm redirects still reflect the intended information architecture:\n\t `/join-the-pack -> /donate`\n\t `/impact -> /transparency`\n8. Smoke test these routes before release:\n\t `/`\n\t `/our-story`\n\t `/how-it-works`\n\t `/our-promise`\n\t `/transparency`\n\t `/cases`\n\t `/blog`\n\t `/donate`\n\t `/shop`\n\t `/apply`\n\t `/feed.xml`\n\t `/admin`\n9. Verify all required static assets are present in `public/assets` and that externally hosted images are still available.\n\n## Known Limitations And TODOs\n\n- Donation progress `source: api` is not implemented yet. The schema exposes the setting, but the frontend still uses a placeholder/manual workflow.\n- `components/donation-progress-bar.tsx` still has the API fetch TODO for live donation sync.\n- Some site data is still intentionally code-managed rather than editable in the GUI.\n- The current demo content is operationally useful for testing, but it should be reviewed carefully before a public launch.\n\n## Recommended Release Process\n\n1. Edit content in the admin panel at `/admin`.\n2. Review changes on a local branch or staging deployment.\n3. Run lint and a production build.\n4. Have a human review copy, links, donation destinations, and legal/tax language.\n5. Merge and deploy.\n\n## Commands\n\n```bash\npnpm dev\npnpm lint\npnpm build\npnpm start\n```",
-      "sourceUrl": "https://github.com/ZSturman/The-Wolf-Project/blob/main/README.md"
     }
   },
   {
@@ -794,7 +637,7 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Production",
+    "phase": "Prototype",
     "featured": false,
     "createdAt": "2026-04-03",
     "updatedAt": "2026-03-28",
@@ -931,7 +774,7 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Testing",
+    "phase": "Prototype",
     "featured": false,
     "createdAt": "2022-12-28",
     "updatedAt": "2025-12-22",
@@ -1005,7 +848,7 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Production",
+    "phase": "Prototype",
     "featured": false,
     "createdAt": "2026-03-31",
     "updatedAt": "2026-04-04",
@@ -1072,12 +915,12 @@
     "title": "Bias Detecting AI",
     "name": "Bias Detecting AI",
     "subtitle": "",
-    "summary": "2026-10-05 FULL functional audit: web + real FastAPI/LiteLLM/local HTTP provider and isolated SQLite. Five built-in suites147prompts37results; custom6prompts2results; comparison, rewrite/suggestions/templates, threshold recommendations, actual Safari CSV37rows and full restart persistence passed. Eight bounded repairs;25targeted backend tests/frontend build passed. Active incomplete prototype, REPAIR; no duplicate/archive determination. Synthetic plumbing only: no real-provider fairness or rewrite effectiveness validation. Results7 vs Compare13 exposes inconsistent aggregation; recommendation coverage/MaxBias and heuristic interpretation require work before production.",
-    "oneLiner": "Research prototype for comparing LLM demographic prompt variants, inspecting scores and exploring prompt rewrites.",
+    "summary": "A research prototype for measuring how language models treat people differently when only a name or demographic detail in a prompt changes. It runs name-swap, counterfactual, stereotype, resume-screening and sentiment suites against OpenAI, Anthropic, local Ollama or custom endpoints, scores disparities from 0 to 100, compares models side by side and stores every run in SQLite.",
+    "oneLiner": "Measure and compare demographic bias across language models with repeatable prompt suites.",
     "domain": "Technology",
     "category": "Tool",
     "status": "Active",
-    "phase": "Production",
+    "phase": "Prototype",
     "featured": false,
     "createdAt": "2025-09-16",
     "updatedAt": "2026-04-01",
@@ -1149,7 +992,7 @@
     "domain": "Technology",
     "category": "AI Model",
     "status": "Active",
-    "phase": "Production",
+    "phase": "Research",
     "featured": false,
     "createdAt": "2026-03-30",
     "updatedAt": "2026-04-05",
@@ -1237,7 +1080,7 @@
     "domain": "Expository",
     "category": "Application",
     "status": "Active",
-    "phase": "Production",
+    "phase": "Prototype",
     "featured": false,
     "createdAt": "2023-07-21",
     "updatedAt": "2026-02-23",
@@ -1309,7 +1152,7 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Testing",
+    "phase": "Prototype",
     "featured": false,
     "createdAt": "2026-03-25",
     "updatedAt": "2026-04-25",
@@ -1377,7 +1220,7 @@
     "title": "Folio",
     "name": "Folio",
     "subtitle": "",
-    "summary": "Folio Studio is the branch where the project stops trying to organize an entire filesystem first and instead treats each portfolio item as a document with its own portable package. It is still ambitious, but the ambition is finally bounded. The app is focused on authoring and maintaining .folio documents rather than being a full project-management operating system.",
+    "summary": "Folio Studio is a free Mac app for authoring portable .folio documents: one package per portfolio item, holding its description, media and links, so a project can be moved, versioned and published without a central database. It remains on the Mac App Store but is no longer updated; its ideas continue in Better Workspace.",
     "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
     "domain": "Technology",
     "category": "Application",
@@ -1683,7 +1526,7 @@
     "name": "Frontend Collection",
     "subtitle": "A collection of my previous portfolio pages",
     "summary": "Across these versions, you can see me going from basic experiments with servers and deployment to paying more attention to how things actually feel to use. What started as me trying to learn the fundamentals turned into a steady process of trying something, seeing what worked, and adjusting. Each version added a small piece—a backend tweak, a visual idea, a different layout—and the whole set basically shows how I learn by building, fixing, and trying again.",
-    "oneLiner": "This collection brings together different versions of my portfolio, each one capturing how my design sense, presentation choices, technical skill, and even career direction have shifted and sharpened over time.",
+    "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared.",
     "domain": "Technology",
     "category": "Web",
     "status": "Maintained",
@@ -1722,6 +1565,31 @@
         "type": "github",
         "label": "View source",
         "url": "https://github.com/ZSturman/React-Component-Collection"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 1.0 (2021)",
+        "url": "https://zsturman.github.io/ZSDynamics-V1.0/"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 1.1 (2022)",
+        "url": "https://zsturman.github.io/ZSDynamics-V1.1/"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 2.0 (2023)",
+        "url": "https://zsturman.github.io/ZSDynamics-V2.0/"
+      },
+      {
+        "type": "website",
+        "label": "Portfolio 4.0 (2025)",
+        "url": "https://zsturman.github.io/ZSDynamics-V4.0/"
+      },
+      {
+        "type": "github",
+        "label": "Portfolio 3.0 source (2024)",
+        "url": "https://github.com/ZSturman/ZSDynamics-V3.0"
       }
     ],
     "assets": [],
@@ -2173,94 +2041,6 @@
     "portfolioCategory": "released"
   },
   {
-    "id": "306aec94-4d3c-807e-a7ef-db0aa63a2ec7",
-    "slug": "zsdynamics-40",
-    "href": "/projects/zsdynamics-40",
-    "title": "ZSDynamics 4.0",
-    "name": "ZSDynamics 4.0",
-    "subtitle": "",
-    "summary": "In the latest version, I focused on making the site feel more refined. I experimented with parallax effects and smoother animations to understand how small design choices change the overall experience. I also created an SVG character of myself that shifts colors in light and dark mode, which made the site feel a bit more personal. At this point, the portfolio wasn’t just about showing projects—it was a way to see how my design and development skills had grown.",
-    "oneLiner": "A design-driven update centered on smoother motion, subtle parallax effects, and an adaptive SVG avatar. Combined earlier technical and design skills into a more polished, cohesive, and expressive version of the portfolio.",
-    "domain": "Technology",
-    "category": "Web",
-    "status": "Deprecated",
-    "phase": "",
-    "featured": false,
-    "createdAt": "2025-05-01",
-    "updatedAt": "2025-11-07",
-    "isPublic": true,
-    "tags": [
-      "web",
-      "React",
-      "Next.js",
-      "TS",
-      "Portfolio"
-    ],
-    "mediums": [],
-    "genres": [],
-    "topics": [],
-    "subjects": [],
-    "description": "",
-    "story": "",
-    "images": {
-      "icon": "banner-v67a35e8e.png",
-      "thumbnail": "thumbnail-v6c3bc22a.png",
-      "banner": "poster-v2e12ee2d.png"
-    },
-    "resources": [
-      {
-        "type": "web",
-        "label": "Visit",
-        "url": "https://zsturman.github.io/ZSDynamics-V4.0/",
-        "linkPreview": {
-          "provider": "zsturman.github.io",
-          "title": "Zachary Sturman | Full-Stack Developer | Python | React | Rust | TypeScript",
-          "siteName": "Zsturman Github Io",
-          "hostname": "zsturman.github.io",
-          "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
-          "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-          "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06-optimized.webp",
-          "imageSource": "capture"
-        },
-        "iconUrl": "/icons/favicons/zsturman.github.io.png"
-      },
-      {
-        "type": "github",
-        "label": "Repo",
-        "url": "https://github.com/ZSturman/ZSDynamics-V4.0"
-      }
-    ],
-    "assets": [],
-    "collection": {},
-    "workLogs": [
-      {
-        "id": "339aec94-4d3c-80ac-93bd-c49098345759",
-        "title": "Created new project entry for ZSDynamics 4.0",
-        "entry": "Created new project entry for ZSDynamics 4.0",
-        "url": "https://app.notion.com/p/Created-new-project-entry-for-ZSDynamics-4-0-339aec944d3c80ac93bdc49098345759",
-        "startTime": "2025-05-01",
-        "endTime": "2025-05-01T01:00:00.000-07:00",
-        "date": "2026-04-05T04:35:00.000-07:00",
-        "sessionType": [
-          "Planning",
-          "Organizing"
-        ],
-        "whatHappened": "Created new project entry for ZSDynamics 4.0 and added the 'Project Starter' milestones and tasks.",
-        "problems": null,
-        "nextStep": "Complete to do items",
-        "feelGoodAboutWork": 100.0,
-        "accomplishedWhatYouWanted": 100.0,
-        "durationMinutes": 60
-      }
-    ],
-    "articles": [],
-    "folderName": "zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7",
-    "readme": {
-      "content": "# Zachary Sturman\n\n[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue)](https://linkedin.com/in/zacharysturman)\n[![GitHub](https://img.shields.io/badge/GitHub-Profile-black)](https://github.com/ZSturman)\n[![Website](https://img.shields.io/badge/Website-Portfolio-red)](http://zachary-sturman.com)\n\n## About Me\n\nI am a full-stack software engineer with expertise in data engineering, machine learning, and scalable cloud-based solutions. I specialize in building robust web and mobile applications, designing efficient data pipelines, and implementing AI-driven features. My background includes hands-on experience with cloud computing, database optimization, and DevOps automation, enabling me to deliver performant and scalable applications. I am passionate about leveraging emerging technologies to create innovative solutions.\n\n## Skills\n\n- **Programming Languages:** Python, TypeScript, JavaScript, Rust, Swift, Ruby, C#, Objective-C  \n- **Data Engineering & Machine Learning:** Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, Matplotlib, Seaborn, Airflow, Spark  \n- **Data Storage & Pipeline Tools:** PostgreSQL, MongoDB, MySQL, Redis, AWS RDS, S3, Athena, Snowflake, BigQuery  \n- **API & Backend Development:** FastAPI, Flask, Django, Node.js, Express, GraphQL, RESTful APIs  \n- **Testing & Analytics:** Pytest, Postman, Jupyter Notebook, TensorBoard, Cypress, React Testing Library  \n- **Cloud, DevOps & Tools:** AWS (Lambda, EC2, S3, CloudFront, RDS), Firebase, Docker, CI/CD, Git, GitHub Actions, Redis, Jenkins  \n- **Frontend, UI & UX Development:** React, Next.js, Redux, Tailwind, Figma, Sketch, Adobe Illustrator, Photoshop  \n\n## Experience\n\n### Data Engineer (Contract) | TowardBetter.me\n**October 2024 – February 2025**\n\n- Designed and implemented data architecture to support app development, enabling efficient storage and retrieval of user-generated content.\n- Built and optimized API endpoints using FastAPI with Firebase for seamless user authentication and database operations.\n- Leveraged XState to build state-driven pipeline processing workflows, ensuring robust and maintainable data flows.\n- Developed and integrated an LLM-powered chat assistant tailored for free-tier users, enhancing user engagement and accessibility.\n- Integrated third-party tools such as Twilio (communications), Stripe (payments), and Zoom (virtual meetings) to expand app functionality.\n\n### Full Stack Software Engineer | Lost & Hound (University of Melbourne, Australia)\n**February 2024 - October 2024**\n\n- Built a Python-based data pipeline to process images using OpenCV and Scikit-learn for computer vision tasks.\n- Implemented a PostgreSQL database schema to handle large-scale image data with optimized queries.\n- Delivered end-to-end ML solutions by training and deploying models for lost pet photo matching.\n- Conducted training to empower non-profit teams to manage and maintain applications independently.\n- Improved build and deployment processes using GitHub Actions.\n\n### Web Engineer | The Knife Grinder\n**August 2020 - November 2023**\n\n- Modernized website infrastructure using React and Next.js, enhancing performance and user experience.\n- Developed RESTful APIs using FastAPI for efficient data delivery to frontend applications.\n- Applied Pandas and NumPy for in-depth data cleaning and transformation, supporting advanced business analytics.\n\n### Business Intelligence Engineer | Ameristar Casino\n**April 2017 - October 2023**\n\n- Conducted advanced data analysis with Pandas and Matplotlib, generating actionable business insights.\n- Created machine learning models in Python for customer segmentation and trend prediction.\n- Built scalable backend systems to support high-frequency data ingestion and real-time analytics.\n\n## Education & Certifications\n\n- **Bachelor of Science in Media Communication** - Full Sail University (2014)\n- **Google Certified Data Analyst** (2022)\n- **AWS Certified Cloud Practitioner** (2023)\n\n## Projects\n\nCheck out some of my projects on [GitHub](https://github.com/ZSturman) and my [Portfolio](http://zachary-sturman.com).\n\n### Notable Projects:\n- **Data Labeling & Analysis Tool:** Created a desktop application using Python, React, OpenCV, and machine learning to assist with dietary tracking and data analysis. Demonstrates proficiency in computer vision techniques and ML. [GitHub](https://github.com/ZSturman/Hows-My-Eating)\n- **Scheduling Pipeline Application:** Developed a scheduling app using Python and Flask, showcasing the ability to design and implement a clear and efficient pipeline of processes for production scheduling. [GitHub](https://github.com/ZSturman/Google-Sheets-Production-Schedule-Desktop-App)\n\n## Contact\n\nI'm always open to new opportunities and collaborations. Feel free to reach out to me via [email](mailto:zasturman@gmail.com) or connect with me on [LinkedIn](https://linkedin.com/in/zacharysturman).",
-      "sourceUrl": "https://github.com/ZSturman/ZSDynamics-V4.0/blob/main/README.md"
-    }
-  },
-  {
     "id": "306aec94-4d3c-8064-9e5a-c59f1df02bee",
     "slug": "towardbetterme-announcement-page",
     "href": "/projects/towardbetterme-announcement-page",
@@ -2494,241 +2274,6 @@
     }
   },
   {
-    "id": "306aec94-4d3c-80d4-a8bd-d83a8832ebf8",
-    "slug": "zsdynamics-30",
-    "href": "/projects/zsdynamics-30",
-    "title": "ZSDynamics 3.0",
-    "name": "ZSDynamics 3.0",
-    "subtitle": "Built with React",
-    "summary": "After I got more comfortable with React, I wanted to see how design choices and small interactions could change the experience. I built a feature that let users switch between themes and font styles. It wasn’t the most practical feature, but it taught me a lot and pushed me to pay more attention to how design decisions show up in real use. That curiosity drove most of what I built during this stage.",
-    "oneLiner": "Added interactive features such as a live theme and font selector to experiment with frontend flexibility. Focused on React state management, component communication, and styling behavior. Served as a small sandbox for improving overall frontend fluency.",
-    "domain": "Technology",
-    "category": "Web",
-    "status": "Deprecated",
-    "phase": "",
-    "featured": false,
-    "createdAt": "2023-11-10",
-    "updatedAt": "2024-07-23",
-    "isPublic": true,
-    "tags": [
-      "Portfolio",
-      "React",
-      "TS"
-    ],
-    "mediums": [],
-    "genres": [],
-    "topics": [],
-    "subjects": [],
-    "description": "",
-    "story": "",
-    "images": {
-      "thumbnail": "thumbnail-v896747ba.png",
-      "banner": "banner-v58f5a11c.png"
-    },
-    "resources": [
-      {
-        "type": "github",
-        "label": "Repo",
-        "url": "https://github.com/ZSturman/ZSDynamics-V3.0"
-      }
-    ],
-    "assets": [],
-    "collection": {},
-    "workLogs": [
-      {
-        "id": "339aec94-4d3c-8062-9519-d6538c648d25",
-        "title": "Created new project entry for ZSDynamics 3.0",
-        "entry": "Created new project entry for ZSDynamics 3.0",
-        "url": "https://app.notion.com/p/Created-new-project-entry-for-ZSDynamics-3-0-339aec944d3c80629519d6538c648d25",
-        "startTime": "2023-11-10",
-        "endTime": "2023-11-10T01:00:00.000-08:00",
-        "date": "2026-04-05T04:35:00.000-07:00",
-        "sessionType": [
-          "Planning",
-          "Organizing"
-        ],
-        "whatHappened": "Created new project entry for ZSDynamics 3.0 and added the 'Project Starter' milestones and tasks.",
-        "problems": null,
-        "nextStep": "Complete to do items",
-        "feelGoodAboutWork": 100.0,
-        "accomplishedWhatYouWanted": 100.0,
-        "durationMinutes": 60
-      }
-    ],
-    "articles": [],
-    "folderName": "zsdynamics_30_306aec94-4d3c-80d4-a8bd-d83a8832ebf8",
-    "readme": {
-      "content": "# React + TypeScript + Vite\n\nThis template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.\n\nCurrently, two official plugins are available:\n\n- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh\n- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh\n\n## Expanding the ESLint configuration\n\nIf you are developing a production application, we recommend updating the configuration to enable type aware lint rules:\n\n- Configure the top-level `parserOptions` property like this:\n\n```js\nexport default {\n  // other rules...\n  parserOptions: {\n    ecmaVersion: 'latest',\n    sourceType: 'module',\n    project: ['./tsconfig.json', './tsconfig.node.json'],\n    tsconfigRootDir: __dirname,\n  },\n}\n```\n\n- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`\n- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`\n- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list",
-      "sourceUrl": "https://github.com/ZSturman/ZSDynamics-V3.0/blob/main/README.md"
-    }
-  },
-  {
-    "id": "306aec94-4d3c-800b-9d7d-ed0c879ab5b3",
-    "slug": "zsdynamics-20",
-    "href": "/projects/zsdynamics-20",
-    "title": "ZSDynamics 2.0",
-    "name": "ZSDynamics 2.0",
-    "subtitle": "Built with Python and React",
-    "summary": "While I was in Australia on a working holiday visa, I started noticing how often React showed up in job descriptions. I didn’t want to throw away the Python knowledge I already had, so I rebuilt my portfolio using Python on the backend and React on the frontend. It helped me connect what I knew with what I needed to learn and gave me a better sense of how a modern stack actually fits together.",
-    "oneLiner": "Full-stack rebuild with a Python backend and React frontend to modernize the stack while leveraging Python experience. Built during a working holiday in Australia with a component-based design, and a structure for showcasing data projects.",
-    "domain": "Technology",
-    "category": "Web",
-    "status": "Deprecated",
-    "phase": "",
-    "featured": false,
-    "createdAt": "2022-04-10",
-    "updatedAt": "2023-11-13",
-    "isPublic": true,
-    "tags": [
-      "Portfolio",
-      "React",
-      "Next.js",
-      "TS"
-    ],
-    "mediums": [],
-    "genres": [],
-    "topics": [],
-    "subjects": [],
-    "description": "",
-    "story": "",
-    "images": {
-      "thumbnail": "thumbnail-v8e946c2e.png",
-      "banner": "banner-v45adab45.png"
-    },
-    "resources": [
-      {
-        "type": "web",
-        "label": "Visit",
-        "url": "https://zsturman.github.io/ZSDynamics-V2.0/",
-        "linkPreview": {
-          "provider": "zsturman.github.io",
-          "title": "Zachary Sturman Portfolio",
-          "siteName": "Zsturman Github Io",
-          "hostname": "zsturman.github.io",
-          "displayUrl": "zsturman.github.io/ZSDynamics-V2.0",
-          "description": "Explore Zachary Sturman's Software Engineering portfolio.",
-          "image": "/projects/zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3/previews/zsturman.github.io-f992a52961cf-vf51cb970-optimized.webp",
-          "imageSource": "capture"
-        },
-        "iconUrl": "/icons/favicons/zsturman.github.io.png"
-      },
-      {
-        "type": "github",
-        "label": "Repo",
-        "url": "https://github.com/ZSturman/ZSDynamics-V2.0"
-      }
-    ],
-    "assets": [],
-    "collection": {},
-    "workLogs": [
-      {
-        "id": "339aec94-4d3c-803f-ab98-c3c3c2ded455",
-        "title": "Created new project entry for ZSDynamics 2.0",
-        "entry": "Created new project entry for ZSDynamics 2.0",
-        "url": "https://app.notion.com/p/Created-new-project-entry-for-ZSDynamics-2-0-339aec944d3c803fab98c3c3c2ded455",
-        "startTime": "2022-04-10",
-        "endTime": "2022-04-10T01:00:00.000-07:00",
-        "date": "2026-04-05T04:36:00.000-07:00",
-        "sessionType": [
-          "Planning",
-          "Organizing"
-        ],
-        "whatHappened": "Created new project entry for ZSDynamics 2.0 and added the 'Project Starter' milestones and tasks.",
-        "problems": null,
-        "nextStep": "Complete to do items",
-        "feelGoodAboutWork": 100.0,
-        "accomplishedWhatYouWanted": 100.0,
-        "durationMinutes": 60
-      }
-    ],
-    "articles": [],
-    "folderName": "zsdynamics_20_306aec94-4d3c-800b-9d7d-ed0c879ab5b3"
-  },
-  {
-    "id": "306aec94-4d3c-80ff-a96a-c3c51900e249",
-    "slug": "zsdynamics-11",
-    "href": "/projects/zsdynamics-11",
-    "title": "ZSDynamics 1.1",
-    "name": "ZSDynamics 1.1",
-    "subtitle": "Built with Flask",
-    "summary": "After digging deeper into data science, I wanted the portfolio to be more than a place to drop my work. So I added a simple email subscription so visitors could get updates, and I integrated Dashly for some lightweight analytics and visualization. It was a noticeable step forward for me—not just in the code, but in how I was thinking about the people visiting the site.",
-    "oneLiner": "This version turned the portfolio from a static project list into an interactive site with email subscriptions and built-in analytics to better understand user engagement.",
-    "domain": "Technology",
-    "category": "Web",
-    "status": "Deprecated",
-    "phase": "",
-    "featured": false,
-    "createdAt": "2021-07-10",
-    "updatedAt": "2022-04-10",
-    "isPublic": true,
-    "tags": [
-      "Flask",
-      "Portfolio",
-      "Python"
-    ],
-    "mediums": [],
-    "genres": [],
-    "topics": [],
-    "subjects": [],
-    "description": "",
-    "story": "",
-    "images": {
-      "thumbnail": "thumbnail-v8b4ac345.png",
-      "banner": "banner-vc18b447a.png"
-    },
-    "resources": [
-      {
-        "type": "web",
-        "label": "Visit",
-        "url": "https://zsturman.github.io/ZSDynamics-V1.1/",
-        "linkPreview": {
-          "provider": "zsturman.github.io",
-          "title": "Zachary Sturman Home",
-          "siteName": "Zsturman Github Io",
-          "hostname": "zsturman.github.io",
-          "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-          "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c-optimized.webp",
-          "imageSource": "capture"
-        },
-        "iconUrl": "/icons/favicons/zsturman.github.io.png"
-      },
-      {
-        "type": "github",
-        "label": "Repo",
-        "url": "https://github.com/ZSturman/ZSDynamics-v1.1"
-      }
-    ],
-    "assets": [],
-    "collection": {},
-    "workLogs": [
-      {
-        "id": "339aec94-4d3c-802c-a489-c5461b195777",
-        "title": "Created new project entry for ZSDynamics 1.1",
-        "entry": "Created new project entry for ZSDynamics 1.1",
-        "url": "https://app.notion.com/p/Created-new-project-entry-for-ZSDynamics-1-1-339aec944d3c802ca489c5461b195777",
-        "startTime": "2021-07-10",
-        "endTime": "2021-07-10T01:00:00.000-07:00",
-        "date": "2026-04-05T04:36:00.000-07:00",
-        "sessionType": [
-          "Planning",
-          "Organizing"
-        ],
-        "whatHappened": "Created new project entry for ZSDynamics 1.1 and added the 'Project Starter' milestones and tasks.",
-        "problems": null,
-        "nextStep": "Complete to do items",
-        "feelGoodAboutWork": 100.0,
-        "accomplishedWhatYouWanted": 100.0,
-        "durationMinutes": 60
-      }
-    ],
-    "articles": [],
-    "folderName": "zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249",
-    "readme": {
-      "content": "# ZSDynamics Static Portfolio\n\nThis is a static version of the ZSDynamics portfolio website.\n\n## Running the Site\n\nTo serve this site locally:\n\n```bash\nnpx serve docs\n```\n\nOr if you have serve installed globally:\n\n```bash\nserve docs\n```\n\nThen open your browser to the URL shown in the terminal (usually http://localhost:3000).\n\n## Structure\n\n- `index.html` - Home page\n- `/about/` - About page\n- `/portfolio/` - Portfolio page  \n- `/data_analytics/` - Data Analytics page\n- `/back_end/` - Back-end Developer page\n- `/front_end/` - Front-end Developer page\n- `/contact/` - Contact page\n- `/sliding_scale_project_page/` - Sliding Scale Project page\n- `/battle_fictional_character/` - Character Battle page\n- `/periodic_table/` - Periodic Table page\n- `/static/` - Static assets (CSS, JS, images)\n- `/dashboard_data/` - Data files for dashboard\n- `/dash_app/` - Dash application (if available)\n\n## Note\n\nThis static version removes server-side functionality like:\n- Email sending\n- Form submissions  \n- Database interactions\n- Session management\n\nThe contact forms and subscription forms are preserved for styling but will not function.",
-      "sourceUrl": "https://github.com/ZSturman/ZSDynamics-V1.1/blob/main/docs/README.md"
-    }
-  },
-  {
     "id": "306aec94-4d3c-80b0-b478-e070bcd1d517",
     "slug": "greenhorn",
     "href": "/projects/greenhorn",
@@ -2787,88 +2332,6 @@
     ],
     "articles": [],
     "folderName": "greenhorn_306aec94-4d3c-80b0-b478-e070bcd1d517"
-  },
-  {
-    "id": "306aec94-4d3c-803d-8230-fe06337c4a51",
-    "slug": "zsdynamics-10",
-    "href": "/projects/zsdynamics-10",
-    "title": "ZSDynamics 1.0",
-    "name": "ZSDynamics 1.0",
-    "subtitle": "Built with Flask",
-    "summary": "The first version of my portfolio came from following Corey Schafer’s Flask tutorials and trying to understand how a real web app fits together. I set up my own server, configured Nginx, and handled deployment myself—mostly because I didn’t know there were easier options. It took a lot of trial and error, but it taught me how everything actually works behind the scenes. I added some of my own SVG graphics and simple animations to make it feel personal. It wasn’t perfect, but it ran, and I learned a lot from getting it there.",
-    "oneLiner": "Flask portfolio deployed manually with Nginx on a self-hosted server. Features custom SVGs, simple animations, and hand-configured routing. Early full-stack project demonstrating web app structure, hosting, and deployment fundamentals.",
-    "domain": "Technology",
-    "category": "Web",
-    "status": "Deprecated",
-    "phase": "",
-    "featured": false,
-    "createdAt": "2020-12-01",
-    "updatedAt": "2021-07-10",
-    "isPublic": true,
-    "tags": [
-      "Flask",
-      "Python",
-      "Portfolio"
-    ],
-    "mediums": [],
-    "genres": [],
-    "topics": [],
-    "subjects": [],
-    "description": "",
-    "story": "",
-    "images": {
-      "icon": "poster-v897dfef4.png",
-      "thumbnail": "thumbnail-v77ff532b.png",
-      "banner": "banner-v0d45aa5b.png"
-    },
-    "resources": [
-      {
-        "type": "web",
-        "label": "Visit",
-        "url": "https://zsturman.github.io/ZSDynamics-V1.0/",
-        "linkPreview": {
-          "provider": "zsturman.github.io",
-          "title": "Zachary Sturman Portfolio",
-          "siteName": "Zsturman Github Io",
-          "hostname": "zsturman.github.io",
-          "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
-          "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-          "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0-optimized.webp",
-          "imageSource": "capture"
-        },
-        "iconUrl": "/icons/favicons/zsturman.github.io.png"
-      },
-      {
-        "type": "github",
-        "label": "Repo",
-        "url": "https://github.com/ZSturman/ZSDynamics-V1.0"
-      }
-    ],
-    "assets": [],
-    "collection": {},
-    "workLogs": [
-      {
-        "id": "339aec94-4d3c-8066-921c-c4647da281a9",
-        "title": "Created new project entry for ZSDynamics 1.0",
-        "entry": "Created new project entry for ZSDynamics 1.0",
-        "url": "https://app.notion.com/p/Created-new-project-entry-for-ZSDynamics-1-0-339aec944d3c8066921cc4647da281a9",
-        "startTime": "2020-12-01",
-        "endTime": "2020-12-01T01:00:00.000-08:00",
-        "date": "2026-04-05T04:36:00.000-07:00",
-        "sessionType": [
-          "Planning",
-          "Organizing"
-        ],
-        "whatHappened": "Created new project entry for ZSDynamics 1.0 and added the 'Project Starter' milestones and tasks.",
-        "problems": null,
-        "nextStep": "Complete to do items",
-        "feelGoodAboutWork": 100.0,
-        "accomplishedWhatYouWanted": 100.0,
-        "durationMinutes": 60
-      }
-    ],
-    "articles": [],
-    "folderName": "zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51"
   },
   {
     "id": "306aec94-4d3c-8091-876a-f028b4c582c4",
@@ -3767,7 +3230,7 @@
     "category": "AI Model",
     "status": "Active",
     "phase": "Prototype",
-    "featured": true,
+    "featured": false,
     "featuredOrder": 3,
     "createdAt": "2026-01-18",
     "updatedAt": "2026-03-16",
@@ -3843,7 +3306,7 @@
     "category": "Organization",
     "status": "Active",
     "phase": "Production",
-    "featured": true,
+    "featured": false,
     "featuredOrder": 6,
     "createdAt": "2026-02-03T09:00:00.000-08:00",
     "updatedAt": "2026-04-12",
@@ -5874,7 +5337,7 @@
     "featured": true,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-11-01",
+    "updatedAt": "2026-12-14",
     "tags": [
       "SwiftUI",
       "iOS",
@@ -5889,7 +5352,7 @@
     "mediums": [
       "Software"
     ],
-    "description": "Better Signals records short observations using twelve metrics across Mind, Emotions, Social, and Environment. Every metric has five labeled levels. Add context or a note when useful, review the history, and export your own data.\n\n• Record in the app, through Quick Signal widgets, or with the Apple Watch Digital Crown.\n• Search and filter History; inspect each answer with its time, source, and optional location.\n• Enable optional location and prompts at familiar places.\n• Export CSV, JSON, JSON Lines, or GeoJSON; use read-only Shortcuts or an optional Files copy.\n• Keep history local. Watch answers synchronize to the paired iPhone; iPad history stays separate.\n\nThe approved public iOS release is 1.1.0 (build 2), available in the United States. Newer TestFlight and local features are separate from this release. Screenshots show synthetic Signals in disposable simulators. Physical Watch, place-prompt, and accessibility acceptance remain part of beta testing.",
+    "description": "Better Signals records short observations using twelve metrics across Mind, Emotions, Social, and Environment. Every metric has five labeled levels. Add context or a note when useful, review the history, and export your own data.\n\n• Record in the app, through Quick Signal widgets, or with the Apple Watch Digital Crown.\n• Search and filter History; inspect each answer with its time, source, and optional location.\n• Enable optional location and prompts at familiar places.\n• Export CSV, JSON, JSON Lines, or GeoJSON; use read-only Shortcuts or an optional Files copy.\n• Keep history local. Watch answers synchronize to the paired iPhone; iPad history stays separate.\n\nVersion 1.5.4 is available on the App Store. It adds answers to signal and review prompts directly from notifications and an optional Home Page connection with separate read and answer permissions. Screenshots show synthetic Signals in disposable simulators. Physical Watch, place-prompt, and accessibility acceptance remain part of beta testing.",
     "story": "The aim is a small recording tool that keeps observations useful outside the app. It records what a person chooses to report without turning those answers into readiness scores or recommendations.\n\nThe SwiftUI app, widgets, and Watch companion compile a shared Swift model and archive layer. Atomic writes and file locks coordinate app and widget submissions. Stable request IDs and WatchConnectivity receipts prevent duplicate answers when an offline Watch reconnects. App Groups share within a device; they do not provide cross-device sync.\n\nA replacement import copies the earlier Timing Coach archive once under locks, retaining the source. Its original SwiftData history stays in the legacy App Group. The previous qualitative Better Signals database remains untouched because its model is different. Open export formats and read-only integration keep the recording layer separate from downstream analysis.",
     "images": {
       "thumbnail": "images/hero-v8d403e2c.jpg",
@@ -6218,7 +5681,7 @@
     "featured": false,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-11-12",
+    "updatedAt": "2026-12-14",
     "application": {
       "landingPath": "/projects/camera-monitor",
       "platforms": [
@@ -6248,88 +5711,20 @@
         "label": "Camera Monitor for Mac playing an HLS test pattern"
       }
     ],
+    "tags": [
+      "SwiftUI",
+      "iOS",
+      "iPadOS",
+      "macOS",
+      "AVFoundation",
+      "RTSP",
+      "HLS",
+      "ONVIF"
+    ],
     "readme": {
       "content": "# Camera Monitor\n\n[Public source and tests](https://github.com/ZSturman/Camera-Monitor-Public)\n\nA native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.\n\nConnect supported RTSP, HLS, MJPEG, ONVIF, go2rtc, Frigate, or Home Services sources. Organize cameras, inspect snapshots and available recordings, and see connection status. Provider capabilities vary; live viewing does not imply recording support.\n\nVersion 0.1.0 (4) refreshes the private TestFlight beta with current Connected Apps support. No public App Store download or open beta invitation is advertised. Camera streams and recording controls require their own provider configuration and permissions; approving a status summary does not authorize stream access.\n\nA local backend is optional. Hardware compatibility, network conditions, and extended camera sessions remain separate acceptance checks.\n",
       "sourceUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/README.md"
     }
-  },
-  {
-    "id": "85c162ef-910e-5f81-a7cf-f5e82af9181c",
-    "slug": "casino-exit",
-    "href": "/projects/casino-exit",
-    "folderName": "casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c",
-    "title": "Casino Exit",
-    "summary": "Review job fit, prepare source-backed applications, and follow assisted application progress from iPhone and iPad.",
-    "oneLiner": "A job-search companion that keeps application preparation and approval in one place.",
-    "domain": "Technology",
-    "category": "Application",
-    "status": "Active",
-    "phase": "Private beta",
-    "featured": false,
-    "isPublic": true,
-    "createdAt": null,
-    "updatedAt": "2026-11-09",
-    "application": {
-      "landingPath": "/projects/casino-exit",
-      "platforms": [
-        "iPhone (private beta)",
-        "iPad (private beta)"
-      ]
-    },
-    "resources": [],
-    "workLogs": [],
-    "images": {
-      "thumbnail": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-v46a5fa37-optimized.webp",
-      "icon": "images/app-icon-v8732fe8b.png",
-      "banner": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/cover-v46a5fa37-optimized.webp"
-    },
-    "tags": [
-      "SwiftUI",
-      "iOS",
-      "Python",
-      "Notion API",
-      "Raspberry Pi",
-      "Automation"
-    ],
-    "assets": [
-      {
-        "id": "today-sample",
-        "type": "image",
-        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/today-sample-v45d96c0e-optimized.webp",
-        "label": "Today with saved opportunities and application status"
-      },
-      {
-        "id": "opportunity-sample",
-        "type": "image",
-        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/opportunity-sample-vbafbd179-optimized.webp",
-        "label": "A fictional iOS engineering role with fit and review actions"
-      },
-      {
-        "id": "application-sample",
-        "type": "image",
-        "path": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/images/application-sample-vfbc25e14-optimized.webp",
-        "label": "Application preparation and tracking with a sample employer"
-      }
-    ],
-    "caseStudy": {
-      "problem": "Job details, resume evidence and application status are usually scattered across job boards and local files.",
-      "role": "I built the native companion, Notion-backed workflow, and application runners for Mac and Raspberry Pi.",
-      "decisions": [
-        "Require review of the exact form before the final submission action.",
-        "Track an unconfirmed attempt separately from a confirmed receipt."
-      ],
-      "validation": [
-        "Hosted form preparation and resume preview were exercised on an iPhone with the Mac offline. Automated tests use local employer-form fixtures."
-      ],
-      "limitations": [
-        "Workday has an assisted runner. Greenhouse and Ashby use a hosted handoff where eligible. Employer sign-in and security checks can require manual steps."
-      ]
-    },
-    "readme": {
-      "content": "# Casino Exit\n\nCasino Exit brings discovery, fit review and application preparation together. It builds application materials from verified facts and approved answers and lets the reviewer inspect the employer form before submitting. The phone can use a private Raspberry Pi runner when the Mac is unavailable.\n\nAssisted flows pause for missing answers, account steps and final confirmation. The app keeps a recorded submission receipt separate from an attempt it could not confirm. Screenshots use fictional jobs and applications. The native app is in private testing.\n",
-      "sourceUrl": "/projects/casino_exit_85c162ef-910e-5f81-a7cf-f5e82af9181c/README.md"
-    },
-    "portfolioCategory": "lab"
   },
   {
     "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",
@@ -6456,47 +5851,6 @@
         "whatHappened": "Added a fictional draft queue with editable destination previews, reject-and-next and explicit approval. The native app remains a private TestFlight beta."
       }
     ]
-  },
-  {
-    "id": "1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
-    "slug": "files-backups",
-    "href": "/projects/files-backups",
-    "folderName": "files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
-    "title": "Files & Backups",
-    "summary": "A native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.",
-    "oneLiner": "A native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.",
-    "domain": "Technology",
-    "category": "Application",
-    "status": "Active",
-    "phase": "Testing",
-    "featured": false,
-    "isPublic": true,
-    "createdAt": null,
-    "updatedAt": "2026-11-12",
-    "application": {
-      "landingPath": "/projects/files-backups",
-      "platforms": [
-        "iPhone (private beta)",
-        "iPad (private beta)",
-        "Mac (private beta)"
-      ]
-    },
-    "resources": [
-      {
-        "type": "github",
-        "label": "View source & tests",
-        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
-      }
-    ],
-    "workLogs": [],
-    "images": {
-      "thumbnail": "images/thumbnail-vfd187c67.svg",
-      "icon": "images/app-icon-v268a3ae9.png"
-    },
-    "readme": {
-      "content": "# Files & Backups\n\n[Public source and tests](https://github.com/ZSturman/Files-and-Backups-Public)\n\nA native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.\n\nBrowse configured SMB, WebDAV, SFTP, local Mac folders, or Home Services storage. Manage transfers, inspect file details, and use provider-supported backup and restore features. Home Services adds managed Trash and snapshot browsing; capabilities are specific to each provider.\n\nVersion 0.1 (4) refreshes the private TestFlight beta with current Connected Apps support. No public App Store download or open beta link is advertised. Summary-sharing consent is separate from storage credentials, file operations, and restore permissions.\n\nThe companion backup agent and Home Services are independent installations. Installing the app does not install a server or begin backups. Real restores and provider/hardware checks remain separate from build and permission tests.\n",
-      "sourceUrl": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/README.md"
-    }
   },
   {
     "id": "99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c",
@@ -6825,6 +6179,13 @@
       "thumbnail": "images/thumbnail-vf8268073.svg",
       "icon": "images/app-icon-vdb1072b4.png"
     },
+    "tags": [
+      "SwiftUI",
+      "macOS",
+      "WidgetKit",
+      "App Intents",
+      "Shortcuts"
+    ],
     "readme": {
       "content": "# Home Page\n\nA native macOS 14.4+ workspace for app updates, configurable cards, Shortcuts, and small source-owned actions.\n\n![Actual first-run screen from an isolated preview; no live source data](/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup-v03538104.jpg)\n\nToday keeps configured cards together. Updates provides a searchable action center; Apps & Setup guides connection access and verification. Create multiple cards for a source, choose their height and visible actions, or add simple application, website and Shortcut launchers.\n\nParticipating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.\n\n[Home Page 1.0 is available on the Mac App Store](https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12). Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.\n\n[Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)\n",
       "sourceUrl": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/README.md"
@@ -6836,7 +6197,7 @@
     "href": "/projects/home-services",
     "folderName": "home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f",
     "title": "Home Services",
-    "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps.",
+    "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps. Camera Monitor uses it for recordings and alerts; a companion Files & Backups client for iPhone, iPad and Mac browses its storage and is in private testing.",
     "oneLiner": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps.",
     "domain": "Technology",
     "category": "Infrastructure",
@@ -6867,14 +6228,14 @@
         "url": "/projects/camera-monitor"
       },
       {
-        "type": "website",
-        "label": "Explore Files & Backups",
-        "url": "/projects/files-backups"
-      },
-      {
         "type": "github",
         "label": "View source & tests",
         "url": "https://github.com/ZSturman/Home-Services-Public"
+      },
+      {
+        "type": "github",
+        "label": "Files & Backups client source",
+        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
       }
     ],
     "caseStudy": {
@@ -6899,183 +6260,26 @@
     "workLogs": []
   },
   {
-    "id": "72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
-    "slug": "idea-review",
-    "href": "/projects/idea-review",
-    "folderName": "idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417",
-    "title": "Idea Review",
-    "summary": "A Mac app, desktop widgets and iPhone/iPad companion for deciding what happens to each saved idea: keep, snooze, score, merge, move, promote or delete.",
-    "oneLiner": "Review, score and organize saved ideas from the Mac, its desktop and an iPhone, as another window onto Better Workspace.",
-    "domain": "Technology",
-    "category": "Application",
-    "status": "Active",
-    "phase": "In development",
-    "featured": false,
-    "isPublic": true,
-    "updatedAt": "2026-12-09",
-    "tags": [
-      "SwiftUI",
-      "macOS",
-      "iOS",
-      "WidgetKit",
-      "App Intents",
-      "Local-first",
-      "Productivity"
-    ],
-    "disciplines": [
-      "software"
-    ],
-    "images": {
-      "thumbnail": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp",
-      "banner": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/cover-v0acf974e-optimized.webp"
-    },
-    "assets": [
-      {
-        "id": "review-idea",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/review-idea-v0acf974e-optimized.webp",
-        "label": "Reviewing an idea: the capture shown as it was saved, its Better Workspace score, priority and the next scoring question"
-      },
-      {
-        "id": "board",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/board-vbd3075ea-optimized.webp",
-        "label": "The board: every idea as a card that looks like what it is — sticky notes, pages, photo walls, code, links and bare titles"
-      },
-      {
-        "id": "map",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/map-vb723424a-optimized.webp",
-        "label": "The map: scored ideas plotted by value against ease, with a suggestion for each quadrant"
-      },
-      {
-        "id": "scoring",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/scoring-v42810f98-optimized.webp",
-        "label": "Scoring with Better Workspace's 21 questions, answered with the keyboard"
-      },
-      {
-        "id": "widgets-large",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-large-v51d21f95-optimized.webp",
-        "label": "Large desktop widgets: review an idea, answer a scoring question, and an overview"
-      },
-      {
-        "id": "widgets-medium",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-medium-v2a4ac2d9-optimized.webp",
-        "label": "Medium widgets, sized so labels and buttons never clip"
-      },
-      {
-        "id": "widgets-small",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/widgets-small-v9a948d44-optimized.webp",
-        "label": "Small widgets: quick decisions and one-tap ratings"
-      },
-      {
-        "id": "iphone-ipad",
-        "type": "image",
-        "path": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/images/iphone-ipad-v436a366e-optimized.webp",
-        "label": "The iPhone and iPad companion (simulator, sample data)"
-      }
-    ],
-    "caseStudy": {
-      "problem": "Ideas pile up as folders, notes, pictures and one-line titles, and scoring them lived in a separate app, so most were never revisited.",
-      "role": "I designed and built the Mac app, the interactive widgets and the phone companion, and integrated them with Better Workspace's existing scoring service.",
-      "decisions": [
-        "Show each idea the way it was captured, so a bare title, a long draft and a photo set each read naturally.",
-        "Treat Better Workspace as the single source of truth for scores and metadata, with conflict-checked writes through its service.",
-        "Route promotions that would lose scores through Better Workspace's own promotion instead of copying its logic.",
-        "Journal every file change for Undo and crash recovery; widgets and the phone only queue requests that the Mac performs once."
-      ]
-    },
-    "readme": {
-      "content": "# Idea Review\n\n**Work in progress.** A native Mac app, interactive desktop widgets and an iPhone/iPad companion for\nworking through a folder of saved ideas and deciding what happens to each one.\n\n## What it does\n\n- **Review one idea at a time**, shown the way it was captured: a sticky note, a page with an outline,\n  a photo wall, a link preview, a code listing, or a lone title that asks for a first thought.\n- **Decide**: keep, snooze, move to another Workspace folder, merge duplicates, rename, edit the note,\n  delete, or promote to a project, feature or milestone. Every file change is journaled and can be undone.\n- **Score** with Better Workspace's 21 questions (keyboard-driven), set priority and a possible destination.\n  Scores and metadata are read and written through Better Workspace's own service, so there is one source\n  of truth, and a stale edit is refused rather than overwriting someone else's change.\n- **Board and map**: every idea as a card that looks like its kind, and scored ideas plotted by value\n  against ease (quick wins, big bets, easy extras, let go).\n- **Widgets** on the Mac desktop and the iPhone/iPad home screen: review and decide, answer one scoring\n  question per tap, and an overview. Layouts are designed per size and checked with long real-world text.\n- **Phone companion** syncs through iCloud; the Mac performs every change, at most once, and the phone\n  shows which decisions are waiting, done or refused.\n\n## Status\n\nWorking on the Mac and in daily trial. Tested with unit tests, integration tests against the real\nBetter Workspace service code on isolated data, and screenshots of the installed widgets.\nPhone sync and phone widgets are installed on devices but still being verified end to end.\nScreenshots use sample data.\n\nBuilt with SwiftUI, WidgetKit, App Intents, Swift Charts, QuickLook and LinkPresentation.\n",
-      "sourceUrl": "/projects/idea-review_72488fc9-2a61-4ff1-ad5f-d0a4cdded417/README.md"
-    }
-  },
-  {
-    "id": "b4a3e690-11a9-53b7-a758-0363d95571f3",
-    "slug": "inbox-review",
-    "href": "/projects/inbox-review",
-    "folderName": "inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3",
-    "title": "Inbox Review",
-    "summary": "A native Mac dashboard that resurfaces saved items from six folders and gives each one an action.",
-    "oneLiner": "A native Mac dashboard that resurfaces saved items from six folders and gives each one an action.",
-    "domain": "Technology",
-    "category": "Application",
-    "status": "Active",
-    "phase": "In use privately",
-    "featured": false,
-    "isPublic": true,
-    "updatedAt": "2026-10-27",
-    "tags": [
-      "SwiftUI",
-      "macOS",
-      "Productivity",
-      "Local-first"
-    ],
-    "disciplines": [
-      "software"
-    ],
-    "images": {
-      "thumbnail": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp",
-      "banner": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/cover-v9e458937-optimized.webp"
-    },
-    "assets": [
-      {
-        "id": "folder-dashboard",
-        "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/folder-dashboard-v2dbe65a1-optimized.webp",
-        "label": "Six inboxes with sample files and projects"
-      },
-      {
-        "id": "review-file",
-        "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/review-file-v41ec1d03-optimized.webp",
-        "label": "Reviewing a saved lesson with a decision bar"
-      },
-      {
-        "id": "organize-folder",
-        "type": "image",
-        "path": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/images/organize-folder-v2f50e646-optimized.webp",
-        "label": "Inspecting a saved project folder before organizing it"
-      }
-    ],
-    "caseStudy": {
-      "problem": "Saved items accumulate across folders and the largest queue can crowd out everything else.",
-      "role": "I built the native Mac review dashboard and folder-specific actions.",
-      "decisions": [
-        "Rotate among inboxes and prioritize items that have had the least recent attention.",
-        "Keep review tied to ordinary folders so saved files remain accessible in Finder."
-      ]
-    },
-    "readme": {
-      "content": "# Inbox Review\n\nThe dashboard rotates through To Study, To Watch, To Organize, To Look Up, To Do and To Check Out. It offers a due item from one folder at a time, with folder-specific actions to open, defer or process it.\n\nAn optional desktop trigger opens the review when you return to the computer. When nothing is due, it stays quiet. The screenshots show the dashboard and two review flows with sample items.\n",
-      "sourceUrl": "/projects/inbox-review_b4a3e690-11a9-53b7-a758-0363d95571f3/README.md"
-    }
-  },
-  {
     "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",
     "slug": "iphone-microscope",
     "href": "/projects/iphone-microscope",
     "folderName": "iphone_microscope_ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",
-    "title": "iPhone Microscope",
-    "summary": "A native Mac workbench viewer with a paired iPhone camera companion for inspecting, capturing, and measuring small objects.",
-    "oneLiner": "A native Mac workbench viewer with a paired iPhone camera companion for inspecting, capturing, and measuring small objects.",
+    "title": "Bench Lens",
+    "summary": "A Mac workbench viewer with an iPhone camera companion for inspecting, capturing and measuring small mounted objects. Not yet on the App Store: version 1.1 was declined under guideline 4.3(a), and a revised version is being prepared for resubmission.",
+    "oneLiner": "A Mac workbench viewer with an iPhone camera companion for close inspection of small mounted objects. Not yet on the App Store.",
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Testing",
+    "phase": "In App Review",
     "featured": false,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-11-17",
+    "updatedAt": "2026-12-14",
     "application": {
       "landingPath": "/projects/iphone-microscope",
       "platforms": [
-        "Mac (private beta)",
-        "iPhone (private beta)"
+        "Mac (TestFlight only)",
+        "iPhone (TestFlight only)"
       ]
     },
     "resources": [
@@ -7087,9 +6291,17 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail-vccfb8b92.svg",
+      "thumbnail": "images/thumbnail-vc402686a.svg",
       "icon": "images/app-icon-v14700250.png"
     },
+    "tags": [
+      "SwiftUI",
+      "macOS",
+      "iOS",
+      "AVFoundation",
+      "Network",
+      "Camera"
+    ],
     "readme": {
       "content": "# iPhone Microscope\n\n[Public source and tests](https://github.com/ZSturman/iPhone-Microscope)\n\nA native Mac workbench viewer with a paired iPhone camera companion for inspecting, capturing, and measuring small objects.\n\nChoose Continuity Camera, a USB camera, or the paired iPhone companion. The companion exposes supported rear lenses, camera zoom, focus, exposure and torch controls. The Mac viewer adds stabilization, image adjustments, reference frames, still/video capture and calibrated line measurements. Digital zoom enlarges pixels; it is not optical magnification.\n\nPrivate TestFlight has **Bench Lens: Microscope Camera** 1.2 (8) for iPhone and **Bench Lens: Microscope** 1.2 (9) for Mac. The App Store submissions were rejected. Access is limited to private testers. Pairing requires a code, encrypted local transport, Camera and Local Network permission, and both apps in the foreground.\n\nPhysical testing on October 30 delivered about 59 FPS at 1920 × 1440 over Continuity Camera. The companion route delivered about 3 FPS at 1080p and 0.75 FPS at 4K in the latest test; it needs throughput work before smooth live soldering use. Twenty software tests and short recording/controls checks pass. These measurements are device-specific; latency, long-session reliability and certified measurement accuracy are not established.\n\nThe Ender 3 V2 overhead stand is a separate printable prototype. Its geometry has been checked, but physical fit, load and clearance are unverified. This is an inspection tool, not a certified measurement instrument.\n",
       "sourceUrl": "/projects/iphone_microscope_ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1/README.md"
@@ -7107,12 +6319,12 @@
     "oneLiner": "Find, evaluate, and track jobs through Notion and the CLI.",
     "domain": "Technology",
     "category": "Application",
-    "status": "Complete",
-    "phase": "Release",
-    "featured": true,
+    "status": "Active",
+    "phase": "Preview",
+    "featured": false,
     "isPublic": true,
     "createdAt": "2026-10-15",
-    "updatedAt": "2026-10-15",
+    "updatedAt": "2026-12-14",
     "tags": [
       "Python",
       "CLI",
@@ -7120,12 +6332,12 @@
       "Automation",
       "Local-first",
       "SQLite",
-      "Open Source"
+      "MIT"
     ],
     "mediums": [
       "Software"
     ],
-    "description": "Job Search Hub connects job discovery, candidate qualification facts, reusable application answers, and lifecycle tracking into a single private workflow controlled through Notion and the jobhub CLI.\n\nKey features:\n• Notion-Centered Workspace: Scoped root-page discovery provisions 10 dedicated databases and numbered workflow views (1 — My search, 2 — Review jobs, 3 — Resolve questions, 4 — Apply, 5 — Track progress).\n• Multi-Board Job Discovery: Automated ingestion across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS, Remotive, and manual job capture.\n• Privacy & Local Security: Credentials stay in the operating system credential store (macOS Keychain) and never touch Git or Notion. Resumes and raw PDFs stay local.\n• Candidate Facts & Answer Bank: Deterministic extraction from resume PDFs with human approval queue before syncing facts or reusable answers to Notion.\n• Application Lifecycle Tracking: Reconciles decisions (Shortlist, Apply, Skip) and advances stages from Planned to Submitted, Interviewing, and Offer with automated timestamps and audit trails.\n• Automated Scheduling & Resilient Sync: Launchd background scheduling, SQLite deduplication and rate-limiting request coordinator for Notion API limits.",
+    "description": "Job Search Hub connects job discovery, candidate qualification facts, reusable application answers, and lifecycle tracking into a single private workflow controlled through Notion and the jobhub CLI.\n\nKey features:\n• Notion-Centered Workspace: Scoped root-page discovery provisions 10 dedicated databases and numbered workflow views (1 — My search, 2 — Review jobs, 3 — Resolve questions, 4 — Apply, 5 — Track progress).\n• Multi-Board Job Discovery: Automated ingestion across Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, RSS, Remotive, and manual job capture.\n• Privacy & Local Security: Credentials stay in the operating system credential store (macOS Keychain) and never touch Git or Notion. Resumes and raw PDFs stay local.\n• Candidate Facts & Answer Bank: Deterministic extraction from resume PDFs with human approval queue before syncing facts or reusable answers to Notion.\n• Application Lifecycle Tracking: Reconciles decisions (Shortlist, Apply, Skip) and advances stages from Planned to Submitted, Interviewing, and Offer with automated timestamps and audit trails.\n• Automated Scheduling & Resilient Sync: Launchd background scheduling, SQLite deduplication and rate-limiting request coordinator for Notion API limits.\n\nStatus: preview release 0.1.0, installable from GitHub. The PyPI package and public Notion template are not published yet; they follow live-service acceptance testing.",
     "story": "Job search tooling often forces a false choice between closed web scrapers that hoard personal data and disjointed spreadsheets that take constant manual upkeep. I built Job Search Hub to give software engineers full ownership of their job search pipeline: the database and decision views live entirely in the user's private Notion workspace, while all document processing, API credentials, and network operations execute strictly on the local machine through a fast command-line interface.",
     "images": {
       "thumbnail": "images/terminal-demo-v2206f43c.png",
@@ -7180,7 +6392,7 @@
     "status": "Active",
     "phase": "Released",
     "isPublic": true,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-11-20",
     "updatedAt": "2026-12-14",
     "tags": [
@@ -7255,7 +6467,7 @@
     "status": "Active",
     "phase": "Released",
     "isPublic": true,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-04-02",
     "updatedAt": "2026-12-14",
     "tags": [
@@ -7365,72 +6577,6 @@
     "readme": {
       "content": "# Multi-Context Memory System\n\nA simulation-first Python memory architecture with episodic recall, state machines and scenario-based tests.\n\n## Implementation\n\nThe Python CLI runs deterministic scenarios through memory, recall and state-machine components. YAML configuration separates scenario inputs from the runtime; an optional Streamlit dashboard inspects results.\n\n## Source and testing\n\n[Public source and setup](https://github.com/ZSturman/Multi-Context-Memory-System)\n\n[Validation and next steps](https://github.com/ZSturman/Multi-Context-Memory-System/blob/main/docs/NEXT_STEPS.md)\n\n## Current limitations\n\nSimulation-first research prototype. Synthetic results do not establish physical-world recognition accuracy or a deployed autonomous system.\n",
       "sourceUrl": "/projects/multi-context-memory-system_77904de9-4d29-58f5-8eec-a79cbf23f3c4/README.md"
-    }
-  },
-  {
-    "id": "40447ad7-01c5-5e55-aed7-8dbeee469f9b",
-    "slug": "opportunity-discovery",
-    "href": "/projects/opportunity-discovery",
-    "folderName": "opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b",
-    "title": "Opportunity Discovery",
-    "summary": "A research and review tool for finding organizations, checking public evidence and preparing a specific offer before outreach.",
-    "oneLiner": "A research and review tool for finding organizations, checking public evidence and preparing a specific offer before outreach.",
-    "domain": "Technology",
-    "category": "Application",
-    "status": "Active",
-    "phase": "Private pilot",
-    "featured": false,
-    "isPublic": true,
-    "updatedAt": "2026-11-09",
-    "tags": [
-      "Python",
-      "SQLite",
-      "SwiftUI",
-      "Raspberry Pi",
-      "Data Provenance",
-      "Automation"
-    ],
-    "disciplines": [
-      "software",
-      "ai-data"
-    ],
-    "images": {
-      "thumbnail": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-v1457f6f7-optimized.webp",
-      "banner": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/cover-v1457f6f7-optimized.webp"
-    },
-    "assets": [
-      {
-        "id": "sample-review",
-        "type": "image",
-        "path": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/sample-review-v590e4d31-optimized.webp",
-        "label": "Reviewing a fictional organization in the live app interface",
-        "summary": "The review keeps the public activity, inferred need and next decision separate."
-      },
-      {
-        "id": "sample-decision",
-        "type": "image",
-        "path": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/images/sample-decision-vc1aea8cb-optimized.webp",
-        "label": "Decision and proposed offer for a fictional exhibit",
-        "summary": "Reviewers can pursue, pass, research further or save a case. The proposed offer is marked as inferred."
-      }
-    ],
-    "caseStudy": {
-      "problem": "Public directories and awards explain what organizations do. A useful proposal still needs evidence of what someone might need.",
-      "role": "I built the public-data collectors, review dashboard, iPhone client and approval workflow.",
-      "architecture": [
-        "Collectors preserve source links and versioned source records. SQLite stores the review state and drafts.",
-        "The iPhone app and dashboard share the review workflow. Approved messages go through a durable, scheduled outbox."
-      ],
-      "decisions": [
-        "Show potential fit and evidence confidence separately. Require approval of the exact message and recipient before scheduling outreach."
-      ],
-      "validation": [
-        "The private iPhone client has been tested against the deployed Raspberry Pi service. The portfolio capture uses a fictional organization in an isolated database."
-      ]
-    },
-    "readme": {
-      "content": "# Opportunity Discovery\n\nStart with a public activity, investigate a possible contribution, and decide if it is worth pursuing. The review queue brings together source evidence, a possible offer, the gaps in that offer and a next action. A reviewer can request more research, defer, reject, or prepare a draft.\n\nThe project covers software, research support, electronics, fabrication and creative work. It uses sources such as public nonprofit records and NSF awards. The source record stays attached to the opportunity so a reader can distinguish the documented activity from the proposed work.\n\nThe dashboard and iPhone client are in private use. The example shows a fictional exhibit and review decision.\n",
-      "sourceUrl": "/projects/opportunity-discovery_40447ad7-01c5-5e55-aed7-8dbeee469f9b/README.md"
     }
   },
   {
@@ -7667,7 +6813,7 @@
     "status": "Active",
     "phase": "Released",
     "isPublic": true,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-11-01",
     "updatedAt": "2026-12-11",
     "tags": [
@@ -7797,17 +6943,17 @@
     "category": "Application",
     "status": "Active",
     "phase": "Released on iOS",
-    "featured": false,
+    "featured": true,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-11-01",
+    "updatedAt": "2026-12-14",
     "application": {
       "landingPath": "/projects/trackables",
       "platforms": [
         "iPhone",
         "iPad",
         "Apple Watch",
-        "Mac with Apple silicon"
+        "Mac with Apple silicon (iPad app)"
       ]
     },
     "resources": [
@@ -7843,6 +6989,16 @@
         "label": "Home Screen widget with sample coffee choices"
       }
     ],
+    "tags": [
+      "SwiftUI",
+      "iOS",
+      "iPadOS",
+      "watchOS",
+      "WidgetKit",
+      "App Intents",
+      "Local-first"
+    ],
+    "description": "Trackables records counts, choices, amounts and durations with a single tap, from the app, from Home Screen widgets, or from an Apple Watch that keeps recording offline. Each trackable keeps its own history, and backups and exports keep the data portable.\n\nVersion 1.0.2 is on the App Store for iPhone, iPad and Apple Watch, and runs on Apple silicon Macs as the iPad app. It improves migration backup and export, fixes Settings on the Mac, and adds quick entries and daily checks through an explicit Home Page connection.",
     "readme": {
       "content": "# Trackables\n\nA personal recorder for counts, choices, amounts and duration. Create a Trackable, record in a tap, or add typed fields and reusable answers. Review History, inspect descriptive charts, and export CSV or JSON.\n\nTrackables is available for iPhone, iPad and Apple silicon Mac. The iPhone and iPad app includes widgets, and the Apple Watch companion can queue records offline. Optional Connected Apps summaries require approval in the source app.\n",
       "sourceUrl": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/README.md"

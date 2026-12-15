@@ -15,7 +15,7 @@ in `public/projects/`*.
 ## System overview
 
 Project content is optionally authored in Notion (six databases) and in a companion native app,
-**Better Projects** (`/Users/zacharysturman/Workspace/Projects/Better Projects`), which is the primary editor
+**Better Projects** (`~/Workspace/Projects/Better Projects`), which is the primary editor
 for that Notion workspace and — as of its current source tree — the authoritative definition of how
 a Project's local directory and an Asset's storage location are supposed to work. The website does
 not call Better Projects or depend on it running; it reads the same Notion databases directly and
@@ -206,10 +206,10 @@ storage project has no resolvable root falling back gracefully instead of crashi
 
 ```
 [storage] asset "09FF3610-...png"  storage=Workspace  relativePath="Projects/Transactions/Media/09FF3610-....png"
-  -> resolves against config.root_path ("/Users/zacharysturman/Projects/PORTFOLIO")
+  -> resolves against config.root_path ("~/Projects/PORTFOLIO")
 
 [legacy]  asset "hero.png" (Marina Departure NOAA Risk Checker)  storage=<unset>
-          relativePath="/Users/zacharysturman/Downloads/PORTFOLIO/Assets/NOAA/hero.png"
+          relativePath="~/Downloads/PORTFOLIO/Assets/NOAA/hero.png"
   -> absolute path no longer exists on this machine
   -> re-downloaded from Notion's "preview" file property (see resolve_source_path step 5)
 

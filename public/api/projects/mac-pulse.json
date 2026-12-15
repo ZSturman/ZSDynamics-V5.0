@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T13:15:26.263955+00:00",
+  "generated_at": "2026-12-15T01:04:10.638244+00:00",
   "data": {
     "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
     "slug": "mac-pulse",
@@ -17,7 +17,7 @@
     "status": "Active",
     "phase": "Released",
     "isPublic": true,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-11-20",
     "updatedAt": "2026-12-14",
     "tags": [

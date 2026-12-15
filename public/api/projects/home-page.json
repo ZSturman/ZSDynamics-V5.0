@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-12T01:29:02.468861+00:00",
+  "generated_at": "2026-12-15T01:04:10.635254+00:00",
   "data": {
     "id": "748b7fdb-3972-534d-be54-a7866995cda3",
     "slug": "home-page",
@@ -49,6 +49,13 @@
       "thumbnail": "images/thumbnail-vf8268073.svg",
       "icon": "images/app-icon-vdb1072b4.png"
     },
+    "tags": [
+      "SwiftUI",
+      "macOS",
+      "WidgetKit",
+      "App Intents",
+      "Shortcuts"
+    ],
     "readme": {
       "content": "# Home Page\n\nA native macOS 14.4+ workspace for app updates, configurable cards, Shortcuts, and small source-owned actions.\n\n![Actual first-run screen from an isolated preview; no live source data](/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/workspace-setup-v03538104.jpg)\n\nToday keeps configured cards together. Updates provides a searchable action center; Apps & Setup guides connection access and verification. Create multiple cards for a source, choose their height and visible actions, or add simple application, website and Shortcut launchers.\n\nParticipating apps own their data and permissions. Compare installation codes and approve individual capabilities; writes require separate approval. Compatible source versions can expose tasks, text-card study and numeric check-ins. Other integrations provide summaries. Source versions and installed-copy compatibility vary, and some reads switch to the source app.\n\n[Home Page 1.0 is available on the Mac App Store](https://apps.apple.com/us/app/home-page-app-dashboard/id6826961996?mt=12). Opening at login is off by default and can be enabled in Settings. The app includes a first-run welcome and contextual tips for configuring cards. Cards label stale data when a connected app is unavailable. Each source app owns its records and handles approved actions.\n\n[Overview](/home-page) · [Setup and support](/home-page/support) · [Privacy](/home-page/privacy)\n",
       "sourceUrl": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/README.md"

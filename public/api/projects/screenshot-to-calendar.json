@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-12T01:29:02.470601+00:00",
+  "generated_at": "2026-12-15T01:04:10.641336+00:00",
   "data": {
     "id": "e8bdde7e-5fc7-5443-b0ce-321f3b697fd3",
     "slug": "screenshot-to-calendar",
@@ -17,7 +17,7 @@
     "status": "Active",
     "phase": "Released",
     "isPublic": true,
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-11-01",
     "updatedAt": "2026-12-11",
     "tags": [

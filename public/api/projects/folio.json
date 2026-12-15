@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T12:34:04.636619+00:00",
+  "generated_at": "2026-12-15T01:04:10.620206+00:00",
   "data": {
     "id": "324aec94-4d3c-8068-a8a7-ed6d1d4d1790",
     "slug": "folio",
@@ -9,7 +9,7 @@
     "title": "Folio",
     "name": "Folio",
     "subtitle": "",
-    "summary": "Folio Studio is the branch where the project stops trying to organize an entire filesystem first and instead treats each portfolio item as a document with its own portable package. It is still ambitious, but the ambition is finally bounded. The app is focused on authoring and maintaining .folio documents rather than being a full project-management operating system.",
+    "summary": "Folio Studio is a free Mac app for authoring portable .folio documents: one package per portfolio item, holding its description, media and links, so a project can be moved, versioned and published without a central database. It remains on the Mac App Store but is no longer updated; its ideas continue in Better Workspace.",
     "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
     "domain": "Technology",
     "category": "Application",
