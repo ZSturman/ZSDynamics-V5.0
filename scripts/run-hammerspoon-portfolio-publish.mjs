@@ -30,11 +30,13 @@ const GENERATED_PATHS = [
   "public/projects",
   "public/articles",
   "public/api",
+  // projects_pipeline.py downloads the favicon of each project link here.
+  "public/icons/favicons",
   "public/image-hostnames.json",
   "public/media-urls.json",
   "lib/media-manifest.lock.json",
 ];
-const GENERATED_FILE = /^(?:public\/(?:projects|articles|api)\/|public\/(?:image-hostnames\.json|media-urls\.json)$|lib\/media-manifest\.lock\.json$)/;
+const GENERATED_FILE = /^(?:public\/(?:projects|articles|api|icons\/favicons)\/|public\/(?:image-hostnames\.json|media-urls\.json)$|lib\/media-manifest\.lock\.json$)/;
 const SECRET_KEYS = ["NOTION_API_KEY", "INTERNAL_TOKEN", "R2_SECRET_ACCESS_KEY", "R2_ACCESS_KEY_ID", "GITHUB_TOKEN", "GH_TOKEN"];
 
 function parseArgs(argv) {

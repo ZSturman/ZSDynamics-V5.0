@@ -40,6 +40,12 @@ test("change summary groups project changes without treating updatedAt as public
   assert.equal(summary.hasChanges, true);
 });
 
+test("favicons downloaded for project links are generated output, other icons are source", () => {
+  const result = classifyWorkspaceChanges(["public/icons/favicons/zacharysturman.com.ico", "public/icons/apple.svg"]);
+  assert.deepEqual(result.generated, ["public/icons/favicons/zacharysturman.com.ico"]);
+  assert.equal(result.generated.includes("public/icons/apple.svg"), false);
+});
+
 test("semantic comparison ignores generated timestamps but preserves meaningful fields", () => {
   assert.equal(semanticValuesEqual({ title: "One", updatedAt: "2026-01-01", generatedAt: "2026-01-01" }, { title: "One", updatedAt: "2026-01-02", generatedAt: "2026-01-02" }), true);
   assert.equal(semanticValuesEqual({ title: "One" }, { title: "Two" }), false);

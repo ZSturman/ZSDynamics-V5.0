@@ -21,6 +21,8 @@ const eslintConfig = [
       "test-results/**",
       "playwright-report/**",
       "next-env.d.ts",
+      // Prebuilt, minified demo bundles served as static files; not project source.
+      "public/demos/**",
     ],
   },
 ];

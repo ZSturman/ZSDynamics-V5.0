@@ -33,7 +33,7 @@ export const SEVERITY = {
   BLOCKING: "blocking",
 };
 
-const GENERATED_FILE = /^(?:public\/(?:projects|articles|api)\/|public\/(?:image-hostnames\.json|media-urls\.json)$|lib\/media-manifest\.lock\.json$)/;
+const GENERATED_FILE = /^(?:public\/(?:projects|articles|api|icons\/favicons)\/|public\/(?:image-hostnames\.json|media-urls\.json)$|lib\/media-manifest\.lock\.json$)/;
 
 // Common, low-risk day-to-day development state: documentation/notes and the
 // project's own scratch directories. Worth surfacing, never worth alarming on.

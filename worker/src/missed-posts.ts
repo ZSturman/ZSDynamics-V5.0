@@ -26,7 +26,16 @@ export const HELD_STATUS = "Missed — choose a new date in Content Manager";
 
 export type MissedPost = { id: string; name: string; due: string; url: string };
 
-type NotionProperty = Record<string, any> | undefined;
+type RichText = { plain_text?: string }[];
+/** The Notion property fields this module reads; everything else is ignored. */
+type NotionProperty = {
+  title?: RichText;
+  rich_text?: RichText;
+  checkbox?: boolean;
+  url?: string | null;
+  date?: { start?: string } | null;
+  select?: { name?: string } | null;
+} | undefined;
 type NotionPage = { id: string; url?: string; properties: Record<string, NotionProperty> };
 
 const text = (p: NotionProperty) =>
