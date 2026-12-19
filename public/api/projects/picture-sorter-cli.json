@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.255506+00:00",
+  "generated_at": "2026-12-19T11:53:20.849770+00:00",
   "data": {
     "id": "792d83a1-3d1c-5dd6-ac0a-52fd5adf1bbf",
     "slug": "picture-sorter-cli",

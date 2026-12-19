@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T12:34:04.637956+00:00",
+  "generated_at": "2026-12-19T11:53:20.845043+00:00",
   "data": {
     "id": "306aec94-4d3c-80a5-b00e-f67cc4ff5901",
     "slug": "lost-and-hound",
@@ -27,7 +27,10 @@
       "Firebase",
       "Computer Vision",
       "Machine Learning",
-      "Mobile"
+      "Mobile",
+      "Animals",
+      "Social",
+      "iOS"
     ],
     "mediums": [],
     "genres": [],
@@ -36,9 +39,9 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster-vf4160d23.png",
-      "icon": "icon-v88fd36e2.svg",
       "thumbnail": "thumbnail-v58d7ffc4.png",
+      "icon": "icon-v88fd36e2.svg",
+      "poster": "poster-vf4160d23.png",
       "banner": "banner-v1f654643.png"
     },
     "resources": [

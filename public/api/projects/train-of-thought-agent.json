@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.616159+00:00",
+  "generated_at": "2026-12-19T11:53:20.843389+00:00",
   "data": {
     "id": "332aec94-4d3c-807a-ba3b-d0950cd03a66",
     "slug": "train-of-thought-agent",
@@ -25,7 +25,10 @@
       "Machine Learning",
       "Location-first",
       "Inspectable memory",
-      "Computer Vision"
+      "Computer Vision",
+      "Cognition",
+      "Developer Tools",
+      "Research"
     ],
     "mediums": [],
     "genres": [],
@@ -34,9 +37,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v74357d4a.png",
       "hero": "hero-vca0f8e24.png",
       "icon": "icon-v430b1f66.png",
-      "thumbnail": "thumbnail-v74357d4a.png",
       "banner": "banner-v244fa4a0.png"
     },
     "resources": [

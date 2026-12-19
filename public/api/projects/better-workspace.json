@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-13T11:59:23.939723+00:00",
+  "generated_at": "2026-12-19T11:53:20.848025+00:00",
   "data": {
     "id": "210b2324-2bdf-5751-a101-9c334db91f8c",
     "slug": "better-workspace",
@@ -47,7 +47,7 @@
       {
         "type": "download",
         "label": "Download for Mac",
-        "url": "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.7/BetterWorkspace-1.0.7-88-mac.zip"
+        "url": "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.6/BetterWorkspace-1.0.6-83-mac.zip"
       },
       {
         "type": "website",

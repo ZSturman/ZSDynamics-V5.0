@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.255202+00:00",
+  "generated_at": "2026-12-19T11:53:20.849579+00:00",
   "data": {
     "id": "77904de9-4d29-58f5-8eec-a79cbf23f3c4",
     "slug": "multi-context-memory-system",

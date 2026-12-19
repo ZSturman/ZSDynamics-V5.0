@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.635254+00:00",
+  "generated_at": "2026-12-19T11:53:20.848869+00:00",
   "data": {
     "id": "748b7fdb-3972-534d-be54-a7866995cda3",
     "slug": "home-page",
@@ -46,8 +46,8 @@
       }
     ],
     "images": {
-      "thumbnail": "images/thumbnail-vf8268073.svg",
-      "icon": "images/app-icon-vdb1072b4.png"
+      "thumbnail": "images/thumbnail-v58051ed9.svg",
+      "icon": "images/app-icon-ve885a1a5.png"
     },
     "tags": [
       "SwiftUI",

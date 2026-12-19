@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.609062+00:00",
+  "generated_at": "2026-12-19T11:53:20.841550+00:00",
   "data": {
     "id": "35eaec94-4d3c-809c-a0f4-ff355a7a6d21",
     "slug": "marina-departure-noaa-risk-checker",
@@ -34,9 +34,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumb-v63cbf564.png",
       "hero": "hero-v2cf9bea8.png",
       "icon": "icon-v2eb64f1c.png",
-      "thumbnail": "thumb-v63cbf564.png",
       "banner": "banner-v1decfc20.png"
     },
     "resources": [

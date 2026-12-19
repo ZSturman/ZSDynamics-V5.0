@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:14:50.357743+00:00",
+  "generated_at": "2026-12-19T11:53:20.850448+00:00",
   "data": {
     "id": "1a1e475d-baba-58a5-9b13-c05f5d074bfa",
     "slug": "trackables",
@@ -37,7 +37,7 @@
     "workLogs": [],
     "images": {
       "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp",
-      "icon": "images/app-icon-v99a6a367.png",
+      "icon": "images/app-icon-v30bc10fd.png",
       "banner": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp"
     },
     "assets": [

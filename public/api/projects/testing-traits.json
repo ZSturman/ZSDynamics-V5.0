@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.613409+00:00",
+  "generated_at": "2026-12-19T11:53:20.842876+00:00",
   "data": {
     "id": "332aec94-4d3c-80ae-805d-f01e79254789",
     "slug": "testing-traits",
@@ -24,7 +24,9 @@
       "Assessment",
       "Personal",
       "Health",
-      "Mental"
+      "Mental",
+      "Psychology",
+      "Games"
     ],
     "mediums": [],
     "genres": [],
@@ -33,10 +35,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-ve9166e8a.png",
-      "poster": "poster-v9753506e.png",
-      "icon": "icon-v69145cc8.png",
       "thumbnail": "thumbnail-v3f780a23.png",
+      "hero": "hero-ve9166e8a.png",
+      "icon": "icon-v69145cc8.png",
+      "poster": "poster-v9753506e.png",
       "banner": "banner-vf23f2b32.png"
     },
     "resources": [

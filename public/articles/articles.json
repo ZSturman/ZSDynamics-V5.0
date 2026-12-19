@@ -1,94 +1,5 @@
 [
   {
-    "slug": "the-wolf-project-reworking-a-real-world-project",
-    "title": "The Wolf Project - Reworking a Real-World Project",
-    "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
-    "oneLiner": "Rebuilding The Wolf Project’s site into a structured, scalable platform to better support real rescue work.",
-    "publishedAt": "2026-04-28",
-    "updatedAt": "2026-04-18",
-    "series": "The Wolf Project",
-    "tags": [
-      "Dogs",
-      "Firebase",
-      "Next.js",
-      "Nonprofit",
-      "Web App",
-      "Welfare"
-    ],
-    "projectIds": [
-      "346aec94-4d3c-801e-851f-c7e727f0e186"
-    ],
-    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-wolf-project-reworking-a-real-world-project/index.md",
-    "href": "/articles/the-wolf-project-reworking-a-real-world-project",
-    "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero-vc50fbd77.webp",
-    "linkPreviews": [
-      {
-        "url": "https://www.youtube.com/watch?v=NMf8mlxO4sk",
-        "kind": "youtube",
-        "provider": "youtube",
-        "title": "Husky With Zero Chance Of Survival Showed Everyone He’s Wasn't Giving Up | The Dodo",
-        "siteName": "YouTube",
-        "hostname": "youtube.com",
-        "displayUrl": "youtube.com/watch",
-        "embedUrl": "https://www.youtube-nocookie.com/embed/NMf8mlxO4sk",
-        "image": "https://i.ytimg.com/vi/NMf8mlxO4sk/maxresdefault.jpg",
-        "description": "The way he never stopped telling his rescuer to keep going 🩵Dodo producer Keren followed Megan of SGT Canines through Wolf’s incredible journey — as he kept..."
-      },
-      {
-        "url": "https://www.instagram.com/_wolf_project/",
-        "kind": "card",
-        "provider": "instagram",
-        "title": "The Wolf Project (@_wolf_project) • Instagram photos and videos",
-        "siteName": "Instagram",
-        "hostname": "www.instagram.com",
-        "displayUrl": "instagram.com/_wolf_project",
-        "description": "9,854 Followers, 70 Following, 60 Posts - See Instagram photos and videos from The Wolf Project (@_wolf_project)"
-      },
-      {
-        "url": "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app/",
-        "kind": "card",
-        "provider": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-        "title": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-        "siteName": "The-Wolf-Project-14Stqkkgr-Zsturmans-Projects Vercel App",
-        "hostname": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
-        "displayUrl": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app"
-      },
-      {
-        "url": "https://yourdogcanstay.com/",
-        "kind": "card",
-        "provider": "yourdogcanstay.com",
-        "title": "The WOLF PROJECT",
-        "siteName": "YOUR DOG CAN STAY",
-        "hostname": "yourdogcanstay.com",
-        "displayUrl": "yourdogcanstay.com",
-        "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
-        "image": "https://yourdogcanstay.com/cdn/shop/files/3AC01483-E6E2-4011-833D-F6C8714C4FDC_dfbfda84-9ef0-49a6-be7e-7f1fa826400c.png?height=628&pad_color=ffffff&v=1776093581&width=1200"
-      }
-    ]
-  },
-  {
-    "slug": "consolidating-an-offline-first-episodic-memory-system",
-    "title": "Consolidating an Offline-First Episodic Memory System",
-    "summary": "This piece traces the consolidation of several related experiments into one canonical episodic memory project, built around a single Python package, a shared artifact contract, and a dashboard and notebook workflow that inspect the same persisted runs. It argues that memory systems become more useful when they are transparent, offline-first, and structured around evidence, decision traces, and revisitable artifacts rather than hidden runtime state. Running through all of it is a broader research view, that location and whereabouts are not secondary details, but central signals in how a system interprets scenes, updates memory, and reasons about revisitation.",
-    "oneLiner": "This project is becoming a single offline-first episodic memory system that brings runtime, artifacts, and inspection into one coherent architecture, with location playing a central role in how memory is formed and understood.",
-    "publishedAt": "2026-06-21",
-    "updatedAt": "2026-04-11",
-    "series": "Engineering AI for Recognition and Memory",
-    "tags": [
-      "Dashboard",
-      "Episodic Memory",
-      "Monty",
-      "Synthetic Memory",
-      "Thousand Brains Projects"
-    ],
-    "projectIds": [
-      "306aec94-4d3c-8005-97ab-d4572f1ab679"
-    ],
-    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/consolidating-an-offline-first-episodic-memory-system/index.md",
-    "href": "/articles/consolidating-an-offline-first-episodic-memory-system",
-    "coverImage": "/articles/consolidating-an-offline-first-episodic-memory-system/images/hero-va9818007.png"
-  },
-  {
     "slug": "the-art-of-turning-a-90-minute-task-into-a-2-month",
     "title": "The Art of Turning a 90-Minute Task Into a 2-Month Automation Project",
     "summary": "The article traces the evolution of four systems - Obsidian + Project Management App, OPE, RPOVault, and Folio - built to keep project metadata, files, and a public portfolio in sync without constant duplication. Each version clarified the value of structured project records, but also exposed the growing maintenance cost of owning every layer, especially around files, media, and editing workflows. The final takeaway is that integrating existing tools like Notion, n8n, GitHub Actions, and Firebase solves the real problem more effectively than continuing to maintain a complex custom application.",
@@ -115,40 +26,61 @@
     "coverImage": "/articles/the-art-of-turning-a-90-minute-task-into-a-2-month/images/Concept_art_with_Logo-ve2ad7bab.jpeg"
   },
   {
-    "slug": "how-i-sync-my-portfolio-using-notion",
-    "title": "How I Sync My Portfolio Using Notion",
-    "summary": "How a portfolio can be built as a publishing pipeline, with Notion as the source of truth, n8n creating a JSON handoff, Python scripts normalizing content and media, and Next.js exporting the final static site. The result is a cleaner separation between editing, transformation, and publishing, making the site more predictable and maintainable.",
-    "oneLiner": "A portfolio architecture that turns structured project data into a static site through a local publishing pipeline.",
-    "publishedAt": "2026-05-12",
-    "updatedAt": "2026-04-08",
-    "series": null,
+    "slug": "how-i-use-notion-to-track-my-projects",
+    "title": "How I Use Notion to Ingest, Organize, and Track My Projects",
+    "summary": "This Notion setup is a guided project intake workflow rather than a simple notes system: each project starts from a template, highlights the highest-priority next step, and builds toward execution, portfolio readiness, and future automation. By checking key setup steps automatically and separating projects, tasks, assets, resources, and milestones into linked systems, it reduces friction and makes the workflow easier to manage as it scales.",
+    "oneLiner": null,
+    "publishedAt": "2026-06-21",
+    "updatedAt": "2026-04-01",
+    "series": "My Notion Pipeline",
     "tags": [
-      "Automation",
-      "CI/CD",
-      "Firebase",
-      "GitHub Actions",
-      "Next.js",
+      "AI",
+      "API Integration",
+      "ML",
       "Notion",
-      "Python",
-      "n8n"
+      "Productivity"
     ],
-    "projectIds": [],
-    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/how-i-sync-my-portfolio-using-notion/index.md",
-    "href": "/articles/how-i-sync-my-portfolio-using-notion",
-    "coverImage": "/articles/how-i-sync-my-portfolio-using-notion/images/Hero_image-v1f2f1fb6.png",
+    "projectIds": [
+      "304aec94-4d3c-8029-a1b1-ea0f92487137"
+    ],
+    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/how-i-use-notion-to-track-my-projects/index.md",
+    "href": "/articles/how-i-use-notion-to-track-my-projects",
+    "coverImage": "/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png",
     "linkPreviews": [
       {
-        "url": "https://zacharysturman.com/articles/how-i-use-notion-to-track-my-projects",
+        "url": "https://zacharysturman.com/articles/how-i-sync-my-portfolio-using-notion",
         "kind": "card",
         "provider": "zacharysturman.com",
-        "title": "How I Use Notion to Ingest, Organize, and Track My Projects",
+        "title": "How I Sync My Portfolio Using Notion",
         "siteName": "Zachary Sturman",
         "hostname": "zacharysturman.com",
-        "displayUrl": "zacharysturman.com/articles/how-i-use-notion-to-track-my-projects",
-        "description": "This Notion setup is a guided project intake workflow rather than a simple notes system: each project starts from a template, highlights the highest-priority next step, and builds toward execution, portfolio readiness, and future automation. By checking key setup steps automatically and separating projects, tasks, assets, resources, and milestones into linked systems, it reduces friction and makes the workflow easier to manage as it scales.",
-        "image": "https://zacharysturman.com/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png"
+        "displayUrl": "zacharysturman.com/articles/how-i-sync-my-portfolio-using-notion",
+        "description": "How a portfolio can be built as a publishing pipeline, with Notion as the source of truth, n8n creating a JSON handoff, Python scripts normalizing content and media, and Next.js exporting the final static site. The result is a cleaner separation between editing, transformation, and publishing, making the site more predictable and maintainable.",
+        "image": "https://zacharysturman.com/articles/how-i-sync-my-portfolio-using-notion/images/Hero_image-v1f2f1fb6.png"
       }
     ]
+  },
+  {
+    "slug": "consolidating-an-offline-first-episodic-memory-system",
+    "title": "Consolidating an Offline-First Episodic Memory System",
+    "summary": "This piece traces the consolidation of several related experiments into one canonical episodic memory project, built around a single Python package, a shared artifact contract, and a dashboard and notebook workflow that inspect the same persisted runs. It argues that memory systems become more useful when they are transparent, offline-first, and structured around evidence, decision traces, and revisitable artifacts rather than hidden runtime state. Running through all of it is a broader research view, that location and whereabouts are not secondary details, but central signals in how a system interprets scenes, updates memory, and reasons about revisitation.",
+    "oneLiner": "This project is becoming a single offline-first episodic memory system that brings runtime, artifacts, and inspection into one coherent architecture, with location playing a central role in how memory is formed and understood.",
+    "publishedAt": "2026-06-21",
+    "updatedAt": "2026-04-11",
+    "series": "Engineering AI for Recognition and Memory",
+    "tags": [
+      "Dashboard",
+      "Episodic Memory",
+      "Monty",
+      "Synthetic Memory",
+      "Thousand Brains Projects"
+    ],
+    "projectIds": [
+      "306aec94-4d3c-8005-97ab-d4572f1ab679"
+    ],
+    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/consolidating-an-offline-first-episodic-memory-system/index.md",
+    "href": "/articles/consolidating-an-offline-first-episodic-memory-system",
+    "coverImage": "/articles/consolidating-an-offline-first-episodic-memory-system/images/hero-va9818007.png"
   },
   {
     "slug": "building-chewsense-using-motion-data-for-an-on-device-ai-health-agent",
@@ -203,6 +135,66 @@
     "coverImage": "/articles/building-a-desktop-app-around-google-sheets/images/Spreadsheet_chaos_scene-vbf71ac4e.png"
   },
   {
+    "slug": "automating-linear-from-notion",
+    "title": "Automating Linear From Notion",
+    "summary": "A bidirectional sync engine that keeps Notion and Linear aligned by normalizing their data into shared models, reconciling meaningful changes, and preserving relationships and identity across systems.",
+    "oneLiner": "A reliable sync layer that makes Notion planning and Linear execution behave like a single system.",
+    "publishedAt": "2026-05-18",
+    "updatedAt": "2026-03-25",
+    "series": "Notion as a Source of Truth",
+    "tags": [
+      "API Integration",
+      "Automation",
+      "Linear",
+      "Notion",
+      "Python",
+      "State Management",
+      "Systems Design"
+    ],
+    "projectIds": [
+      "304aec94-4d3c-8029-a1b1-ea0f92487137"
+    ],
+    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/automating-linear-from-notion/index.md",
+    "href": "/articles/automating-linear-from-notion",
+    "coverImage": "/articles/automating-linear-from-notion/images/Cover-v7c8196c8.png"
+  },
+  {
+    "slug": "how-i-sync-my-portfolio-using-notion",
+    "title": "How I Sync My Portfolio Using Notion",
+    "summary": "How a portfolio can be built as a publishing pipeline, with Notion as the source of truth, n8n creating a JSON handoff, Python scripts normalizing content and media, and Next.js exporting the final static site. The result is a cleaner separation between editing, transformation, and publishing, making the site more predictable and maintainable.",
+    "oneLiner": "A portfolio architecture that turns structured project data into a static site through a local publishing pipeline.",
+    "publishedAt": "2026-05-12",
+    "updatedAt": "2026-04-08",
+    "series": null,
+    "tags": [
+      "Automation",
+      "CI/CD",
+      "Firebase",
+      "GitHub Actions",
+      "Next.js",
+      "Notion",
+      "Python",
+      "n8n"
+    ],
+    "projectIds": [],
+    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/how-i-sync-my-portfolio-using-notion/index.md",
+    "href": "/articles/how-i-sync-my-portfolio-using-notion",
+    "coverImage": "/articles/how-i-sync-my-portfolio-using-notion/images/Hero_image-v1f2f1fb6.png",
+    "linkPreviews": [
+      {
+        "url": "https://zacharysturman.com/articles/how-i-use-notion-to-track-my-projects",
+        "kind": "card",
+        "provider": "zacharysturman.com",
+        "title": "How I Use Notion to Ingest, Organize, and Track My Projects",
+        "siteName": "Zachary Sturman",
+        "hostname": "zacharysturman.com",
+        "displayUrl": "zacharysturman.com/articles/how-i-use-notion-to-track-my-projects",
+        "description": "This Notion setup is a guided project intake workflow rather than a simple notes system: each project starts from a template, highlights the highest-priority next step, and builds toward execution, portfolio readiness, and future automation. By checking key setup steps automatically and separating projects, tasks, assets, resources, and milestones into linked systems, it reduces friction and makes the workflow easier to manage as it scales.",
+        "image": "https://zacharysturman.com/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png"
+      }
+    ]
+  },
+  {
     "slug": "building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness",
     "title": "Building a Location-First Learning Agent to Explore Context, Memory, and Consciousness",
     "summary": "An inspectable Python CLI agent that learns locations from sensor observations and stores state plainly, evolving from grayscale place memory into richer, modality-neutral concepts and broader memory processes.",
@@ -230,62 +222,70 @@
     "coverImage": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/images/cover_image-ve1430d30.png"
   },
   {
-    "slug": "how-i-use-notion-to-track-my-projects",
-    "title": "How I Use Notion to Ingest, Organize, and Track My Projects",
-    "summary": "This Notion setup is a guided project intake workflow rather than a simple notes system: each project starts from a template, highlights the highest-priority next step, and builds toward execution, portfolio readiness, and future automation. By checking key setup steps automatically and separating projects, tasks, assets, resources, and milestones into linked systems, it reduces friction and makes the workflow easier to manage as it scales.",
-    "oneLiner": null,
-    "publishedAt": "2026-06-21",
-    "updatedAt": "2026-04-01",
-    "series": "My Notion Pipeline",
+    "slug": "the-wolf-project-reworking-a-real-world-project",
+    "title": "The Wolf Project - Reworking a Real-World Project",
+    "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
+    "oneLiner": "Rebuilding The Wolf Project’s site into a structured, scalable platform to better support real rescue work.",
+    "publishedAt": "2026-04-28",
+    "updatedAt": "2026-04-18",
+    "series": "The Wolf Project",
     "tags": [
-      "AI",
-      "API Integration",
-      "ML",
-      "Notion",
-      "Productivity"
+      "Dogs",
+      "Firebase",
+      "Next.js",
+      "Nonprofit",
+      "Web App",
+      "Welfare"
     ],
     "projectIds": [
-      "304aec94-4d3c-8029-a1b1-ea0f92487137"
+      "346aec94-4d3c-801e-851f-c7e727f0e186"
     ],
-    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/how-i-use-notion-to-track-my-projects/index.md",
-    "href": "/articles/how-i-use-notion-to-track-my-projects",
-    "coverImage": "/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png",
+    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/the-wolf-project-reworking-a-real-world-project/index.md",
+    "href": "/articles/the-wolf-project-reworking-a-real-world-project",
+    "coverImage": "/articles/the-wolf-project-reworking-a-real-world-project/imgaes/Wolf-hero-vc50fbd77.webp",
     "linkPreviews": [
       {
-        "url": "https://zacharysturman.com/articles/how-i-sync-my-portfolio-using-notion",
+        "url": "https://www.youtube.com/watch?v=NMf8mlxO4sk",
+        "kind": "youtube",
+        "provider": "youtube",
+        "title": "Husky With Zero Chance Of Survival Showed Everyone He’s Wasn't Giving Up | The Dodo",
+        "siteName": "YouTube",
+        "hostname": "youtube.com",
+        "displayUrl": "youtube.com/watch",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/NMf8mlxO4sk",
+        "image": "https://i.ytimg.com/vi/NMf8mlxO4sk/maxresdefault.jpg",
+        "description": "The way he never stopped telling his rescuer to keep going 🩵Dodo producer Keren followed Megan of SGT Canines through Wolf’s incredible journey — as he kept..."
+      },
+      {
+        "url": "https://www.instagram.com/_wolf_project/",
         "kind": "card",
-        "provider": "zacharysturman.com",
-        "title": "How I Sync My Portfolio Using Notion",
-        "siteName": "Zachary Sturman",
-        "hostname": "zacharysturman.com",
-        "displayUrl": "zacharysturman.com/articles/how-i-sync-my-portfolio-using-notion",
-        "description": "How a portfolio can be built as a publishing pipeline, with Notion as the source of truth, n8n creating a JSON handoff, Python scripts normalizing content and media, and Next.js exporting the final static site. The result is a cleaner separation between editing, transformation, and publishing, making the site more predictable and maintainable.",
-        "image": "https://zacharysturman.com/articles/how-i-sync-my-portfolio-using-notion/images/Hero_image-v1f2f1fb6.png"
+        "provider": "instagram",
+        "title": "The Wolf Project (@_wolf_project) • Instagram photos and videos",
+        "siteName": "Instagram",
+        "hostname": "www.instagram.com",
+        "displayUrl": "instagram.com/_wolf_project",
+        "description": "9,891 Followers, 70 Following, 62 Posts - See Instagram photos and videos from The Wolf Project (@_wolf_project)"
+      },
+      {
+        "url": "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app/",
+        "kind": "card",
+        "provider": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
+        "title": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
+        "siteName": "The-Wolf-Project-14Stqkkgr-Zsturmans-Projects Vercel App",
+        "hostname": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app",
+        "displayUrl": "the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app"
+      },
+      {
+        "url": "https://yourdogcanstay.com/",
+        "kind": "card",
+        "provider": "yourdogcanstay.com",
+        "title": "The WOLF PROJECT",
+        "siteName": "YOUR DOG CAN STAY",
+        "hostname": "yourdogcanstay.com",
+        "displayUrl": "yourdogcanstay.com",
+        "description": "Access to Care Lifeline for families whose dog requires lifesaving medical care, but the upfront costs stand in the way.",
+        "image": "https://yourdogcanstay.com/cdn/shop/files/3AC01483-E6E2-4011-833D-F6C8714C4FDC_dfbfda84-9ef0-49a6-be7e-7f1fa826400c.png?height=628&pad_color=ffffff&v=1776093581&width=1200"
       }
     ]
-  },
-  {
-    "slug": "automating-linear-from-notion",
-    "title": "Automating Linear From Notion",
-    "summary": "A bidirectional sync engine that keeps Notion and Linear aligned by normalizing their data into shared models, reconciling meaningful changes, and preserving relationships and identity across systems.",
-    "oneLiner": "A reliable sync layer that makes Notion planning and Linear execution behave like a single system.",
-    "publishedAt": "2026-05-18",
-    "updatedAt": "2026-03-25",
-    "series": "Notion as a Source of Truth",
-    "tags": [
-      "API Integration",
-      "Automation",
-      "Linear",
-      "Notion",
-      "Python",
-      "State Management",
-      "Systems Design"
-    ],
-    "projectIds": [
-      "304aec94-4d3c-8029-a1b1-ea0f92487137"
-    ],
-    "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/articles/automating-linear-from-notion/index.md",
-    "href": "/articles/automating-linear-from-notion",
-    "coverImage": "/articles/automating-linear-from-notion/images/Cover-v7c8196c8.png"
   }
 ]

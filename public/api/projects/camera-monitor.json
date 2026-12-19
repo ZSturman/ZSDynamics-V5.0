@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.632159+00:00",
+  "generated_at": "2026-12-19T11:53:20.848188+00:00",
   "data": {
     "id": "9cb88592-7541-5a7e-9cd0-3e103ee2e481",
     "slug": "camera-monitor",
@@ -35,8 +35,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail-v40161c6b.svg",
-      "icon": "images/app-icon-v5cda8948.png",
+      "thumbnail": "images/thumbnail-v2a77f1f5.svg",
+      "icon": "images/app-icon-v5f7deb47.png",
       "hero": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-v0d64c9db-optimized.webp"
     },
     "assets": [

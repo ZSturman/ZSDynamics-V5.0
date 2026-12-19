@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.252066+00:00",
+  "generated_at": "2026-12-19T11:53:20.847541+00:00",
   "data": {
     "id": "3fad34b4-d2bb-5b67-a13f-db9aa05923c2",
     "slug": "analyze-speech",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.247413+00:00",
+  "generated_at": "2026-12-19T11:53:20.844202+00:00",
   "data": {
     "id": "306aec94-4d3c-80c9-a6d4-f6362f15b981",
     "slug": "mass-and-time",
@@ -34,9 +34,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v883f5d67.png",
       "hero": "hero-v4cdc0219.png",
       "icon": "icon-v341d5585.png",
-      "thumbnail": "thumbnail-v883f5d67.png",
       "banner": "banner-vfb6e0e48.png"
     },
     "resources": [

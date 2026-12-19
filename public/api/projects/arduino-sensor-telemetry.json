@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.252236+00:00",
+  "generated_at": "2026-12-19T11:53:20.847652+00:00",
   "data": {
     "id": "d5cbd61c-a773-534f-8f22-19d9fa93c1e0",
     "slug": "arduino-sensor-telemetry",

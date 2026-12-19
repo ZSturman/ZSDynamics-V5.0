@@ -33,10 +33,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-vbbba315d.png",
-      "poster": "poster-vb24545ba.png",
-      "icon": "icon-vc0b96343.png",
       "thumbnail": "thumbnail-vfe3a30ff.png",
+      "hero": "hero-vbbba315d.png",
+      "icon": "icon-vc0b96343.png",
+      "poster": "poster-vb24545ba.png",
       "banner": "banner-v6ff4cf62.png"
     },
     "resources": [
@@ -94,17 +94,16 @@
         "title": "Hue Light Control",
         "entry": "Hue Light Control",
         "url": "https://app.notion.com/p/Hue-Light-Control-3f5aec944d3c81909800f00764a9689f",
-        "startTime": "2026-10-10T09:58:00.000+00:00",
-        "endTime": "2026-10-10T10:33:00.000+00:00",
+        "startTime": "2026-10-10T21:43:00.000+00:00",
+        "endTime": "2026-10-10T22:13:00.000+00:00",
         "date": "2026-10-10",
         "sessionType": [
-          "Build",
-          "Organizing"
+          "Build"
         ],
-        "whatHappened": "Worked on the Hue Light Control project, specifically within the docs workspace. Used ChatGPT, Finder, SecurityAgent, and Xcode. Changed 4 files.",
+        "whatHappened": "Worked on the Hue Light Control project using Better Workspace, ChatGPT, ChatGPT Classic, and Code in the /Users/zacharysturman/Workspace/Projects/Hue Light Control workspace.",
         "problems": null,
         "nextStep": null,
-        "durationMinutes": 35
+        "durationMinutes": 30
       },
       {
         "id": "3f5aec94-4d3c-8134-8001-e09c001d2423",
@@ -126,6 +125,10 @@
     ],
     "articles": [],
     "folderName": "hue_light_control_3f5aec94-4d3c-8116-99d5-c9752bb4af87",
+    "readme": {
+      "content": "# Hue Light Control\n\nA physical Philips Hue controller built with an ESP32, rotary encoder, and OLED display.\n\n**Status: Working hardware prototype · Phone and USB setup · ESP32 / PlatformIO**\n\n**[Install the firmware from your browser](https://zsturman.github.io/Hue-Light-Control/)** (desktop Chrome or Edge) · [Setup and error-code help](https://hue-light-control.pages.dev/) · [Firmware releases](https://github.com/ZSturman/Hue-Light-Control/releases)\n\n![Hue Light Control technical illustration](https://raw.githubusercontent.com/ZSturman/Hue-Light-Control/main/docs/images/hero.png)\n\n*Technical illustration of the documented components; the screen and component arrangement are illustrative.*\n\nA physical dimmer for your choice of Philips Hue rooms, zones, or individual lights, built from an ESP32, a rotary encoder with a push button, and a 128×64 SSD1306 OLED. Lighting commands travel directly to your Hue bridge over the local network. Bridge discovery uses mDNS first and can fall back to Philips' internet discovery service.\n\n[Source and setup](https://github.com/ZSturman/Hue-Light-Control) · [Portfolio](https://zacharysturman.com/projects/hue-light-control) · [Project in Notion](https://app.notion.com/p/3f5aec944d3c811699d5c9752bb4af87) · [Portfolio assets and validation](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/PORTFOLIO.md)\n\n## Why it exists\n\nEveryday room lighting benefits from a control you can find by touch. This controller makes brightness and on/off available on one knob, with an OLED that explains the current state and any connection problems. Firmware keeps physical input and rendering separate from network requests, and includes diagnostics and recovery on the device itself.\n\n## Features\n\n- Phone setup: scan the Connect Wi-Fi QR, enter home Wi-Fi, pair Hue, and choose rooms/lights.\n- Offline device diagnostics and a free public help page with error-code troubleshooting.\n- Computer/USB setup remains available as a fallback.\n- Saved device configuration; no credential editing or firmware rebuild needed by owners.\n- Turn to dim, tap to switch, and hold to enter settings.\n- Responsive input and display loop with a separate network task.\n- Local HTTPS lighting control, reused connections, and paced brightness updates.\n- On-device health, encoder, I2C, screen, and connection diagnostics.\n- Wi-Fi reconnects, bridge rediscovery, persistent settings, and watchdog recovery.\n\n## Demo flow\n\nWith the controller configured and connected, tap to turn the room on, turn the knob to adjust brightness, then hold for two seconds and release to inspect **Status & help**. Return to the main screen and tap to turn it off. Physical operation is reported complete by the builder; see the validation record for checks performed during portfolio packaging.\n\n| Action | What it does |\n| --- | --- |\n| **Turn** | Brightness up / down |\n| **Tap** | Room on / off |\n| **Hold 2 s, then let go** | Open **Settings** |\n| **Hold 6 s, then let go** | Restart the device |\n| **Hold while plugging in** | Boot straight into Settings (recovery) |\n\nHolding for more than about a second switches the screen to a countdown that always says what letting go will do: *cancel*, then *Settings*, then *Restart*. Turning the knob while holding cancels.\n\nThe header's right corner shows `OK` when everything works. If something is wrong it shows a short tag (`WIFI`, `HUE`, `AUTH`, …), and the bottom line alternates between the exact problem and *\"Hold 2s for help\"*.\n\n---\n\n## Hardware\n\n![Documented wiring and lighting architecture](https://raw.githubusercontent.com/ZSturman/Hue-Light-Control/main/docs/images/wiring.png)\n\n| Part | ESP32 pin |\n| --- | --- |\n| OLED SDA | GPIO 23 |\n| OLED SCL | GPIO 18 |\n| OLED VCC / GND | 3V3 / GND |\n| Encoder button (SW) | GPIO 19 |\n| Encoder CLK (A) | GPIO 21 |\n| Encoder DT (B) | GPIO 22 |\n| Encoder + / GND | 3V3 / GND |\n\nAll encoder pins use the ESP32's internal pull-ups. Pins are defined in [`include/config.h`](https://github.com/ZSturman/Hue-Light-Control/blob/main/include/config.h).\n\n**Adding hardware:** GPIO 23/18 are the I2C bus. Extra I2C sensors can share those two wires (use **Settings → I2C scan** to confirm they're seen). Avoid GPIO 0, 2, 5, 12 and 15 for buttons; they are boot-strapping pins and can stop the board from booting if they are held at the wrong level. More peripherals means more current, so see *Power* below.\n\n## Quick start\n\n**Already flashed with 2.4.3+?** Plug into wall power and scan the single **Setup** QR. It opens your device’s guided page. Enter the setup code printed on the device, follow the instructions to join its `Hue-…` Wi-Fi, then tap **I’ve joined — Continue**. Choose home Wi-Fi, pair Hue, select lights, Save, and Start controller. No second setup QR or app installation is required.\n\n**Public setup/help:** [hue-light-control.pages.dev](https://hue-light-control.pages.dev/) includes QR/manual connection instructions, typed H1 error help, and the [USB fallback](https://hue-light-control.pages.dev/usb/). The device-specific **Setup** QR opens guided onboarding with its ID prefilled; the separate **Help** QR opens troubleshooting. The public site cannot silently connect or locate a unit from its ID.\n\nFor later changes, hold the knob two seconds and choose **Phone setup & help**. The screen shows its network/password and QR views. The local page preserves the original fault and shows live diagnostics without uploading them.\n\nFor the optional desktop USB preview in this checkout:\n\n```sh\npython3 scripts/serve_setup.py\n```\n\nOpen the printed localhost URL in desktop Chrome/Edge. See the [owner’s setup guide and booklet steps](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/SETUP.md), including iPhone captive-page behavior and manual fallbacks. Preflashed units use a private per-device Setup label; [the build guide explains label generation](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/BUILD.md#device-labels-and-booklets).\n\n**Building your own?** Follow the [parts, wiring, flashing, and verification guide](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/BUILD.md). After installing PlatformIO:\n\n```sh\npio run -e esp32dev-setup -t upload\n```\n\nThe generic build excludes `.env`, even if one exists on the builder's computer. Existing personal builds can continue using `.env` with `pio run -e esp32dev -t upload`; [advanced configuration](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/BUILD.md#optional-advanced-configuration) explains this fallback. USB-saved configuration takes priority.\n\n### Requirements and selection behavior\n\n- Classic ESP32 development board, encoder, SSD1306 OLED, USB data cable, and stable USB power.\n- A Hue Bridge with working dimmable lights and a reachable 2.4 GHz Wi-Fi network. Bluetooth-only bulbs, multiple bridges, captive portals, and enterprise Wi-Fi are unsupported.\n- iPhone/Android browser for phone setup, with confirmation to join the controller’s temporary Wi-Fi. Desktop Chrome/Edge and a USB driver may be needed for the optional USB fallback.\n- One selected room/zone uses its existing Hue group. Multiple rooms or individual lights use a separate group containing a deduplicated snapshot of up to 64 lights. Existing rooms are preserved. Rerun setup after changing membership in a combined selection.\n\n**Enclosures:** 3D-printable breadboard and perfboard cases are coming after the hardware is soldered and the cases are designed. No case model is available yet.\n\n**Power:** USB wall power is supported. USB-C depends on the chosen board's connector. Battery power/charging and a battery-friendly design are future work; this firmware currently keeps Wi-Fi active for responsive control.\n\n---\n\n## Settings screen\n\nHold the button for 2 seconds and let go. Inside Settings: **turn** to move, **press** to select, **hold 1 s** to go back. Settings closes itself after 2 minutes idle.\n\nThe layout is built for the common two-colour 0.96\" OLED: titles stay inside the yellow top band (rows 0–15) and everything else sits in the blue area below it.\n\n### Main menu\n\n| Item | Use it for |\n| --- | --- |\n| **Status & help** | 4 pages (turn to flip): *Health* (what's wrong and how to fix it), *Wi-Fi* (signal, IP, last disconnect reason), *Bridge* (IP in use, last HTTP code, Hue error text, last success), *Device* (uptime, boots, last reset reason, memory) |\n| **Phone setup & help** | Starts the private setup hotspot. Turn/tap through network details, Connect QR, and error QR; hold one second to exit. Local diagnostics capture the original issue before setup changes connectivity. |\n| **Test & fix** | Checks Config, Wi-Fi (incl. signal), Bridge, Hue (API key + room) and Memory, showing PASS/WARN/FAIL. It also *fixes* what it can: reconnects Wi-Fi if it's down and searches for the bridge if it moved. Turn to highlight a line and see its full detail in the title |\n| **More settings** | Opens the second menu below |\n| **Exit** | Back to the light control screen |\n\n### More settings\n\n| Item | Use it for |\n| --- | --- |\n| **Flash lights** | Blinks the room once to prove the whole chain works |\n| **Reconnect Wi-Fi** | Fully power-cycles the Wi-Fi radio and reconnects |\n| **Find bridge** | Searches via mDNS, then Philips' discovery service; switches to the bridge's new IP if it moved |\n| **Knob test** | Live encoder position, presses, raw pin levels and a bad-step counter (flags noisy wiring) |\n| **I2C scan** | Lists every device on the I2C bus |\n| **Screen test** | Full white / checkerboards / outline, for dead pixels |\n| **Screen off** | Sleep timeout: 15 s, 30 s, 1 m, 5 m, Never |\n| **Contrast** | OLED contrast: Low / Med / High |\n| **Flip screen** | Rotate 180° for upside-down mounting (note: this also moves the yellow band to the bottom) |\n| **Restart** | Press twice to confirm |\n| **Factory reset** | Press twice to confirm. Clears USB configuration, display settings, and cached bridge IP. Generic builds return to setup; personal builds fall back to compiled `.env` defaults |\n| **< Back** | Back to the main menu |\n\nWi-Fi/Hue configuration, display settings, and a discovered bridge IP are saved to flash and survive power cuts. Resetting the controller does not revoke its Hue key or delete custom groups from the bridge.\n\n---\n\n## Error codes\n\n| Header | Footer message | Likely cause | What to do |\n| --- | --- | --- | --- |\n| `WIFI` | Joining Wi-Fi... | Router still booting | Wait. The device retries with backoff |\n| `WIFI` | Wi-Fi not found | SSID wrong, out of range, or 5 GHz only | Rerun phone setup; make sure 2.4 GHz is on |\n| `WIFI` | Wi-Fi rejected login | Wrong password, WPA3-only router, or very weak signal | Check the password in phone setup; use compatible WPA2/mixed mode |\n| `WIFI` | Wi-Fi dropped | Router restarted or interference | Reconnects on its own |\n| `DHCP` | No IP from router | Router's DHCP full or stuck | Restart the router |\n| `HUE` | Bridge not reachable | Bridge off, or **its IP changed** | Auto-searches after 3 failures; or run *Test & fix*. Reserve the bridge's IP in your router |\n| `AUTH` | Hue key rejected | Username deleted or bridge was reset | Pair again in phone setup |\n| `ROOM` | Room not found | Group was deleted or re-created with a new ID | Choose your lights again in phone setup |\n| `BUSY` | Bridge busy | Too many requests / bridge overloaded | Backs off automatically |\n| `HUE?` | Odd bridge reply | Unexpected HTTP or Hue error | See *Status → Bridge* for the code |\n| `MEM` | Low memory | Heap too fragmented for HTTPS | Reboots itself after 2 minutes |\n| `CFG` | Settings missing | Device not configured | Scan Connect or open Phone setup & help |\n| — | Button stuck pressed / Check button wiring | The button input has read \"pressed\" for 15 s+: SW wire shorted to GND, loose, or a faulty encoder module | Check the SW → GPIO 19 wire and the module's GND. The button is ignored until it reads released again; the knob still works |\n\n### Responsiveness\n\n- **One kept-alive connection to the bridge.** Setting up an encrypted (TLS) connection takes about 2 s on an ESP32. The firmware does it once and then reuses the connection, like the Hue phone app, so each command takes roughly 50–270 ms instead of about 2.2 s. If the bridge drops the idle connection, it is reopened in the background to reduce the chance that a press waits for a handshake.\n- **The screen updates immediately.** ON/OFF changes the moment you tap. It snaps back only if the bridge can't be reached.\n- **Brightness is sent at most every 200 ms** (`BRIGHTNESS_SEND_INTERVAL_MS`), each with a 200 ms fade, so turning the knob looks like one smooth ramp. If the bridge reports it's busy, the firmware backs off on its own.\n\n### Self-healing behaviour\n\n- **Wi-Fi:** every reconnect starts with a clean `disconnect()`. Calling `begin()` while an old attempt is still running is the cause of the well-known ESP32 \"connects only every other boot\" problem. Retries back off from 2 s to 30 s. Every 5th failure power-cycles the radio. After 20 minutes without Wi-Fi the board reboots (never while Settings is open).\n- **Bridge moved:** after 3 failed requests the device searches for the bridge via mDNS (`_hue._tcp`) and then `discovery.meethue.com`. It only switches to a bridge that accepts your username, and it saves the new IP.\n- **Hue errors:** the bridge reports most errors (bad key, missing room) as HTTP 200 with an error in the body. These are now parsed and shown, not treated as success.\n- **Stalls:** TLS handshakes time out after 5 s (the library default is 120 s). A watchdog reboots the board if the network task stops making progress for 60 s.\n- **Button presses while offline** are dropped rather than queued, so the lights never flip unexpectedly later.\n- **OLED unplugged/replugged** is detected and the panel is re-initialised.\n- The reason for every restart is shown on the boot screen and under *Status → Device*.\n\n---\n\n## Troubleshooting\n\n**`ERR`/`WIFI` after unplugging and replugging**\nThis is what this firmware's v2 rework targets. Likely causes, most likely first:\n1. *ESP32 Wi-Fi reconnect bug.* The old firmware called `WiFi.begin()` repeatedly without disconnecting first. Fixed.\n2. *Bridge got a new IP.* If the router or bridge also lost power, DHCP may have handed out a new address. It is now found automatically. To prevent it entirely, add a **DHCP reservation** for the bridge in your router.\n3. *Power dip at Wi-Fi start-up.* The radio draws current spikes when it connects. A thin or long USB cable, or a weak charger or hub port, can cause a **brownout reset**. If that happens the boot screen now says *\"Last reset: brownout\"*. Use a short, good cable and a 1 A+ supply. A 100–470 µF capacitor across 3V3/GND also helps.\n\nRun **Settings → Test & fix** first. It usually points straight at the problem, and fixes Wi-Fi/bridge issues where it can.\n\n**Signal shows \"weak\" (below −80 dBm):** move the device or router, or add a 2.4 GHz access point. Weak signal also shows up as Wi-Fi \"rejected login\" (handshake timeouts).\n\n**Knob skips or jumps:** run *Knob test*. A high \"bad\" count means bouncy contacts or a loose CLK/DT wire. A 10 nF capacitor from each of CLK and DT to GND helps.\n\n**Blank screen:** check the serial log at 115200 baud. It reports `OLED: not found at 0x3C/0x3D` if the panel isn't answering. To restart without unplugging, hold the button for 6 s and let go.\n\n**Serial log:** `pio device monitor` shows every Hue request with its HTTP code and timing, Wi-Fi disconnect reasons, and health changes.\n\n---\n\n## Project layout\n\n```\ninclude/config.h      Pins, timings, thresholds, optional .env fallbacks\nsrc/main.cpp          setup()/loop(), network watchdog\nsrc/input.*           Encoder + button (press / release with hold time)\nsrc/hue_network.*     Wi-Fi, Hue HTTPS, bridge discovery, self-test (core 0 task)\nsrc/display_ui.*      Main screen and all Settings screens\nsrc/app_state.*       Shared state, health codes, saved settings (NVS)\nsrc/connection_config.* Boot-time config and atomic NVS credential/target record\nsrc/provisioning.*    Shared USB/phone provisioning on core 0\nsrc/setup_serial.*    Compatible USB protocol and factory label export\nsrc/phone_portal.*    Private hotspot, captive DNS, token-protected HTTP jobs\nsrc/device_identity.* Durable per-device setup identity\nsrc/diagnostics.*     Original fault snapshot and local live diagnostics\nsetup/                Offline phone wizard and desktop USB fallback\nsite/                 Static public help page, error decoder, label scanner\nscripts/serve_setup.py Local preview serving only public setup files\nload_env.py           Optional .env fallback; skipped by esp32dev-setup\ndocs/BUILD.md         DIY construction and developer guide\ndocs/SETUP.md         Owner setup, booklet text, and product-readiness notes\n```\n\n## Development and validation\n\n```sh\nnode --test test/*.test.cjs\npio run -e esp32dev\npio run -e esp32dev-setup\n```\n\nThe checks cover target selection, USB/HTTP handling, and agreement between firmware/public help codes; both PlatformIO environments compile the firmware. Physical knob/OLED behavior, new bridge pairing, power-cycle persistence, and recovery still require device checks. See [the build checklist](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/BUILD.md#development-and-validation) and [current validation/next steps](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/NEXT_STEPS.md).\n\nInput sampling and display rendering stay in `loop()` on core 1. Wi-Fi, Hue requests, diagnostics, and phone/USB provisioning run on core 0. Setup replaces configuration; normal operation retains the same group-control endpoints, gestures, transition timings, pacing, and retry logic. Provisioning pauses light-control networking until save/cancel/timeout, then restarts using the chosen or previous configuration.\n\nHome Wi-Fi passwords and Hue keys are not included in setup replies, public help codes, or browser storage. Explicit USB label export returns only the separate setup-hotspot credential; generated labels stay in ignored `.private/`. They are stored in device NVS, which is not encrypted in this build. Local HTTPS retains the existing self-signed-certificate policy. See [setup architecture and release considerations](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/SETUP.md#how-it-works-and-what-remains-before-sale).\n\n## Planned additions\n\n- A mode button to switch between brightness and color/scene control. Current turn/tap/hold behavior remains as documented above.\n- A second rotary encoder, with each knob assigned to a different room or light selection. Current firmware supports one knob/target group.\n- Battery hardware, charging/regulation, and measured battery-life/power optimization. No battery runtime is promised for the present always-connected design.\n- 3D-printable breadboard and perfboard enclosures once soldering and case design are complete.\n- Release firmware packaging/update instructions, further novice-user/mobile testing, and production hardware/USB-driver validation.\n\nThe public page uses **Cloudflare Pages Free**, a free `pages.dev` address, static assets only, and no Functions/database or paid resources. See [publishing instructions](https://github.com/ZSturman/Hue-Light-Control/blob/main/docs/HOSTING.md).\n\n## Use, modify, and contribute\n\nThe project is [MIT licensed](https://github.com/ZSturman/Hue-Light-Control/blob/main/LICENSE). Build your own, change the firmware, reuse the code, or share improvements; retain the license notice. For contributions, describe the wiring/board used, build results, and any device tests. Keep credentials and generated build files out of commits. Philips Hue is a third-party product; this project is an independent hardware prototype.",
+      "sourceUrl": "https://github.com/ZSturman/Hue-Light-Control/blob/main/README.md"
+    },
     "disciplines": [
       "hardware",
       "software"
@@ -191,9 +194,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumb-v63cbf564.png",
       "hero": "hero-v2cf9bea8.png",
       "icon": "icon-v2eb64f1c.png",
-      "thumbnail": "thumb-v63cbf564.png",
       "banner": "banner-v1decfc20.png"
     },
     "resources": [
@@ -301,10 +304,10 @@
     "description": "Transactions records shared expenses, requests, approvals, disputes and settlements between people. Native Expo/React Native clients share Firebase Authentication and Firestore records with the Next.js web app. iOS 1.0.0 (1), Transactions: Shared Ledger, is publicly available on the App Store. Android store publication remains deferred. CSV import/export and native sharing keep records portable. Transactions records obligations; it does not transfer money or connect to bank accounts.",
     "story": "",
     "images": {
-      "hero": "hero-v08901c82.png",
-      "poster": "09FF3610-4CA7-4894-8C9B-295FC7D624AD-vcc491dcb.png",
-      "icon": "icon-v1fca5d64.png",
       "thumbnail": "thumb-vae28541b.png",
+      "hero": "hero-v08901c82.png",
+      "icon": "icon-v1fca5d64.png",
+      "poster": "09FF3610-4CA7-4894-8C9B-295FC7D624AD-vcc491dcb.png",
       "banner": "banner-v8ae56af7.png"
     },
     "resources": [
@@ -455,9 +458,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumb-vc5321058.png",
       "hero": "hero-v6a3aae24.png",
       "icon": "icon-v22e63988.png",
-      "thumbnail": "thumb-vc5321058.png",
       "banner": "banner-vee770774.png"
     },
     "resources": [
@@ -513,9 +516,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumb-v1518d8fa.png",
       "hero": "hero-v2714baf9.png",
       "icon": "icon-v35056c7c.png",
-      "thumbnail": "thumb-v1518d8fa.png",
       "banner": "banner-vfb6ed6d6.png"
     },
     "resources": [
@@ -596,7 +599,8 @@
       "Drama",
       "Satire",
       "Friendship",
-      "Dark"
+      "Dark",
+      "Film"
     ],
     "mediums": [],
     "genres": [],
@@ -605,8 +609,8 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v57930c14.png",
       "thumbnail": "thumb-v331b75ac.png",
+      "hero": "hero-v57930c14.png",
       "banner": "banner-v0308b16e.png"
     },
     "resources": [],
@@ -657,10 +661,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-vad7d2c5b.png",
-      "poster": "poster-vf6608b53.png",
-      "icon": "icon-v99ba28c3.png",
       "thumbnail": "thumbnail-vb2a5511e.png",
+      "hero": "hero-vad7d2c5b.png",
+      "icon": "icon-v99ba28c3.png",
+      "poster": "poster-vf6608b53.png",
       "banner": "banner-ve5320bb4.png"
     },
     "resources": [
@@ -730,9 +734,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v5bcd223d.png",
       "hero": "hero-v053d5d30.png",
       "poster": "poster-vde415b12.png",
-      "thumbnail": "thumbnail-v5bcd223d.png",
       "banner": "banner-v4c6ad65a.png"
     },
     "resources": [],
@@ -784,7 +788,9 @@
       "Assessment",
       "Personal",
       "Health",
-      "Mental"
+      "Mental",
+      "Psychology",
+      "Games"
     ],
     "mediums": [],
     "genres": [],
@@ -793,10 +799,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-ve9166e8a.png",
-      "poster": "poster-v9753506e.png",
-      "icon": "icon-v69145cc8.png",
       "thumbnail": "thumbnail-v3f780a23.png",
+      "hero": "hero-ve9166e8a.png",
+      "icon": "icon-v69145cc8.png",
+      "poster": "poster-v9753506e.png",
       "banner": "banner-vf23f2b32.png"
     },
     "resources": [
@@ -856,7 +862,9 @@
     "tags": [
       "Chat bot",
       "Social",
-      "Psychology"
+      "Psychology",
+      "AI",
+      "Assessment"
     ],
     "mediums": [],
     "genres": [],
@@ -865,10 +873,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v1bfa8976.png",
-      "poster": "poster-vbd23d2ac.png",
-      "icon": "icon-ve8d35ab1.png",
       "thumbnail": "thumbnail-v37379ea6.png",
+      "hero": "hero-v1bfa8976.png",
+      "icon": "icon-ve8d35ab1.png",
+      "poster": "poster-vbd23d2ac.png",
       "banner": "banner-v0c278750.png"
     },
     "resources": [
@@ -930,7 +938,8 @@
       "Model comparison",
       "Prompt review",
       "AI",
-      "Bias auditing"
+      "Bias auditing",
+      "Research"
     ],
     "mediums": [],
     "genres": [],
@@ -939,8 +948,8 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v5dfe394e.png",
       "thumbnail": "thumbnail-vde739b4e.png",
+      "hero": "hero-v5dfe394e.png",
       "banner": "banner-v92c3ea56.png"
     },
     "resources": [
@@ -1003,7 +1012,10 @@
       "Machine Learning",
       "Location-first",
       "Inspectable memory",
-      "Computer Vision"
+      "Computer Vision",
+      "Cognition",
+      "Developer Tools",
+      "Research"
     ],
     "mediums": [],
     "genres": [],
@@ -1012,9 +1024,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v74357d4a.png",
       "hero": "hero-vca0f8e24.png",
       "icon": "icon-v430b1f66.png",
-      "thumbnail": "thumbnail-v74357d4a.png",
       "banner": "banner-v244fa4a0.png"
     },
     "resources": [
@@ -1089,7 +1101,10 @@
       "Telemetry",
       "Psychology",
       "Happiness",
-      "Reflection"
+      "Reflection",
+      "Productivity",
+      "Personal",
+      "Data Analytics"
     ],
     "mediums": [],
     "genres": [],
@@ -1098,9 +1113,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-vb8ff9568.png",
       "hero": "hero-v755e53d3.png",
       "poster": "poster-v427abc66.png",
-      "thumbnail": "thumbnail-vb8ff9568.png",
       "banner": "banner-v9f989cd5.png"
     },
     "resources": [
@@ -1171,9 +1186,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v8607178e.png",
       "hero": "hero-v4333765e.png",
       "icon": "icon-v62c99465.png",
-      "thumbnail": "thumbnail-v8607178e.png",
       "banner": "banner-v069e4c83.png"
     },
     "resources": [
@@ -1232,7 +1247,8 @@
     "isPublic": true,
     "tags": [
       "macOS",
-      "Productivity"
+      "Productivity",
+      "Organization"
     ],
     "mediums": [],
     "genres": [],
@@ -1241,9 +1257,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v21b9aaa2.png",
       "hero": "Ope_Hero-v6a083049.png",
       "icon": "AppIcon-v84f4f04c.png",
-      "thumbnail": "thumbnail-v21b9aaa2.png",
       "banner": "Concept_art_with_Logo-v6ae655ea.jpeg"
     },
     "resources": [
@@ -1291,7 +1307,7 @@
     ],
     "folderName": "folio_324aec94-4d3c-8068-a8a7-ed6d1d4d1790",
     "readme": {
-      "content": "# Folio Archive\n\n![Folio app icon](https://raw.githubusercontent.com/ZSturman/Folio-Studio/main/Reference/AppIcon/AppIcon.png)\n\nThis repository is an archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.\n\nThe important thing to know is that this is not a neat release train. It is closer to a shelf of short stories with a family resemblance. Some branches are polished enough to run. Some are prototypes that taught a single lesson. Some are abandoned sketches that still explain why the later work looks the way it does.\n\nDates are approximate when they come from filesystem timestamps instead of Git history. The full narrative source is in [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md).\n\nThe current visual identity for the project lives in [Reference/AppIcon/AppIcon-v84f4f04c.png](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/AppIcon/AppIcon.png), which is included here so the repo front page has a clear visual anchor instead of reading like a raw filesystem dump.\n\n## Start Here\n\n| If you want to... | Go here |\n| --- | --- |\n| Understand the overall arc | [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) |\n| See the organization system of the repo | [Current/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md), [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md), [Experiments/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md) |\n| Open the most complete app | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| Explore the historical branches | [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md) |\n| Browse supporting assets and legacy workspace material | [Reference/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md) |\n\n## Organization System\n\nEvery major branch in this repository follows the same documentation pattern.\n\n- `Dates`: the span of time the branch seems to belong to.\n- `Status`: active, archived, prototype, abandoned, spike, or reference-only.\n- `Question`: the problem that branch was trying to answer.\n- `What survives here`: the code, notes, or assets that still matter.\n- `What it led to`: the next branch, if one exists.\n\nAt the repo level, the structure is intentionally simple.\n\n- [Current](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md): the most complete product path.\n- [Archive](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md): historical versions, concept families, and abandoned attempts.\n- [Experiments](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md): side branches and spikes that mattered enough to keep.\n- [Reference](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md): app icons, setup captures, and legacy workspace material.\n- [docs](https://github.com/ZSturman/Folio-Studio/blob/main/docs/README.md): long-form narrative and archive notes.\n\n## Map Of The Archive\n\n| Storyline | Dates | Status | What it is | Read more |\n| --- | --- | --- | --- | --- |\n| Current Folio Studio | Nov 2025 to Mar 2026 | Active snapshot | The clearest, most complete macOS document-based portfolio editor in the archive | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| IdeasApp | Sep 2025 to Oct 2025 | Archived prototype | Idea capture, triage, and project scaffolding separated from long-term project management | [Archive/IdeasApp/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/IdeasApp/README.md) |\n| OPE Metadata Systems | Sep 2022 to Jan 2026 | Archived concept family | The broadest thinking branch: wireframes, notes, filesystem-first organizers, and schema experiments | [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md) |\n| Obsidian Project Management App | Jul 2024 to Sep 2024 | Abandoned prototype | A Tauri desktop attempt to bridge local projects, ideas, and markdown tools like Obsidian | [Archive/Obsidian-Project-Management-App/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/Obsidian-Project-Management-App/README.md) |\n| PortfolioEditor | Oct 2025 to Dec 2025 | Archived prototype | A simpler document-based JSON editor that narrowed the scope before current Folio | [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) |\n| RPOVault | Oct 2025 to Dec 2025 | Archived spike | A very small SwiftUI and SwiftData experiment kept as context rather than as a product | [Experiments/RPOVault/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/RPOVault/README.md) |\n\n## How To Read This Repo\n\nIf you want the shortest path, start with [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) and then jump backward into [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) and [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md).\n\nIf you want the full story, read [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) and then use the README files in each branch as chapter cards for the surviving folders.\n\nIf you are here for technical context more than narrative, the most useful branches are current Folio, PortfolioEditor, Portfolio Organizer, and the browser editor in the OPE family.",
+      "content": "# Folio Archive\n\n![Folio app icon](https://raw.githubusercontent.com/ZSturman/Folio-Studio/main/Reference/AppIcon/AppIcon.png)\n\nThis repository is an archive of related but independent attempts to solve the same personal problem: how to keep projects, ideas, media, metadata, references, and portfolio material in one system without losing the shape of the work.\n\nThe important thing to know is that this is not a neat release train. It is closer to a shelf of short stories with a family resemblance. Some branches are polished enough to run. Some are prototypes that taught a single lesson. Some are abandoned sketches that still explain why the later work looks the way it does.\n\nDates are approximate when they come from filesystem timestamps instead of Git history. The full narrative source is in [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md).\n\nThe current visual identity for the project lives in [Reference/AppIcon/AppIcon.png](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/AppIcon/AppIcon.png), which is included here so the repo front page has a clear visual anchor instead of reading like a raw filesystem dump.\n\n## Start Here\n\n| If you want to... | Go here |\n| --- | --- |\n| Understand the overall arc | [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) |\n| See the organization system of the repo | [Current/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md), [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md), [Experiments/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md) |\n| Open the most complete app | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| Explore the historical branches | [Archive/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md) |\n| Browse supporting assets and legacy workspace material | [Reference/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md) |\n\n## Organization System\n\nEvery major branch in this repository follows the same documentation pattern.\n\n- `Dates`: the span of time the branch seems to belong to.\n- `Status`: active, archived, prototype, abandoned, spike, or reference-only.\n- `Question`: the problem that branch was trying to answer.\n- `What survives here`: the code, notes, or assets that still matter.\n- `What it led to`: the next branch, if one exists.\n\nAt the repo level, the structure is intentionally simple.\n\n- [Current](https://github.com/ZSturman/Folio-Studio/blob/main/Current/README.md): the most complete product path.\n- [Archive](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/README.md): historical versions, concept families, and abandoned attempts.\n- [Experiments](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/README.md): side branches and spikes that mattered enough to keep.\n- [Reference](https://github.com/ZSturman/Folio-Studio/blob/main/Reference/README.md): app icons, setup captures, and legacy workspace material.\n- [docs](https://github.com/ZSturman/Folio-Studio/blob/main/docs/README.md): long-form narrative and archive notes.\n\n## Map Of The Archive\n\n| Storyline | Dates | Status | What it is | Read more |\n| --- | --- | --- | --- | --- |\n| Current Folio Studio | Nov 2025 to Mar 2026 | Active snapshot | The clearest, most complete macOS document-based portfolio editor in the archive | [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) |\n| IdeasApp | Sep 2025 to Oct 2025 | Archived prototype | Idea capture, triage, and project scaffolding separated from long-term project management | [Archive/IdeasApp/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/IdeasApp/README.md) |\n| OPE Metadata Systems | Sep 2022 to Jan 2026 | Archived concept family | The broadest thinking branch: wireframes, notes, filesystem-first organizers, and schema experiments | [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md) |\n| Obsidian Project Management App | Jul 2024 to Sep 2024 | Abandoned prototype | A Tauri desktop attempt to bridge local projects, ideas, and markdown tools like Obsidian | [Archive/Obsidian-Project-Management-App/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/Obsidian-Project-Management-App/README.md) |\n| PortfolioEditor | Oct 2025 to Dec 2025 | Archived prototype | A simpler document-based JSON editor that narrowed the scope before current Folio | [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) |\n| RPOVault | Oct 2025 to Dec 2025 | Archived spike | A very small SwiftUI and SwiftData experiment kept as context rather than as a product | [Experiments/RPOVault/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Experiments/RPOVault/README.md) |\n\n## How To Read This Repo\n\nIf you want the shortest path, start with [Current/FolioStudio/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Current/FolioStudio/README.md) and then jump backward into [Archive/PortfolioEditor/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/PortfolioEditor/README.md) and [Archive/OPE-Metadata-Systems/README.md](https://github.com/ZSturman/Folio-Studio/blob/main/Archive/OPE-Metadata-Systems/README.md).\n\nIf you want the full story, read [docs/HISTORY.md](https://github.com/ZSturman/Folio-Studio/blob/main/docs/HISTORY.md) and then use the README files in each branch as chapter cards for the surviving folders.\n\nIf you are here for technical context more than narrative, the most useful branches are current Folio, PortfolioEditor, Portfolio Organizer, and the browser editor in the OPE family.\n\n## License\n\nThe original code and documentation in this repository are released under the [MIT License](https://github.com/ZSturman/Folio-Studio/blob/main/LICENSE). Third-party material keeps its own terms: npm, Cargo and Swift dependencies listed in the archived projects' lockfiles are installed separately under their own licenses, the default Tauri application icons in `Archive/Obsidian-Project-Management-App` come from the Tauri project template (MIT/Apache-2.0), and Apple product names and badges shown in reference screenshots are trademarks of Apple Inc.",
       "sourceUrl": "https://github.com/ZSturman/Folio-Studio/blob/main/README.md"
     },
     "portfolioCategory": "released"
@@ -1317,7 +1333,8 @@
       "Screenwriting",
       "Comedy",
       "Sitcom",
-      "Roommates"
+      "Roommates",
+      "Film"
     ],
     "mediums": [],
     "genres": [],
@@ -1326,8 +1343,8 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-vb7cca276.png",
       "thumbnail": "thumb-v6644cafc.png",
+      "hero": "hero-vb7cca276.png",
       "banner": "bannner-va55e60ba.png"
     },
     "resources": [],
@@ -1412,9 +1429,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v883f5d67.png",
       "hero": "hero-v4cdc0219.png",
       "icon": "icon-v341d5585.png",
-      "thumbnail": "thumbnail-v883f5d67.png",
       "banner": "banner-vfb6e0e48.png"
     },
     "resources": [
@@ -1550,9 +1567,9 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster-v2d7ee26d.gif",
-      "icon": "logo-vb1da3d10.png",
       "thumbnail": "thumbnail-vd3a3c217.png",
+      "icon": "logo-vb1da3d10.png",
+      "poster": "poster-v2d7ee26d.gif",
       "banner": "banner-vd2d28625.png"
     },
     "resources": [
@@ -1625,7 +1642,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
                   "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-                  "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06-optimized.webp",
+                  "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-v88958d1a-optimized.webp",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1647,7 +1664,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V4.0",
                 "description": "Cross-Platform Development | Responsive and Mobile-First User Interfaces | Scalable Backend Architectures with Robust APIs | Real-Time Data Processing",
-                "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-vdb8f9b06-optimized.webp",
+                "image": "/projects/zsdynamics_40_306aec94-4d3c-807e-a7ef-db0aa63a2ec7/previews/zsturman.github.io-bde3e5bc6f2e-v88958d1a-optimized.webp",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1789,7 +1806,7 @@
                   "siteName": "Zsturman Github Io",
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-                  "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c-optimized.webp",
+                  "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-v2dcd05fb-optimized.webp",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1810,7 +1827,7 @@
                 "siteName": "Zsturman Github Io",
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V1.1",
-                "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-veb61086c-optimized.webp",
+                "image": "/projects/zsdynamics_11_306aec94-4d3c-80ff-a96a-c3c51900e249/previews/zsturman.github.io-ee7e4a65aa78-v2dcd05fb-optimized.webp",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1836,7 +1853,7 @@
                   "hostname": "zsturman.github.io",
                   "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
                   "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-                  "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0-optimized.webp",
+                  "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v60fa4f1e-optimized.webp",
                   "imageSource": "capture"
                 },
                 "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1858,7 +1875,7 @@
                 "hostname": "zsturman.github.io",
                 "displayUrl": "zsturman.github.io/ZSDynamics-V1.0",
                 "description": "Explore my data science portfolio, showcasing projects in machine learning, data visualization, and analytics. Learn how I leverage data-driven insights to solve real-world problems.",
-                "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v359bdce0-optimized.webp",
+                "image": "/projects/zsdynamics_10_306aec94-4d3c-803d-8230-fe06337c4a51/previews/zsturman.github.io-a017dada2068-v60fa4f1e-optimized.webp",
                 "imageSource": "capture"
               },
               "iconUrl": "/icons/favicons/zsturman.github.io.png"
@@ -1926,9 +1943,9 @@
     "description": "ChewSense combines guided iPhone capture, local computer vision, human review on Mac and motion-model evaluation. The public Collect app records evidence; Live is an experimental detector. A November 10 validity study found that motion distinguishes chewing from pauses within held-out meals for one wearer, with evaluation grouped by sitting. A frozen detector also found both chewing bouts in one later recording. Talking, gum, drinking, soft food and other wearers remain open tests. An identified resampling issue may shift Live’s false-alarm rate; the study did not replace the bundled detector. Recordings can reach the Mac directly or through a temporary, phone-encrypted home-server mailbox.",
     "story": "",
     "images": {
-      "poster": "poster-v683067fa.png",
-      "icon": "thumbnail-vc308a05a.png",
       "thumbnail": "thumbnail-vc308a05a.png",
+      "icon": "thumbnail-vc308a05a.png",
+      "poster": "poster-v683067fa.png",
       "banner": "banner-v44232192.png"
     },
     "resources": [
@@ -2061,7 +2078,9 @@
       "web",
       "Firebase",
       "Next.js",
-      "React"
+      "React",
+      "Career",
+      "Social"
     ],
     "mediums": [],
     "genres": [],
@@ -2070,8 +2089,8 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "Celestial Hands Holding Heart-v22766d56.png",
       "thumbnail": "thumbnail-v7c59c13d.png",
+      "icon": "Celestial Hands Holding Heart-v22766d56.png",
       "banner": "Collaborative Effort with Green Ball-v93f53c54.png"
     },
     "resources": [
@@ -2152,7 +2171,10 @@
       "Firebase",
       "Computer Vision",
       "Machine Learning",
-      "Mobile"
+      "Mobile",
+      "Animals",
+      "Social",
+      "iOS"
     ],
     "mediums": [],
     "genres": [],
@@ -2161,9 +2183,9 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster-vf4160d23.png",
-      "icon": "icon-v88fd36e2.svg",
       "thumbnail": "thumbnail-v58d7ffc4.png",
+      "icon": "icon-v88fd36e2.svg",
+      "poster": "poster-vf4160d23.png",
       "banner": "banner-v1f654643.png"
     },
     "resources": [
@@ -2231,9 +2253,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-vd6c289df.png",
       "hero": "queueExample-v47549281.png",
       "poster": "poster-ve2c1d26e.gif",
-      "thumbnail": "thumbnail-vd6c289df.png",
       "banner": "banner-vb66bbc98.gif"
     },
     "resources": [
@@ -2292,7 +2314,8 @@
     "isPublic": true,
     "tags": [
       "Adult Animation",
-      "Comedy"
+      "Comedy",
+      "Film"
     ],
     "mediums": [],
     "genres": [],
@@ -2301,9 +2324,9 @@
     "description": "",
     "story": "",
     "images": {
-      "poster": "poster-ve34f6144.tiff",
-      "icon": "thumbnail-vccb5a5d4.tiff",
       "thumbnail": "thumbnail-vccb5a5d4.tiff",
+      "icon": "thumbnail-vccb5a5d4.tiff",
+      "poster": "poster-ve34f6144.tiff",
       "banner": "banner-vceb6eb39.png"
     },
     "resources": [],
@@ -2342,9 +2365,9 @@
     "subtitle": "",
     "summary": "This collection brings together a range of animations produced across different periods, tools, and creative goals. It includes 3D models and scenes developed in Blender alongside 2D animations focused on timing, clarity, and visual communication. Some works are polished and complete, while others function more as studies—short explorations of movement, structure, or technique. Together, they show how ideas evolve when approached through different dimensions and constraints. The collection is intended for viewers interested in process as much as outcome, offering a clear look at how visual ideas are tested, refined, and sometimes left intentionally unresolved.",
     "oneLiner": "An archive of motion experiments, and finished pieces across 2D and 3D.",
-    "domain": "Artistic",
-    "category": "Animation",
-    "status": "Maintained",
+    "domain": "Collection",
+    "category": "Art",
+    "status": "Active",
     "phase": "Maintenance",
     "featured": false,
     "createdAt": "2020-12-28",
@@ -2364,8 +2387,8 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "icon-v6d343266.png",
       "thumbnail": "collection thumbnail-v427586dc.png",
+      "icon": "icon-v6d343266.png",
       "banner": "banner-vbdebce0e.png"
     },
     "resources": [
@@ -2517,7 +2540,8 @@
       "Art",
       "Illustration",
       "History",
-      "Science"
+      "Science",
+      "Learning"
     ],
     "mediums": [],
     "genres": [],
@@ -2526,8 +2550,8 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "banner-v27f3769f.png",
       "thumbnail": "thumbnail-v7872c272.png",
+      "icon": "banner-v27f3769f.png",
       "banner": "banner-v27f3769f.png"
     },
     "resources": [
@@ -2795,7 +2819,8 @@
       "Story",
       "Loss",
       "Family",
-      "Getting Old"
+      "Getting Old",
+      "Film"
     ],
     "mediums": [],
     "genres": [],
@@ -2804,8 +2829,8 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v5a0cb17c.png",
       "thumbnail": "E4690E5D-3901-4E26-A237-8AA0FF26EE76-vf6386a00.png",
+      "hero": "hero-v5a0cb17c.png",
       "banner": "banner-v6de7fa66.png"
     },
     "resources": [],
@@ -2875,8 +2900,8 @@
     "description": "",
     "story": "",
     "images": {
-      "icon": "thumbnail-ve957686b.png",
       "thumbnail": "thumbnail-ve957686b.png",
+      "icon": "thumbnail-ve957686b.png",
       "banner": "banner-vea3f731c.png"
     },
     "resources": [
@@ -2917,7 +2942,7 @@
     "articles": [],
     "folderName": "mediledger_306aec94-4d3c-800f-8fd6-c80ad845b5df",
     "readme": {
-      "content": "# MediLedger\n\nA **widget-first** iOS medication tracking app built with SwiftUI and WidgetKit. MediLedger helps you manage prescriptions and supplements with powerful home screen widgets for quick medication logging and at-a-glance tracking.\n\n## Features\n\n### 🎯 Widget-First Design\n- **Interactive Home Screen Widgets**: Take medications, log half-doses, and refill prescriptions directly from your home screen\n- **Customizable Widget Displays**: Choose from 15+ different data displays (pills remaining, daily average, streak tracking, etc.)\n- **Real-Time Updates**: Widgets automatically update to reflect your latest medication intake\n\n### 💊 Medication Management\n- **Dual Medication Types**:\n  - **Prescription**: Full refill tracking, days supply calculation, pharmacy information\n  - **Non-Prescription**: Supplements, OTC medications, serving sizes, expiration dates\n- **Flexible Dosing**: Log full doses, half doses, or custom amounts\n- **Smart Tracking**: Automatic pill count updates, mg/dose tracking, and supply calculations\n\n### 📊 Goal Tracking & Adherence\n- **Intake Goals**: Set daily, weekly, or monthly adherence goals\n- **Streak Tracking**: Monitor consecutive days of meeting your goals\n- **Progress Monitoring**: Real-time progress bars and completion tracking\n- **Specific Day Targeting**: Set goals for specific days of the week\n\n### 📈 Analytics & Insights\n- **7-Day Averages**: Track daily intake patterns over the past week\n- **Refill Analytics**: Monitor average daily usage since last refill\n- **Weekly Totals**: See cumulative intake for the current week\n- **Historical Logs**: Complete medication history with timestamps\n\n### 📤 Data Export\n- **CSV Export**: Export medication logs for medical records or analysis\n- **JSON Export**: Machine-readable format for data portability\n- **Per-Medication or All**: Export individual medication logs or complete history\n\n## Technical Stack\n\n- **SwiftUI** & **SwiftData**: Modern Apple frameworks for UI and data persistence\n- **WidgetKit**: Interactive home screen widgets with App Intents\n- **AppIntents**: Deep integration for Siri shortcuts and widget actions\n- **Swift 5.0**: Type-safe, modern Swift codebase\n\n## Architecture\n\n### Core Models\n- `Med`: SwiftData model for medications with prescription/non-prescription support\n- `MedLog`: Timestamped intake records with dosage tracking\n- `MedEntity`: App Entity for widget integration and Siri support\n- `IntakeGoal`: Goal tracking with period-based adherence\n\n### Widget System\n- `MedicationWidgetView`: Modular widget displays with 15+ configurable views\n- `AppIntent`: Interactive widget actions (Take, TakeHalf, Refill)\n- `MedTrackerWidget`: Widget timeline provider with real-time medication data\n\n### Views\n- `ContentView`: Master-detail medication list\n- `MedicationDetailView`: Comprehensive medication information and actions\n- `NewMedicationSheet`: Medication creation with progressive disclosure\n- `MedicationGoalConfigView`: Goal setup and tracking\n\n## Widget Display Options\n\nThe app supports **15+ customizable widget displays**:\n\n### Universal Displays\n- Pills Per Day Left\n- Last Intake Time\n- Total Pills Left\n- Today's Total Intake\n- 7-Day Average\n- Pills Remaining\n- This Week's Intake\n\n### Goal-Based Displays\n- Goal Progress (completed/target)\n- Adherence Streak (consecutive days)\n- Doses Left Today\n\n### Prescription-Specific\n- Average Since Refill\n- Days Until Refill\n- Refills Remaining\n\n### Non-Prescription Specific\n- Bottle Quantity Remaining\n\n## Getting Started\n\n### Requirements\n- iOS 18.4+\n- Xcode 16.0+\n- Swift 5.0+\n\n### Installation\n1. Clone the repository:\n   ```bash\n   git clone https://github.com/ZSturman/MediLedger.git\n   ```\n\n2. Open `MedTracker.xcodeproj` in Xcode\n\n3. Build and run on your device or simulator\n\n### Adding Your First Medication\n\n1. Tap **\"Add Medication\"** button\n2. Enter medication name and details\n3. Choose **Prescription** or **Non-Prescription** type\n4. Configure supply and dosage information\n5. (Optional) Set an intake goal for adherence tracking\n6. Tap **\"Save\"**\n\n### Configuring Widgets\n\n1. Long-press on your home screen\n2. Tap the **+** button\n3. Search for **\"MediLedger\"**\n4. Add the small widget\n5. Tap the widget to configure:\n   - Select a medication\n   - Choose primary display metric\n   - Choose secondary display metric\n6. Tap outside to save\n\n### Taking Medications via Widget\n\n- **Full Dose**: Tap the pill icon\n- **Half Dose**: Tap the half-pill icon\n- **Refill**: Use the refill action in the widget\n\n## Project Structure\n\n```\nMedTracker/\n├── MedTracker/                 # Main app target\n│   ├── Models/                 # SwiftData models\n│   │   ├── Medication.swift    # Core medication model\n│   │   ├── MedEntity.swift     # App Entity for widgets\n│   │   └── MedicationActions.swift # Medication business logic\n│   ├── Views/                  # SwiftUI views\n│   │   ├── MedicationDetailView.swift\n│   │   ├── MedicationGoalConfigView.swift\n│   │   └── MedicationActionButtons.swift\n│   ├── Support/                # Helpers and utilities\n│   │   ├── Enums.swift         # App enumerations\n│   │   └── MedicationLogExporter.swift\n│   ├── ContentView.swift       # Main list view\n│   ├── NewMedicationSheet.swift # Add medication form\n│   ├── Intents.swift           # App Intent implementations\n│   └── SharedModel.swift       # Shared ModelContainer\n│\n├── MedTrackerWidget/           # Widget extension\n│   ├── MedTrackerWidget.swift  # Widget definition\n│   ├── MedicationWidgetView.swift # Widget UI components\n│   ├── AppIntent.swift         # Widget configuration\n│   └── MedTrackerWidgetBundle.swift\n│\n├── MedTrackerTests/            # Unit tests\n└── MedTrackerUITests/          # UI tests\n```\n\n## Testing\n\nThe app includes comprehensive test coverage:\n\n- **Unit Tests**: Medication logic, goal tracking, calculations\n- **UI Tests**: Navigation, form validation, user interactions\n- **Launch Tests**: Screenshots, orientation, accessibility\n\nRun tests in Xcode: `⌘U`\n\n## Data Persistence\n\n- **SwiftData**: All medication data is stored locally using SwiftData\n- **Shared Container**: Widget extension shares data with main app via shared model container\n- **Privacy-First**: No cloud sync, all data stays on device\n\n## Future Enhancements\n\n- [ ] Scheduled dose reminders\n- [ ] Multiple daily dose tracking\n- [ ] Medication interaction warnings\n- [ ] PDF prescription export\n- [ ] Apple Watch companion app\n- [ ] Medium/Large widget sizes\n\n## Contributing\n\nContributions are welcome! Please feel free to submit a Pull Request.\n\n## License\n\nThis project is available under the MIT License.\n\n## Acknowledgments\n\nBuilt with SwiftUI, SwiftData, and WidgetKit on iOS 18.4+\n\n---\n\n**Note**: This is a personal health tracking tool. Always consult with healthcare professionals for medical advice.",
+      "content": "# MediLedger\n\n\n## Current state — December 2026\n\nVersion 1.2.1 is on the [App Store](https://apps.apple.com/us/app/mediledger/id6744004933) (free). 1.2.2 adds\nnon-prescription medications and widget improvements. The test suite (42 unit, 37 UI) passes on the iPhone\nsimulator, and the unit tests pass on a physical iPhone.\n\n\nA **widget-first** iOS medication tracking app built with SwiftUI and WidgetKit. MediLedger helps you manage prescriptions and supplements with powerful home screen widgets for quick medication logging and at-a-glance tracking.\n\n## Features\n\n### 🎯 Widget-First Design\n- **Interactive Home Screen Widgets**: Take medications, log half-doses, and refill prescriptions directly from your home screen\n- **Customizable Widget Displays**: Choose from 15+ different data displays (pills remaining, daily average, streak tracking, etc.)\n- **Real-Time Updates**: Widgets automatically update to reflect your latest medication intake\n\n### 💊 Medication Management\n- **Dual Medication Types**:\n  - **Prescription**: Full refill tracking, days supply calculation, pharmacy information\n  - **Non-Prescription**: Supplements, OTC medications, serving sizes, expiration dates\n- **Flexible Dosing**: Log full doses, half doses, or custom amounts\n- **Smart Tracking**: Automatic pill count updates, mg/dose tracking, and supply calculations\n\n### 📊 Goal Tracking & Adherence\n- **Intake Goals**: Set daily, weekly, or monthly adherence goals\n- **Streak Tracking**: Monitor consecutive days of meeting your goals\n- **Progress Monitoring**: Real-time progress bars and completion tracking\n- **Specific Day Targeting**: Set goals for specific days of the week\n\n### 📈 Analytics & Insights\n- **7-Day Averages**: Track daily intake patterns over the past week\n- **Refill Analytics**: Monitor average daily usage since last refill\n- **Weekly Totals**: See cumulative intake for the current week\n- **Historical Logs**: Complete medication history with timestamps\n\n### 📤 Data Export\n- **CSV Export**: Export medication logs for medical records or analysis\n- **JSON Export**: Machine-readable format for data portability\n- **Per-Medication or All**: Export individual medication logs or complete history\n\n## Technical Stack\n\n- **SwiftUI** & **SwiftData**: Modern Apple frameworks for UI and data persistence\n- **WidgetKit**: Interactive home screen widgets with App Intents\n- **AppIntents**: Deep integration for Siri shortcuts and widget actions\n- **Swift 5.0**: Type-safe, modern Swift codebase\n\n## Architecture\n\n### Core Models\n- `Med`: SwiftData model for medications with prescription/non-prescription support\n- `MedLog`: Timestamped intake records with dosage tracking\n- `MedEntity`: App Entity for widget integration and Siri support\n- `IntakeGoal`: Goal tracking with period-based adherence\n\n### Widget System\n- `MedicationWidgetView`: Modular widget displays with 15+ configurable views\n- `AppIntent`: Interactive widget actions (Take, TakeHalf, Refill)\n- `MedTrackerWidget`: Widget timeline provider with real-time medication data\n\n### Views\n- `ContentView`: Master-detail medication list\n- `MedicationDetailView`: Comprehensive medication information and actions\n- `NewMedicationSheet`: Medication creation with progressive disclosure\n- `MedicationGoalConfigView`: Goal setup and tracking\n\n## Widget Display Options\n\nThe app supports **15+ customizable widget displays**:\n\n### Universal Displays\n- Pills Per Day Left\n- Last Intake Time\n- Total Pills Left\n- Today's Total Intake\n- 7-Day Average\n- Pills Remaining\n- This Week's Intake\n\n### Goal-Based Displays\n- Goal Progress (completed/target)\n- Adherence Streak (consecutive days)\n- Doses Left Today\n\n### Prescription-Specific\n- Average Since Refill\n- Days Until Refill\n- Refills Remaining\n\n### Non-Prescription Specific\n- Bottle Quantity Remaining\n\n## Getting Started\n\n### Requirements\n- iOS 18.4+\n- Xcode 16.0+\n- Swift 5.0+\n\n### Installation\n1. Clone the repository:\n   ```bash\n   git clone https://github.com/ZSturman/MediLedger.git\n   ```\n\n2. Open `MedTracker.xcodeproj` in Xcode\n\n3. Build and run on your device or simulator\n\n### Adding Your First Medication\n\n1. Tap **\"Add Medication\"** button\n2. Enter medication name and details\n3. Choose **Prescription** or **Non-Prescription** type\n4. Configure supply and dosage information\n5. (Optional) Set an intake goal for adherence tracking\n6. Tap **\"Save\"**\n\n### Configuring Widgets\n\n1. Long-press on your home screen\n2. Tap the **+** button\n3. Search for **\"MediLedger\"**\n4. Add the small widget\n5. Tap the widget to configure:\n   - Select a medication\n   - Choose primary display metric\n   - Choose secondary display metric\n6. Tap outside to save\n\n### Taking Medications via Widget\n\n- **Full Dose**: Tap the pill icon\n- **Half Dose**: Tap the half-pill icon\n- **Refill**: Use the refill action in the widget\n\n## Project Structure\n\n```\nMedTracker/\n├── MedTracker/                 # Main app target\n│   ├── Models/                 # SwiftData models\n│   │   ├── Medication.swift    # Core medication model\n│   │   ├── MedEntity.swift     # App Entity for widgets\n│   │   └── MedicationActions.swift # Medication business logic\n│   ├── Views/                  # SwiftUI views\n│   │   ├── MedicationDetailView.swift\n│   │   ├── MedicationGoalConfigView.swift\n│   │   └── MedicationActionButtons.swift\n│   ├── Support/                # Helpers and utilities\n│   │   ├── Enums.swift         # App enumerations\n│   │   └── MedicationLogExporter.swift\n│   ├── ContentView.swift       # Main list view\n│   ├── NewMedicationSheet.swift # Add medication form\n│   ├── Intents.swift           # App Intent implementations\n│   └── SharedModel.swift       # Shared ModelContainer\n│\n├── MedTrackerWidget/           # Widget extension\n│   ├── MedTrackerWidget.swift  # Widget definition\n│   ├── MedicationWidgetView.swift # Widget UI components\n│   ├── AppIntent.swift         # Widget configuration\n│   └── MedTrackerWidgetBundle.swift\n│\n├── MedTrackerTests/            # Unit tests\n└── MedTrackerUITests/          # UI tests\n```\n\n## Testing\n\nThe app includes comprehensive test coverage:\n\n- **Unit Tests**: Medication logic, goal tracking, calculations\n- **UI Tests**: Navigation, form validation, user interactions\n- **Launch Tests**: Screenshots, orientation, accessibility\n\nRun tests in Xcode: `⌘U`\n\n## Data Persistence\n\n- **SwiftData**: All medication data is stored locally using SwiftData\n- **Shared Container**: Widget extension shares data with main app via shared model container\n- **Privacy-First**: No cloud sync, all data stays on device\n\n## Future Enhancements\n\n- [ ] Scheduled dose reminders\n- [ ] Multiple daily dose tracking\n- [ ] Medication interaction warnings\n- [ ] PDF prescription export\n- [ ] Apple Watch companion app\n- [ ] Medium/Large widget sizes\n\n## Contributing\n\nContributions are welcome! Please feel free to submit a Pull Request.\n\n## License\n\nThis project is available under the MIT License.\n\n## Acknowledgments\n\nBuilt with SwiftUI, SwiftData, and WidgetKit on iOS 18.4+\n\n---\n\n**Note**: This is a personal health tracking tool. Always consult with healthcare professionals for medical advice.",
       "sourceUrl": "https://github.com/ZSturman/MediLedger/blob/main/README.md"
     }
   },
@@ -2942,7 +2967,9 @@
       "Tasks",
       "Reminders",
       "Telemetry",
-      "Dynamic"
+      "Dynamic",
+      "Productivity",
+      "Focus"
     ],
     "mediums": [],
     "genres": [],
@@ -2951,10 +2978,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v599aa14c.png",
-      "poster": "poster-vfaccf045.png",
-      "icon": "icon-v7ab7603d.png",
       "thumbnail": "thumbnail-v09628041.png",
+      "hero": "hero-v599aa14c.png",
+      "icon": "icon-v7ab7603d.png",
+      "poster": "poster-vfaccf045.png",
       "banner": "banner-v9fd6160b.png"
     },
     "resources": [
@@ -3090,10 +3117,10 @@
     "description": "Top Note 2.0.0 is available on the App Store. Up Next brings notes, flashcards and to-dos together, with spaced repetition for study and optional Apple Reminders sync for to-dos.",
     "story": "",
     "images": {
-      "hero": "hero-vcde9bc6f.png",
-      "poster": "poster-v86116d12.png",
-      "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x-vf77ea375.png",
       "thumbnail": "thumbnail-vba7ecd06.png",
+      "hero": "hero-vcde9bc6f.png",
+      "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x-vf77ea375.png",
+      "poster": "poster-v86116d12.png",
       "banner": "banner-vb331d220.png"
     },
     "resources": [
@@ -3135,7 +3162,7 @@
     "articles": [],
     "folderName": "top_note_306aec94-4d3c-8008-9985-d94ba1780069",
     "readme": {
-      "content": "# Top Note\n\nTop Note is a widget-first productivity app that keeps you focused on what’s next—literally one thing at a time. Instead of endless to‑do lists you never look at, Top Note presents a single reminder, flashcard, or note right on your Home Screen widget.\n\nDownload on the App Store:\nhttps://apps.apple.com/us/app/top-note/id6742725271\n\n## Why it works\nTop Note introduces gentle friction: there’s no long list to cherry-pick from. You must either complete the next item or see it again soon, keeping important tasks and knowledge top-of-mind without overwhelming you.\n\n## Core features\n- One-at-a-time reminders — No scrolling, no distraction.  \n- Skip & repeat — Skipped items return sooner so you can’t forget them.  \n- Spaced repetition flashcards — Boost memory and recall with confidence-rated reviews.  \n- Widget-first design — Most interactions happen directly from the Home Screen.  \n- Flexible notes — Keep quotes, mantras, micro-goals, or short reminders visible all day.  \n- Simple setup — Configure everything in the main app; use it primarily from the widget.\n\n## Perfect for\n- People who ignore traditional reminders.  \n- Habit building and routine reinforcement.  \n- Quick study sessions with spaced repetition.  \n- Keeping a short note or mantra in plain sight.\n\n## Quick start\n1. Install Top Note from the App Store.  \n2. Open the app and create a note, reminder, or flashcard.  \n3. Add the Top Note widget to your Home Screen.  \n4. Use the widget to complete, skip, or review the single item it shows.\n\n## Privacy\nTop Note is designed for simplicity; local-first storage is preferred where possible. Consult the app’s privacy settings for details on syncing and backups.\n\n## Feedback & support\nFor bugs, feature requests, or support, use the contact option inside the app or submit feedback through the App Store page.",
+      "content": "# Top Note\n\n## Top Note 2.0\n\n[Version 2.0.0 is available on the App Store](https://apps.apple.com/us/app/top-note/id6742725271).\n\n**One thing at a time.** Top Note shows the one note, flashcard or to-do that matters right now: in the app, on your Home Screen and Lock Screen, and with Siri.\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/ZSturman/TopNote/main/docs/images/v2/01-up-next.png\" width=\"19%\" alt=\"Up Next showing a to-do with Done and Later\">\n  <img src=\"https://raw.githubusercontent.com/ZSturman/TopNote/main/docs/images/v2/03-flashcard-rate.png\" width=\"19%\" alt=\"A flipped flashcard with Hard, Good and Easy showing when it comes back\">\n  <img src=\"https://raw.githubusercontent.com/ZSturman/TopNote/main/docs/images/v2/04-note.png\" width=\"19%\" alt=\"A note on paper with Got it, Less often and Add a thought\">\n  <img src=\"https://raw.githubusercontent.com/ZSturman/TopNote/main/docs/images/v2/06-capture-todo.png\" width=\"19%\" alt=\"Capturing a to-do with When and Repeat\">\n  <img src=\"https://raw.githubusercontent.com/ZSturman/TopNote/main/docs/images/v2/10-whats-new.png\" width=\"19%\" alt=\"What's new in Top Note 2.0\">\n</p>\n\nHow to use it (recorded from the UI tests): [flip and rate flashcards](https://github.com/ZSturman/TopNote/blob/main/<Marketing/HowTo/flashcards-flip-and-rate.gif>) · [revisit a note](https://github.com/ZSturman/TopNote/blob/main/<Marketing/HowTo/notes-revisit.gif>) · [capture anything](https://github.com/ZSturman/TopNote/blob/main/<Marketing/HowTo/capture-anything.gif>) · [full tour](https://github.com/ZSturman/TopNote/blob/main/<Marketing/HowTo/top-note-2-tour.gif>).\n\n- **Up Next** (new home): the card that matters now, what's behind it, today's progress and streak, type filters, Undo for every action.\n- **Flashcards** follow Recallable's scheduling: start 3 days out, Hard shrinks the interval, Good (×1.15) and Easy (×1.5) grow it, and each button previews when the card returns. Strength (New/Learning/Familiar/Strong) and review-ahead. 1.x cards adopt Good-grows once at launch (`LibraryMaintenance`).\n- **Notes** are paper and serif, support Markdown, show their revisit history, and take a dated \"Add a thought\". Got it = back on schedule; Less often = at least 2× later.\n- **To-dos** pick When/Repeat and sync both ways with an Apple Reminders list (`TopNote/Reminders/RemindersSync.swift`): the reminder's URL is `topnote://card/<id>`, plus a per-device three-way baseline. No SwiftData/CloudKit schema change.\n- **App Intents**: Add Note/To-do/Flashcard (background), What's Next (snippet), Cards Ready, Study Flashcards, Rate Flashcard, Complete/Skip, Open Capture/Up Next; seven Siri phrases; two Control Center controls; a Lock Screen \"Ready Now\" widget.\n- **Launch splash, onboarding (with an example set), What's New for upgraders, and TipKit** as one ordered group with daily frequency (`TopNote/Tips/Tips.swift`).\n- **Fixes**: widget reloads used the wrong kind; store failures now move the library aside to `Recovery/<date>/` in the App Group instead of deleting it; the 1.x compile error in `CardOptionsSection`; missing `.localized` helper.\n\nValidation and release status: [docs/RELEASE_2_0.md](https://github.com/ZSturman/TopNote/blob/main/docs/RELEASE_2_0.md). Listing text and screenshots: `Marketing/AppStore/`.\n\n### Develop\n\nOpen `TopNote.xcodeproj`, scheme **TopNote** (iOS 18+). Tests: `xcodebuild test -scheme TopNote -only-testing:UnitTests` (the Reminders suite needs Reminders access for the host app; on a simulator run `xcrun simctl privacy <udid> grant reminders zacharysturman.TopNote`). UI flows and App Store screenshots: `-only-testing:UITests/AppStoreScreenshotTests`, with `TEST_RUNNER_TOPNOTE_SCREENSHOT_DIR=<folder>` to keep PNGs. UI tests always use an in-memory library (`-TopNoteInMemoryStore`).\n\n\n<!-- WORKSPACE-VERIFICATION:START -->\n## Current state and getting started\n\nUpdated 2026-10-05. Component of **Top Note**. Top Note is a widget-first productivity app that keeps you focused on what’s next—literally one thing at a time. Instead of endless to‑do lists you never look at, Top Note presents a single reminder, flashcard, or note right on your Home Screen widget.\n\n### Startup state\n\n| App | Platform | Result |\n|---|---|---|\n| TopNote | ios | build_failed |\n\nThese are startup observations; simulated flows and production acceptance remain unverified.\n\n### Install and start\n\n#### TopNote — ios\n\nPurpose: Top Note is a widget-first productivity app that keeps you focused on what’s next—literally one thing at a time. Instead of endless to‑do lists you never look at, Top Note presents a single reminder, flashcard, or note right on your Home Screen widget.\n\nRequirements: Xcode and the deployment version declared in the Xcode target. Physical Apple devices need Developer Mode, trust/pairing, a signing team and the required capabilities.\n\nOpen the project:\n\n```sh\nopen TopNote.xcodeproj\n```\n\nSelect scheme **TopNote**, choose the connected iPhone/iPad, and choose Product → Run. Xcode builds, installs and opens the app; a successful device installation remains available for later testing.\n\n### Next steps\n\nSee [the parent project README](https://github.com/ZSturman/TopNote/blob/main/<../README.md>) for canonical Better Workspace task IDs and the matched Notion row.\n\n- **TopNote / ios:** Wait for the user’s Apple agreement review, then retry the recorded provisioning/build command and resolve separate code or entitlement errors before preparing isolated app flows.\n\nDetailed continuation: [next steps](https://github.com/ZSturman/TopNote/blob/main/<docs/NEXT_STEPS.md>). No archive or release operation was performed.\n<!-- WORKSPACE-VERIFICATION:END -->\n\nTop Note is a widget-first productivity app that keeps you focused on what’s next—literally one thing at a time. Instead of endless to‑do lists you never look at, Top Note presents a single reminder, flashcard, or note right on your Home Screen widget.\n\nDownload on the App Store:\nhttps://apps.apple.com/us/app/top-note/id6742725271\n\n## Why it works\nTop Note introduces gentle friction: there’s no long list to cherry-pick from. You must either complete the next item or see it again soon, keeping important tasks and knowledge top-of-mind without overwhelming you.\n\n## Core features\n- One-at-a-time reminders — No scrolling, no distraction.  \n- Skip & repeat — Skipped items return sooner so you can’t forget them.  \n- Spaced repetition flashcards — Boost memory and recall with confidence-rated reviews.  \n- Widget-first design — Most interactions happen directly from the Home Screen.  \n- Flexible notes — Keep quotes, mantras, micro-goals, or short reminders visible all day.  \n- Simple setup — Configure everything in the main app; use it primarily from the widget.\n\n## Perfect for\n- People who ignore traditional reminders.  \n- Habit building and routine reinforcement.  \n- Quick study sessions with spaced repetition.  \n- Keeping a short note or mantra in plain sight.\n\n## Quick start\n1. Install Top Note from the App Store.  \n2. Open the app and create a note, reminder, or flashcard.  \n3. Add the Top Note widget to your Home Screen.  \n4. Use the widget to complete, skip, or review the single item it shows.\n\n## Privacy\nTop Note is designed for simplicity; local-first storage is preferred where possible. Consult the app’s privacy settings for details on syncing and backups.\n\n## Feedback & support\nFor bugs, feature requests, or support, use the contact option inside the app or submit feedback through the App Store page.",
       "sourceUrl": "https://github.com/ZSturman/TopNote/blob/main/README.md"
     },
     "application": {
@@ -3168,7 +3195,8 @@
       "Story",
       "Unity",
       "React",
-      "Video Game"
+      "Video Game",
+      "Games"
     ],
     "mediums": [],
     "genres": [],
@@ -3237,7 +3265,10 @@
     "isPublic": true,
     "tags": [
       "Python",
-      "Machine Learning"
+      "Machine Learning",
+      "AI",
+      "Cognition",
+      "Research"
     ],
     "mediums": [],
     "genres": [],
@@ -3328,9 +3359,9 @@
     "description": "",
     "story": "",
     "images": {
+      "thumbnail": "thumbnail-v7905ed2d.png",
       "hero": "hero-v7905ed2d.png",
       "icon": "icon-v99cbe619.png",
-      "thumbnail": "thumbnail-v7905ed2d.png",
       "banner": "banner-v25988e7e.png"
     },
     "resources": [],
@@ -5559,7 +5590,7 @@
       {
         "type": "download",
         "label": "Download for Mac",
-        "url": "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.7/BetterWorkspace-1.0.7-88-mac.zip"
+        "url": "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.6/BetterWorkspace-1.0.6-83-mac.zip"
       },
       {
         "type": "website",
@@ -5699,8 +5730,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail-v40161c6b.svg",
-      "icon": "images/app-icon-v5cda8948.png",
+      "thumbnail": "images/thumbnail-v2a77f1f5.svg",
+      "icon": "images/app-icon-v5f7deb47.png",
       "hero": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-v0d64c9db-optimized.webp"
     },
     "assets": [
@@ -6176,8 +6207,8 @@
       }
     ],
     "images": {
-      "thumbnail": "images/thumbnail-vf8268073.svg",
-      "icon": "images/app-icon-vdb1072b4.png"
+      "thumbnail": "images/thumbnail-v58051ed9.svg",
+      "icon": "images/app-icon-ve885a1a5.png"
     },
     "tags": [
       "SwiftUI",
@@ -6291,8 +6322,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail-vc402686a.svg",
-      "icon": "images/app-icon-v14700250.png"
+      "thumbnail": "images/thumbnail-v07104948.svg",
+      "icon": "images/app-icon-vadc1aa34.png"
     },
     "tags": [
       "SwiftUI",
@@ -7067,7 +7098,7 @@
     "workLogs": [],
     "images": {
       "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp",
-      "icon": "images/app-icon-v99a6a367.png",
+      "icon": "images/app-icon-v30bc10fd.png",
       "banner": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp"
     },
     "assets": [

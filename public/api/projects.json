@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-15T12:04:54.320810+00:00",
+  "generated_at": "2026-12-19T11:53:20.840593+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -134,7 +134,8 @@
         "Drama",
         "Satire",
         "Friendship",
-        "Dark"
+        "Dark",
+        "Film"
       ],
       "status": "Archived",
       "featured": false,
@@ -197,7 +198,9 @@
         "Assessment",
         "Personal",
         "Health",
-        "Mental"
+        "Mental",
+        "Psychology",
+        "Games"
       ],
       "status": "Active",
       "featured": false,
@@ -216,7 +219,9 @@
       "tags": [
         "Chat bot",
         "Social",
-        "Psychology"
+        "Psychology",
+        "AI",
+        "Assessment"
       ],
       "status": "Active",
       "featured": false,
@@ -237,7 +242,8 @@
         "Model comparison",
         "Prompt review",
         "AI",
-        "Bias auditing"
+        "Bias auditing",
+        "Research"
       ],
       "status": "Active",
       "featured": false,
@@ -259,7 +265,10 @@
         "Machine Learning",
         "Location-first",
         "Inspectable memory",
-        "Computer Vision"
+        "Computer Vision",
+        "Cognition",
+        "Developer Tools",
+        "Research"
       ],
       "status": "Active",
       "featured": false,
@@ -279,7 +288,10 @@
         "Telemetry",
         "Psychology",
         "Happiness",
-        "Reflection"
+        "Reflection",
+        "Productivity",
+        "Personal",
+        "Data Analytics"
       ],
       "status": "Active",
       "featured": false,
@@ -318,7 +330,8 @@
       "oneLiner": "Folio Studio, a free Mac app for authoring portable .folio portfolio documents, plus the archive of earlier attempts that led to it. Still on the Mac App Store; no longer in active development.",
       "tags": [
         "macOS",
-        "Productivity"
+        "Productivity",
+        "Organization"
       ],
       "status": "Complete",
       "featured": false,
@@ -338,7 +351,8 @@
         "Screenwriting",
         "Comedy",
         "Sitcom",
-        "Roommates"
+        "Roommates",
+        "Film"
       ],
       "status": "Archived",
       "featured": false,
@@ -425,7 +439,9 @@
         "web",
         "Firebase",
         "Next.js",
-        "React"
+        "React",
+        "Career",
+        "Social"
       ],
       "status": "Blocked",
       "featured": false,
@@ -449,7 +465,10 @@
         "Firebase",
         "Computer Vision",
         "Machine Learning",
-        "Mobile"
+        "Mobile",
+        "Animals",
+        "Social",
+        "iOS"
       ],
       "status": "Archived",
       "featured": false,
@@ -485,7 +504,8 @@
       "oneLiner": "An Alaskan middle schooler accidentally kills a man and is pulled into a spiraling world of crime, power, and consequence, turning a small town into his personal battlefield.",
       "tags": [
         "Adult Animation",
-        "Comedy"
+        "Comedy",
+        "Film"
       ],
       "status": "Archived",
       "featured": false,
@@ -508,10 +528,10 @@
         "Blender",
         "Anime"
       ],
-      "status": "Maintained",
+      "status": "Active",
       "featured": false,
-      "domain": "Artistic",
-      "category": "Animation",
+      "domain": "Collection",
+      "category": "Art",
       "href": "/projects/animation-collection",
       "primaryImageUrl": "/projects/animation_collection_306aec94-4d3c-8091-876a-f028b4c582c4/collection thumbnail-v427586dc-optimized.webp",
       "updatedAt": "2023-03-10"
@@ -526,7 +546,8 @@
         "Art",
         "Illustration",
         "History",
-        "Science"
+        "Science",
+        "Learning"
       ],
       "status": "Abandoned",
       "featured": false,
@@ -546,7 +567,8 @@
         "Story",
         "Loss",
         "Family",
-        "Getting Old"
+        "Getting Old",
+        "Film"
       ],
       "status": "Complete",
       "featured": false,
@@ -586,7 +608,9 @@
         "Tasks",
         "Reminders",
         "Telemetry",
-        "Dynamic"
+        "Dynamic",
+        "Productivity",
+        "Focus"
       ],
       "status": "Paused",
       "featured": false,
@@ -650,7 +674,8 @@
         "Story",
         "Unity",
         "React",
-        "Video Game"
+        "Video Game",
+        "Games"
       ],
       "status": "Paused",
       "featured": false,
@@ -668,7 +693,10 @@
       "oneLiner": "A modular cognitive agent framework that models how experience becomes memory.",
       "tags": [
         "Python",
-        "Machine Learning"
+        "Machine Learning",
+        "AI",
+        "Cognition",
+        "Research"
       ],
       "status": "Active",
       "featured": false,
@@ -881,7 +909,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/camera-monitor",
-      "primaryImageUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/thumbnail-v40161c6b.svg",
+      "primaryImageUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/thumbnail-v2a77f1f5.svg",
       "updatedAt": "2026-12-14"
     },
     {
@@ -991,7 +1019,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/home-page",
-      "primaryImageUrl": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/thumbnail-vf8268073.svg",
+      "primaryImageUrl": "/projects/home_page_748b7fdb-3972-534d-be54-a7866995cda3/images/thumbnail-v58051ed9.svg",
       "updatedAt": "2026-12-11"
     },
     {
@@ -1034,7 +1062,7 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/iphone-microscope",
-      "primaryImageUrl": "/projects/iphone_microscope_ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1/images/thumbnail-vc402686a.svg",
+      "primaryImageUrl": "/projects/iphone_microscope_ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1/images/thumbnail-v07104948.svg",
       "updatedAt": "2026-12-14"
     },
     {

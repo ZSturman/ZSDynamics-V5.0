@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.256444+00:00",
+  "generated_at": "2026-12-19T11:53:20.850776+00:00",
   "data": {
     "id": "71c0905b-270a-510c-b632-b6615918bda7",
     "slug": "workspace-telemetry",

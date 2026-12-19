@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.626634+00:00",
+  "generated_at": "2026-12-19T11:53:20.846853+00:00",
   "data": {
     "id": "306aec94-4d3c-8005-97ab-d4572f1ab679",
     "slug": "episodic-memory-agent",
@@ -22,7 +22,10 @@
     "isPublic": true,
     "tags": [
       "Python",
-      "Machine Learning"
+      "Machine Learning",
+      "AI",
+      "Cognition",
+      "Research"
     ],
     "mediums": [],
     "genres": [],

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-09T20:01:35.250332+00:00",
+  "generated_at": "2026-12-19T11:53:20.846311+00:00",
   "data": {
     "id": "306aec94-4d3c-806a-b191-f329f1efc1ae",
     "slug": "drifting-priorities",
@@ -23,7 +23,9 @@
       "Tasks",
       "Reminders",
       "Telemetry",
-      "Dynamic"
+      "Dynamic",
+      "Productivity",
+      "Focus"
     ],
     "mediums": [],
     "genres": [],
@@ -32,10 +34,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v599aa14c.png",
-      "poster": "poster-vfaccf045.png",
-      "icon": "icon-v7ab7603d.png",
       "thumbnail": "thumbnail-v09628041.png",
+      "hero": "hero-v599aa14c.png",
+      "icon": "icon-v7ab7603d.png",
+      "poster": "poster-vfaccf045.png",
       "banner": "banner-v9fd6160b.png"
     },
     "resources": [

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:04:10.613961+00:00",
+  "generated_at": "2026-12-19T11:53:20.843027+00:00",
   "data": {
     "id": "332aec94-4d3c-80ea-8468-c3a18bc61258",
     "slug": "psyche-agent",
@@ -22,7 +22,9 @@
     "tags": [
       "Chat bot",
       "Social",
-      "Psychology"
+      "Psychology",
+      "AI",
+      "Assessment"
     ],
     "mediums": [],
     "genres": [],
@@ -31,10 +33,10 @@
     "description": "",
     "story": "",
     "images": {
-      "hero": "hero-v1bfa8976.png",
-      "poster": "poster-vbd23d2ac.png",
-      "icon": "icon-ve8d35ab1.png",
       "thumbnail": "thumbnail-v37379ea6.png",
+      "hero": "hero-v1bfa8976.png",
+      "icon": "icon-ve8d35ab1.png",
+      "poster": "poster-vbd23d2ac.png",
       "banner": "banner-v0c278750.png"
     },
     "resources": [

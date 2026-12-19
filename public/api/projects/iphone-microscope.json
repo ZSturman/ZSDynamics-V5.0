@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-15T01:14:50.356247+00:00",
+  "generated_at": "2026-12-19T11:53:20.849091+00:00",
   "data": {
     "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",
     "slug": "iphone-microscope",
@@ -34,8 +34,8 @@
     ],
     "workLogs": [],
     "images": {
-      "thumbnail": "images/thumbnail-vc402686a.svg",
-      "icon": "images/app-icon-v14700250.png"
+      "thumbnail": "images/thumbnail-v07104948.svg",
+      "icon": "images/app-icon-vadc1aa34.png"
     },
     "tags": [
       "SwiftUI",

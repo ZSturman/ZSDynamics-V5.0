@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "articles.detail",
-  "generated_at": "2026-10-24T14:02:08.910825+00:00",
+  "generated_at": "2026-12-19T11:53:18.030107+00:00",
   "data": {
     "slug": "how-i-sync-my-portfolio-using-notion",
     "title": "How I Sync My Portfolio Using Notion",
@@ -34,7 +34,7 @@
         "hostname": "zacharysturman.com",
         "displayUrl": "zacharysturman.com/articles/how-i-use-notion-to-track-my-projects",
         "description": "This Notion setup is a guided project intake workflow rather than a simple notes system: each project starts from a template, highlights the highest-priority next step, and builds toward execution, portfolio readiness, and future automation. By checking key setup steps automatically and separating projects, tasks, assets, resources, and milestones into linked systems, it reduces friction and makes the workflow easier to manage as it scales.",
-        "image": "https://zacharysturman.com/articles/how-i-use-notion-to-track-my-projects/images/cover_image.png"
+        "image": "https://zacharysturman.com/articles/how-i-use-notion-to-track-my-projects/images/cover_image-v2ed5c13a.png"
       }
     ]
   }

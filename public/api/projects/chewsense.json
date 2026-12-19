@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-14T12:34:04.637415+00:00",
+  "generated_at": "2026-12-19T11:53:20.844652+00:00",
   "data": {
     "id": "306aec94-4d3c-808d-9ada-f0ccca484d3b",
     "slug": "chewsense",
@@ -37,9 +37,9 @@
     "description": "ChewSense combines guided iPhone capture, local computer vision, human review on Mac and motion-model evaluation. The public Collect app records evidence; Live is an experimental detector. A November 10 validity study found that motion distinguishes chewing from pauses within held-out meals for one wearer, with evaluation grouped by sitting. A frozen detector also found both chewing bouts in one later recording. Talking, gum, drinking, soft food and other wearers remain open tests. An identified resampling issue may shift Live’s false-alarm rate; the study did not replace the bundled detector. Recordings can reach the Mac directly or through a temporary, phone-encrypted home-server mailbox.",
     "story": "",
     "images": {
-      "poster": "poster-v683067fa.png",
-      "icon": "thumbnail-vc308a05a.png",
       "thumbnail": "thumbnail-vc308a05a.png",
+      "icon": "thumbnail-vc308a05a.png",
+      "poster": "poster-v683067fa.png",
       "banner": "banner-v44232192.png"
     },
     "resources": [
