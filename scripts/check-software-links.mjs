@@ -21,7 +21,7 @@ async function check(url) {
     try {
       const response = await fetch(url, { method, redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "user-agent": "portfolio-link-check" } });
       if (response.ok) return null;
-      if (method === "GET") return `${response.status}`;
+      if (method === "GET") return response.status;
     } catch (error) {
       if (method === "GET") return error.message;
     }
@@ -30,12 +30,16 @@ async function check(url) {
 }
 
 const failures = [];
+const unconfirmed = [];
 const list = [...urls].sort();
 for (let i = 0; i < list.length; i += 8) {
   const batch = list.slice(i, i + 8);
   const results = await Promise.all(batch.map(async (url) => [url, await check(url)]));
-  for (const [url, problem] of results) if (problem) failures.push(`${problem}  ${url}`);
+  for (const [url, problem] of results) if (problem) {
+    // 429 means the host rate-limited this runner (Apple does this to GitHub's), not that the link is dead.
+    (problem === 429 ? unconfirmed : failures).push(`${problem}  ${url}`);
+  }
 }
-console.log(`Checked ${list.length} links; ${failures.length} failed.`);
-for (const line of failures) console.log(`  ${line}`);
+console.log(`Checked ${list.length} links; ${failures.length} failed, ${unconfirmed.length} rate-limited.`);
+for (const line of [...failures, ...unconfirmed]) console.log(`  ${line}`);
 process.exit(failures.length ? 1 : 0);

@@ -14,7 +14,7 @@ Start with an idea, give it a project, and keep the next task close at hand. Bet
 
 | Edition | Best for | Availability |
 | --- | --- | --- |
-| Advanced Mac | Real folders, portable plans, scoring, capture, progress, work history and optional Notion/agent tools | Download 1.0.6 now; macOS 14.4+, Apple silicon and Intel |
+| Advanced Mac | Real folders, portable plans, scoring, capture, progress, work history and optional Notion/agent tools | Download 1.0.7 now; macOS 14.4+, Apple silicon and Intel |
 | iPhone and iPad | Projects, tasks, ideas and documents; offline workspace and optional Mac access | [Install from the App Store](https://apps.apple.com/us/app/better-workspace/id6822519097) |
 | Optional connected mobile workspace | Browse the advanced Mac’s published index and queue captures/planning changes | Requires advanced Mac, the same Apple account and iCloud Drive; Mac online to apply changes |
 

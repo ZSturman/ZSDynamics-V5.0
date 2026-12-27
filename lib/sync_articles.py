@@ -780,6 +780,19 @@ def fix_self_domain_typo(markdown: str, *, slug: str, warnings: List[str]) -> st
     return fixed
 
 
+# Expired deployment addresses still linked from published articles, with the
+# address that replaced each one.
+_SUPERSEDED_URLS = {
+    "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app": "https://the-wolf-pack.vercel.app",
+}
+
+
+def replace_superseded_urls(markdown: str) -> str:
+    for old, new in _SUPERSEDED_URLS.items():
+        markdown = markdown.replace(old, new)
+    return markdown
+
+
 def rewrite_article_markdown(
     markdown: str,
     *,
@@ -818,8 +831,13 @@ def rewrite_article_markdown(
     return rewritten
 
 
-def _article_source_url(repo: str, ref: str, slug: str) -> str:
-    return f"https://github.com/{repo}/blob/{ref}/articles/{slug}/index.md"
+def _article_source_url(repo: str, ref: str, slug: str, source_path: Optional[Path] = None) -> str:
+    """Link to the file's real place in the repo. The local checkout keeps articles
+    under published/, which is the root of the GitHub repository."""
+    if source_path is None:
+        return f"https://github.com/{repo}/blob/{ref}/{slug}/index.md"
+    parts = source_path.parts[1:] if source_path.parts[0] == "published" else source_path.parts
+    return f"https://github.com/{repo}/blob/{ref}/{quote('/'.join(parts))}"
 
 
 def _download_repo_archive(repo: str, ref: str, temp_dir: Path) -> Path:
@@ -1054,6 +1072,9 @@ def build_articles_from_directory(
                 article_paths_to_slug=article_paths_to_slug,
                 project_alias_map=project_alias_map,
             )
+            normalized_metadata["sourceUrl"] = _article_source_url(
+                repo, ref, slug, source_index_path.relative_to(source_repo_root)
+            )
             rewritten_body = rewrite_article_markdown(
                 body,
                 slug=slug,
@@ -1062,6 +1083,7 @@ def build_articles_from_directory(
                 article_paths_to_slug=article_paths_to_slug,
             )
             rewritten_body = fix_self_domain_typo(rewritten_body, slug=slug, warnings=warnings)
+            rewritten_body = replace_superseded_urls(rewritten_body)
 
             is_draft = not normalized_metadata.get("publishedAt")
             if is_draft and not INCLUDE_DRAFT_ARTICLES:

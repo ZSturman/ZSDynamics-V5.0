@@ -1,6 +1,6 @@
 {
   "_comment": "Get My Software catalog. Every url was verified on the verifiedAt date; scripts/check-software-links.mjs re-checks them. Keep entries to software anyone can install or open for free.",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-27",
   "groups": [
     {
       "key": "ios",
@@ -113,7 +113,7 @@
           "name": "Better Workspace for Mac",
           "slug": "better-workspace",
           "blurb": "The advanced Mac edition with Finder-backed workspaces.",
-          "version": "1.0.6",
+          "version": "1.0.7",
           "action": "Download for Mac",
           "url": "https://github.com/ZSturman/Better-Workspace-Public/releases/download/mac-v1.0.7/BetterWorkspace-1.0.7-88-mac.zip",
           "license": "MIT"

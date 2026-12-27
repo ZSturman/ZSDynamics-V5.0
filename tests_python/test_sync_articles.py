@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str((Path(__file__).resolve().parent.parent / "lib")))
 
-from sync_articles import build_articles_from_directory  # noqa: E402
+from sync_articles import _article_source_url, build_articles_from_directory, replace_superseded_urls  # noqa: E402
 
 
 class FakeUrlopenResponse:
@@ -666,6 +666,17 @@ class TestSyncArticles(unittest.TestCase):
             self.assertEqual([a["slug"] for a in manifest], ["draft-article"])
             self.assertIsNone(manifest[0]["publishedAt"])
             self.assertTrue((output_root / "draft-article" / "index.md").exists())
+
+    def test_source_url_and_superseded_links(self) -> None:
+        self.assertEqual(
+            _article_source_url("ZSturman/Articles", "main", "x", Path("published/x/index.md")),
+            "https://github.com/ZSturman/Articles/blob/main/x/index.md",
+        )
+        old = "https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app"
+        self.assertEqual(
+            replace_superseded_urls(f"[{old}]({old}/)"),
+            "[https://the-wolf-pack.vercel.app](https://the-wolf-pack.vercel.app/)",
+        )
 
     def test_self_domain_typo_is_corrected_in_links_and_text(self) -> None:
         with tempfile.TemporaryDirectory() as repo_root_str, tempfile.TemporaryDirectory() as output_root_str:

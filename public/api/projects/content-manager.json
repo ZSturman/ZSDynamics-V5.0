@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.848306+00:00",
+  "generated_at": "2026-12-27T13:48:00.020679+00:00",
   "data": {
     "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",
     "slug": "content-manager",
@@ -99,9 +99,9 @@
     "application": {
       "landingPath": "/content-manager",
       "platforms": [
-        "iPhone (private beta)",
-        "iPad (private beta)",
-        "Mac (private beta)"
+        "iPhone",
+        "iPad",
+        "Mac (TestFlight)"
       ]
     },
     "portfolioCategory": "released",

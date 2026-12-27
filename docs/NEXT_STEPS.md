@@ -1,3 +1,13 @@
+## Portfolio freshness review — December 27, 2026
+
+- **Changed:** Selected Work fills its rows for 4, 5 or 6 projects. Better Workspace shows Mac 1.0.7 everywhere, and its page no longer calls iOS 1.0.6 "upcoming". Social Posts Content Manager no longer says "private beta" for iPhone and iPad. The Wolf Project article links to the current demo. Article `sourceUrl` values match the Articles repository's layout; `lib/sync_articles.py` keeps both fixes on the next sync.
+- **Link check:** HTTP 429 is reported as rate-limited instead of failing the weekly workflow. Apple rate-limited GitHub's runner on December 21; every link worked.
+- **Verified:** iOS App Store versions match Apple's lookup API. A fresh Notion export had no public content changes since December 19.
+- **Known issues:** the daily publisher skips runs because the `portfolio` policy is paused in Publishing Coordinator; only the owner should resume it. Two project READMEs have dead links that must be fixed in their own repositories: Marina Departure (NOAA URL builder) and Obsidian Toolkit (`zsdynamics.com`).
+- **Try it:** `npm run build && npm run test:export`, then open `/` and `/software`.
+
+---
+
 ## Content Manager missed-post email
 
 The API Worker reads the Social Posts data source every 15 minutes and sends the

@@ -46,10 +46,10 @@ export default function BetterWorkspacePage() {
       </section>
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Score projects from a widget</h2>
-        <p>On Mac 1.0.6, the Projects widget lets you answer one question at a time, skip a question, or move to another project.</p>
+        <p>On the Mac, the Projects widget lets you answer one question at a time, skip a question, or move to another project.</p>
         <figure>
           <Image src={versionedMediaPath(`${release.images}/ios-1-0-6-score-projects-preview.png`)} alt="Small, medium and large Score Projects widgets showing a sample project named Atlas" width={1956} height={860} className="h-auto w-full rounded-xl border" />
-          <figcaption className="mt-2 text-sm text-muted-foreground">Sample iPhone widget layouts from the upcoming 1.0.6 update, currently with App Review.</figcaption>
+          <figcaption className="mt-2 text-sm text-muted-foreground">iPhone widget layouts, shown with a sample project.</figcaption>
         </figure>
       </section>
       <section className="space-y-4" id="getting-started">

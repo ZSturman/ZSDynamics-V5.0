@@ -26,7 +26,7 @@
   "mediums": [
     "Software"
   ],
-  "description": "Better Workspace connects real folders, portable plans, priorities, capture and work history on Mac with independent iPhone/iPad planning and optional private iCloud sync. The Mac 1.0.6 release lets you score projects from a desktop widget and open projects directly from the projects table. The advanced Mac remains a separate download; the native Mac Store edition is retired.",
+  "description": "Better Workspace connects real folders, portable plans, priorities, capture and work history on Mac with independent iPhone/iPad planning and optional private iCloud sync. The Mac app lets you score projects from a desktop widget and open projects directly from the projects table. The advanced Mac remains a separate download; the native Mac Store edition is retired.",
   "story": "I built Better Workspace to connect the parts of creative and technical work that usually live in separate tools: files, ideas, plans, captures and the decision about what to do next. The architecture keeps the filesystem as the source of truth, uses explicit reviewed actions for changes, and lets the phone participate without pretending it has direct access to the Mac filesystem.",
   "images": {
     "thumbnail": "/projects/better_workspace_210b2324-2bdf-5751-a101-9c334db91f8c/images/cover-optimized.webp",

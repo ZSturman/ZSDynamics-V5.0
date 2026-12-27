@@ -44,7 +44,7 @@ There’s still work to do, especially around polish and edge cases, but the fou
 
 The dev version of the site is live here:
 
-[https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app](https://the-wolf-project-14stqkkgr-zsturmans-projects.vercel.app/)
+[https://the-wolf-pack.vercel.app](https://the-wolf-pack.vercel.app/)
 
 The original site is still available here:
 

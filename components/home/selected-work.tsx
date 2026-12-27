@@ -15,6 +15,8 @@ export function SelectedWork({
   title?: string;
 }) {
   if (!projects.length) return null;
+  // Fills every row for 4, 5 or 6 projects: 2+2, 2+3 or 3+3.
+  const halfWidthCount = (6 - projects.length) * 2;
 
   return (
     <section
@@ -35,7 +37,7 @@ export function SelectedWork({
       </div>
       <ul className={cn("grid gap-x-6 gap-y-8 sm:grid-cols-6 lg:gap-x-8", onWorkPage && "grid-cols-2")}>
         {projects.map((project, index) => (
-          <li key={project.id} data-testid="selected-work-item" data-project-slug={getProjectSlug(project)} className={cn("min-w-0", onWorkPage ? "sm:col-span-2" : index < 2 ? "sm:col-span-3" : "sm:col-span-2")}>
+          <li key={project.id} data-testid="selected-work-item" data-project-slug={getProjectSlug(project)} className={cn("min-w-0", onWorkPage ? "sm:col-span-2" : index < halfWidthCount ? "sm:col-span-3" : "sm:col-span-2")}>
             <ProjectCard project={project} variant="featured" priority={index === 0} />
           </li>
         ))}
