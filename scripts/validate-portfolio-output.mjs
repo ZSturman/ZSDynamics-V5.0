@@ -8,6 +8,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MEDIA_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif", ".bmp", ".tiff", ".heic", ".mp4", ".mov", ".webm", ".mkv", ".avi", ".ogv", ".wmv", ".mp3", ".wav", ".aac", ".ogg", ".m4a", ".flac", ".glb", ".gltf", ".obj", ".fbx", ".stl", ".pdf"]);
+// Test and audit notes kept in a synced record are not public copy.
+const INTERNAL_NOTE = /functional audit|\bUSER (?:deferred|choose)\b|unauthenticated clients|\/Users\//i;
+const PUBLIC_COPY_FIELDS = ["title", "subtitle", "oneLiner", "cardSummary", "summary", "description", "story"];
 const REQUIRED_PROJECT_FIELDS = ["id", "slug", "href", "title", "summary", "domain", "status"];
 const REQUIRED_ARTICLE_FIELDS = ["slug", "title", "summary", "updatedAt", "href", "sourceUrl"];
 
@@ -146,6 +149,9 @@ export function validatePortfolio({ publicDir, outDir }) {
       const name = project?.title || project?.id || "unknown project";
       for (const field of REQUIRED_PROJECT_FIELDS) {
         if (project?.[field] === undefined || project?.[field] === null || project?.[field] === "") errors.push(`Project ${name} is missing required ${field}.`);
+      }
+      for (const field of PUBLIC_COPY_FIELDS) {
+        if (INTERNAL_NOTE.test(String(project?.[field] || ""))) errors.push(`Project ${name} has internal notes in its public ${field}; rewrite it in content/project-updates.json.`);
       }
       if (project?.href && !/^\/projects\//.test(project.href)) errors.push(`Project ${name} has invalid href ${project.href}.`);
       if (project?.href && !fs.existsSync(exportedFileForRoute(outDir, project.href))) errors.push(`Project route missing from static export: ${project.href}`);

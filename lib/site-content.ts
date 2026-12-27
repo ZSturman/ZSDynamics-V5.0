@@ -30,8 +30,9 @@ export interface StorySection {
 
 // 2) Resume-like experience + download link
 export interface ExperienceSection {
-  roles: TimelineItem[]              // jobs, contracting, internships
-  otherRoles?: TimelineItem[]        // non-technical work shown compactly
+  roles: TimelineItem[]              // client, contract and team software work
+  independentWork: TimelineItem[]    // self-directed; never employment or client work
+  employment: TimelineItem[]         // paid jobs, under the employer's own title
   resumeUrl: string                  // downloadable PDF
 }
 
@@ -101,12 +102,13 @@ export const portfolioData: Portfolio = {
   },
 
 experience: {
-  // Source: the public general résumé (public/Zachary Sturman Resume.pdf,
-  // April 2026). Engagement labels are copied from it; do not upgrade a
-  // client project, contract, or collaboration to salaried employment.
+  // Keep this in step with the public résumé PDF. Do not upgrade a client
+  // project, contract, collaboration or independent work to employment.
+  // Ameristar is Casino Dealer (confirmed by the owner, December 27, 2026).
+  // Changes here need approval: see docs/setup/professional-approval.md.
   roles: [
     {
-      title: "AI Software Engineer, Web Platform",
+      title: "Software Engineer, Web Platform",
       subtitle: "The Wolf Project — Remote",
       period: "Mar 2026 – Present",
       engagement: "Nonprofit web platform",
@@ -153,26 +155,50 @@ experience: {
         "Integrated a Python computer-vision pipeline using OpenCV and ML tooling with PostgreSQL-backed storage for structured application data.",
       ],
     },
+  ],
+  independentWork: [
     {
-      title: "Business Intelligence Engineer",
-      subtitle: "Ameristar Casino — Denver, CO",
-      period: "Apr 2017 – Oct 2023",
-      engagement: "Employment",
-      technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "React"],
+      title: "Released applications",
+      subtitle: "App Store, Mac and open-source releases",
+      period: "Ongoing",
+      engagement: "Independent",
+      technologies: ["Swift", "SwiftUI", "WidgetKit", "Python"],
       details: [
-        "Built analytics dashboards and reporting workflows combining React-based UI with Python, Pandas, NumPy, and Matplotlib analysis pipelines.",
-        "Turned operational questions into repeatable reporting tools and visualizations supporting table-games analytics.",
+        "Designed, built and released 10 free iPhone and iPad apps on the App Store, including Better Workspace, Recallable and Top Note.",
+        "Release signed, notarized Mac apps, and open-source tools through GitHub, Homebrew and PyPI.",
+      ],
+    },
+    {
+      title: "Personal projects",
+      subtitle: "Hardware, AI and research prototypes",
+      period: "Ongoing",
+      engagement: "Independent",
+      projectSlug: "hue-light-control",
+      technologies: ["ESP32", "Raspberry Pi", "Python"],
+      details: [
+        "Built an ESP32 controller with a rotary encoder and OLED display for Philips Hue lights, with browser-installable firmware.",
+        "Build experiments and prototypes in AI, simulation and automation. Each project page states its stage.",
       ],
     },
   ],
-  otherRoles: [
+  employment: [
     {
       title: "Casino Dealer",
-      subtitle: "Snoqualmie Casino + Ameristar Casino — Seattle, WA / Denver, CO",
-      period: "Apr 2017 – Present",
+      subtitle: "Snoqualmie Casino — Snoqualmie, WA",
+      period: "Apr 2025 – Present",
       engagement: "Employment",
       details: [
-        "High-volume table operations requiring accuracy, risk awareness, and real-time customer communication.",
+        "Maintain accurate transaction records and resolve discrepancies in a high-volume environment.",
+      ],
+    },
+    {
+      title: "Casino Dealer",
+      subtitle: "Ameristar Casino — Colorado",
+      period: "Apr 2017 – Oct 2023",
+      engagement: "Employment",
+      details: [
+        "Managed high-volume table operations requiring accuracy, risk awareness, and real-time customer communication.",
+        "Wrote recurring Python and SQL operational reports and validated outputs against source records.",
       ],
     },
   ],
@@ -230,7 +256,7 @@ export const profile = {
   background:
     "My background combines software development, data analytics, and media production. I'm studying mathematics at Seattle Central College and working toward a deeper understanding of physics and engineering.",
   location: "Based near Seattle, Washington",
-  opportunities: "Open to software, research, and technical engineering roles.",
+  opportunities: "Open to on-site, hybrid, remote, and contract opportunities.",
   statement:
     "I think a lot about how design influences trust, and how AI can support human judgment instead of replacing it.",
   email: "zasturman@gmail.com",
@@ -254,7 +280,7 @@ export const aboutSections: ProseSection[] = [
   {
     heading: "Moving into software and data",
     paragraphs: [
-      "I taught myself to program by building things I wanted to use. Over six years as a business intelligence engineer at Ameristar Casino I turned operational questions into repeatable Python reports and dashboards with Pandas, NumPy, and Matplotlib.",
+      "I taught myself to program by building things I wanted to use. While working as a casino dealer at Ameristar Casino, I wrote recurring Python and SQL reports on operations and checked them against the source records.",
       "Since then I've worked on a computer-vision pipeline for Lost & Hound with a University of Melbourne team, contract and client web applications, and a nonprofit web platform for The Wolf Project. Alongside that work I build and release my own apps and tools.",
     ],
     links: [{ label: "Experience", href: "/experience" }],

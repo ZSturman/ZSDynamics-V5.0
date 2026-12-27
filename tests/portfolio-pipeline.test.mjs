@@ -329,7 +329,7 @@ test("validator rejects missing generated assets and routes", () => {
   fs.mkdirSync(path.join(publicDir, "api"), { recursive: true });
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "index.html"), "<a href='/projects/example'>Example</a><a href='/missing'>Missing</a>");
-  fs.writeFileSync(path.join(publicDir, "projects", "projects.json"), JSON.stringify([{ id: "project", slug: "example", href: "/projects/example", title: "Example", summary: "Summary", domain: "technology", status: "Active", folderName: "example_project", images: { thumbnail: "missing.webp" } }]));
+  fs.writeFileSync(path.join(publicDir, "projects", "projects.json"), JSON.stringify([{ id: "project", slug: "example", href: "/projects/example", title: "Example", summary: "October functional audit: sign-in PASS", domain: "technology", status: "Active", folderName: "example_project", images: { thumbnail: "missing.webp" } }]));
   fs.writeFileSync(path.join(publicDir, "articles", "articles.json"), "[]");
   fs.writeFileSync(path.join(publicDir, "api", "projects.json"), JSON.stringify({ data: [], count: 0 }));
   fs.writeFileSync(path.join(publicDir, "api", "articles.json"), JSON.stringify({ data: [], count: 0 }));
@@ -338,6 +338,7 @@ test("validator rejects missing generated assets and routes", () => {
   const result = validatePortfolio({ publicDir, outDir });
   assert.equal(result.ok, false);
   assert.ok(result.errors.some((error) => error.includes("missing thumbnail asset")));
+  assert.ok(result.errors.some((error) => error.includes("internal notes in its public summary")));
   assert.ok(result.errors.some((error) => error.includes("route missing")));
   assert.ok(result.errors.some((error) => error.includes("Broken internal link")));
   fs.rmSync(root, { recursive: true, force: true });

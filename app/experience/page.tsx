@@ -14,7 +14,7 @@ import { portfolioData } from "@/lib/site-content";
 
 const routeMetadata: Metadata = {
   title: "Experience",
-  description: "Professional software, data, and engineering experience, education, and certifications.",
+  description: "Contract and client software work, independent software, employment, education, and certifications.",
   alternates: { canonical: "/experience" },
 };
 export const metadata: Metadata = { ...routeMetadata, ...pageMetadata('Experience', routeMetadata.description || "Portfolio information.", "/experience") };
@@ -27,8 +27,8 @@ export default async function ExperiencePage() {
       testId="experience-page"
       intro={
         <>
-          Professional and contract roles from my résumé. Independent projects are listed separately under{" "}
-          <Link href="/projects" className="text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Projects</Link>.
+          Contract and client software work, independent releases, and employment. Every project is under{" "}
+          <Link href="/projects" className="text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Work</Link>.
         </>
       }
     >

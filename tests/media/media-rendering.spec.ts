@@ -59,6 +59,30 @@ test.describe("@smoke @matrix media rendering", () => {
     }
   });
 
+  test("every archive card image loads in the default grouped view, including groups that start closed", async ({ page }) => {
+    await gotoHomeReady(page, "/projects");
+    const list = page.getByTestId("project-group-list");
+    for (const name of [/^Lab/, /^Earlier work/]) {
+      const toggle = list.getByRole("button", { name });
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    }
+    const cards = list.locator('[data-testid="project-card-root"], [data-testid="project-list-item-root"]');
+    await expect(cards).toHaveCount(projects.length);
+    const images = list.locator('[data-testid="project-card-media"] img, [data-testid="project-list-item-media"] img');
+    const count = await images.count();
+    // A card with artwork must render it; losing the images themselves is a failure too.
+    expect(count).toBeGreaterThanOrEqual(projects.filter((project) => project.images?.thumbnail).length);
+    for (let index = 0; index < count; index += 1) {
+      const image = images.nth(index);
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { message: `card image ${index} should load` })
+        .toBe(true);
+    }
+  });
+
   test("selected work media renders for every featured card", async ({ page }, testInfo) => {
     await gotoHomeReady(page);
 

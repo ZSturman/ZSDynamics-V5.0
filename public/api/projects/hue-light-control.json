@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.841318+00:00",
+  "generated_at": "2026-12-27T17:26:13.292740+00:00",
   "data": {
     "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
     "slug": "hue-light-control",
@@ -103,7 +103,7 @@
         "sessionType": [
           "Build"
         ],
-        "whatHappened": "Worked on the Hue Light Control project using Better Workspace, ChatGPT, ChatGPT Classic, and Code in the /Users/zacharysturman/Workspace/Projects/Hue Light Control workspace.",
+        "whatHappened": "Worked on the Hue Light Control project using Better Workspace, ChatGPT, ChatGPT Classic, and Code in the ~/Workspace/Projects/Hue Light Control workspace.",
         "problems": null,
         "nextStep": null,
         "durationMinutes": 30

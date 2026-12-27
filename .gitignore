@@ -41,6 +41,7 @@ yarn-error.log*
 !/content/project-updates.json
 !/content/project-exclusions.json
 !/content/selected-work.json
+!/content/professional-approval.json
 !/content/software-catalog.json
 !/content/projects/
 /content/projects/*

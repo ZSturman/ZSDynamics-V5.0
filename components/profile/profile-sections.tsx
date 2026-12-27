@@ -4,6 +4,7 @@ import { FooterAnalyticsLink } from "@/components/analytics/footer-analytics-lin
 import { Button } from "@/components/ui/button";
 import { getProjectHref } from "@/lib/project-paths";
 import { portfolioData, profile, type TagGroup, type TimelineItem } from "@/lib/site-content";
+import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
 const SECTION_HEADING = "mb-5 text-xl font-semibold text-foreground md:text-2xl";
@@ -41,27 +42,23 @@ function RoleEntry({ role, projects, compact }: { role: TimelineItem; projects: 
 }
 
 export function ExperienceList({ projects, compact = false }: { projects: Project[]; compact?: boolean }) {
-  const { roles, otherRoles = [] } = portfolioData.experience;
-  return (
-    <section aria-labelledby="experience-heading" className="mb-12">
-      <h2 id="experience-heading" className={SECTION_HEADING}>Professional experience</h2>
+  const { roles, independentWork, employment } = portfolioData.experience;
+  const groups = [
+    { id: "experience", title: "Software experience", note: "Contract, client and team projects.", items: roles },
+    { id: "independent", title: "Independent software", note: "Self-directed work, not employment or client work.", items: independentWork },
+    { id: "employment", title: "Employment", note: null, items: employment },
+  ];
+  return groups.map(({ id, title, note, items }) => (
+    <section key={id} aria-labelledby={`${id}-heading`} data-testid={`${id}-section`} className="mb-12">
+      <h2 id={`${id}-heading`} className={cn(SECTION_HEADING, note && "mb-1")}>{title}</h2>
+      {note ? <p className="mb-5 text-sm text-muted-foreground">{note}</p> : null}
       <ul className="space-y-7">
-        {roles.map((role) => (
+        {items.map((role) => (
           <RoleEntry key={`${role.title}-${role.subtitle}`} role={role} projects={projects} compact={compact} />
         ))}
       </ul>
-      {otherRoles.length > 0 ? (
-        <>
-          <h3 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Other work</h3>
-          <ul className="space-y-4">
-            {otherRoles.map((role) => (
-              <RoleEntry key={role.title} role={role} projects={projects} compact={compact} />
-            ))}
-          </ul>
-        </>
-      ) : null}
     </section>
-  );
+  ));
 }
 
 export function EducationAndCertifications() {

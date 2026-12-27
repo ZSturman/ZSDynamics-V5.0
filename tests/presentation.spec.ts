@@ -105,6 +105,15 @@ test.describe("Professional presentation", () => {
     await page.goto("/experience");
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Contract" })).toHaveCount(1);
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Client project" })).toHaveCount(1);
+    // Independent work and casino employment are never listed as software jobs.
+    const software = page.getByTestId("experience-section");
+    await expect(software.getByTestId("experience-role")).toHaveCount(4);
+    await expect(software).not.toContainText(/Casino|Independent/);
+    await expect(page.getByTestId("independent-section")).toContainText("not employment or client work");
+    const employment = page.getByTestId("employment-section").getByTestId("experience-role");
+    await expect(employment).toHaveCount(2);
+    await expect(employment.filter({ hasText: "Ameristar" }).getByRole("heading")).toHaveText("Casino Dealer");
+    await expect(page.locator("main")).not.toContainText("Business Intelligence");
     await page.getByRole("link", { name: /Related project: Lost & Hound/ }).click();
     await expect(page).toHaveURL(/\/projects\/lost-and-hound$/);
   });

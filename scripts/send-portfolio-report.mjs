@@ -48,7 +48,7 @@ function severityFor(status, stage, productionHealthy) {
   // reversible, developer-caused state — not an incident. Diagnostics
   // (Notion/article sync, generation, validation) already completed
   // successfully by the time this status is reported.
-  if (status === "publish-skipped") return "ATTENTION";
+  if (status === "publish-skipped" || status === "approval-required") return "ATTENTION";
   if (["visual_capture", "email_report"].includes(stage) && productionHealthy) return "LOW";
   if (stage === "playwright_qa" && productionHealthy) return "MEDIUM";
   return productionHealthy ? "HIGH" : "CRITICAL";
@@ -150,13 +150,14 @@ function reportStatusLabel(status, severity) {
   if (status === "no-changes") return "No public changes";
   if (status === "check-only") return "Check completed";
   if (status === "publish-skipped") return "Publish deferred · local changes present";
+  if (status === "approval-required") return "Publish held · your approval needed";
   return `${severity} · attention needed`;
 }
 
 function reportStatusColor(status) {
   if (status === "failure") return "#dc2626";
   if (status === "success") return "#16a34a";
-  if (status === "publish-skipped") return "#d97706";
+  if (status === "publish-skipped" || status === "approval-required") return "#d97706";
   return "#2563eb";
 }
 
@@ -205,6 +206,8 @@ function buildReport(args) {
           ? "Portfolio Daily Check — Validated (not published)"
         : status === "publish-skipped"
           ? `Portfolio Daily Check — Publish deferred (${escalatedNote ? "unresolved" : "local changes"})`
+        : status === "approval-required"
+          ? "Portfolio Daily Update — Held for your approval"
         : `[${displaySeverity}] Portfolio automation — ${stage.replaceAll("_", " ")} failed`;
   const lines = status === "no-changes"
     ? ["Daily check completed successfully; no public-site changes were required."]
@@ -228,6 +231,8 @@ function buildReport(args) {
     ] : status === "publish-skipped" ? [
       "Diagnostics: Notion sync, article sync, generation, and validation all completed successfully.",
       "Publishing: deferred; see Developer state below for why.",
+    ] : status === "approval-required" ? [
+      "Publishing: held. Nothing from this sync was committed or deployed.",
     ] : []),
     ...(recovered ? [`Resolved: the previously reported ${args["previous-severity"] || "issue"} condition is no longer present.`] : []),
     ...(escalatedNote ? [`Escalation: ${escalatedNote}`] : []),
@@ -235,7 +240,9 @@ function buildReport(args) {
     ...(needsAttention.length ? ["Needs attention:", ...needsAttention.map((item) => `  - ${item}`)] : []),
     ...lines.map((line) => `• ${line}`),
     ...(summary.changedFiles?.length ? [`Changed files: ${summary.changedFiles.slice(0, 12).join(", ")}${summary.changedFiles.length > 12 ? " …" : ""}`] : []),
-    ...(error ? [`Error: ${error}`, `Recommended next action: Review the workflow artifact and rerun after resolving the reported stage.`] : []),
+    ...(error ? [`Error: ${error}`, status === "approval-required"
+      ? "Recommended next action: Review the changes, then follow docs/setup/professional-approval.md."
+      : "Recommended next action: Review the workflow artifact and rerun after resolving the reported stage."] : []),
   ];
   const attachments = attachmentPayload(args["attachments-dir"] && path.resolve(ROOT, args["attachments-dir"]));
   const statusLabel = recovered ? "Resolved" : reportStatusLabel(status, displaySeverity);

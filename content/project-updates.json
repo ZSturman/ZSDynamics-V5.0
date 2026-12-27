@@ -586,7 +586,8 @@
     }
   },
   "lost-and-hound": {
-    "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system."
+    "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system.",
+    "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. The project was built as a full-stack React Native application with a Node backend and Firebase for data and authentication. One team extended the system further by integrating computer vision, allowing uploaded images of spotted animals to be compared against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person."
   },
   "train-of-thought-agent": {
     "portfolioCategory": "devtools",
@@ -679,7 +680,8 @@
     "phase": "Prototype"
   },
   "math-and-happiness": {
-    "phase": "Prototype"
+    "phase": "Prototype",
+    "summary": "This project is a personal happiness tracker, though “tracker” isn’t really the right word. It feels more like a tool for people who want to define their own life structure, decide what matters most, rate how things are going, and use weighted scoring to surface what needs care and what is already strong. The default shape leans on basic needs, safety, daily life, esteem, and self-actualization, but the real point is that the structure is editable, so the model can become personal rather than generic.\n\nThe audience seems to be reflective adults who want something more rigorous than vague wellness advice and more private than a social app. It is local, self-directed, and practical, with no accounts, no public layer, and no coaching voice. The overall character is calm, analytical, and a little intimate, grounded in self-reflection and simple math rather than performance or lifestyle branding.\n\nIt is clearly meant for personal use, habit review, and periodic reassessment over time, and it clearly values autonomy, meaning, and honest self-scoring. What feels less fixed is the final brand style, because the interface is restrained and functional, so the most plausible direction is a quiet editorial system that mixes structure, hierarchy, and measured warmth without turning into a glossy wellness brand."
   },
   "runtime-storyboard-debugger": {
     "phase": "Prototype"

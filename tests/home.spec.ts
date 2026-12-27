@@ -18,8 +18,10 @@ test("the homepage presents a complete, curated overview", async ({ page }) => {
   await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Selected work", "Get my software", "Areas of work", "Background", "Selected writing", "Contact"]);
   await expect(page.getByTestId("profile-headline")).toContainText("Python automation");
   await expect(page.getByTestId("profile-availability")).toContainText("Seattle");
-  await expect(page.getByTestId("profile-availability")).toContainText("Open to software, research, and technical engineering roles");
+  await expect(page.getByTestId("profile-availability")).toContainText("Open to on-site, hybrid, remote, and contract opportunities.");
   await expect(page.getByTestId("profile-capabilities").getByRole("term")).toHaveCount(4);
+  // Featured cards mix released apps with prototypes, so each one states its stage.
+  await expect(page.getByTestId("selected-work").getByTestId("project-stage-label")).toHaveCount(selectedSlugs.length);
   await expect(page.getByTestId("hero-resume-download")).toHaveAttribute("href", "/Zachary Sturman Resume.pdf");
   await expect(page.getByTestId("hero-contact")).toHaveAttribute("href", "/contact");
   await expect(page.locator(archiveRows)).toHaveCount(0);

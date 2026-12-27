@@ -59,6 +59,12 @@ def test_reviewed_updates_preserve_imported_history_and_are_idempotent(tmp_path)
     assert merge_local_projects(result, tmp_path / "public", content) == result
 
 
+def test_work_logs_do_not_publish_this_macs_home_folder(tmp_path):
+    projects = [{"slug": "a", "workLogs": [{"id": "1", "whatHappened": "Built in /Users/someone/Workspace/Hue Light"}]}]
+    merged = merge_local_projects(projects, tmp_path / "public", tmp_path / "content" / "projects")
+    assert merged[0]["workLogs"][0]["whatHappened"] == "Built in ~/Workspace/Hue Light"
+
+
 def test_image_overrides_replace_only_the_named_roles(tmp_path):
     content = tmp_path / "content"
     (content / "projects").mkdir(parents=True)

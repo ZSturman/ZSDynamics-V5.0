@@ -1,0 +1,195 @@
+{
+  "approvedAt": "2026-12-27T17:27:03.738Z",
+  "note": "Owner's December 27, 2026 instructions: Casino Dealer title at Ameristar, separate independent work, on-site/hybrid/remote/contract availability. The April 2026 résumé PDF is unchanged.",
+  "approved": {
+    "content/selected-work.json": [
+      "f62afbf9d581c35704a59f32c2be988f"
+    ],
+    "lib/site-content.ts": [
+      "1ac89e77f8e8da4a15fd7f5617ffcd2e"
+    ],
+    "project:3d-models-collection": [
+      "2e2992ee9d269b550c0c5457024b3f25"
+    ],
+    "project:agvm": [
+      "8534e7e51cb6e333205faa2e008067ed"
+    ],
+    "project:analyze-speech": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:animation-collection": [
+      "55be3013865298cc1551e69e577ff0ef"
+    ],
+    "project:arduino-sensor-telemetry": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:better-signals": [
+      "21c3597d283a8119d063c60f5536bba5"
+    ],
+    "project:better-work-sessions": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:better-workspace": [
+      "a8fb6ae7352705861670e2294182618b"
+    ],
+    "project:between-jobs": [
+      "eb3623bdae04c5b25d8ace5f464d1ddd"
+    ],
+    "project:bias-detecting-ai": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:broken-time-machine": [
+      "53621962351e9726b5066eaa9613b74f"
+    ],
+    "project:camera-monitor": [
+      "57d77e47d520018d49361d9e1c2dd16c"
+    ],
+    "project:chewsense": [
+      "8534e7e51cb6e333205faa2e008067ed"
+    ],
+    "project:content-manager": [
+      "4cac2082a44da000efacb0e8a5d60ffc"
+    ],
+    "project:democracy-in-the-21st-century": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:down-n-out": [
+      "eb3623bdae04c5b25d8ace5f464d1ddd"
+    ],
+    "project:drifting-priorities": [
+      "53621962351e9726b5066eaa9613b74f"
+    ],
+    "project:episodic-memory-agent": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:finder-workspace-extensions": [
+      "d7053b98f261bfc2ef4ba2e3d7efae62"
+    ],
+    "project:flow-review": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:folio": [
+      "dd96bc396bed6b05a97f3afc18fe9da9"
+    ],
+    "project:frontend-collection": [
+      "2e2992ee9d269b550c0c5457024b3f25"
+    ],
+    "project:google-sheets-production-schedule-desktop-app": [
+      "78c726ce168980ec435f0446cb37828d"
+    ],
+    "project:greenhorn": [
+      "75dcb6a999d123656d167c3ddb696cb9"
+    ],
+    "project:grounded-memory": [
+      "ba953633318549dcbbaa13ef250a3570"
+    ],
+    "project:history-of-everything-coloring-book": [
+      "c58547f4fbb53b9d734557e02cdde7af"
+    ],
+    "project:home-page": [
+      "4cac2082a44da000efacb0e8a5d60ffc"
+    ],
+    "project:home-services": [
+      "e0a13c3905c0374708cbaaefcb21b12a"
+    ],
+    "project:hue-light-control": [
+      "29fb94cba4947d6d65458ac5c59f1373"
+    ],
+    "project:iphone-microscope": [
+      "57d77e47d520018d49361d9e1c2dd16c"
+    ],
+    "project:job-search-hub": [
+      "9200c6f40b24b18ed459f6b1a6d634de"
+    ],
+    "project:lost-and-hound": [
+      "b5502bf45ca4849af93fef65e2e81e53"
+    ],
+    "project:mac-pulse": [
+      "a300ba701b564ae8d70ce2d66edf2f7e"
+    ],
+    "project:marina-departure-noaa-risk-checker": [
+      "2e2992ee9d269b550c0c5457024b3f25"
+    ],
+    "project:mass-and-time": [
+      "8534e7e51cb6e333205faa2e008067ed"
+    ],
+    "project:math-and-happiness": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:math-atlas": [
+      "4cac2082a44da000efacb0e8a5d60ffc"
+    ],
+    "project:media-organizer": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:mediledger": [
+      "2e2992ee9d269b550c0c5457024b3f25"
+    ],
+    "project:mind-adrift": [
+      "b8d8ce9baf84248927a7be2dd6aecb74"
+    ],
+    "project:multi-context-memory-system": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:my-notion-pipeline": [
+      "80ff884088718dc0004b8b8498786063"
+    ],
+    "project:obsidian-toolkit": [
+      "75dcb6a999d123656d167c3ddb696cb9"
+    ],
+    "project:picture-sorter-cli": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:production-scheduling-web-app": [
+      "fcf3e8d7e91de47495836ef5d82d87a6"
+    ],
+    "project:psyche-agent": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:recallable": [
+      "1bdd02b940ac6c7d469da8b6c377838f"
+    ],
+    "project:runtime-storyboard-debugger": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:screenshot-to-calendar": [
+      "4cac2082a44da000efacb0e8a5d60ffc"
+    ],
+    "project:testing-traits": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:the-wolf-project": [
+      "0c45e9bb680f3bdbbcababc3d7ea6901"
+    ],
+    "project:timeline-7": [
+      "b8d8ce9baf84248927a7be2dd6aecb74"
+    ],
+    "project:top-note": [
+      "79e0140a5e1691f526ab4cc93dc3d218"
+    ],
+    "project:towardbetterme-announcement-page": [
+      "4a86f19804ccaba80d7b17e37a82d070"
+    ],
+    "project:trackables": [
+      "21c3597d283a8119d063c60f5536bba5"
+    ],
+    "project:train-of-thought-agent": [
+      "8534e7e51cb6e333205faa2e008067ed"
+    ],
+    "project:transactions": [
+      "2e2992ee9d269b550c0c5457024b3f25"
+    ],
+    "project:warehouse-wanderer": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:welfaretrace": [
+      "57d77e47d520018d49361d9e1c2dd16c"
+    ],
+    "project:workspace-telemetry": [
+      "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "public/Zachary Sturman Resume.pdf": [
+      "c9a213be3f3e00a469f020b5b1d2154b"
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MediaDisplay } from "@/components/ui/media-display";
 import { getProjectIdentityMedia } from "@/lib/project-identity";
 import { getProjectHref, getProjectSlug } from "@/lib/project-paths";
-import { getProjectCardSummary, getUnfinishedStageLabel } from "@/lib/project-presentation";
+import { getProjectCardSummary, getProjectStage, getUnfinishedStageLabel } from "@/lib/project-presentation";
 import { cn, getOptimizedMediaPath } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -26,7 +26,8 @@ export function ProjectCard({ project, variant = "grid", heading: Heading = "h3"
     ? getProjectIdentityMedia(project).projectVisualSrc
     : archiveMedia && getOptimizedMediaPath(archiveMedia, '/projects/' + (project.folderName || project.id));
   const summary = getProjectCardSummary(project);
-  const stageLabel = getUnfinishedStageLabel(project);
+  // Featured work mixes released apps with prototypes, so every card there states its stage.
+  const stageLabel = featured ? getProjectStage(project).label : getUnfinishedStageLabel(project);
   const surface = articleContext ? "article_related_project" : featured ? "selected_work" : list ? "project_list" : "project_grid";
 
   return (

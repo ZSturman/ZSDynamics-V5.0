@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -36,6 +37,17 @@ def remove_excluded_outputs(public: Path, previous: list[dict], kept: list[dict]
             endpoint.unlink()
         removed.append(slug)
     return removed
+
+
+def scrub_local_paths(node):
+    """Shorten this Mac's home folder in synced notes ("/Users/name/x" -> "~/x")."""
+    if isinstance(node, str):
+        return re.sub(r"/Users/[^/\s]+/", "~/", node)
+    if isinstance(node, list):
+        return [scrub_local_paths(item) for item in node]
+    if isinstance(node, dict):
+        return {key: scrub_local_paths(value) for key, value in node.items()}
+    return node
 
 
 def merge_local_projects(projects: list[dict], destination: Path,
@@ -86,6 +98,9 @@ def merge_local_projects(projects: list[dict], destination: Path,
             "workLogs": additions + [log for log in project.get("workLogs", [])
                                      if log.get("id") not in log_ids],
         }
+    for project in merged:
+        if project.get("workLogs"):
+            project["workLogs"] = scrub_local_paths(project["workLogs"])
     return merged
 
 

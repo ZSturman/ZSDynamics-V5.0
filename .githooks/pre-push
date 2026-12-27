@@ -18,6 +18,8 @@ check_canonical_media_clean() {
 
 check_canonical_media_clean
 
+node scripts/professional-approval.mjs check
+
 echo "[pre-push] Running media smoke tests..."
 npm run test:media:smoke
 
