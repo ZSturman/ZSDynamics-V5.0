@@ -59,6 +59,15 @@ def test_reviewed_updates_preserve_imported_history_and_are_idempotent(tmp_path)
     assert merge_local_projects(result, tmp_path / "public", content) == result
 
 
+def test_image_overrides_replace_only_the_named_roles(tmp_path):
+    content = tmp_path / "content"
+    (content / "projects").mkdir(parents=True)
+    (content / "project-updates.json").write_text(json.dumps({"app": {"images": {"hero": "/featured/app-optimized.webp"}}}))
+    generated = [{"id": "n1", "slug": "app", "images": {"hero": "old.png", "icon": "icon.png"}}]
+    merged = merge_local_projects(generated, tmp_path / "public", content / "projects")
+    assert merged[0]["images"] == {"hero": "/featured/app-optimized.webp", "icon": "icon.png"}
+
+
 def test_presentation_overrides_keep_notion_history_and_unrelated_projects(tmp_path):
     content = tmp_path / "content"
     (content / "projects").mkdir(parents=True)

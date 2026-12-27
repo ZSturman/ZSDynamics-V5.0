@@ -1,6 +1,6 @@
 # Portfolio presentation controls
 
-The name links home. Work (`/projects`) contains selected projects and the complete archive. Its header links to Apps. About links to Experience and Résumé. Writing (`/articles`) links to development logs. Contact remains a primary destination. Notion and the Workspace supply projects and work logs. `lib/local_projects.py` layers authored entries and reviewed overrides over synced content.
+The name links home. Work (`/projects`) opens with Featured work, then every project grouped by category. Lab and Earlier work start collapsed; searching or filtering opens them, and a visitor's own toggles last for the browser session. Software (`/software`) holds everything installable; `/apps` redirects to it. About links to Experience and Résumé. Writing (`/articles`) links to development logs. Contact remains a primary destination. Notion and the Workspace supply projects and work logs. `lib/local_projects.py` layers authored entries and reviewed overrides over synced content.
 
 ## Where each thing lives
 
@@ -29,7 +29,7 @@ Ranking has exactly **one control**: the ordered slug list in `content/selected-
 - If the list is empty or missing, Selected Work falls back to Notion **Featured** projects
   ranked by **Featured Order**, then most recent update.
 
-Work shows the first three selected projects. Use existing media and select projects that represent different kinds of work. An empty list (`"projects": []`) uses the Notion ranking.
+Work shows the same list as Featured work. Use existing media and select projects that represent different kinds of work. An empty list (`"projects": []`) uses the Notion ranking.
 
 ## Focus areas and role-specific links
 
@@ -55,7 +55,8 @@ domain, status, tag, sort, group and view parameters.
 
 Project headers show an accurate stage from existing status/phase: Released, Complete,
 Released · maintained, In testing, Working prototype, Research experiment, Active
-development, Paused, Archived. Fix a wrong label at the source (Notion status/phase).
+development, Paused, Archived. Lists print the stage as small text for unfinished or paused
+projects only (`getUnfinishedStageLabel`); there is no colored badge. Fix a wrong label at the source (Notion status/phase).
 
 ## Case studies (optional)
 
@@ -86,6 +87,10 @@ Project pages lead with the title, stage, concise summary, one relevant action a
 Use `PageFrame`, shared foreground, background, muted, border, link and ring tokens, and readable prose widths. Keep media in its original colors. Check keyboard focus, forms and disclosures in both appearance modes.
 
 ## Media
+
+For a Notion-owned project, `images` in `content/project-updates.json` replaces only the named
+roles (for example `featured` and `hero`). Put those files in `public/featured/` with an
+`-optimized.webp` name and a version in the name; the sync never touches that folder.
 
 Existing conventions are unchanged: Notion asset roles (thumbnail, hero, banner, poster,
 icon) and project assets flow through `projects_pipeline.py` and `media-optimizer.py`;

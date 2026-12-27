@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata(
   "Work",
-  "Selected work and the complete project archive, including software, AI and data, hardware, research, and creative projects.",
+  "Featured work and every project, including software, AI and data, hardware, research, and creative projects.",
   "/projects",
 );
 
@@ -24,13 +24,11 @@ export default async function ProjectsPage() {
           Software, hardware, research, and creative projects.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 text-sm text-link underline underline-offset-4">
-          <a href="#projects" className="inline-flex min-h-11 items-center font-medium">Browse the complete archive</a>
+          <a href="#projects" className="inline-flex min-h-11 items-center font-medium">All projects</a>
           <Link href="/software" className="inline-flex min-h-11 items-center">Get my software</Link>
-          <Link href="/lab" className="inline-flex min-h-11 items-center">Lab</Link>
-          <Link href="/apps" className="inline-flex min-h-11 items-center">Apps and demos</Link>
         </div>
       </header>
-      <SelectedWork projects={getSelectedWork(projects, 3, selectedSlugs)} onWorkPage />
+      <SelectedWork projects={getSelectedWork(projects, undefined, selectedSlugs)} title="Featured work" onWorkPage />
     </PortfolioPageClient>
   );
 }

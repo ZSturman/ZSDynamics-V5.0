@@ -14,7 +14,11 @@
           "version": "1.0.6",
           "action": "Download on the App Store",
           "url": "https://apps.apple.com/us/app/better-workspace/id6822519097",
-          "license": "MIT"
+          "license": "MIT",
+          "secondary": {
+            "label": "Try the browser demo",
+            "url": "/better-workspace/demo"
+          }
         },
         {
           "name": "Recallable",
@@ -22,12 +26,16 @@
           "blurb": "Spaced-repetition flashcards with no overdue backlog. Also on Mac and Apple Watch.",
           "version": "1.0.5",
           "action": "Download on the App Store",
-          "url": "https://apps.apple.com/us/app/recallable-flashcards/id6822919785"
+          "url": "https://apps.apple.com/us/app/recallable-flashcards/id6822919785",
+          "secondary": {
+            "label": "Try the browser demo",
+            "url": "/recallable/demo"
+          }
         },
         {
           "name": "Top Note",
           "slug": "top-note",
-          "blurb": "A widget-first note that stays on your Home Screen.",
+          "blurb": "Notes, flashcards and to-dos in one Up Next queue, with spaced repetition.",
           "version": "2.0.0",
           "action": "Download on the App Store",
           "url": "https://apps.apple.com/us/app/top-note/id6742725271"
@@ -62,7 +70,11 @@
           "blurb": "Shared expenses, approvals and balances. Also on the web.",
           "version": "1.0.0",
           "action": "Download on the App Store",
-          "url": "https://apps.apple.com/us/app/transactions-shared-ledger/id6826151834"
+          "url": "https://apps.apple.com/us/app/transactions-shared-ledger/id6826151834",
+          "secondary": {
+            "label": "Try the browser demo",
+            "url": "/transactions/demo"
+          }
         },
         {
           "name": "Social Posts Content Manager",
@@ -70,7 +82,11 @@
           "blurb": "Review social drafts and article workflows on iPhone and iPad.",
           "version": "1.0",
           "action": "Download on the App Store",
-          "url": "https://apps.apple.com/us/app/social-posts-content-manager/id6825601148"
+          "url": "https://apps.apple.com/us/app/social-posts-content-manager/id6825601148",
+          "secondary": {
+            "label": "Try the browser demo",
+            "url": "/content-manager/demo"
+          }
         },
         {
           "name": "MediLedger",

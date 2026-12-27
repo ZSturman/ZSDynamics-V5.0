@@ -14,8 +14,9 @@ Private `.env.local` sets `PUBLISH_COORDINATOR_CLIENT`,
 `PUBLISH_COORDINATOR_CONFIG` and `PUBLISH_COORDINATOR_PYTHON`. Once configured,
 authority loss blocks publishing before pipeline work. Check-only uses its own
 job identity and the same mutex. Existing GitHub Firebase deployment ownership
-is unchanged. Both publication policies currently remain paused during Content
-Manager testing; see the coordinator's README for status, audited recovery and
+is unchanged. The portfolio policy has been paused since installation on October 25,
+2026, first for Content Manager testing; social publishing resumed on October 31.
+Only the owner resumes it; see the coordinator's README for status, audited recovery and
 the explicit per-workflow resume commands. Its offline Pi dependency/browser
 checks do not substitute for a complete portfolio quality/resource run.
 
@@ -39,6 +40,18 @@ GitHub remains responsible only for the Firebase Hosting deployment. Once the
 new release is visible, this Mac confirms its exact SHA, runs the production
 Playwright suite against the live custom domain, captures the previews, and
 sends the final dashboard email with those local screenshots attached.
+
+## What a sync can and cannot overwrite
+
+Checked on December 27, 2026 by running every sync stage in a scratch copy:
+all curated fields survived; only link-preview captures and counts changed.
+
+- Safe: code, `content/**`, exclusions and `public/featured/`.
+- Overwritten: text edited only in generated files (`public/projects`,
+  `public/api`, `public/articles`). Uncommitted edits there are discarded or
+  published. Put the change in `content/`, Notion or the source repository.
+- Notion stays the authority for a Notion-only project's text and status.
+- A newly published article sends subscriber email through the Worker.
 
 ## What the local publisher does
 

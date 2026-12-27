@@ -81,6 +81,8 @@ def merge_local_projects(projects: list[dict], destination: Path,
         merged[index] = {
             **project,
             **{key: value for key, value in update.items() if key != "workLogs"},
+            # Replace only the named image roles; keep the synced ones.
+            **({"images": {**(project.get("images") or {}), **update["images"]}} if update.get("images") else {}),
             "workLogs": additions + [log for log in project.get("workLogs", [])
                                      if log.get("id") not in log_ids],
         }

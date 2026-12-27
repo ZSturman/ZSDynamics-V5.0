@@ -17,6 +17,7 @@ import {
 } from "@/lib/project-discovery";
 import { trackProjectFilter } from "@/lib/firebase-analytics";
 import {
+  COLLAPSED_CATEGORIES,
   EVIDENCE_FILTERS,
   FOCUS_AREAS,
   getFocusArea,
@@ -93,6 +94,7 @@ const DEFAULT_HOME_STATE: PersistedHomeDiscoveryState = {
 };
 
 const HOME_DISCOVERY_STORAGE_KEY = "portfolio.filters.v2";
+const GROUP_TOGGLE_STORAGE_KEY = "portfolio.groups.v1";
 const LEGACY_HOME_DISCOVERY_STORAGE_KEY = "portfolio.filters.v1";
 
 function readWindowSearchEntries(): Record<string, string> {
@@ -291,7 +293,8 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
   const [group, setGroup] = useState<HomeProjectGroupOption>(DEFAULT_HOME_STATE.group);
   const [viewMode, setViewMode] = useState<ViewMode>(DEFAULT_HOME_STATE.viewMode);
   const [initialized, setInitialized] = useState(false);
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  // Only groups the visitor has toggled; everything else uses the default below.
+  const [toggledGroups, setToggledGroups] = useState<Record<string, boolean>>({});
   const [focus, setFocus] = useState<FocusKey | null>(DEFAULT_HOME_STATE.focus);
   const [evidence, setEvidence] = useState<EvidenceFilter[]>(DEFAULT_HOME_STATE.evidence);
   const focusArea = getFocusArea(focus);
@@ -337,12 +340,27 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
     }
   }, [getCurrentState, initialized, persistHomeState]);
 
-  const toggleGroupCollapsed = useCallback((groupKey: string) => {
-    setCollapsedGroups((current) => ({
-      ...current,
-      [groupKey]: !current[groupKey],
-    }));
-  }, []);
+  // Lab and earlier work start closed, but never hide matches while searching or
+  // filtering, so toggles made in each situation are remembered separately.
+  const isNarrowed =
+    filters.search.trim() !== "" ||
+    !areStringArraysEqual(filters.domain, DEFAULT_HOME_STATE.domain) ||
+    !areStringArraysEqual(filters.status, DEFAULT_HOME_STATE.status) ||
+    filters.tags.length > 0 ||
+    focus !== null ||
+    evidence.length > 0;
+  const groupToggleKey = (key: string) => `${isNarrowed ? "filtered" : group}:${key}`;
+  const isGroupCollapsed = (key: string) =>
+    toggledGroups[groupToggleKey(key)] ?? (group === "category" && !isNarrowed && COLLAPSED_CATEGORIES.has(key));
+  const toggleGroupCollapsed = (key: string) => {
+    const next = { ...toggledGroups, [groupToggleKey(key)]: !isGroupCollapsed(key) };
+    setToggledGroups(next);
+    try {
+      window.sessionStorage.setItem(GROUP_TOGGLE_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Storage is optional; the toggle still works for this visit.
+    }
+  };
 
   useEffect(() => {
     const urlState = buildHomeStateFromUrl(readWindowSearchEntries());
@@ -371,6 +389,15 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
       } catch {
         // Ignore restore errors and fall back to defaults.
       }
+    }
+
+    try {
+      const toggles = JSON.parse(window.sessionStorage.getItem(GROUP_TOGGLE_STORAGE_KEY) || "{}");
+      if (toggles && typeof toggles === "object") {
+        setToggledGroups(Object.fromEntries(Object.entries(toggles).filter((entry): entry is [string, boolean] => typeof entry[1] === "boolean")));
+      }
+    } catch {
+      // Keep the default groups.
     }
 
     setFilters({
@@ -521,7 +548,7 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
   return (
     <>
       <div id="projects" className="mb-4 scroll-mt-6">
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Complete project archive</h2>
+        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">All projects</h2>
         <p data-testid="project-archive-scope" aria-live="polite" className="mt-1 text-sm text-muted-foreground">
           {sortedProjects.length} of {publicProjects.length} projects{projectHeading === "All Projects" ? "" : ` · ${projectHeading}`}
         </p>
@@ -616,45 +643,41 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
         <p className="border-t border-border py-5 text-sm text-muted-foreground">No projects match these filters.</p>
       ) : group === "status" || group === "category" ? (
         <div data-testid="project-group-list" className="space-y-8">
-          {groupedProjects.map((section) => (
+          {groupedProjects.map((section) => {
+            const collapsed = isGroupCollapsed(section.key);
+            const listId = `project-group-${section.key.replace(/[^a-z0-9]+/gi, "-")}`;
+            return (
             <section
               key={section.key}
               data-testid="project-list-group"
               data-group-key={section.key}
-              className="space-y-4"
+              className="space-y-2"
             >
-              <button
-                type="button"
-                className="flex w-full items-center justify-between border-b border-border/60 pb-2 text-left"
-                aria-expanded={!collapsedGroups[section.key]}
-                onClick={() => toggleGroupCollapsed(section.key)}
-              >
-                <span className="flex items-center gap-2">
-                  <ChevronRight
-                    className={cn(
-                      "h-4 w-4 text-muted-foreground transition-transform",
-                      collapsedGroups[section.key] ? "" : "rotate-90"
-                    )}
-                  />
-                  <h3
-                    data-testid="project-list-group-heading"
-                    className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground"
-                  >
-                    {section.label}
-                  </h3>
-                </span>
-                <span className="text-xs text-muted-foreground">{section.projects.length}</span>
-              </button>
+              <h3 data-testid="project-list-group-heading">
+                <button
+                  type="button"
+                  className="flex min-h-11 w-full items-center gap-2 border-b border-border pb-2 text-left"
+                  aria-expanded={!collapsed}
+                  aria-controls={collapsed ? undefined : listId}
+                  onClick={() => toggleGroupCollapsed(section.key)}
+                >
+                  <ChevronRight aria-hidden="true" className={cn("size-4 shrink-0 text-muted-foreground transition-transform", !collapsed && "rotate-90")} />
+                  <span className="min-w-0 flex-1">
+                    <span className="text-lg font-semibold tracking-tight">{section.label}</span>
+                    {"description" in section ? <span className="block text-sm text-muted-foreground">{section.description as string}</span> : null}
+                  </span>
+                  <span className="text-sm text-muted-foreground">{section.projects.length}</span>
+                </button>
+              </h3>
 
-              {!collapsedGroups[section.key] ? (
-                <ProjectList
-                  viewMode={viewMode}
-                  projects={section.projects}
-                  grouped
-                />
+              {!collapsed ? (
+                <div id={listId}>
+                  <ProjectList viewMode={viewMode} projects={section.projects} grouped />
+                </div>
               ) : null}
             </section>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <ProjectList

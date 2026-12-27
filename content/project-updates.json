@@ -569,6 +569,12 @@
     }
   },
   "top-note": {
+    "images": {
+      "featured": "/featured/top-note-v2-optimized.webp",
+      "hero": "/featured/top-note-v2-optimized.webp",
+      "banner": "/featured/top-note-v2-optimized.webp"
+    },
+    "oneLiner": "Notes, flashcards and to-dos, one card at a time, with spaced repetition.",
     "description": "Top Note 2.0.0 is available on the App Store. Up Next brings notes, flashcards and to-dos together, with spaced repetition for study and optional Apple Reminders sync for to-dos.",
     "updatedAt": "2026-12-11",
     "application": {

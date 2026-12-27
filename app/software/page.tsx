@@ -1,12 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/layout/content-page";
 import catalog from "@/content/software-catalog.json";
+import { loadProjectsManifest } from "@/lib/load-projects";
+import { getApplications } from "@/lib/product-presentation";
+import { getProjectIdentityMedia } from "@/lib/project-identity";
+import { getProjectHref } from "@/lib/project-paths";
+import { getProjectStage } from "@/lib/project-presentation";
 import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata(
   "Get my software",
-  "Free apps, Mac downloads, command-line tools, browser apps and firmware by Zachary Sturman, grouped by platform.",
+  "Free iPhone, iPad and Mac apps, browser demos, command-line tools and firmware by Zachary Sturman, grouped by platform.",
   "/software",
 );
 
@@ -34,8 +40,12 @@ function ActionLink({ href, children, primary = false }: { href: string; childre
     : <Link href={href} className={className}>{children}</Link>;
 }
 
-export default function SoftwarePage() {
+export default async function SoftwarePage() {
+  const projects = await loadProjectsManifest();
+  const bySlug = new Map(projects.map((project) => [project.slug, project]));
   const groups = catalog.groups as Array<{ key: string; title: string; method: string; items: CatalogItem[] }>;
+  const listed = new Set(groups.flatMap((group) => group.items.map((item) => item.slug)));
+  const inTesting = getApplications(projects).filter((project) => !listed.has(project.slug || project.id));
   return (
     <ContentPage
       title="Get my software"
@@ -54,17 +64,23 @@ export default function SoftwarePage() {
             <h2 id={`${group.key}-heading`} className="text-2xl font-semibold tracking-tight">{group.title}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{group.method}</p>
             <ul className="mt-5 grid gap-5 md:grid-cols-2">
-              {group.items.map((item) => (
+              {group.items.map((item) => {
+                const project = bySlug.get(item.slug);
+                const icon = project && getProjectIdentityMedia(project).projectIconSrc;
+                return (
                 <li key={`${group.key}-${item.name}`} data-testid="software-item" className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border p-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <h3 className="text-lg font-semibold"><Link href={`/projects/${item.slug}`} className="hover:underline">{item.name}</Link></h3>
+                  <div className="flex items-center gap-3">
+                    {icon ? <Image src={icon} alt="" width={48} height={48} className="size-12 shrink-0 rounded-xl object-contain" /> : null}
+                    <div className="min-w-0">
+                    <h3 className="text-lg font-semibold"><Link href={`/projects/${item.slug}`} className="underline-offset-4 hover:underline">{item.name}</Link></h3>
                     <span className="text-xs text-muted-foreground">
                       {[item.version ? `v${item.version}` : null, "Free", item.license ? `Open source · ${item.license}` : item.source ? "Source available" : null].filter(Boolean).join(" · ")}
                     </span>
+                    </div>
                   </div>
                   <p className="text-sm text-muted-foreground">{item.blurb}</p>
                   {item.install ? (
-                    <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs leading-relaxed"><code>{item.install}</code></pre>
+                    <pre tabIndex={0} aria-label={`Install command for ${item.name}`} role="group" className="overflow-x-auto rounded-lg bg-muted p-3 text-xs leading-relaxed"><code>{item.install}</code></pre>
                   ) : null}
                   <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
                     <ActionLink href={item.url} primary>{item.action}</ActionLink>
@@ -72,10 +88,24 @@ export default function SoftwarePage() {
                     {item.source ? <ActionLink href={item.source}>Source code</ActionLink> : null}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
         ))}
+        {inTesting.length ? (
+          <section aria-labelledby="in-testing-heading">
+            <h2 id="in-testing-heading" className="text-2xl font-semibold tracking-tight">Not released yet</h2>
+            <ul className="mt-3 space-y-2 text-muted-foreground">
+              {inTesting.map((project) => (
+                <li key={project.id}>
+                  <Link href={getProjectHref(project)} className="font-medium text-link underline underline-offset-4">{project.title}</Link>
+                  {" "}({getProjectStage(project).label.toLowerCase()})
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </ContentPage>
   );

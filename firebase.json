@@ -10,6 +10,10 @@
     "appAssociation": "NONE",
     "trailingSlash": false,
 
+    "redirects": [
+      { "source": "/apps", "destination": "/software", "type": 301 }
+    ],
+
     "rewrites": [
       { "source": "/.well-known/apple-app-site-association", "destination": "/apple-app-site-association.json" },
       { "source": "/apple-app-site-association", "destination": "/apple-app-site-association.json" },

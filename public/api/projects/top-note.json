@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.846583+00:00",
+  "generated_at": "2026-12-27T14:43:53.983635+00:00",
   "data": {
     "id": "306aec94-4d3c-8008-9985-d94ba1780069",
     "slug": "top-note",
@@ -10,7 +10,7 @@
     "name": "Top Note",
     "subtitle": "A widget based iOS app",
     "summary": "Top Note is a focused productivity app for people who tend to ignore reminders or feel weighed down by long to-do lists. It takes a simpler approach: one reminder, flashcard, or note at a time. You can complete it or skip it, and if you skip, it returns sooner through a spaced repetition system that keeps important things visible.\n\n\nThis design encourages accountability and steady progress. It helps build habits, strengthen memory, and keep personal ideas within reach—without the noise of endless lists.\n\n\nWhy it works\nTop Note combines two familiar ideas: single-task focus and spaced repetition. Together they keep your attention on what matters next, reinforcing memory and consistency over time.\n\n\nFeatures\n– One-at-a-time reminders that reduce distraction.\n– Skip and repeat so skipped items return sooner.\n– Spaced repetition flashcards for better recall.\n– Widget-first design that keeps the app close at hand.\n– Flexible note support for quotes, goals, or brief thoughts.\n– Simple setup inside the app; most use happens in the widget.\n\n\nBest for\n– People who often dismiss reminders.\n– Habit tracking and reinforcement.\n– Short study or review sessions.\n– Keeping a meaningful note visible through the day.\n\n\nTop Note makes productivity manageable by narrowing your focus. Instead of managing a list, you engage with one small task—and let time handle the rest.",
-    "oneLiner": "A widget-first productivity app that keeps you focused on what's next and only on what’s next.",
+    "oneLiner": "Notes, flashcards and to-dos, one card at a time, with spaced repetition.",
     "domain": "Technology",
     "category": "Application",
     "status": "Maintained",
@@ -40,10 +40,11 @@
     "story": "",
     "images": {
       "thumbnail": "thumbnail-vba7ecd06.png",
-      "hero": "hero-vcde9bc6f.png",
+      "hero": "/featured/top-note-v2-optimized.webp",
       "icon": "TopNote AppIcon v2-watchOS-Default-1088x1088@1x-vf77ea375.png",
       "poster": "poster-v86116d12.png",
-      "banner": "banner-vb331d220.png"
+      "banner": "/featured/top-note-v2-optimized.webp",
+      "featured": "/featured/top-note-v2-optimized.webp"
     },
     "resources": [
       {

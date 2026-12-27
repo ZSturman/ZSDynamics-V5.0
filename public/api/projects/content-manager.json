@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-27T13:48:00.020679+00:00",
+  "generated_at": "2026-12-27T14:43:53.984806+00:00",
   "data": {
     "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",
     "slug": "content-manager",
@@ -36,7 +36,7 @@
       "thumbnail": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
       "hero": "images/iphone-review-v973906de.png",
       "banner": "/projects/content_manager_20732ff7-0f29-54af-9f8a-3ef13bfa196c/images/cover-v27dbb686-optimized.webp",
-      "icon": "images/app-icon-v4ffcbd43.png"
+      "icon": "images/app-icon-v83bda52a.png"
     },
     "resources": [
       {

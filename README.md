@@ -30,9 +30,9 @@ Home introduces the portfolio and highlights selected projects. Work includes th
 
 ## Apps, writing, and development history
 
-`/apps` reads application membership, platforms, and actions from the same Workspace-generated project manifest used by the archive. Authored entries and reviewed additions remain in `content/projects/` and `content/project-updates.json`; there is no separate product catalog. Preserve stable project IDs when updating these records.
+`/software` lists everything a visitor can install or open, from `content/software-catalog.json`, with icons and unreleased apps from the project manifest. The former `/apps` page redirects there (301 in `firebase.json`). Authored entries and reviewed additions remain in `content/projects/` and `content/project-updates.json`. Preserve stable project IDs when updating these records.
 
-Home Page 1.0, Screenshot to Calendar 1.0 and Top Note 2.0.0 are available on the App Store. The Apps directory links to each listing. [Native app release record](docs/NATIVE_APP_RELEASES.md).
+Home Page 1.0, Screenshot to Calendar 1.0 and Top Note 2.0.0 are available on the App Store. The Software page links to each listing. [Native app release record](docs/NATIVE_APP_RELEASES.md).
 
 Articles support shareable search, series/tag/project filters, view and sort state. Work-log links use `/work-logs?project=<slug>&tab=activity&log=<existing-id>` and preserve browser history. Durations distinguish recorded, calculated, estimated, and unavailable values. The shared primary navigation works across indexes, products, demos, and professional pages.
 

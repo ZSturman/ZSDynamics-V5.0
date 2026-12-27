@@ -218,12 +218,19 @@ tagGroups: [
 export const profile = {
   name: "Zachary Sturman",
   headline: ["Software Engineering", "Automation", "AI & Data", "Hardware Prototyping"],
+  // Every tool here also appears in the skills list below or in a published project.
+  capabilities: [
+    { area: "Web and backend", tools: "TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Firebase" },
+    { area: "Apple platforms", tools: "Swift and SwiftUI apps for iPhone, iPad, Mac and Apple Watch" },
+    { area: "AI, data and automation", tools: "PyTorch, OpenCV, Pandas, GitHub Actions, API integrations" },
+    { area: "Hardware prototyping", tools: "ESP32, Raspberry Pi, sensors, displays, soldering, 3D printing" },
+  ],
   intro:
     "I build software and connected systems, from Python automation and native Apple apps to infrastructure tools and ESP32 prototypes.",
   background:
     "My background combines software development, data analytics, and media production. I'm studying mathematics at Seattle Central College and working toward a deeper understanding of physics and engineering.",
   location: "Based near Seattle, Washington",
-  opportunities: "Open to software, research, and technical engineering opportunities.",
+  opportunities: "Open to software, research, and technical engineering roles.",
   statement:
     "I think a lot about how design influences trust, and how AI can support human judgment instead of replacing it.",
   email: "zasturman@gmail.com",

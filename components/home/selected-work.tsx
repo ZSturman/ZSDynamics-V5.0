@@ -35,7 +35,7 @@ export function SelectedWork({
           </Link>
         )}
       </div>
-      <ul className={cn("grid gap-x-6 gap-y-8 sm:grid-cols-6 lg:gap-x-8", onWorkPage && "grid-cols-2")}>
+      <ul className={cn("grid gap-x-6 gap-y-8 sm:grid-cols-6 lg:gap-x-8", onWorkPage && "grid-cols-2 gap-x-4")}>
         {projects.map((project, index) => (
           <li key={project.id} data-testid="selected-work-item" data-project-slug={getProjectSlug(project)} className={cn("min-w-0", onWorkPage ? "sm:col-span-2" : index < halfWidthCount ? "sm:col-span-3" : "sm:col-span-2")}>
             <ProjectCard project={project} variant="featured" priority={index === 0} />

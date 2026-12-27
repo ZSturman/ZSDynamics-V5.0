@@ -11,7 +11,7 @@ const VIEWPORTS = [
   { name: "tablet", width: 820, height: 1180 },
   { name: "desktop", width: 1280, height: 900 },
 ];
-const PAGES = ["/apps", "/articles", "/work-logs", "/recallable", "/home-page","/", "/projects", "/about", "/experience", "/resume", "/explore/hardware", "/projects/hue-light-control"];
+const PAGES = ["/software", "/lab", "/articles", "/work-logs", "/recallable", "/home-page","/", "/projects", "/about", "/experience", "/resume", "/explore/hardware", "/projects/hue-light-control"];
 
 async function expectNoHorizontalOverflow(page: Page) {
   await expect

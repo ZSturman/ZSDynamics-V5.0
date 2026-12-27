@@ -5,8 +5,8 @@ import test from "node:test";
 import {
   getProjectEvidence,
   getProjectFocusAreas,
-  getProjectBadge,
   getProjectStage,
+  getUnfinishedStageLabel,
   getSelectedWork,
   isSecondaryResource,
   getProjectCategory,
@@ -46,19 +46,16 @@ test("stage labels distinguish released, prototype, research, paused, and archiv
   assert.deepEqual(getProjectStage({ status: "Active", phase: "Approved, awaiting release" }), { key: "testing", label: "Approved · awaiting release" });
 });
 
-test("unfinished work carries a development badge; finished work does not", () => {
-  assert.equal(getProjectBadge({ status: "Active", phase: "In development" }).label, "Work in progress");
-  // Every unfinished stage reads "Work in progress"; the banner shows the specific stage beside it.
-  for (const phase of ["Research", "Prototype", "Testing", "Beta", "Waiting for App Review", "Approved, awaiting release", "Private pilot", "Pre-release"]) {
-    assert.equal(getProjectBadge({ status: "Active", phase }).label, "Work in progress", phase);
-  }
-  assert.equal(getProjectBadge({ status: "Paused", phase: "Production" }).label, "Paused");
-  assert.equal(getProjectBadge({ status: "Paused", phase: "Production" }).tone, "quiet");
+test("unfinished work is labelled with its specific stage; finished work is not", () => {
+  assert.equal(getUnfinishedStageLabel({ status: "Active", phase: "In development" }), "Active development");
+  assert.equal(getUnfinishedStageLabel({ status: "Active", phase: "Prototype" }), "Working prototype");
+  assert.equal(getUnfinishedStageLabel({ status: "Active", phase: "Testing" }), "In testing");
+  assert.equal(getUnfinishedStageLabel({ status: "Paused", phase: "Production" }), "Paused");
   for (const p of [{ status: "Active", phase: "Released on iOS" }, { status: "Maintained", phase: "Maintenance" }, { status: "Complete", phase: "Release" }, { status: "Archived", phase: "" }]) {
-    assert.equal(getProjectBadge(p), null, JSON.stringify(p));
+    assert.equal(getUnfinishedStageLabel(p), null, JSON.stringify(p));
   }
   for (const slug of ["grounded-memory", "camera-monitor"]) {
-    assert.equal(getProjectBadge(manifest.find((p) => p.slug === slug)).label, "Work in progress", slug);
+    assert.ok(getUnfinishedStageLabel(manifest.find((p) => p.slug === slug)), slug);
   }
 });
 

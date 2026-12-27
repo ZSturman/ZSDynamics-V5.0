@@ -155,21 +155,13 @@ export function getProjectStage(project: Pick<Project, "status" | "phase">): Pro
   return { key: "active", label: "Active development" };
 }
 
-/** The badge for unfinished work: always "Work in progress", styled like the 3D collection's pill,
- * so every unfinished project reads the same way in lists. The detail banner shows the specific
- * stage (prototype, in testing, ...) beside it. Paused work gets a quiet "Paused" badge instead.
- * Finished, released, maintained and archived work has none: more features to add is not "incomplete". */
-export function getProjectBadge(project: Pick<Project, "status" | "phase">): { label: string; tone: "progress" | "quiet" } | null {
-  switch (getProjectStage(project).key) {
-    case "active":
-    case "usable":
-    case "testing":
-    case "prototype":
-    case "research":
-      return { label: "Work in progress", tone: "progress" };
-    case "paused": return { label: "Paused", tone: "quiet" };
-    default: return null;
-  }
+const FINISHED_STAGES: ProjectStageKey[] = ["released", "maintained", "complete", "archived"];
+
+/** The stage to print on cards for unfinished or paused work ("Working prototype", "In testing",
+ * "Paused"). Finished, released, maintained and archived work needs no label in lists. */
+export function getUnfinishedStageLabel(project: Pick<Project, "status" | "phase">): string | null {
+  const stage = getProjectStage(project);
+  return FINISHED_STAGES.includes(stage.key) ? null : stage.label;
 }
 
 // ----- Evidence and actions --------------------------------------------------
@@ -290,6 +282,9 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   { key: "archive", label: "Earlier work", description: "Retired versions and archived projects." },
 ];
 
+/** Groups that start closed on the Work page. Searching or filtering opens them. */
+export const COLLAPSED_CATEGORIES: ReadonlySet<string> = new Set<ProjectCategoryKey>(["lab", "archive"]);
+
 const CATEGORY_BY_KEY = new Map(PROJECT_CATEGORIES.map((category) => [category.key, category]));
 
 const WRITING_TERMS = ["novel", "screenplay", "short story", "story", "television", "screenwriting", "fiction", "sitcom", "book"];
@@ -324,7 +319,7 @@ export function getProjectCategory(project: Project): ProjectCategory {
   return CATEGORY_BY_KEY.get("lab")!;
 }
 
-export function groupProjectsByCategory(projects: Project[]): Array<{ key: string; label: string; projects: Project[] }> {
+export function groupProjectsByCategory(projects: Project[]): Array<{ key: string; label: string; description: string; projects: Project[] }> {
   const buckets = new Map<ProjectCategoryKey, Project[]>();
   for (const project of projects) {
     const key = getProjectCategory(project).key;
@@ -333,6 +328,7 @@ export function groupProjectsByCategory(projects: Project[]): Array<{ key: strin
   return PROJECT_CATEGORIES.filter((category) => buckets.has(category.key)).map((category) => ({
     key: category.key,
     label: category.label,
+    description: category.description,
     projects: buckets.get(category.key)!,
   }));
 }

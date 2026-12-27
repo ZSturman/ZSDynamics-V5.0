@@ -574,6 +574,9 @@ export function buildContentCatalog({ projects = [], articles = [] } = {}) {
     description: "Portfolio homepage",
     taxonomy: ["site"],
   });
+  addEntry("/software", { type: "Software index", title: "Get my software", taxonomy: ["applications"] });
+  addEntry("/lab", { type: "Lab index", title: "Lab", taxonomy: ["projects"] });
+  // Merged into /software in December 2026; kept so older traffic is still labelled.
   addEntry("/apps", { type: "Apps index", title: "Apps", taxonomy: ["applications"] });
   addEntry("/contact", {
     type: "Contact",

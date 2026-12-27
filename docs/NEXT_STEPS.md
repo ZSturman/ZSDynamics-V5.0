@@ -1,3 +1,15 @@
+## Work, Software and homepage reorganization — December 27, 2026
+
+- **Work:** Featured work shows the six projects in `content/selected-work.json`. Lab (24) and Earlier work (7) start collapsed and open when searching or filtering. The amber "Work in progress" pill is now small text with the specific stage.
+- **Software:** `/apps` merged into `/software` (301 redirect). Software gained icons, browser-demo links and the unreleased apps. The sitemap now lists `/software` and `/lab`.
+- **Homepage:** availability, location and four capability areas sit under the introduction.
+- **Media:** Top Note uses its real 2.0 screenshots. Social Posts Content Manager's icon was a solid black image; the site now uses the icon from the Mac app source.
+- **Accuracy:** Bench Lens reads "In testing" instead of "In App Review". The dead links in the Marina Departure and Obsidian READMEs are fixed in their repositories.
+- **Known issues:** the App Store listing for Social Posts Content Manager also has a black icon and needs an app update. Hue Light Control needs a real photo. The public résumé is from April 2026; a proposed replacement awaits the owner's review, together with item 5 in [CONTENT_REVIEW](CONTENT_REVIEW.md). Daily publishing stays paused until the owner resumes it.
+- **Try it:** `npm run build && npm run test:export`, then open `/projects`, `/software` and `/apps`.
+
+---
+
 ## Portfolio freshness review — December 27, 2026
 
 - **Changed:** Selected Work fills its rows for 4, 5 or 6 projects. Better Workspace shows Mac 1.0.7 everywhere, and its page no longer calls iOS 1.0.6 "upcoming". Social Posts Content Manager no longer says "private beta" for iPhone and iPad. The Wolf Project article links to the current demo. Article `sourceUrl` values match the Articles repository's layout; `lib/sync_articles.py` keeps both fixes on the next sync.

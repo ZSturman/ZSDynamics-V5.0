@@ -3,6 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { loadCanonicalProjects } from "./media/helpers/project-media-fixtures";
 import { gotoHomeReady } from "./helpers/route-readiness";
+import type { Project } from "../types";
+import { COLLAPSED_CATEGORIES, getProjectCategory } from "../lib/project-presentation";
 
 const projects = loadCanonicalProjects();
 const selectedSlugs: string[] = JSON.parse(readFileSync("content/selected-work.json", "utf8")).projects;
@@ -16,6 +18,8 @@ test("the homepage presents a complete, curated overview", async ({ page }) => {
   await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Selected work", "Get my software", "Areas of work", "Background", "Selected writing", "Contact"]);
   await expect(page.getByTestId("profile-headline")).toContainText("Python automation");
   await expect(page.getByTestId("profile-availability")).toContainText("Seattle");
+  await expect(page.getByTestId("profile-availability")).toContainText("Open to software, research, and technical engineering roles");
+  await expect(page.getByTestId("profile-capabilities").getByRole("term")).toHaveCount(4);
   await expect(page.getByTestId("hero-resume-download")).toHaveAttribute("href", "/Zachary Sturman Resume.pdf");
   await expect(page.getByTestId("hero-contact")).toHaveAttribute("href", "/contact");
   await expect(page.locator(archiveRows)).toHaveCount(0);
@@ -27,6 +31,17 @@ test("the homepage presents a complete, curated overview", async ({ page }) => {
 test("the complete archive starts with all domains and supports search, list, grid, sorting and grouping", async ({ page }) => {
   await page.goto("/projects#projects");
   await expect(page.getByTestId("project-archive-scope")).toContainText(`${projects.length} of ${projects.length} projects`);
+  // Lab and earlier work start closed but stay one click away.
+  const openCount = projects.filter((project) => !COLLAPSED_CATEGORIES.has(getProjectCategory(project as unknown as Project).key)).length;
+  await expect(page.locator(archiveRows)).toHaveCount(openCount);
+  for (const name of [/^Lab/, /^Earlier work/]) {
+    const toggle = page.getByTestId("project-group-list").getByRole("button", { name });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
+  await expect(page.locator(archiveRows)).toHaveCount(projects.length);
+  await page.reload();
   await expect(page.locator(archiveRows)).toHaveCount(projects.length);
   // The archive opens grouped by category (Released, Lab, Archive, ...).
   await expect(page.getByTestId("project-group-list")).toHaveCount(1);
@@ -48,6 +63,11 @@ test("the complete archive starts with all domains and supports search, list, gr
   await page.getByRole("menuitemradio", { name: "Status" }).click();
   await expect(page).toHaveURL(/group=status/);
   await expect(page.getByTestId("project-list-group-heading").first()).toBeVisible();
+});
+
+test("search opens matching results inside groups that start closed", async ({ page }) => {
+  await page.goto("/projects?q=lost%20%26%20hound");
+  await expect(page.locator('[data-analytics-project-slug="lost-and-hound"]').first()).toBeVisible();
 });
 
 for (const width of [390, 1280]) {

@@ -10,7 +10,18 @@ export function PortfolioHeader() {
       <p data-testid="profile-headline" className="mt-5 max-w-3xl text-pretty text-xl leading-snug tracking-tight sm:text-2xl lg:text-[1.75rem]">
         {profile.intro}
       </p>
-      <p data-testid="profile-availability" className="mt-3 text-sm text-muted-foreground">{profile.location}</p>
+      <p data-testid="profile-availability" className="mt-4 max-w-3xl text-pretty leading-relaxed">
+        <span className="font-medium">{profile.opportunities}</span>{" "}
+        <span className="text-muted-foreground">{profile.location}.</span>
+      </p>
+      <dl data-testid="profile-capabilities" className="mt-5 grid max-w-3xl gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+        {profile.capabilities.map(({ area, tools }) => (
+          <div key={area}>
+            <dt className="font-medium">{area}</dt>
+            <dd className="text-muted-foreground">{tools}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" data-testid="profile-actions">
         <FooterAnalyticsLink
           href={profile.resumeUrl}

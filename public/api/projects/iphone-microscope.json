@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.849091+00:00",
+  "generated_at": "2026-12-27T14:42:07.401291+00:00",
   "data": {
     "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",
     "slug": "iphone-microscope",
@@ -13,7 +13,7 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "In App Review",
+    "phase": "Testing",
     "featured": false,
     "isPublic": true,
     "createdAt": null,

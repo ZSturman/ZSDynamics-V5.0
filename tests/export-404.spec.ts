@@ -15,3 +15,11 @@ test("unknown project and article paths return the exported 404 page", async ({ 
   }
   expect(errors).toEqual([]);
 });
+
+test("the former Apps page redirects to Software", async ({ page, request }) => {
+  const response = await request.get("/apps", { maxRedirects: 0 });
+  expect(response.status()).toBe(301);
+  await page.goto("/apps");
+  await expect(page).toHaveURL(/\/software$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Get my software" })).toBeVisible();
+});

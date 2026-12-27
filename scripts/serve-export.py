@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Preview the Next.js export with Firebase Hosting's clean URL behavior."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,8 +20,25 @@ class ExportServer(ThreadingHTTPServer):
         self.server_name, self.server_port = self.server_address[:2]
 
 
+REDIRECTS = {
+    rule["source"]: rule
+    for rule in json.loads((Path(__file__).resolve().parent.parent / "firebase.json").read_text())["hosting"].get("redirects", [])
+}
+
+
 class ExportHandler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+
+    def do_GET(self):
+        # Emulate the exact-path redirects in firebase.json.
+        path, _, query = self.path.partition("?")
+        if target := REDIRECTS.get(path):
+            self.send_response(target["type"])
+            self.send_header("Location", target["destination"] + (f"?{query}" if query else ""))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        super().do_GET()
 
     def translate_path(self, path):
         translated = super().translate_path(path)
