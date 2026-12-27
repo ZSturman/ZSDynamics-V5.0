@@ -122,7 +122,7 @@ function prepareRunArtifacts() {
   fs.rmSync(LOCAL_PRODUCTION_PREVIEWS, { recursive: true, force: true });
 }
 
-function acquireLock(runId) {
+function acquireLock(runId, onInterrupted) {
   try {
     fs.mkdirSync(LOCK_DIRECTORY, { recursive: false });
   } catch (error) {
@@ -140,6 +140,7 @@ function acquireLock(runId) {
   process.once("exit", () => fs.rmSync(LOCK_DIRECTORY, { recursive: true, force: true }));
   for (const signal of ["SIGTERM", "SIGINT"]) {
     process.once(signal, () => {
+      onInterrupted?.(signal);
       fs.rmSync(LOCK_DIRECTORY, { recursive: true, force: true });
       process.exit(signal === "SIGTERM" ? 143 : 130);
     });
@@ -352,12 +353,14 @@ async function main() {
     actionUrl: "https://github.com/ZSturman/ZSDynamics-V5.0/actions/workflows/firebase-hosting-merge.yml",
   };
   fs.mkdirSync(runDirectory, { recursive: true });
+  // Written first, so a run that is killed still leaves a record.
+  writeJson(metadataPath, { ...metadata, stage: "started" });
   pruneEvidence(retentionDays);
 
   let baseSha;
   let currentStage = "repository_state";
   try {
-    acquireLock(runId);
+    acquireLock(runId, (signal) => writeJson(metadataPath, { ...metadata, stage: "interrupted", lastStage: currentStage, signal, completedAt: new Date().toISOString() }));
     prepareRunArtifacts();
     const repository = assessRepository();
     baseSha = repository.baseSha;

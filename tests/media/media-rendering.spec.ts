@@ -81,6 +81,8 @@ test.describe("@smoke @matrix media rendering", () => {
         .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { message: `card image ${index} should load` })
         .toBe(true);
     }
+    // A missing file is replaced by a placeholder that itself loads, so check for it explicitly.
+    await expect(list.locator("[data-media-fallback]")).toHaveCount(0);
   });
 
   test("selected work media renders for every featured card", async ({ page }, testInfo) => {
@@ -102,6 +104,7 @@ test.describe("@smoke @matrix media rendering", () => {
         await expect(image).toBeVisible();
         await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
       }
+      await expect(items.locator("[data-media-fallback]")).toHaveCount(0);
     } catch (error) {
       await attachMediaContext(testInfo, "media-context", context);
       throw error;

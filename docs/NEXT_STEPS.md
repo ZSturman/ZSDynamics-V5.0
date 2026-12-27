@@ -1,3 +1,15 @@
+## Work history, approval gate and Mac-only publishing — December 27, 2026
+
+- **Work history:** Ameristar is Casino Dealer everywhere. `/experience` and `/resume` separate contract, client and team software work, independent software, and employment. Availability reads "Open to on-site, hybrid, remote, and contract opportunities."
+- **Projects:** every featured card states its stage. Grounded Memory's cover uses its real iPhone screenshots. Internal audit notes no longer appear on Lost & Hound and Math and Happiness; validation rejects such text. Their Notion records still contain it.
+- **Approval:** résumé and professional changes stop in the daily publisher, the pre-push hook and the deploy workflow until approved. See [professional-approval](setup/professional-approval.md).
+- **Publisher:** change detection ignores timestamps, retaken link screenshots and follower counts. A killed run leaves a record. The Mac stays awake during a run.
+- **Rehearsed** against a private Git remote, coordinator database and mail server: one full real sync with every test suite, then no-change, routine, held, approved, failed, rejected-push, killed, duplicate, simultaneous and unreachable-coordinator runs. The real Firebase deploy step was stubbed.
+- **Open:** the `portfolio` policy stays paused until the owner resumes it (Mac only; the Pi's worker is disabled in its own `portfolio.json`). A run interrupted by network loss must be reconciled by hand. The live résumé PDF is from April 2026 and still shows the old Ameristar title; a revised proposal awaits approval. Lost & Hound tools need confirming ([CONTENT_REVIEW](CONTENT_REVIEW.md) item 5).
+- **Try it:** `npm run approval:check`, then open `/experience` and `/projects`.
+
+---
+
 ## Work, Software and homepage reorganization — December 27, 2026
 
 - **Work:** Featured work shows the six projects in `content/selected-work.json`. Lab (24) and Earlier work (7) start collapsed and open when searching or filtering. The amber "Work in progress" pill is now small text with the specific stage.
