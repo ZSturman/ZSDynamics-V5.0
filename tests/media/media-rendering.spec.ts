@@ -26,7 +26,7 @@ test.describe("@smoke @matrix media rendering", () => {
   test.describe.configure({ timeout: 60_000 });
 
   test("archive renders representative card media", async ({ page }, testInfo) => {
-    await gotoHomeReady(page, "/projects");
+    await gotoHomeReady(page, "/projects?group=none");
 
     const candidates = uniqueProjects([
       homeRepresentativeProjects.hero,

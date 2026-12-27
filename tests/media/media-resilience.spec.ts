@@ -58,7 +58,7 @@ test.describe("@smoke @matrix media resilience", () => {
     });
 
     try {
-      await gotoHomeReady(page, "/projects");
+      await gotoHomeReady(page, "/projects?group=none");
 
       const card = page
         .locator(
