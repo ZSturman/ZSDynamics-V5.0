@@ -18,6 +18,7 @@ from projects_pipeline import (  # noqa: E402
     configure_storage_project_roots,
     determine_collection_item_type,
     make_project_folder_name,
+    rewrite_github_readme_markdown,
     root_path_health_warning,
 )
 
@@ -39,6 +40,19 @@ class FakeUrlopenResponse:
 
 
 class TestProjectsPipeline(unittest.TestCase):
+    def test_readme_links_in_angle_brackets_resolve_and_links_outside_the_repo_become_text(self) -> None:
+        base = "https://github.com/o/r/blob/main/"
+
+        def rewrite(markdown: str) -> str:
+            return rewrite_github_readme_markdown(
+                markdown, html_url=f"{base}README.md", raw_url=None, readme_path="README.md"
+            )
+
+        self.assertEqual(rewrite("[next](<docs/NEXT_STEPS.md>)"), f"[next]({base}docs/NEXT_STEPS.md)")
+        self.assertEqual(rewrite("[a](<docs/a file.md>)"), f"[a]({base}docs/a%20file.md)")
+        self.assertEqual(rewrite("See [the parent README](<../README.md>)."), "See the parent README.")
+        self.assertEqual(rewrite("[plain](docs/x.md) [web](https://e.com/)"), f"[plain]({base}docs/x.md) [web](https://e.com/)")
+
     def setUp(self) -> None:
         self.urlopen_patcher = patch("projects_pipeline.urlopen", side_effect=URLError("offline"))
         self.urlopen_patcher.start()

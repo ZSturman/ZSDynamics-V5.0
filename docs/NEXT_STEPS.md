@@ -6,6 +6,7 @@
 - **Publisher:** change detection ignores timestamps, retaken link screenshots and follower counts. A killed run leaves a record. The Mac stays awake during a run.
 - **Rehearsed** against a private Git remote, coordinator database and mail server: one full real sync with every test suite, then no-change, routine, held, approved, failed, rejected-push, killed, duplicate, simultaneous and unreachable-coordinator runs. The real Firebase deploy step was stubbed.
 - **Open:** the `portfolio` policy stays paused until the owner resumes it (Mac only; the Pi's worker is disabled in its own `portfolio.json`). A run interrupted by network loss must be reconciled by hand. The live résumé PDF is from April 2026 and still shows the old Ameristar title; a revised proposal awaits approval. Lost & Hound tools need confirming ([CONTENT_REVIEW](CONTENT_REVIEW.md) item 5).
+- **Links:** the Chew-Sense repository is private, so ChewSense project links to it were removed. The ChewSense article still links to it once; make the repository public or edit the article at its source.
 - **Try it:** `npm run approval:check`, then open `/experience` and `/projects`.
 
 ---

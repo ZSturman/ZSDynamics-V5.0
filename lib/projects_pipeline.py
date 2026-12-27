@@ -1195,8 +1195,18 @@ def rewrite_github_readme_markdown(
     readme_path: str,
 ) -> str:
     def replace_markdown_link(match: re.Match[str]) -> str:
+        target = match.group("target").strip()
+        # CommonMark allows a destination in angle brackets: [text](<docs/a file.md>).
+        bracketed = re.fullmatch(r"<([^<>]*)>", target)
+        if bracketed:
+            target = bracketed.group(1).replace(" ", "%20")
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        in_repo = posixpath.normpath(posixpath.join(posixpath.dirname(readme_path), path))
+        if _is_relative_target(target) and not target.startswith("/") and in_repo.split("/")[0] == "..":
+            # The target is outside the repository, so no public URL exists; keep the words.
+            return match.group("prefix").lstrip("![").removesuffix("](")
         replacement = _resolve_repo_relative_target(
-            match.group("target"),
+            target,
             html_url=html_url,
             raw_url=raw_url,
             readme_path=readme_path,
