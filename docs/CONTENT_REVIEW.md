@@ -18,9 +18,12 @@ confirmation or material. Nothing below was guessed into the live copy.
 4. **Engagement types.** The Wolf Project is labelled "Nonprofit web platform" and Lost &
    Hound "University of Melbourne collaboration", as on the résumé. Confirm whether either
    was paid employment, contract, or volunteer work.
-5. **Ameristar overlap.** Business Intelligence Engineer (Apr 2017 – Oct 2023) and Casino
-   Dealer (Apr 2017 – Present) share a start date at the same employer. Confirm the
-   relationship (concurrent roles?) so the timeline reads correctly.
+5. **Ameristar title: resolved December 27, 2026.** The owner confirmed Casino Dealer. Never
+   list that job as Business Intelligence Engineer. Python and SQL reports are described as
+   work done in that role.
+   **Still open: Lost & Hound tools.** The résumé and `/experience` name Python, OpenCV and
+   PostgreSQL. The public repository's computer-vision server is Node and TensorFlow, its
+   data is in Firebase, and the project page says another team added computer vision.
 6. **Certification name and years.** The résumé says "Google Certified Data Analyst"; a
    newer résumé says "Google Data Analytics Certificate". The site uses the latter with
    years 2022 (Google) and 2023 (AWS) from earlier site data. Confirm names and years.

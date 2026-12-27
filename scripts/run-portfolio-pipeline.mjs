@@ -78,6 +78,9 @@ function main() {
     run(stage, "npm", ["run", "optimize"]);
     stage = "postprocess";
     run(stage, "npm", ["run", "postprocess"]);
+    // Curated content is merged before comparing, or every project looks changed.
+    stage = "merge_curated_content";
+    run(stage, "npm", ["run", "sync:local-projects"]);
     stage = "detect_changes";
     run(stage, "node", ["scripts/portfolio-change-summary.mjs", "--base", process.env.PORTFOLIO_BASE_SHA || "HEAD", "--output", "artifacts/change-summary.json"]);
     stage = "build";

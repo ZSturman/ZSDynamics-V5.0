@@ -11,7 +11,7 @@ The name links home. Work (`/projects`) opens with Featured work, then every pro
 | Authored product entries | `content/projects/<slug>/project.json` | Unchanged; same merge. |
 | Small reviewed changes to Notion-owned projects | `content/project-updates.json` | Keys overlay the Notion record; `workLogs` merge by ID. |
 | Intro, About, Experience, Education, Skills, How I Work, hardware equipment | `lib/site-content.ts` | One file feeds the homepage, `/about`, `/experience`, `/resume`, and JSON-LD. |
-| Public résumé PDF | `public/Zachary Sturman Resume.pdf` | Single public version. |
+| Public résumé PDF | `public/Zachary Sturman Resume.pdf` | Single public version. Replacing it needs [approval](professional-approval.md). |
 | Focus areas and stage labels | `lib/project-presentation.ts` | Derived from existing tags/category/medium/status/phase. |
 
 ## Selected Work (homepage, 4–6 projects)
@@ -56,7 +56,8 @@ domain, status, tag, sort, group and view parameters.
 Project headers show an accurate stage from existing status/phase: Released, Complete,
 Released · maintained, In testing, Working prototype, Research experiment, Active
 development, Paused, Archived. Lists print the stage as small text for unfinished or paused
-projects only (`getUnfinishedStageLabel`); there is no colored badge. Fix a wrong label at the source (Notion status/phase).
+projects only (`getUnfinishedStageLabel`); there is no colored badge. Featured cards mix
+released apps with prototypes, so each one states its stage. Fix a wrong label at the source (Notion status/phase).
 
 ## Case studies (optional)
 

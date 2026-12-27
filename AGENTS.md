@@ -30,4 +30,5 @@
 - Prefer deterministic analytics calculations. Local LLMs may only turn compact findings into prose and must have a deterministic fallback.
 - Keep the daily report useful under partial GA4 Data API failures; show a warning instead of failing the whole email.
 - Document new analytics environment variables and GA4 custom definitions in `.env.example` and `docs/setup/analytics.md`.
+- Never replace the public résumé or change professional content without the owner seeing that change first; then record it as in `docs/setup/professional-approval.md`. Ameristar is always "Casino Dealer".
 - Record known issues, uncommitted work, and try-it steps in `docs/NEXT_STEPS.md` at the end of a session; it feeds automated Notion project tracking.

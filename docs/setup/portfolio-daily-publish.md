@@ -3,8 +3,9 @@
 ## Mac/Pi coordination (October 25, 2026)
 
 The installed Mac entry point now claims its UTC daily job through the private
-SSH authority in `~/Workspace/Projects/Publishing Coordinator`. A Pi worker can
-claim that same job from 14:05 UTC if the Mac has not claimed it. Known completed
+SSH authority in `~/Workspace/Projects/Publishing Coordinator`. The Pi's portfolio
+worker is disabled (December 27, 2026) until it is updated and independently
+tested, so only this Mac publishes. Known completed
 or failed daily attempts are not silently repeated, and uncertain running work
 is never automatically stolen. The Mac retains the pipeline below; the Pi uses
 a dedicated `origin/main` checkout and Linux dependency image. Uncommitted Mac
@@ -51,6 +52,8 @@ all curated fields survived; only link-preview captures and counts changed.
   `public/api`, `public/articles`). Uncommitted edits there are discarded or
   published. Put the change in `content/`, Notion or the source repository.
 - Notion stays the authority for a Notion-only project's text and status.
+- Résumé and professional-content changes are held for approval; see
+  [professional-approval](professional-approval.md).
 - A newly published article sends subscriber email through the Worker.
 
 ## What the local publisher does
@@ -107,6 +110,7 @@ spam the inbox:
 - **ATTENTION** — a publish was deferred because of ordinary local
   repository state (see above), or a low-priority finding. Deduplicated: an
   unchanged ATTENTION issue is not re-sent more than once per ~20 hours.
+  A sync held for the owner's approval is also ATTENTION.
 - **LOW / MEDIUM** — a post-deployment check (preview capture, live QA)
   failed while production is otherwise healthy.
 - **HIGH / CRITICAL** — a real failure (sync, build, validation, deployment,

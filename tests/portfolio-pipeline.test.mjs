@@ -59,6 +59,18 @@ test("semantic comparison ignores generated timestamps but preserves meaningful 
   assert.equal(summary.hasChanges, false);
 });
 
+test("retaken link screenshots, social counts and timestamps are not edits", () => {
+  const before = { image: "/projects/a/previews/site-v88958d1a-optimized.webp", description: "9,891 Followers, 70 Following, 62 Posts - The Wolf Project", generated_at: "1" };
+  assert.equal(semanticValuesEqual(before, { image: "/projects/a/previews/site-vf163adc0-optimized.webp", description: "9,884 Followers, 70 Following, 63 Posts - The Wolf Project", generated_at: "2" }), true);
+  assert.equal(semanticValuesEqual(before, { ...before, image: "/projects/a/previews/other-v88958d1a-optimized.webp" }), false);
+  assert.equal(semanticValuesEqual({ image: "/projects/a/hero-v88958d1a.webp" }, { image: "/projects/a/hero-vf163adc0.webp" }), false);
+});
+
+test("the pipeline merges curated content before it looks for changes", () => {
+  const source = fs.readFileSync(path.resolve(import.meta.dirname, "../scripts/run-portfolio-pipeline.mjs"), "utf8");
+  assert.ok(source.indexOf('"sync:local-projects"') > 0 && source.indexOf('"sync:local-projects"') < source.indexOf('stage = "detect_changes"'));
+});
+
 test("change summary identifies adds, removals, article changes, and changed routes", () => {
   const summary = buildChangeSummary({
     beforeProjects: [{ id: "old", slug: "old", href: "/projects/old", title: "Old" }],

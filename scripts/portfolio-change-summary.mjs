@@ -14,14 +14,21 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECTS_PATH = "public/projects/projects.json";
 const ARTICLES_PATH = "public/articles/articles.json";
 const SITE_PATH = "public/api/site.json";
-const NOISY_GENERATED_KEYS = new Set(["updatedAt", "generatedAt", "buildTimestamp", "builtAt", "lastGeneratedAt"]);
+const NOISY_GENERATED_KEYS = new Set(["updatedAt", "generatedAt", "buildTimestamp", "builtAt", "lastGeneratedAt", "generated_at"]);
+
+/** Text that differs on every sync without an edit: retaken link screenshots and social counts. */
+function withoutSyncNoise(text) {
+  return text
+    .replace(/(\/previews\/[^/]+)-v[0-9a-f]{8}(?=[-.])/g, "$1")
+    .replace(/\b[\d,.]+[KM]? (Followers|Following|Posts)\b/g, "$1");
+}
 
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable);
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
   }
-  return value;
+  return typeof value === "string" ? withoutSyncNoise(value) : value;
 }
 
 export function valuesEqual(left, right) {
@@ -38,7 +45,7 @@ function stableSemantic(value) {
         .map((key) => [key, stableSemantic(value[key])]),
     );
   }
-  return value;
+  return typeof value === "string" ? withoutSyncNoise(value) : value;
 }
 
 export function semanticValuesEqual(left, right) {
@@ -101,7 +108,7 @@ function readGitJson(baseRef, relativePath) {
 }
 
 function changedFiles(baseRef) {
-  const tracked = execFileSync("git", ["diff", "--name-only", baseRef, "--"], { cwd: ROOT, encoding: "utf8" })
+  const tracked = execFileSync("git", ["-c", "core.fileMode=false", "diff", "--name-only", baseRef, "--"], { cwd: ROOT, encoding: "utf8" })
     .split("\n")
     .filter(Boolean);
   const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" })
@@ -122,7 +129,7 @@ function articleContentChanged(baseRef, slug) {
   }
 }
 
-function meaningfulChangedFiles(changed, result, siteChanged) {
+function meaningfulChangedFiles(changed, result, siteChanged, jsonChanged) {
   const hasProjectChange = result.projects.added.length + result.projects.removed.length + result.projects.updated.length > 0;
   const hasArticleChange = result.articles.added.length + result.articles.removed.length + result.articles.updated.length > 0;
   return changed.filter((file) => {
@@ -130,9 +137,10 @@ function meaningfulChangedFiles(changed, result, siteChanged) {
     if (file === ARTICLES_PATH || file === "public/api/articles.json") return hasArticleChange;
     if (file === SITE_PATH) return siteChanged;
     if (/^public\/articles\/[^/]+\/index\.md$/.test(file)) return true;
-    if (file.startsWith("public/projects/")) return true;
-    if (file.startsWith("public/api/")) return true;
-    if (["public/image-hostnames.json", "public/media-urls.json", "lib/media-manifest.lock.json"].includes(file)) return true;
+    // A new link preview also changes its project or article record.
+    if (/^public\/projects\/[^/]+\/previews\//.test(file)) return hasProjectChange;
+    if (file === "public/image-hostnames.json") return hasProjectChange || hasArticleChange;
+    if (file === "public/media-urls.json" || /^public\/api\/.*\.json$/.test(file)) return jsonChanged(file);
     return true;
   });
 }
@@ -226,7 +234,8 @@ export function createChangeSummary(baseRef = "HEAD") {
     result.lines.push(`Article updated: ${item.title} (${item.groups.join(", ")})`);
   }
   const siteChanged = !semanticValuesEqual(beforeSite, afterSite);
-  const meaningfulFiles = meaningfulChangedFiles(changed, result, siteChanged);
+  const meaningfulFiles = meaningfulChangedFiles(changed, result, siteChanged,
+    (file) => !semanticValuesEqual(readGitJson(baseRef, file), readWorkingJson(file)));
   result.hasChanges = meaningfulFiles.length > 0;
   result.ignoredFiles = changed.filter((file) => !meaningfulFiles.includes(file));
   if (!result.hasChanges) {
