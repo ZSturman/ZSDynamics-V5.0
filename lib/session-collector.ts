@@ -200,7 +200,7 @@ function referrerHost(): string | undefined {
     if (!document.referrer) return undefined;
     const ref = new URL(document.referrer);
     const host = ref.hostname.replace(/^www\./, "");
-    return ["zacharysturman.com", "zachary-sturman.com"].includes(host) || ref.origin === window.location.origin ? undefined : host;
+    return host === "zacharysturman.com" || ref.origin === window.location.origin ? undefined : host;
   } catch { return undefined; }
 }
 
