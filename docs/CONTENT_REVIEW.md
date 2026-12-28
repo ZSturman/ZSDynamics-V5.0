@@ -17,9 +17,9 @@ confirmation or material. Nothing below was guessed into the live copy.
    the résumé's "Full-Stack Software Engineer (Contract)" wording. Confirm which is correct.
 4. **Engagement types: resolved December 27, 2026.** The Wolf Project is volunteer work. On
    Lost & Hound the owner was the project partner to a University of Melbourne student team;
-   claim no coding, start month or tools for it. TowardBetter.me used Firestore (owner-confirmed).
-5. **Ameristar: open.** The title is Casino Dealer. The dates and the Python and SQL reporting
-   work were rejected by the owner and stay off the site and résumé until clarified.
+   claim no coding, start month or tools for it. TowardBetter.me's prototype used Firestore; its announcement site did not.
+5. **Ameristar: resolved.** Casino Dealer, 2017 to 2023, with some reporting and Python work
+   alongside dealing. Do not add months, SQL or a technical title.
 6. **Certifications and skills: resolved.** Google Data Analytics Certificate, 2022. The AWS
    certificate lapsed in November 2026 and is not listed. Redis, Redux, Postman and XState stay;
    TensorFlow and AWS are removed.

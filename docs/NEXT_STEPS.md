@@ -1,8 +1,8 @@
-## Résumé v3 and matching wording — awaiting approval
+## Résumé v4 and matching wording — awaiting approval
 
-- **Changed on `review/resume-v3`:** work history, degree, certifications, skills and About wording, plus the Lost & Hound, Wolf Project and TowardBetter.me descriptions, follow the owner's December 27 answers ([CONTENT_REVIEW](CONTENT_REVIEW.md) 4–7).
+- **Changed on `review/resume-v4`:** work history, degree, certifications, skills and About wording, plus the Lost & Hound, Wolf Project and TowardBetter.me descriptions, follow the owner's December 27 answers ([CONTENT_REVIEW](CONTENT_REVIEW.md) 4–7).
 - **To publish after approval:** merge the branch, replace the résumé PDF, run `npm run approval:approve`, commit and push.
-- **Open:** Ameristar dates and duties. ChewSense repositories stay private until their cleanup is confirmed.
+- **Open:** ChewSense repositories stay private until their cleanup is confirmed.
 
 ---
 

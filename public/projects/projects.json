@@ -2051,8 +2051,8 @@
     "title": "Towardbetter.me - Announcement Page",
     "name": "Towardbetter.me - Announcement Page",
     "subtitle": "",
-    "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js, with Firebase Firestore for its data. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into.",
-    "oneLiner": "Announcement page for TowardBetter.me built with React, Next.js, and Firebase Firestore. Designed as a clear, trustworthy entry to a community-focused platform and marked my first project after returning from Australia.",
+    "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js; a separate product prototype used Firebase Firestore. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into.",
+    "oneLiner": "Announcement page for TowardBetter.me built with React and Next.js. Designed as a clear, trustworthy entry to a community-focused platform and marked my first project after returning from Australia.",
     "domain": "Technology",
     "category": "Web",
     "status": "Blocked",
@@ -2063,7 +2063,6 @@
     "isPublic": true,
     "tags": [
       "web",
-      "Firebase",
       "Next.js",
       "React",
       "Career",

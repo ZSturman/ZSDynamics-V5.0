@@ -104,8 +104,8 @@ export const portfolioData: Portfolio = {
 experience: {
   // Keep this in step with the public résumé PDF. Do not upgrade a client
   // project, contract, collaboration or independent work to employment.
-  // Ameristar is Casino Dealer (confirmed by the owner, December 27, 2026). Its dates
-  // and any reporting work are unconfirmed: do not add them until the owner clarifies.
+  // Ameristar is Casino Dealer (confirmed by the owner, December 27, 2026)., 2017
+  // to 2023, with some reporting and Python work alongside dealing. Never a tech title; no SQL claim.
   // Lost & Hound: project partner. The Wolf Project: volunteer. Claim no Lost & Hound coding.
   // Changes here need approval: see docs/setup/professional-approval.md.
   roles: [
@@ -141,7 +141,7 @@ experience: {
       projectSlug: "towardbetterme-announcement-page",
       technologies: ["React", "Next.js", "Firebase Firestore"],
       details: [
-        "Designed and built a functional prototype and public announcement site with React, Next.js, Firestore, form handling, client-side validation, local persistence, and state management.",
+        "Built an interactive product prototype with React, Next.js, and Firestore, and a public announcement site with form handling and client-side validation.",
         "Translated early-stage product goals into deployable web architecture, structured data models, and maintainable implementation plans.",
       ],
     },
@@ -175,10 +175,11 @@ experience: {
       period: "Ongoing",
       engagement: "Independent",
       projectSlug: "hue-light-control",
-      technologies: ["ESP32", "Raspberry Pi", "Python"],
+      technologies: ["Python", "Swift", "Core ML", "TypeScript", "ESP32"],
       details: [
         "Built an ESP32 controller with a rotary encoder and OLED display for Philips Hue lights, with browser-installable firmware.",
-        "Build experiments and prototypes in AI, simulation and automation. Each project page states its stage.",
+        "ChewSense: built Swift capture and review apps and a Python training and evaluation pipeline for experimental chewing detection from AirPods motion, evaluated on held-out recording sessions.",
+        "Grounded Memory: built an iPhone learner that recognizes objects on-device with Core ML and asks when it is unsure, with matching Python, Swift, and TypeScript versions tested against one shared fixture.",
       ],
     },
   ],
@@ -195,9 +196,11 @@ experience: {
     {
       title: "Casino Dealer",
       subtitle: "Ameristar Casino — Colorado",
+      period: "2017 – 2023",
       engagement: "Employment",
       details: [
         "Managed high-volume table operations requiring accuracy, risk awareness, and real-time customer communication.",
+        "Alongside dealing, did reporting work and wrote Python.",
       ],
     },
   ],
@@ -278,7 +281,7 @@ export const aboutSections: ProseSection[] = [
   {
     heading: "Moving into software and data",
     paragraphs: [
-      "I taught myself to program by building things I wanted to use. I did that alongside my work as a casino dealer.",
+      "I taught myself to program by building things I wanted to use. I did that alongside my work as a casino dealer, where I also did some reporting and Python work.",
       "Since then I've partnered with a University of Melbourne student team on Lost & Hound, built contract and client web applications, and volunteered as a developer for The Wolf Project. Alongside that work I build and release my own apps and tools.",
     ],
     links: [{ label: "Experience", href: "/experience" }],
