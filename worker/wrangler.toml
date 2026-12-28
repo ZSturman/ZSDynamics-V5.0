@@ -26,6 +26,8 @@ crons = ["*/5 * * * *", "0 * * * *"]
 # Plain-text vars (non-secret). Override per-environment if needed.
 # ---------------------------------------------------------------------------
 [vars]
+# Only domains the owner controls. zachary-sturman.com lapsed and was registered
+# by someone else in October 2026; it must never be listed again.
 ALLOWED_ORIGINS = "https://zacharysturman.com,https://www.zacharysturman.com"
 CONTACT_FROM_EMAIL = "contact@zacharysturman.com"
 PUBLIC_SITE_URL = "https://zacharysturman.com"

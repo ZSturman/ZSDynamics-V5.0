@@ -1,3 +1,13 @@
+## Old hyphenated domain no longer trusted — December 28, 2026
+
+- **Why:** `zachary-sturman.com` lapsed and someone else registered it in October 2026. The live Worker still accepts it as an allowed origin.
+- **Changed (local branch `security/retire-old-domain`, not deployed):** removed it from `ALLOWED_ORIGINS` in `worker/wrangler.toml`, with a test. The session collector now counts it as an outside referrer, and the preview bot names the current domain.
+- **Kept on purpose:** `scripts/analytics-verify.mjs` still groups it with your own site, because older GA4 data came from it. `lib/sync_articles.py` still rewrites it in imported articles.
+- **Open:** the Worker does not deploy with the site. Run `npm run deploy --prefix worker` after approval. Also remove the old hostname from the Turnstile widget and from Firebase Hosting and Authentication, if listed.
+- **Try it:** `npm test --prefix worker`. After deploying, a preflight to `https://api.zacharysturman.com/contact` with `Origin: https://zachary-sturman.com` must not return that origin.
+
+---
+
 ## Domain, links and role résumé review — December 28, 2026
 
 - Removed the retired hyphenated domain from the Worker's allowed origins, the analytics check and the preview user agent.
