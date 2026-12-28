@@ -5,10 +5,7 @@ confirmation or material. Nothing below was guessed into the live copy.
 
 ## Résumé and experience
 
-1. **Public résumé is from April 2026.** `public/Zachary Sturman Resume.pdf` titles you
-   "AI Software Engineer" and does not mention Seattle Central College. The site copy
-   uses the brief's positioning and the current coursework. Consider replacing the PDF
-   with a current general version (not an application-specific one).
+1. **Public résumé: resolved.** Replaced on December 27, 2026 with the owner-approved v4.
 2. **Removed from public experience: "Web Engineer, theKnifeGrinder (Aug 2020 – Nov 2023)".**
    It was in the unused site data but is not on the current résumé. Restore it in
    `lib/site-content.ts` only if it should be public.

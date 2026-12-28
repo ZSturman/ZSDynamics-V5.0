@@ -1,12 +1,12 @@
 {
-  "approvedAt": "2026-12-27T17:27:03.738Z",
-  "note": "Owner's December 27, 2026 instructions: Casino Dealer title at Ameristar, separate independent work, on-site/hybrid/remote/contract availability. The April 2026 résumé PDF is unchanged.",
+  "approvedAt": "2026-12-28T02:58:40.263Z",
+  "note": "Owner approved the v4 résumé PDF and matching v4 site wording on December 27, 2026",
   "approved": {
     "content/selected-work.json": [
       "f62afbf9d581c35704a59f32c2be988f"
     ],
     "lib/site-content.ts": [
-      "1ac89e77f8e8da4a15fd7f5617ffcd2e"
+      "10eb558e1f5867381f2923477850f83f"
     ],
     "project:3d-models-collection": [
       "2e2992ee9d269b550c0c5457024b3f25"
@@ -102,7 +102,7 @@
       "9200c6f40b24b18ed459f6b1a6d634de"
     ],
     "project:lost-and-hound": [
-      "b5502bf45ca4849af93fef65e2e81e53"
+      "19ceb0f462c7c5a257100deb764ac796"
     ],
     "project:mac-pulse": [
       "a300ba701b564ae8d70ce2d66edf2f7e"
@@ -159,7 +159,7 @@
       "499a912c179f7cd3f4c5b2a25eb67d28"
     ],
     "project:the-wolf-project": [
-      "0c45e9bb680f3bdbbcababc3d7ea6901"
+      "ef483f0734204a90fe66aac30a59ab3f"
     ],
     "project:timeline-7": [
       "b8d8ce9baf84248927a7be2dd6aecb74"
@@ -168,7 +168,7 @@
       "79e0140a5e1691f526ab4cc93dc3d218"
     ],
     "project:towardbetterme-announcement-page": [
-      "4a86f19804ccaba80d7b17e37a82d070"
+      "4ccbb5d810012ec98ce1544fa236bb19"
     ],
     "project:trackables": [
       "21c3597d283a8119d063c60f5536bba5"
@@ -189,7 +189,7 @@
       "499a912c179f7cd3f4c5b2a25eb67d28"
     ],
     "public/Zachary Sturman Resume.pdf": [
-      "c9a213be3f3e00a469f020b5b1d2154b"
+      "446fdb56e261e3eaa45ed496741829c5"
     ]
   }
 }

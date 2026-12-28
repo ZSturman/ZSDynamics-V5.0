@@ -1,8 +1,8 @@
-## Résumé v4 and matching wording — awaiting approval
+## Résumé v4 and matching wording published — December 27, 2026
 
-- **Changed on `review/resume-v4`:** work history, degree, certifications, skills and About wording, plus the Lost & Hound, Wolf Project and TowardBetter.me descriptions, follow the owner's December 27 answers ([CONTENT_REVIEW](CONTENT_REVIEW.md) 4–7).
-- **To publish after approval:** merge the branch, replace the résumé PDF, run `npm run approval:approve`, commit and push.
-- **Open:** ChewSense repositories stay private until their cleanup is confirmed.
+- **Changed:** the owner approved the v4 résumé and the matching work history, degree, certifications, skills, About wording and project descriptions ([CONTENT_REVIEW](CONTENT_REVIEW.md) 4–7).
+- **Open:** the Ameristar reporting line needs a concrete detail from the owner. ChewSense repositories stay private until their cleanup is confirmed. Daily publishing stays paused.
+- **Try it:** open `/experience`, `/about` and `/resume`.
 
 ---
 
@@ -11,7 +11,7 @@
 - **Articles:** pages show compressed WebP copies (67 MB of images became 4.7 MB). The sync writes them, and validation fails if one is missing. The site icon shrank from 329 KB to 41 KB.
 - **Links:** the ChewSense article no longer links to private repositories, and the sync keeps it that way. The weekly link check now covers articles.
 - **Publishing:** a full run with a new article was rehearsed on this Mac against a private Git remote, a local stand-in for the live site, and the real Worker code with email intercepted. Release checks, one email per subscriber, retry, rollback and 21 failure cases passed. Rename protection was added ([portfolio-daily-publish](setup/portfolio-daily-publish.md)).
-- **Open:** the `portfolio` policy stays paused and the Pi's worker disabled until the owner decides. The proposed résumé stays unpublished until the items in [CONTENT_REVIEW](CONTENT_REVIEW.md) 4–6 are confirmed. Firebase's console rollback was not rehearsed.
+- **Open:** the `portfolio` policy stays paused and the Pi's worker disabled until the owner decides. The résumé was published later the same day. Firebase's console rollback was not rehearsed.
 - **Try it:** `npm run build && npm run test:export`, then open `/articles`.
 
 ---
