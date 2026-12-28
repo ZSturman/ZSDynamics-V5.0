@@ -304,6 +304,8 @@ export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLink
               </div>
             );
           },
+          // Long lines scroll sideways, so keyboard users must be able to focus the block.
+          pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
           code: ({ className, children, ...props }) => {
             const isInline = !className && !String(children).includes("\n");
             if (isInline) {

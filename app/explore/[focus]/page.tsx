@@ -16,6 +16,7 @@ import {
   projectMatchesFocus,
 } from "@/lib/project-presentation";
 import { hardwareCapabilities } from "@/lib/site-content";
+import { pageMetadata } from "@/lib/site-metadata";
 import type { Project } from "@/types";
 
 export function generateStaticParams() {
@@ -25,12 +26,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ focus: string }> }): Promise<Metadata> {
   const area = getFocusArea((await params).focus);
   if (!area) return { title: "Not found", robots: { index: false } };
-  return {
-    title: `${area.label} projects`,
-    description: `${area.description} Selected projects by Zachary Sturman.`,
-    alternates: { canonical: `/explore/${area.key}` },
-    openGraph: { title: `${area.label} — Zachary Sturman`, url: `/explore/${area.key}` },
-  };
+  return pageMetadata(
+    `${area.label} projects`,
+    `${area.description} Selected projects by Zachary Sturman.`,
+    `/explore/${area.key}`,
+  );
 }
 
 const STAGE_RANK: Record<string, number> = { archived: 2, paused: 1 };
