@@ -4,7 +4,7 @@ Free native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that e
 
 ## Install
 
-- **Download:** [MacPulse-1.0.0.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.0/MacPulse-1.0.0.zip) — signed with Developer ID and notarized by Apple.
+- **Download:** [MacPulse-1.0.1.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.1/MacPulse-1.0.1.zip) — signed with Developer ID and notarized by Apple.
 - **Homebrew:**
 
   ```sh

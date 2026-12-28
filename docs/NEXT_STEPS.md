@@ -1,3 +1,11 @@
+## Mac Pulse 1.0.1 — December 28, 2026
+
+- **Changed:** download links and version now point to 1.0.1. New Overview, Storage and Cleanup review screenshots (Storage uses sample data), and a purpose-made share card. Wording is unchanged.
+- **Open:** a widget screenshot.
+- **Try it:** open `/projects/mac-pulse` and `/software`.
+
+---
+
 ## Old hyphenated domain no longer trusted — December 28, 2026
 
 - **Why:** `zachary-sturman.com` lapsed and someone else registered it in October 2026, but the live Worker still accepted it as an allowed origin.
