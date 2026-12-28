@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Newspaper, type LucideIcon } from "lucide-react";
 
+import { articleImageSrc } from "@/lib/article-images";
 import { ArticleAnalyticsTracker } from "@/components/analytics/article-analytics-tracker";
 import { ArticleMarkdown } from "@/components/articles/article-markdown";
 import { PageColumn, PageFrame } from "@/components/layout/page-frame";
@@ -97,7 +98,7 @@ function ArticleRecommendationCard({
       className="group flex items-start gap-4 rounded-[1.5rem] border border-border/70 bg-background px-4 py-4 transition-colors hover:border-primary/40"
     >
       <CompactMediaSlot
-        src={coverImage}
+        src={coverImage && articleImageSrc(coverImage)}
         alt={`Cover image for ${title}`}
         fallbackIcon={Newspaper}
       />
@@ -239,7 +240,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={article.coverImage}
+                src={articleImageSrc(article.coverImage)}
                 alt={`Cover image for ${article.title}`}
                 className="aspect-[16/7] w-full object-cover"
               />

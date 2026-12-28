@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Newspaper } from "lucide-react";
 
+import { articleImageSrc } from "@/lib/article-images";
 import type { Project } from "@/types";
 
 interface ProjectArticlesProps {
@@ -47,7 +48,8 @@ export function ProjectArticles({ project }: ProjectArticlesProps) {
               <div className="h-10 w-14 shrink-0 overflow-hidden rounded-md border border-border/35 bg-muted/35">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={article.coverImage}
+                  src={articleImageSrc(article.coverImage)}
+                  loading="lazy"
                   alt=""
                   className="h-full w-full object-cover"
                 />

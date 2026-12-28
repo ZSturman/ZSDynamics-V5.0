@@ -9,7 +9,7 @@ import { assessWorkspaceHealth, classifyWorkspaceChanges, SEVERITY } from "../sc
 import { buildChangeSummary, semanticValuesEqual } from "../scripts/portfolio-change-summary.mjs";
 import { loadProjectEnvironment } from "../scripts/project-env.mjs";
 import { buildReport, fingerprintFor, planNotification, severityFor } from "../scripts/send-portfolio-report.mjs";
-import { validatePortfolio } from "../scripts/validate-portfolio-output.mjs";
+import { droppedArticleAddresses, validatePortfolio } from "../scripts/validate-portfolio-output.mjs";
 
 const CLEAN_REPO_STATE = { unresolvedOperation: false, conflicted: [], mergeInProgress: false, rebaseInProgress: false, cherryPickInProgress: false };
 const CONFLICTED_REPO_STATE = { ...CLEAN_REPO_STATE, unresolvedOperation: true, conflicted: ["app/page.tsx"] };
@@ -64,6 +64,13 @@ test("retaken link screenshots, social counts and timestamps are not edits", () 
   assert.equal(semanticValuesEqual(before, { image: "/projects/a/previews/site-vf163adc0-optimized.webp", description: "9,884 Followers, 70 Following, 63 Posts - The Wolf Project", generated_at: "2" }), true);
   assert.equal(semanticValuesEqual(before, { ...before, image: "/projects/a/previews/other-v88958d1a-optimized.webp" }), false);
   assert.equal(semanticValuesEqual({ image: "/projects/a/hero-v88958d1a.webp" }, { image: "/projects/a/hero-vf163adc0.webp" }), false);
+});
+
+test("a published article cannot lose or change its address without a redirect", () => {
+  const before = [{ slug: "a" }, { slug: "b" }];
+  assert.deepEqual(droppedArticleAddresses(before, [{ slug: "a" }, { slug: "b" }, { slug: "new" }]), []);
+  assert.deepEqual(droppedArticleAddresses(before, [{ slug: "a" }, { slug: "b-renamed" }]), ["/articles/b"]);
+  assert.deepEqual(droppedArticleAddresses(before, [{ slug: "a" }], [{ source: "/articles/b" }]), []);
 });
 
 test("the pipeline merges curated content before it looks for changes", () => {

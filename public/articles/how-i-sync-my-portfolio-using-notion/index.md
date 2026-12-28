@@ -12,7 +12,7 @@ I am writing more about that backstory separately at [zacharysturman.com/article
 
 ## **Notion is where the content starts**
 
-![notion projhects db.png](/articles/how-i-sync-my-portfolio-using-notion/images/notion_projhects_db-v83cb320c.png)
+![notion projhects db.png](/articles/how-i-sync-my-portfolio-using-notion/images/notion_projhects_db-v901d6a76.png)
 
 The source of truth for this setup starts in Notion.
 
@@ -48,7 +48,7 @@ If you do not care about the longer backstory, the short version is this: I used
 
 ## **n8n turns the Notion data into a build input**
 
-![n8n workflow.png](/articles/how-i-sync-my-portfolio-using-notion/images/n8n_workflow-vdadb9755.png)
+![n8n workflow.png](/articles/how-i-sync-my-portfolio-using-notion/images/n8n_workflow-v240b8eca.png)
 
 The next step is n8n.
 
@@ -80,7 +80,7 @@ Once that exists, the website side can treat it as the source input and move on.
 
 ## Building the routes
 
-![terminal code composite.png](/articles/how-i-sync-my-portfolio-using-notion/images/terminal_code_composite-v557d2fc7.png)
+![terminal code composite.png](/articles/how-i-sync-my-portfolio-using-notion/images/terminal_code_composite-v054ec479.png)
 
 Once the export exists, the portfolio build becomes a local file transformation problem.
 
@@ -114,7 +114,7 @@ That also makes it easier to reason about when something goes wrong. If there is
 
 ## **The project build step turns raw records into website-shaped data**
 
-![portfolio built.png](/articles/how-i-sync-my-portfolio-using-notion/images/portfolio_built-v7326e7a8.png)
+![portfolio built.png](/articles/how-i-sync-my-portfolio-using-notion/images/portfolio_built-vfb2e84a3.png)
 
 This is the core of the whole process.
 
@@ -138,7 +138,7 @@ This is where the portfolio stops being “my project data” and starts being �
 
 ## **Every project gets a canonical route and a stable public folder**
 
-![browser - topnote.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_topnote-v87339a81.png)
+![browser - topnote.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_topnote-vd8eef8f7.png)
 
 One of the important outcomes of the build step is that each project gets a canonical route and a stable public folder.
 
@@ -170,7 +170,7 @@ The frontend does not need to negotiate the messy version of the data. It only h
 
 ## **Articles are a second content source**
 
-![browser - articles.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_articles-v5de5b1d6.png)
+![browser - articles.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_articles-vc2476149.png)
 
 The portfolio is not built from project JSON alone.
 
@@ -226,7 +226,7 @@ That is also why the Git strategy makes sense the way it does. The optimized der
 
 ## **The frontend treats the generated output like a static content API**
 
-![browser - home page.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_home_page-v5e788b72.png)
+![browser - home page.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_home_page-vcda1c40e.png)
 
 Once the project build, article sync, and media optimization steps are finished, Next.js can treat the generated files as a content layer.
 
@@ -260,7 +260,7 @@ Those are different jobs, and I do not think they need to be solved in the same 
 
 ## **I keep the expensive assembly work local before push**
 
-![CICD.png](/articles/how-i-sync-my-portfolio-using-notion/images/CICD-vbaa33eaa.png)
+![CICD.png](/articles/how-i-sync-my-portfolio-using-notion/images/CICD-v9b8dbdff.png)
 
 One of the biggest design decisions in this setup is that content generation happens before push, not inside CI.
 
@@ -290,7 +290,7 @@ That is a much calmer model than doing everything in one step on every push.
 
 ## **There are a lot of guardrails because local build pipelines are easy to trust until they break**
 
-![git push tests.png](/articles/how-i-sync-my-portfolio-using-notion/images/git_push_tests-vbe68c8af.png)
+![git push tests.png](/articles/how-i-sync-my-portfolio-using-notion/images/git_push_tests-v10faabde.png)
 
 A local publishing setup like this is only useful if it is hard to accidentally break.
 

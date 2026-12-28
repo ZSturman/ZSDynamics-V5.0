@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { articleImageSrc } from "@/lib/article-images";
 import { useUrlState } from "@/lib/use-url-state";
 import { ArrowUpRight, FolderOpen, Newspaper } from "lucide-react";
 
@@ -59,7 +60,8 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
             {article.coverImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={article.coverImage}
+                src={articleImageSrc(article.coverImage)}
+                loading="lazy"
                 alt={`Cover image for ${article.title}`}
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />

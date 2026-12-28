@@ -24,9 +24,15 @@ confirmation or material. Nothing below was guessed into the live copy.
    **Still open: Lost & Hound tools.** The résumé and `/experience` name Python, OpenCV and
    PostgreSQL. The public repository's computer-vision server is Node and TensorFlow, its
    data is in Firebase, and the project page says another team added computer vision.
+   The role, start date and tools all need the owner's confirmation before the next résumé
+   is approved. Do not treat a tool found in a repository as one the owner used.
+   **Also open:** The Wolf Project's start date, Shopify and donation tracking; whether
+   TowardBetter.me used Firebase. The available repositories do not show these.
+   **Skills with little or no project evidence:** XState, Postman, TensorFlow, AWS, Redis.
 6. **Certification name and years.** The résumé says "Google Certified Data Analyst"; a
    newer résumé says "Google Data Analytics Certificate". The site uses the latter with
-   years 2022 (Google) and 2023 (AWS) from earlier site data. Confirm names and years.
+   years 2022 (Google) and 2023 (AWS). Both match the certificates. **The AWS certificate
+   was valid until November 13, 2026:** confirm a renewal, or mark it expired or remove it.
 7. **Degree year.** B.S. Media Communication, Full Sail University, shown as 2014 (earlier
    site data and a recent résumé agree). Confirm.
 8. **Seattle Central College.** Shown as "Mathematics coursework (in progress)". Add a

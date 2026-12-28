@@ -248,6 +248,31 @@ screenshots, previews, and delivery metadata in the matching directory under
   A custom-domain/live QA failure is **CRITICAL**; a user-visible QA problem
   after the exact deployment is confirmed is **MEDIUM**.
 
+## Article emails
+
+The publisher never emails subscribers. The API Worker reads the live
+`/articles/articles.json` every hour, and any address (slug) it has not seen
+before is emailed once to each active subscriber. So:
+
+- Pushing a new article to `main` emails subscribers within about an hour, whether
+  the daily publisher or a person pushed it.
+- Editing an article, or removing and restoring it, sends nothing. A failed send
+  is retried with the same idempotency key.
+- A renamed address would be emailed again. Validation therefore fails when a
+  published address disappears without a redirect in `firebase.json`.
+- Emails cannot be recalled. A rollback only fixes the site.
+
+## Rolling back a bad publish
+
+1. **Pause first**, or the next daily run publishes the same content again: set the
+   `portfolio` policy to paused in the Publishing Coordinator.
+2. `git revert <sync commit>` and push. The deploy workflow restores the earlier
+   site. If the revert touches professional content, record the approval too.
+   For an urgent case, roll back the release in the Firebase Hosting console,
+   then revert in Git so that the next deploy does not undo it.
+3. Fix the source (Notion, the Articles repository or `content/project-updates.json`).
+4. Check `/deployment.json`, then resume the policy.
+
 ## One-time Worker update
 
 The Worker supports optional Base64 JPEG/PNG preview attachments and an

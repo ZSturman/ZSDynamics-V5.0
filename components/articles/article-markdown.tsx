@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import { articleImageSrc } from "@/lib/article-images";
 import { annotateHeadings, type MarkdownNode } from "@/lib/article-reading";
 
 import { resolveArticleHref } from "@/lib/article-paths";
@@ -294,7 +295,7 @@ export function ArticleMarkdown({ content, slug, linkPreviews = [], relativeLink
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={resolvedSrc}
+                      src={articleImageSrc(resolvedSrc)}
                       alt={alt || ""}
                       className="h-auto max-h-[80vh] w-full rounded-[1.35rem] object-contain"
                     />

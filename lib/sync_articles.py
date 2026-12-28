@@ -18,6 +18,8 @@ from urllib.error import URLError
 from urllib.parse import parse_qs, quote, unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
+from PIL import Image, ImageOps
+
 DEFAULT_REPO = "ZSturman/Articles"
 DEFAULT_REF = "main"
 # publishedAt is the only signal the source schema gives for draft status
@@ -31,6 +33,8 @@ INCLUDE_DRAFT_ARTICLES = os.environ.get("PORTFOLIO_INCLUDE_DRAFT_ARTICLES", "").
 PUBLIC_ROOT = Path(__file__).parent.parent / "public"
 TARGET_ARTICLES_DIR = PUBLIC_ROOT / "articles"
 PROJECTS_MANIFEST = PUBLIC_ROOT / "projects" / "projects.json"
+# Twice the width of an article column, for high-density screens.
+ARTICLE_IMAGE_MAX_WIDTH = 1600
 MARKDOWN_INDEX_NAMES = {"index.md", "index.markdown"}
 MARKDOWN_FILE_EXTS = {".md", ".markdown"}
 FRONTMATTER_BOUNDARY = "---"
@@ -892,6 +896,25 @@ def _copy_article_assets(source_dir: Path, dest_dir: Path) -> None:
         shutil.copy2(path, destination)
 
 
+def optimize_article_images(articles_dir: Path) -> int:
+    """Write a compressed WebP beside every PNG and JPEG; pages show that copy.
+
+    Must stay in step with lib/article-images.ts. The original stays published
+    for social previews, which need PNG or JPEG.
+    """
+    written = 0
+    for source in sorted(articles_dir.rglob("*")):
+        if source.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
+            continue
+        with Image.open(source) as opened:
+            image = ImageOps.exif_transpose(opened)
+            image = image.convert("RGBA" if image.has_transparency_data else "RGB")
+        image.thumbnail((ARTICLE_IMAGE_MAX_WIDTH, image.height))
+        image.save(source.with_name(f"{source.stem}-optimized.webp"), "WEBP", quality=82, method=6)
+        written += 1
+    return written
+
+
 def _collect_relative_asset_targets(markdown: str) -> List[str]:
     targets: List[str] = []
 
@@ -1212,6 +1235,7 @@ def sync_articles(
             ref=ref,
         )
 
+        optimize_article_images(temp_output_dir)
         if target_dir.exists():
             shutil.rmtree(target_dir)
         temp_output_dir.rename(target_dir)

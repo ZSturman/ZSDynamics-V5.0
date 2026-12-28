@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Validate generated portfolio manifests, assets, and static export routes. */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -49,6 +50,23 @@ function mediaPath(value, project) {
   const clean = value.split(/[?#]/)[0].replace(/^\.\//, "");
   if (clean.startsWith("/")) return clean;
   return `/projects/${project.folderName || project.id}/${clean}`;
+}
+
+/**
+ * Published article addresses that this output drops without a redirect. A new
+ * address breaks old links, and the Worker emails subscribers about it again.
+ */
+export function droppedArticleAddresses(previous, current, redirects = []) {
+  const kept = new Set([...current.map((article) => `/articles/${article.slug}`), ...redirects.map((rule) => rule.source)]);
+  return previous.map((article) => `/articles/${article.slug}`).filter((address) => !kept.has(address));
+}
+
+function committedArticles() {
+  try {
+    return JSON.parse(execFileSync("git", ["show", "HEAD:public/articles/articles.json"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20 * 1024 * 1024 }));
+  } catch {
+    return [];
+  }
 }
 
 function exportedFileForRoute(outDir, route) {
@@ -223,6 +241,11 @@ export function validatePortfolio({ publicDir, outDir }) {
       }
       if (article?.href && !fs.existsSync(exportedFileForRoute(outDir, article.href))) errors.push(`Article route missing from static export: ${article.href}`);
       if (article?.coverImage?.startsWith("/") && !mediaExists(publicDir, article.coverImage)) errors.push(`Article ${name} references missing cover image ${article.coverImage}.`);
+      const articleDir = path.join(publicDir, "articles", String(article?.slug));
+      const images = fs.existsSync(articleDir) ? fs.readdirSync(articleDir, { recursive: true }).filter((file) => /\.(?:png|jpe?g)$/i.test(file)) : [];
+      for (const image of images) {
+        if (!fs.existsSync(path.join(articleDir, image.replace(/\.[^.]+$/, "-optimized.webp")))) errors.push(`Article ${name} image ${image} has no -optimized.webp copy; re-sync the articles.`);
+      }
       for (const preview of Array.isArray(article?.linkPreviews) ? article.linkPreviews : []) {
         const image = preview?.image || "";
         // Signed social-CDN links expire and then 403 (see lib/sync_articles.py EXPIRING_IMAGE_HOSTS).
@@ -253,6 +276,12 @@ async function main() {
     publicDir: path.resolve(ROOT, args["public-dir"] || "public"),
     outDir: path.resolve(ROOT, args["out-dir"] || "out"),
   });
+  const current = readJson(path.join(ROOT, "public/articles/articles.json"), []) || [];
+  const redirects = readJson(path.join(ROOT, "firebase.json"), [])?.hosting?.redirects;
+  for (const address of droppedArticleAddresses(committedArticles(), current, redirects)) {
+    result.errors.push(`Published article address ${address} disappeared. If the article was renamed, restore its address; a new one emails subscribers again. To retire it, add a redirect in firebase.json.`);
+  }
+  result.ok = result.errors.length === 0;
   const output = path.resolve(ROOT, args.output || "artifacts/validation.json");
   fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, `${JSON.stringify(result, null, 2)}\n`);

@@ -855,3 +855,19 @@ def test_link_preview_drops_expiring_cdn_images_and_upgrades_http():
     assert sa._durable_preview_image("http://example.com/a.png") == "https://example.com/a.png"
     assert sa._durable_preview_image("https://i.ytimg.com/vi/x/hqdefault.jpg") == "https://i.ytimg.com/vi/x/hqdefault.jpg"
     assert sa._durable_preview_image(None) is None
+
+
+def test_article_images_get_a_compressed_copy(tmp_path):
+    from PIL import Image
+    from sync_articles import optimize_article_images
+
+    images = tmp_path / "post" / "images"
+    images.mkdir(parents=True)
+    Image.new("RGB", (3000, 1500), "navy").save(images / "wide.PNG")
+    Image.new("RGBA", (300, 200), (0, 0, 0, 0)).save(images / "small.png")
+    (images / "clip.mp4").write_bytes(b"video")
+    assert optimize_article_images(tmp_path) == 2
+    assert Image.open(images / "wide-optimized.webp").size == (1600, 800)
+    assert Image.open(images / "small-optimized.webp").size == (300, 200)
+    assert (images / "wide.PNG").exists()
+    assert not (images / "clip-optimized.webp").exists()

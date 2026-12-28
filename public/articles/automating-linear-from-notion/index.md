@@ -6,7 +6,7 @@ It turned out to be more involved than that.
 
 Once I started dealing with conflicting edits, relationship preservation, duplicate prevention, retry logic, and sync history, the project stopped being a script and became a real synchronization engine. The interesting part was not the API wiring. It was the architecture needed to make the sync reliable enough to trust.
 
-![hero.png](/articles/automating-linear-from-notion/images/hero-v6e261fd4.png)
+![hero.png](/articles/automating-linear-from-notion/images/hero-vf12b4978.png)
 
 ## **What the Service Does**
 
@@ -54,7 +54,7 @@ A reliable sync cannot compare labels alone. It has to compare meaning.
 
 That shifts the real problem from “moving data between APIs” to “building a system that can preserve identity, structure, and semantics across two different tools.”
 
-![linear vs notion status.png](/articles/automating-linear-from-notion/images/linear_vs_notion_status-vee0d377c.png)
+![linear vs notion status.png](/articles/automating-linear-from-notion/images/linear_vs_notion_status-v3e2da9a8.png)
 
 ## **The Design Decision That Made the Project Work**
 

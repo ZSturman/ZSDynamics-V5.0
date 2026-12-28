@@ -6,7 +6,7 @@ At first I thought this was going to be a model problem. Get the right signals, 
 
 That shift in understanding is probably the real story of this project.
 
-![34.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/34-vef7ea76a.png)
+![34.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/34-v4a00dc60.png)
 
 ## I started by trying to prove the sensors were even worth using
 
@@ -44,7 +44,7 @@ That also changed what “working” meant. Before that, working meant I could s
 
 I think this was the point where the project stopped being an interesting technical experiment and started becoming an ML workflow, even if I did not fully appreciate that yet.
 
-![6.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/6-v8cea2b9c.png)
+![6.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/6-v55ef03e1.png)
 
 ## Labeling turned out to be one of the real projects inside the project
 
@@ -60,7 +60,7 @@ I learned that building everything from scratch is usually less impressive after
 
 Every time the labeling workflow changed, the project changed with it.
 
-![5.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/5-va79087d1.png)
+![5.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/5-v0e471d4d.png)
 
 ## I spent a while exploring too many branches, but that taught me what to narrow
 
@@ -74,7 +74,7 @@ I also learned something more encouraging on the modeling side: motion-data mode
 
 That was a healthier way to think about it.
 
-![234.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/234-v2acf95cc.png)
+![234.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/234-v2716c7eb.png)
 
 ## The collector became better when I stopped pretending it needed to be the final product
 
@@ -86,7 +86,7 @@ I think I had been blending two jobs together for too long: building the thing t
 
 This is where I also learned to appreciate more native approaches. File-system-based organization, direct CSV storage, simpler review paths, and more explicit session folders ended up being more useful than trying to make the whole thing feel abstracted and product-like too early. In this case, native systems were not a compromise. They were part of what made the pipeline more believable.
 
-![7.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/7-v3799e38b.png)
+![7.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/7-v8ea73bf3.png)
 
 ## The ML pipeline finally gave the project a backbone
 
@@ -100,7 +100,7 @@ I also learned a lot here about the science of jaw and eating motion, or at leas
 
 That was another useful lesson. A lot of the work in practical ML is not choosing a complicated model. It is understanding the phenomenon well enough to represent it cleanly.
 
-![8.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/8-vf2e8f4b9.png)
+![8.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/8-vc4eb8ce4.png)
 
 ## On-device inference was where the project got honest again
 
@@ -144,7 +144,7 @@ And I learned that building something like this is less about one app getting st
 
 That is the version of the project I trust now.
 
-![12.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/12-vd8b166e8.png)
+![12.png](/articles/building-chewsense-using-motion-data-for-an-on-device-ai-health-agent/images/12-vc7010d2d.png)
 
 ## Where I want to take it next
 

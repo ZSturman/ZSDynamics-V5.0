@@ -1,3 +1,13 @@
+## Evidence audit, publishing rehearsal and lighter articles — December 27, 2026
+
+- **Articles:** pages show compressed WebP copies (67 MB of images became 4.7 MB). The sync writes them, and validation fails if one is missing. The site icon shrank from 329 KB to 41 KB.
+- **Links:** the ChewSense article no longer links to private repositories, and the sync keeps it that way. The weekly link check now covers articles.
+- **Publishing:** a full run with a new article was rehearsed on this Mac against a private Git remote, a local stand-in for the live site, and the real Worker code with email intercepted. Release checks, one email per subscriber, retry, rollback and 21 failure cases passed. Rename protection was added ([portfolio-daily-publish](setup/portfolio-daily-publish.md)).
+- **Open:** the `portfolio` policy stays paused and the Pi's worker disabled until the owner decides. The proposed résumé stays unpublished until the items in [CONTENT_REVIEW](CONTENT_REVIEW.md) 4–6 are confirmed. Firebase's console rollback was not rehearsed.
+- **Try it:** `npm run build && npm run test:export`, then open `/articles`.
+
+---
+
 ## Work history, approval gate and Mac-only publishing — December 27, 2026
 
 - **Work history:** Ameristar is Casino Dealer everywhere. `/experience` and `/resume` separate contract, client and team software work, independent software, and employment. Availability reads "Open to on-site, hybrid, remote, and contract opportunities."
@@ -6,7 +16,7 @@
 - **Publisher:** change detection ignores timestamps, retaken link screenshots and follower counts. A killed run leaves a record. The Mac stays awake during a run.
 - **Rehearsed** against a private Git remote, coordinator database and mail server: one full real sync with every test suite, then no-change, routine, held, approved, failed, rejected-push, killed, duplicate, simultaneous and unreachable-coordinator runs. The real Firebase deploy step was stubbed.
 - **Open:** the `portfolio` policy stays paused until the owner resumes it (Mac only; the Pi's worker is disabled in its own `portfolio.json`). A run interrupted by network loss must be reconciled by hand. The live résumé PDF is from April 2026 and still shows the old Ameristar title; a revised proposal awaits approval. Lost & Hound tools need confirming ([CONTENT_REVIEW](CONTENT_REVIEW.md) item 5).
-- **Links:** the Chew-Sense repository is private, so ChewSense project links to it were removed. The ChewSense article still links to it once; make the repository public or edit the article at its source.
+- **Links:** the Chew-Sense repository is private, so ChewSense project links to it were removed. The article links were removed later the same day.
 - **Try it:** `npm run approval:check`, then open `/experience` and `/projects`.
 
 ---
