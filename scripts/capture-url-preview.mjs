@@ -54,7 +54,7 @@ async function main() {
       colorScheme: "light",
       locale: "en-US",
       ignoreHTTPSErrors: true,
-      userAgent: "Mozilla/5.0 (compatible; portfolio-prebuild/1.0; +https://zachary-sturman.com)",
+      userAgent: "Mozilla/5.0 (compatible; portfolio-prebuild/1.0; +https://zacharysturman.com)",
     });
     await context.addInitScript(() => {
       window.__ZS_DISABLE_ANALYTICS__ = true;

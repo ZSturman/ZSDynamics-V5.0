@@ -63,7 +63,7 @@ export async function verifyAnalytics({ client, propertyId, days = 7, date, qaRu
       exact("eventName", "page_view"),
       { filter: { fieldName: "pageReferrer", stringFilter: { matchType: "PARTIAL_REGEXP", value: "^https?://" } } },
       { notExpression: { filter: { fieldName: "pageReferrer", stringFilter: {
-        matchType: "PARTIAL_REGEXP", value: "^https?://(www[.])?(zacharysturman[.]com|zachary-sturman[.]com)(/|$)",
+        matchType: "PARTIAL_REGEXP", value: "^https?://(www[.])?zacharysturman[.]com(/|$)",
       } } } },
     ] } },
   });

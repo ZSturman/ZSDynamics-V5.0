@@ -26,7 +26,7 @@ crons = ["*/5 * * * *", "0 * * * *"]
 # Plain-text vars (non-secret). Override per-environment if needed.
 # ---------------------------------------------------------------------------
 [vars]
-ALLOWED_ORIGINS = "https://zacharysturman.com,https://www.zacharysturman.com,https://zachary-sturman.com"
+ALLOWED_ORIGINS = "https://zacharysturman.com,https://www.zacharysturman.com"
 CONTACT_FROM_EMAIL = "contact@zacharysturman.com"
 PUBLIC_SITE_URL = "https://zacharysturman.com"
 PUBLIC_API_URL = "https://api.zacharysturman.com"
