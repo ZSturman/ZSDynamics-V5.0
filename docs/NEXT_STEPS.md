@@ -1,3 +1,13 @@
+## Domain, links and role résumé review — December 28, 2026
+
+- Removed the retired hyphenated domain from the Worker's allowed origins, the analytics check and the preview user agent.
+  The Worker deploy (`cd worker && npm run deploy`) waits for the owner's approval.
+- Fixed the broken article source link on The Wolf Project. All other public links and downloads answered.
+- To do: the Production Scheduling Web App description says "capacity-aware"; the code schedules around working hours and
+  holidays. The Notion wording needs the owner's approval to change.
+- Role résumé drafts were reviewed and ranked outside this repository. Automatic publishing is still paused.
+- Try it: `npm run check:links`, `cd worker && npm test`.
+
 ## Legacy sites archived and profile cleanup — December 28, 2026
 
 - **Changed:** the ZSDynamics V1.0–V4.0 GitHub Pages sites now show an archive notice, and their current source has no old résumés or contact details. V4.0 no longer has the workflow that could deploy over this site. The GitHub profile README leaves out links to private repositories, and Content Manager's iPhone icon is fixed in source.
