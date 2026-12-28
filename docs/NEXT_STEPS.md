@@ -1,17 +1,19 @@
 ## Old hyphenated domain no longer trusted — December 28, 2026
 
-- **Why:** `zachary-sturman.com` lapsed and someone else registered it in October 2026. The live Worker still accepts it as an allowed origin.
-- **Changed (local branch `security/retire-old-domain`, not deployed):** removed it from `ALLOWED_ORIGINS` in `worker/wrangler.toml`, with a test. The session collector now counts it as an outside referrer, and the preview bot names the current domain.
-- **Kept on purpose:** `scripts/analytics-verify.mjs` still groups it with your own site, because older GA4 data came from it. `lib/sync_articles.py` still rewrites it in imported articles.
-- **Open:** the Worker does not deploy with the site. Run `npm run deploy --prefix worker` after approval. Also remove the old hostname from the Turnstile widget and from Firebase Hosting and Authentication, if listed.
-- **Try it:** `npm test --prefix worker`. After deploying, a preflight to `https://api.zacharysturman.com/contact` with `Origin: https://zachary-sturman.com` must not return that origin.
+- **Why:** `zachary-sturman.com` lapsed and someone else registered it in October 2026, but the live Worker still accepted it as an allowed origin.
+- **Done and deployed:** the Worker (version `b34bcc43`) accepts only the apex and `www` domains, with tests. The session collector and `scripts/analytics-verify.mjs` count the old domain as an outside referrer, and the preview bot names the current one. The deploy also dropped `SOCIAL_POSTS_DATA_SOURCE_ID`, an unused variable renamed on December 13.
+- **Kept on purpose:** `lib/sync_articles.py` still rewrites the old domain in imported articles.
+- **Open:** remove the old hostname from the Turnstile widget and from Firebase Hosting and Authentication, if listed. Missed-post alerts stay off until `SOCIAL_NOTION_TOKEN` is stored with `worker/scripts/configure-missed-post-alerts.sh`.
+- **Known test issue:** `npm run test:contact` can fail two tests when parallel workers wait on the dev server's first compile; `npm run test:contact -- --workers=1` passes.
+- **Try it:** `npm test --prefix worker`. A POST to `https://api.zacharysturman.com/contact` with `Origin: https://zachary-sturman.com` must return 403.
+- **Roll back:** from `worker/`, `npx wrangler rollback 030baefc-a238-4a05-9f4e-6c31c135149a`. That version trusts the old domain again.
 
 ---
 
 ## Domain, links and role résumé review — December 28, 2026
 
 - Removed the retired hyphenated domain from the Worker's allowed origins, the analytics check and the preview user agent.
-  The Worker deploy (`cd worker && npm run deploy`) waits for the owner's approval.
+  The Worker was deployed the same day; see the entry above.
 - Fixed the broken article source link on The Wolf Project. All other public links and downloads answered.
 - To do: the Production Scheduling Web App description says "capacity-aware"; the code schedules around working hours and
   holidays. The Notion wording needs the owner's approval to change.
