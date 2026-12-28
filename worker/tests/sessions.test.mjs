@@ -256,3 +256,14 @@ test("hourly cron enforces retention", async () => {
   assert.equal((await db.prepare("SELECT count(*) n FROM analytics_sessions").first()).n, 1);
   assert.equal((await db.prepare("SELECT count(*) n FROM analytics_events").first()).n, 1);
 });
+
+test("production config trusts only domains the owner controls", () => {
+  const origins = /^ALLOWED_ORIGINS\s*=\s*"([^"]*)"/m.exec(readFileSync("wrangler.toml", "utf8"))[1].split(",").map((s) => s.trim());
+  assert.deepEqual(origins, ["https://zacharysturman.com", "https://www.zacharysturman.com"]);
+});
+
+test("the lapsed hyphenated domain is refused", async () => {
+  const res = await collect(batch([ev("page_view", { path: "/", pv: "pv0001" })]), { origin: "https://zachary-sturman.com" });
+  assert.equal(res.status, 403);
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), null);
+});
