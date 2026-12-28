@@ -787,6 +787,23 @@ _SUPERSEDED_URLS = {
 }
 
 
+# Repositories linked from published articles that are private, so readers get
+# a 404. Their names stay as plain text. Remove an entry if one becomes public.
+_PRIVATE_REPOSITORIES = (
+    "https://github.com/ZSturman/Chew-Sense",
+    "https://github.com/ZSturman/ChewSense-Collection",
+    "https://github.com/ZSturman/ChewSense---Data-Collection-and-Labeling",
+)
+_PRIVATE_REPOSITORY_LINK_RE = re.compile(
+    r"(?<!!)\[(?P<label>[^\]]+)\]\((?:" + "|".join(map(re.escape, _PRIVATE_REPOSITORIES)) + r")(?:/[^)\s]*)?\)",
+    re.IGNORECASE,
+)
+
+
+def unlink_private_repositories(markdown: str) -> str:
+    return _PRIVATE_REPOSITORY_LINK_RE.sub(lambda match: match.group("label"), markdown)
+
+
 def replace_superseded_urls(markdown: str) -> str:
     for old, new in _SUPERSEDED_URLS.items():
         markdown = markdown.replace(old, new)
@@ -1083,7 +1100,7 @@ def build_articles_from_directory(
                 article_paths_to_slug=article_paths_to_slug,
             )
             rewritten_body = fix_self_domain_typo(rewritten_body, slug=slug, warnings=warnings)
-            rewritten_body = replace_superseded_urls(rewritten_body)
+            rewritten_body = unlink_private_repositories(replace_superseded_urls(rewritten_body))
 
             is_draft = not normalized_metadata.get("publishedAt")
             if is_draft and not INCLUDE_DRAFT_ARTICLES:

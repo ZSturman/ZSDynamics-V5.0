@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Verifies every external link in content/software-catalog.json and the primary
-// resources of curated projects. Exits non-zero on any failure. No dependencies.
+// Verifies every external link in content/software-catalog.json, the primary
+// resources of curated projects, and the GitHub and App Store links in articles. Exits non-zero on any failure. No dependencies.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
@@ -14,6 +14,13 @@ const curated = readdirSync(new URL("content/projects/", root)).map((slug) => ne
   .map((file) => JSON.parse(readFileSync(file, "utf8")));
 for (const project of [...curated, ...Object.values(updates)]) {
   for (const resource of project.resources || []) if (resource.url?.startsWith("http")) urls.add(resource.url);
+}
+
+const articles = new URL("public/articles/", root);
+for (const slug of readdirSync(articles)) {
+  const file = new URL(`${slug}/index.md`, articles);
+  if (!existsSync(file)) continue;
+  for (const [, url] of readFileSync(file, "utf8").matchAll(/\]\((https:\/\/(?:github\.com|apps\.apple\.com)\/[^)\s]+)\)/g)) urls.add(url);
 }
 
 async function check(url) {

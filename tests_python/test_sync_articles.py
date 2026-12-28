@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str((Path(__file__).resolve().parent.parent / "lib")))
 
-from sync_articles import _article_source_url, build_articles_from_directory, replace_superseded_urls  # noqa: E402
+from sync_articles import _article_source_url, build_articles_from_directory, replace_superseded_urls, unlink_private_repositories  # noqa: E402
 
 
 class FakeUrlopenResponse:
@@ -677,6 +677,15 @@ class TestSyncArticles(unittest.TestCase):
             replace_superseded_urls(f"[{old}]({old}/)"),
             "[https://the-wolf-pack.vercel.app](https://the-wolf-pack.vercel.app/)",
         )
+
+    def test_private_repository_links_become_text_and_public_ones_stay(self) -> None:
+        base = "https://github.com/ZSturman/"
+        self.assertEqual(
+            unlink_private_repositories(f"[Chew-Sense]({base}Chew-Sense) and [notes]({base}Chew-Sense/blob/main/a.md)"),
+            "Chew-Sense and notes",
+        )
+        for kept in (f"[Top Note]({base}TopNote)", f"[Other]({base}Chew-Sense-Public)"):
+            self.assertEqual(unlink_private_repositories(kept), kept)
 
     def test_self_domain_typo_is_corrected_in_links_and_text(self) -> None:
         with tempfile.TemporaryDirectory() as repo_root_str, tempfile.TemporaryDirectory() as output_root_str:
