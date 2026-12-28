@@ -575,7 +575,7 @@
   },
   "lost-and-hound": {
     "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system.",
-    "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. The project was built as a full-stack React Native application with a Node backend and Firebase for data and authentication. One team extended the system further by integrating computer vision, allowing uploaded images of spotted animals to be compared against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person."
+    "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. I was the project partner: I proposed the app and wrote its brief, and a University of Melbourne student team built it. It is a React Native application with a Node backend and Firebase for data and authentication, extended with computer vision that compared uploaded images of spotted animals against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person."
   },
   "train-of-thought-agent": {
     "portfolioCategory": "devtools",
@@ -682,5 +682,22 @@
   },
   "my-notion-pipeline": {
     "featured": false
+  },
+  "towardbetterme-announcement-page": {
+    "oneLiner": "Announcement page for TowardBetter.me built with React, Next.js, and Firebase Firestore. Designed as a clear, trustworthy entry to a community-focused platform and marked my first project after returning from Australia.",
+    "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js, with Firebase Firestore for its data. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into."
+  },
+  "google-sheets-production-schedule-desktop-app": {
+    "tags": [
+      "Manufacturing",
+      "Charts",
+      "Scheduling",
+      "Google Sheets",
+      "Gantt",
+      "React",
+      "Rust",
+      "Tauri",
+      "Windows"
+    ]
   }
 }

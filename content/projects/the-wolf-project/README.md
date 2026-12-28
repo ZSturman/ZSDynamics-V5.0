@@ -2,7 +2,7 @@
 
 **[Open the live demonstration](https://the-wolf-pack.vercel.app)** · [Source code](https://github.com/ZSturman/The-Wolf-Project) · [The Wolf Project's official site](https://yourdogcanstay.com)
 
-The Wolf Project is an Access to Care Lifeline, an initiative under the non-profit SGT Canines. It helps families cover the upfront deposits that emergency veterinary hospitals require before treatment begins, so dogs can stay at home. I work with The Wolf Project and am building the web platform the lifeline will run on.
+The Wolf Project is an Access to Care Lifeline, an initiative under the non-profit SGT Canines. It helps families cover the upfront deposits that emergency veterinary hospitals require before treatment begins, so dogs can stay at home. I volunteer with The Wolf Project and am building the web platform the lifeline will run on.
 
 ## What's operational, demonstrated, or waiting
 

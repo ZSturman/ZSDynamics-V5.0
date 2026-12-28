@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-28T00:56:50.142544+00:00",
+  "generated_at": "2026-12-28T02:21:47.651435+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -110,8 +110,7 @@
         "React",
         "Rust",
         "Tauri",
-        "Windows",
-        "Machine Learning"
+        "Windows"
       ],
       "status": "Deprecated",
       "featured": false,
@@ -433,8 +432,8 @@
       "id": "306aec94-4d3c-8064-9e5a-c59f1df02bee",
       "slug": "towardbetterme-announcement-page",
       "title": "Towardbetter.me - Announcement Page",
-      "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js, with Firebase Authentication integrated to support future user accounts and onboarding flows. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into.",
-      "oneLiner": "Announcement page for TowardBetter.me built with React, Next.js, and Firebase Auth. Designed as a clear, trustworthy entry to a community-focused platform and marked my first project after returning from Australia.",
+      "summary": "TowardBetter.me is a platform designed to help women find supportive communities around life transitions, personal growth, and difficult moments that are often navigated alone. I was brought on to build an announcement page that could clearly communicate the mission of the project while laying the technical groundwork for what would eventually become a larger, authenticated platform. The goal was to create something simple, welcoming, and trustworthy—an entry point that felt intentional rather than promotional.\nThe site was built with React and Next.js, with Firebase Firestore for its data. From the beginning, the focus was on clarity and structure: clean UI, predictable behavior, and a codebase that could evolve without needing to be rethought later. This project served as both a public-facing introduction and a technical foundation for what TowardBetter.me would grow into.",
+      "oneLiner": "Announcement page for TowardBetter.me built with React, Next.js, and Firebase Firestore. Designed as a clear, trustworthy entry to a community-focused platform and marked my first project after returning from Australia.",
       "tags": [
         "web",
         "Firebase",
@@ -455,7 +454,7 @@
       "id": "306aec94-4d3c-80a5-b00e-f67cc4ff5901",
       "slug": "lost-and-hound",
       "title": "Lost & Hound",
-      "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. The project was built as a full-stack React Native application with a Node backend and Firebase for data and authentication. One team extended the system further by integrating computer vision, allowing uploaded images of spotted animals to be compared against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person.",
+      "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. I was the project partner: I proposed the app and wrote its brief, and a University of Melbourne student team built it. It is a React Native application with a Node backend and Firebase for data and authentication, extended with computer vision that compared uploaded images of spotted animals against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person.",
       "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system.",
       "tags": [
         "React",
@@ -1226,8 +1225,8 @@
       "id": "346aec94-4d3c-801e-851f-c7e727f0e186",
       "slug": "the-wolf-project",
       "title": "The Wolf Project",
-      "summary": "I'm building The Wolf Project's case-funding platform as part of its team. The Wolf Project is an Access to Care Lifeline under the non-profit SGT Canines that helps families cover emergency veterinary deposits. The platform covers public case pages, a validated application workflow, an admin review queue, a private family update portal and a transparency dashboard. Until the lifeline launches, the public deployment is a demonstration with labelled sample data, and production features stay switched off until the organization approves them.",
-      "oneLiner": "The web platform I'm building for The Wolf Project, the emergency vet-care charity I work with. Try the live demonstration; it runs on sample data until the lifeline launches.",
+      "summary": "I'm building The Wolf Project's case-funding platform as a volunteer. The Wolf Project is an Access to Care Lifeline under the non-profit SGT Canines that helps families cover emergency veterinary deposits. The platform covers public case pages, a validated application workflow, an admin review queue, a private family update portal and a transparency dashboard. Until the lifeline launches, the public deployment is a demonstration with labelled sample data, and production features stay switched off until the organization approves them.",
+      "oneLiner": "The web platform I'm building for The Wolf Project, the emergency vet-care charity I volunteer with. Try the live demonstration; it runs on sample data until the lifeline launches.",
       "tags": [
         "Next.js",
         "TypeScript",

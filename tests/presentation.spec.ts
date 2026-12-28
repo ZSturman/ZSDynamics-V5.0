@@ -97,7 +97,7 @@ test.describe("Professional presentation", () => {
     await page.goto("/resume");
     await expect(page.getByTestId("resume-page-download")).toHaveAttribute("download", "Zachary Sturman Resume.pdf");
     await expect(page.getByTestId("experience-role").first()).toBeVisible();
-    await expect(page.getByText("B.S. in Media Communication")).toBeVisible();
+    await expect(page.getByText("Bachelor of Science in Film")).toBeVisible();
     await expect(page.getByText(/^Seattle Central College/)).toBeVisible();
   });
 
@@ -105,6 +105,8 @@ test.describe("Professional presentation", () => {
     await page.goto("/experience");
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Contract" })).toHaveCount(1);
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Client project" })).toHaveCount(1);
+    await expect(page.getByTestId("experience-engagement").filter({ hasText: "Volunteer" })).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: "Project Partner" })).toBeVisible();
     // Independent work and casino employment are never listed as software jobs.
     const software = page.getByTestId("experience-section");
     await expect(software.getByTestId("experience-role")).toHaveCount(4);

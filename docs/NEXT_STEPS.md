@@ -1,3 +1,11 @@
+## Résumé v3 and matching wording — awaiting approval
+
+- **Changed on `review/resume-v3`:** work history, degree, certifications, skills and About wording, plus the Lost & Hound, Wolf Project and TowardBetter.me descriptions, follow the owner's December 27 answers ([CONTENT_REVIEW](CONTENT_REVIEW.md) 4–7).
+- **To publish after approval:** merge the branch, replace the résumé PDF, run `npm run approval:approve`, commit and push.
+- **Open:** Ameristar dates and duties. ChewSense repositories stay private until their cleanup is confirmed.
+
+---
+
 ## Evidence audit, publishing rehearsal and lighter articles — December 27, 2026
 
 - **Articles:** pages show compressed WebP copies (67 MB of images became 4.7 MB). The sync writes them, and validation fails if one is missing. The site icon shrank from 329 KB to 41 KB.

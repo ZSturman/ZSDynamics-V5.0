@@ -104,19 +104,21 @@ export const portfolioData: Portfolio = {
 experience: {
   // Keep this in step with the public résumé PDF. Do not upgrade a client
   // project, contract, collaboration or independent work to employment.
-  // Ameristar is Casino Dealer (confirmed by the owner, December 27, 2026).
+  // Ameristar is Casino Dealer (confirmed by the owner, December 27, 2026). Its dates
+  // and any reporting work are unconfirmed: do not add them until the owner clarifies.
+  // Lost & Hound: project partner. The Wolf Project: volunteer. Claim no Lost & Hound coding.
   // Changes here need approval: see docs/setup/professional-approval.md.
   roles: [
     {
-      title: "Software Engineer, Web Platform",
+      title: "Volunteer Software Engineer, Web Platform",
       subtitle: "The Wolf Project — Remote",
-      period: "Mar 2026 – Present",
-      engagement: "Nonprofit web platform",
+      period: "2026 – Present",
+      engagement: "Volunteer",
       projectSlug: "the-wolf-project",
-      technologies: ["React", "Next.js", "Firebase Auth", "Firestore", "Cloudinary", "Shopify", "Zeffy"],
+      technologies: ["Next.js", "React", "TypeScript", "Firebase Auth", "Firestore"],
       details: [
-        "Architect and build a full-stack nonprofit web platform with React, Firebase Auth, Firestore, and a responsive UI to support fundraising, content, and user workflows.",
-        "Integrate Zeffy donation tracking, Shopify contribution flows, Cloudinary media management, and Firebase backend services for user access and content operations.",
+        "Build a case-funding platform for a nonprofit emergency vet-care program: public case pages, an application workflow, an admin review queue, and a private family portal.",
+        "Write unit, integration, end-to-end, and accessibility tests. The platform currently runs as a public demonstration with sample data.",
       ],
     },
     {
@@ -125,10 +127,10 @@ experience: {
       period: "Dec 2024 – Jul 2025",
       engagement: "Client project",
       projectSlug: "google-sheets-production-schedule-desktop-app",
-      technologies: ["React", "Tailwind CSS", "Firebase Auth", "Firestore", "Google Sheets"],
+      technologies: ["React", "Tauri", "Rust", "Next.js", "Redux", "Firebase", "Google Sheets"],
       details: [
-        "Built a cross-platform scheduling application with React, Tailwind CSS, Firebase Auth, Firestore, and Google Sheets as the system of record for centralized production scheduling.",
-        "Implemented multi-user access control, synchronized state, role-based permissions, timeline and table views, error handling, and predictable sync behavior for daily operations.",
+        "Built a cross-platform desktop scheduling app with React, Tauri, and Rust, then a web version with Next.js and Firebase, using Google Sheets as the system of record.",
+        "Implemented role-based permissions, synchronized state, timeline and table views, input validation, and error handling.",
       ],
     },
     {
@@ -144,15 +146,14 @@ experience: {
       ],
     },
     {
-      title: "Mobile Software Engineer, AI/ML Integration",
+      title: "Project Partner",
       subtitle: "Lost & Hound",
-      period: "Feb 2024 – Oct 2024",
-      engagement: "University of Melbourne collaboration",
+      period: "2024",
+      engagement: "Partner to a University of Melbourne student team",
       projectSlug: "lost-and-hound",
-      technologies: ["React Native", "Python", "OpenCV", "PostgreSQL"],
       details: [
-        "Built and maintained a React Native mobile assistance app, focusing on frontend architecture, performance, usability, and maintainable components.",
-        "Integrated a Python computer-vision pipeline using OpenCV and ML tooling with PostgreSQL-backed storage for structured application data.",
+        "Proposed a mobile app for reuniting lost pets with their owners, and wrote the project brief.",
+        "Worked with the student software team that built the app.",
       ],
     },
   ],
@@ -194,11 +195,9 @@ experience: {
     {
       title: "Casino Dealer",
       subtitle: "Ameristar Casino — Colorado",
-      period: "Apr 2017 – Oct 2023",
       engagement: "Employment",
       details: [
         "Managed high-volume table operations requiring accuracy, risk awareness, and real-time customer communication.",
-        "Wrote recurring Python and SQL operational reports and validated outputs against source records.",
       ],
     },
   ],
@@ -209,8 +208,8 @@ experience: {
 tagGroups: [
   { category: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "Swift", "Rust"] },
   { category: "Frontend & apps", items: ["React", "Next.js", "React Native", "Tailwind CSS", "SwiftUI", "Redux", "XState"] },
-  { category: "Backend & cloud", items: ["FastAPI", "REST APIs", "Firebase Auth", "Firestore", "PostgreSQL", "Redis", "AWS", "Docker", "GitHub Actions"] },
-  { category: "AI, data & testing", items: ["PyTorch", "TensorFlow", "scikit-learn", "Pandas", "NumPy", "OpenCV", "Pytest", "Playwright", "Cypress", "Postman"] },
+  { category: "Backend & cloud", items: ["FastAPI", "REST APIs", "Firebase Auth", "Firestore", "PostgreSQL", "Redis", "Docker", "GitHub Actions"] },
+  { category: "AI, data & testing", items: ["PyTorch", "scikit-learn", "Pandas", "NumPy", "OpenCV", "Pytest", "Playwright", "Cypress", "Postman"] },
   { category: "Hardware", items: ["ESP32", "PlatformIO", "Raspberry Pi", "I2C sensors & displays", "3D printing"] },
 ],
     education: [
@@ -221,14 +220,13 @@ tagGroups: [
         description: "Building the math foundation for a longer-term interest in physics and scientific computing.",
       },
       {
-        title: "B.S. in Media Communication",
+        title: "Bachelor of Science in Film",
         subtitle: "Full Sail University",
         period: "2014"
       }
     ],
     certifications: [
-      { name: "Google Data Analytics Certificate", issuer: "Google", year: "2022" },
-      { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", year: "2023" }
+      { name: "Google Data Analytics Certificate", issuer: "Google", year: "2022" }
     ]
   },
 
@@ -274,14 +272,14 @@ export const aboutSections: ProseSection[] = [
   {
     heading: "Where I started",
     paragraphs: [
-      "I came to software from media. My degree is in Media Communication from Full Sail University, and my early work was in film, acting, and storytelling. That background still shapes how I build: I pay attention to what connects one moment to the next, what holds attention, and what quietly breaks someone's trust in a tool.",
+      "I came to software from media. I earned a Bachelor of Science in Film from Full Sail University, and my early work was in film, acting, and storytelling. That background still shapes how I build: I pay attention to what connects one moment to the next, what holds attention, and what quietly breaks someone's trust in a tool.",
     ],
   },
   {
     heading: "Moving into software and data",
     paragraphs: [
-      "I taught myself to program by building things I wanted to use. While working as a casino dealer at Ameristar Casino, I wrote recurring Python and SQL reports on operations and checked them against the source records.",
-      "Since then I've worked on a computer-vision pipeline for Lost & Hound with a University of Melbourne team, contract and client web applications, and a nonprofit web platform for The Wolf Project. Alongside that work I build and release my own apps and tools.",
+      "I taught myself to program by building things I wanted to use. I did that alongside my work as a casino dealer.",
+      "Since then I've partnered with a University of Melbourne student team on Lost & Hound, built contract and client web applications, and volunteered as a developer for The Wolf Project. Alongside that work I build and release my own apps and tools.",
     ],
     links: [{ label: "Experience", href: "/experience" }],
   },

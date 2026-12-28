@@ -44,7 +44,7 @@ function RoleEntry({ role, projects, compact }: { role: TimelineItem; projects: 
 export function ExperienceList({ projects, compact = false }: { projects: Project[]; compact?: boolean }) {
   const { roles, independentWork, employment } = portfolioData.experience;
   const groups = [
-    { id: "experience", title: "Software experience", note: "Contract, client and team projects.", items: roles },
+    { id: "experience", title: "Software experience", note: "Contract, client, volunteer and partner projects.", items: roles },
     { id: "independent", title: "Independent software", note: "Self-directed work, not employment or client work.", items: independentWork },
     { id: "employment", title: "Employment", note: null, items: employment },
   ];

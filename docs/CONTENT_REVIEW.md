@@ -15,26 +15,16 @@ confirmation or material. Nothing below was guessed into the live copy.
 3. **TowardBetter.me details differ.** Old site data listed FastAPI, an LLM chat
    assistant, Twilio, Stripe and Zoom under "Data Engineer (Contract)". The site now uses
    the résumé's "Full-Stack Software Engineer (Contract)" wording. Confirm which is correct.
-4. **Engagement types.** The Wolf Project is labelled "Nonprofit web platform" and Lost &
-   Hound "University of Melbourne collaboration", as on the résumé. Confirm whether either
-   was paid employment, contract, or volunteer work.
-5. **Ameristar title: resolved December 27, 2026.** The owner confirmed Casino Dealer. Never
-   list that job as Business Intelligence Engineer. Python and SQL reports are described as
-   work done in that role.
-   **Still open: Lost & Hound tools.** The résumé and `/experience` name Python, OpenCV and
-   PostgreSQL. The public repository's computer-vision server is Node and TensorFlow, its
-   data is in Firebase, and the project page says another team added computer vision.
-   The role, start date and tools all need the owner's confirmation before the next résumé
-   is approved. Do not treat a tool found in a repository as one the owner used.
-   **Also open:** The Wolf Project's start date, Shopify and donation tracking; whether
-   TowardBetter.me used Firebase. The available repositories do not show these.
-   **Skills with little or no project evidence:** XState, Postman, TensorFlow, AWS, Redis.
-6. **Certification name and years.** The résumé says "Google Certified Data Analyst"; a
-   newer résumé says "Google Data Analytics Certificate". The site uses the latter with
-   years 2022 (Google) and 2023 (AWS). Both match the certificates. **The AWS certificate
-   was valid until November 13, 2026:** confirm a renewal, or mark it expired or remove it.
-7. **Degree year.** B.S. Media Communication, Full Sail University, shown as 2014 (earlier
-   site data and a recent résumé agree). Confirm.
+4. **Engagement types: resolved December 27, 2026.** The Wolf Project is volunteer work. On
+   Lost & Hound the owner was the project partner to a University of Melbourne student team;
+   claim no coding, start month or tools for it. TowardBetter.me used Firestore (owner-confirmed).
+5. **Ameristar: open.** The title is Casino Dealer. The dates and the Python and SQL reporting
+   work were rejected by the owner and stay off the site and résumé until clarified.
+6. **Certifications and skills: resolved.** Google Data Analytics Certificate, 2022. The AWS
+   certificate lapsed in November 2026 and is not listed. Redis, Redux, Postman and XState stay;
+   TensorFlow and AWS are removed.
+7. **Degree: resolved.** Bachelor of Science in Film, Full Sail University, 2014. Never Media
+   Communication.
 8. **Seattle Central College.** Shown as "Mathematics coursework (in progress)". Add a
    program name or expected timeline if you want one shown.
 
