@@ -1,3 +1,12 @@
+## Legacy sites archived and profile cleanup — December 28, 2026
+
+- **Changed:** the ZSDynamics V1.0–V4.0 GitHub Pages sites now show an archive notice, and their current source has no old résumés or contact details. V4.0 no longer has the workflow that could deploy over this site. The GitHub profile README leaves out links to private repositories, and Content Manager's iPhone icon is fixed in source.
+- **Résumés:** 34 private role-specific drafts match the approved v4 facts. They are not in this repository, and the public résumé is unchanged.
+- **Open:** the owner decides on the legacy repositories' visibility, the Content Manager app update and the draft résumés. The GitHub profile website still needs changing by hand. ChewSense repositories stay private and daily publishing stays paused.
+- **Try it:** open `https://zsturman.github.io/ZSDynamics-V4.0/`.
+
+---
+
 ## Résumé v4 and matching wording published — December 27, 2026
 
 - **Changed:** the owner approved the v4 résumé and the matching work history, degree, certifications, skills, About wording and project descriptions ([CONTENT_REVIEW](CONTENT_REVIEW.md) 4–7).
