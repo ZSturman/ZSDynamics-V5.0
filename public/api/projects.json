@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-28T16:43:53.626461+00:00",
+  "generated_at": "2026-12-29T02:48:26.627679+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -77,8 +77,8 @@
       "id": "34faec94-4d3c-80bf-928b-e0e32ba51cc8",
       "slug": "production-scheduling-web-app",
       "title": "Production-Scheduling-Web-App",
-      "summary": "This project helps manufacturing teams manage production schedules across organizations, work centers, holidays, and user roles. It integrates with Google Sheets for production data, calculates schedules around capacity constraints, and provides a Gantt chart view for visual planning. Jobs can also be locked to fixed time slots, giving planners more control over real-world scheduling changes.",
-      "oneLiner": "A web-based manufacturing scheduling system that connects production planning, capacity-aware scheduling, and Google Sheets data in a multi-tenant Next.js app.",
+      "summary": "This project helps manufacturing teams manage production schedules across organizations, work centers, holidays, and user roles. It integrates with Google Sheets for production data, calculates schedules around working hours and holidays, and provides a Gantt chart view for visual planning. Jobs can also be locked to fixed time slots, giving planners more control over real-world scheduling changes.",
+      "oneLiner": "A web-based manufacturing scheduling system that connects production planning, scheduling around working hours and holidays, and Google Sheets data in a multi-tenant Next.js app.",
       "tags": [
         "Production",
         "Scheduling",

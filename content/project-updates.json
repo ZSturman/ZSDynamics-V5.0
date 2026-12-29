@@ -329,7 +329,9 @@
         "label": "Repo",
         "url": "https://github.com/ZSturman/Production-Scheduling-Web-App"
       }
-    ]
+    ],
+    "oneLiner": "A web-based manufacturing scheduling system that connects production planning, scheduling around working hours and holidays, and Google Sheets data in a multi-tenant Next.js app.",
+    "summary": "This project helps manufacturing teams manage production schedules across organizations, work centers, holidays, and user roles. It integrates with Google Sheets for production data, calculates schedules around working hours and holidays, and provides a Gantt chart view for visual planning. Jobs can also be locked to fixed time slots, giving planners more control over real-world scheduling changes."
   },
   "recallable": {
     "resources": [
