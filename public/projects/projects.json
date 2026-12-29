@@ -5175,9 +5175,9 @@
     "portfolioCategory": "devtools",
     "description": "Turns a photo into a small, editable program of shapes that can be redrawn at any size and gradually forgotten. An open experiment in abstraction, with published tests, including where plain blur does better.",
     "images": {
-      "thumbnail": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
-      "banner": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
-      "hero": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp"
+      "thumbnail": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/forgetting-v2b5940b4-optimized.webp",
+      "banner": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/forgetting-v2b5940b4-optimized.webp",
+      "hero": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/forgetting-v2b5940b4-optimized.webp"
     },
     "resources": [
       {
@@ -5198,10 +5198,10 @@
     ],
     "assets": [
       {
-        "id": "gallery",
+        "id": "forgetting",
         "type": "image",
-        "path": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-vf3510c8e-optimized.webp",
-        "label": "Target, reconstruction and difference for three sample images, rendered by agvm gallery"
+        "path": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/forgetting-v2b5940b4-optimized.webp",
+        "label": "Two photos, their versions made of shapes, and the same after 30% and 70% has been forgotten. Made with 0.2.0a1"
       }
     ],
     "readme": {
