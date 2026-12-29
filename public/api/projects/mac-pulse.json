@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-28T16:43:53.636932+00:00",
+  "generated_at": "2026-12-29T12:58:37.273230+00:00",
   "data": {
     "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
     "slug": "mac-pulse",
@@ -10,7 +10,7 @@
     "title": "Mac Pulse",
     "name": "Mac Pulse",
     "subtitle": "Know what your Mac is doing.",
-    "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+    "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, finds duplicates and large files, and moves rebuildable build files and caches to the Trash after you review them.",
     "oneLiner": "A free native macOS dashboard for CPU, memory and storage, with a menu bar monitor and desktop widgets.",
     "domain": "Technology",
     "category": "Application",
@@ -19,7 +19,7 @@
     "isPublic": true,
     "featured": true,
     "createdAt": "2026-11-20",
-    "updatedAt": "2026-12-28",
+    "updatedAt": "2026-12-29",
     "tags": [
       "SwiftUI",
       "macOS",
@@ -35,7 +35,7 @@
       "software"
     ],
     "portfolioCategory": "released",
-    "description": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+    "description": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, finds duplicates and large files, and moves rebuildable build files and caches to the Trash after you review them.",
     "images": {
       "thumbnail": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-vead6c8d6-optimized.webp",
       "banner": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-vead6c8d6-optimized.webp",
@@ -47,7 +47,7 @@
       {
         "type": "download",
         "label": "Download for Mac",
-        "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.1/MacPulse-1.0.1.zip"
+        "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.2/MacPulse-1.0.2.zip"
       },
       {
         "type": "download",
@@ -62,7 +62,7 @@
       {
         "type": "website",
         "label": "Release notes",
-        "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.1"
+        "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.2"
       }
     ],
     "assets": [
@@ -86,7 +86,7 @@
       }
     ],
     "readme": {
-      "content": "# Mac Pulse\n\nFree native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that explains what your CPU, memory and storage are doing.\n\n## Install\n\n- **Download:** [MacPulse-1.0.1.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.1/MacPulse-1.0.1.zip) — signed with Developer ID and notarized by Apple.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/mac-pulse\n  ```\n\n## What it does\n\n- Live CPU and memory dashboard that leads with memory *pressure*, not RAM percentage\n- Searchable process list and a background-task (launch agent) audit\n- Storage advisor: what fills the disk, large and old files, confirmed duplicates, and reviewed cleanup of regenerable folders such as Xcode DerivedData\n- Optional menu bar readout, attention alerts and small/medium/large desktop widgets\n\nNo account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).\n\nOpen source under the MIT license.\n",
+      "content": "# Mac Pulse\n\nFree native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that explains what your CPU, memory and storage are doing.\n\n## Install\n\n- **Download:** [MacPulse-1.0.2.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.2/MacPulse-1.0.2.zip) — signed with Developer ID and notarized by Apple.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/mac-pulse\n  ```\n\n## What it does\n\n- Live CPU and memory dashboard that leads with memory *pressure*, not RAM percentage\n- Searchable process list and a background-task (launch agent) audit\n- Storage advisor: what fills the disk, large and old files, confirmed duplicates, and reviewed cleanup of regenerable folders such as Xcode DerivedData\n- Optional menu bar readout, attention alerts and small/medium/large desktop widgets\n\nNo account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).\n\nOpen source under the MIT license.\n",
       "sourceUrl": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/README.md"
     }
   }

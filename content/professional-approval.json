@@ -1,6 +1,6 @@
 {
-  "approvedAt": "2026-12-28T02:58:40.263Z",
-  "note": "Owner approved the v4 résumé PDF and matching v4 site wording on December 27, 2026",
+  "approvedAt": "2026-12-29T12:58:38.466Z",
+  "note": "Owner approved the Mac Pulse description wording on December 29, 2026",
   "approved": {
     "content/selected-work.json": [
       "f62afbf9d581c35704a59f32c2be988f"
@@ -105,7 +105,7 @@
       "19ceb0f462c7c5a257100deb764ac796"
     ],
     "project:mac-pulse": [
-      "a300ba701b564ae8d70ce2d66edf2f7e"
+      "88d5cf5549c5c5f4e3523f34d950466b"
     ],
     "project:marina-departure-noaa-risk-checker": [
       "2e2992ee9d269b550c0c5457024b3f25"

@@ -1,3 +1,10 @@
+## Mac Pulse 1.0.2 — December 29, 2026
+
+- **Changed:** download links and version now point to 1.0.2. The description no longer says duplicates and large files can be safely cleared; the owner approved the new wording.
+- **Try it:** open `/projects/mac-pulse` and `/software`.
+
+---
+
 ## Accuracy fixes and private repositories — December 29, 2026
 
 - **Wording (owner approved):** Production Scheduling now says it schedules around working hours and holidays, not capacity.

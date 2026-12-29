@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-29T12:45:18.575907+00:00",
+  "generated_at": "2026-12-29T12:58:42.565960+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -1090,7 +1090,7 @@
       "id": "12fa5836-9dc0-5bb3-bf75-a5c9a1772675",
       "slug": "mac-pulse",
       "title": "Mac Pulse",
-      "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, and finds regenerable build output, duplicates and large files you can safely clear.",
+      "summary": "Mac Pulse explains CPU activity, memory pressure and disk use in plain language, audits background tasks, finds duplicates and large files, and moves rebuildable build files and caches to the Trash after you review them.",
       "oneLiner": "A free native macOS dashboard for CPU, memory and storage, with a menu bar monitor and desktop widgets.",
       "tags": [
         "SwiftUI",
@@ -1106,7 +1106,7 @@
       "category": "Application",
       "href": "/projects/mac-pulse",
       "primaryImageUrl": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-vead6c8d6-optimized.webp",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",
