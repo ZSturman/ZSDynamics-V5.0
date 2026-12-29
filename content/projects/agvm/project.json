@@ -5,9 +5,9 @@
   "folderName": "agvm_fc76b462-5675-53c8-883d-4bc93325902d",
   "title": "Adaptive Generative Visual Memory",
   "name": "Adaptive Generative Visual Memory",
-  "subtitle": "Images remembered as small generative programs.",
-  "summary": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
-  "oneLiner": "A Python CLI that stores images as compact trees of parametric primitives you can re-render, decay and annotate.",
+  "subtitle": "Photos as small programs of shapes that can be forgotten.",
+  "summary": "Turns a photo into a small, editable program of shapes that can be redrawn at any size and gradually forgotten. An open experiment in abstraction, with published tests, including where plain blur does better.",
+  "oneLiner": "A Python tool and browser demo that redraw photos as editable shapes and let them fade.",
   "domain": "Technology",
   "category": "Tool",
   "status": "Active",
@@ -15,14 +15,13 @@
   "isPublic": true,
   "featured": false,
   "createdAt": "2026-04-20",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-29",
   "tags": [
     "Python",
     "CLI",
     "Computer vision",
     "Research",
-    "Generative models",
-    "PyPI"
+    "Generative models"
   ],
   "mediums": [
     "Software"
@@ -32,7 +31,7 @@
     "research"
   ],
   "portfolioCategory": "devtools",
-  "description": "Each image becomes a tiny JSON program of gradients, fields and shapes in resolution-independent coordinates. Memories re-render at any size, simplify through ordered decay, and accept concept annotations without altering the perceptual evidence. NumPy and Pillow only.",
+  "description": "Turns a photo into a small, editable program of shapes that can be redrawn at any size and gradually forgotten. An open experiment in abstraction, with published tests, including where plain blur does better.",
   "images": {
     "thumbnail": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-optimized.webp",
     "banner": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/gallery-optimized.webp",
@@ -40,14 +39,14 @@
   },
   "resources": [
     {
-      "type": "download",
-      "label": "Install with pipx or uv",
-      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
+      "type": "website",
+      "label": "Try it in your browser",
+      "url": "https://zsturman.github.io/Adaptive-Generative-Visual-Memory/"
     },
     {
       "type": "download",
-      "label": "Download wheel",
-      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/download/v0.1.0/agvm-0.1.0-py3-none-any.whl"
+      "label": "Install 0.2.0a1 (alpha) from GitHub",
+      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
     },
     {
       "type": "github",
