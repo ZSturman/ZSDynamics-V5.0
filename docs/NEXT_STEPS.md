@@ -39,8 +39,7 @@
 - Removed the retired hyphenated domain from the Worker's allowed origins, the analytics check and the preview user agent.
   The Worker was deployed the same day; see the entry above.
 - Fixed the broken article source link on The Wolf Project. All other public links and downloads answered.
-- To do: the Production Scheduling Web App description says "capacity-aware"; the code schedules around working hours and
-  holidays. The Notion wording needs the owner's approval to change.
+- Done December 29: Production Scheduling no longer claims capacity planning, in the description or the README shown on its page.
 - Role résumé drafts were reviewed and ranked outside this repository. Automatic publishing is still paused.
 - Try it: `npm run check:links`, `cd worker && npm test`.
 
