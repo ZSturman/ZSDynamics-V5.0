@@ -1,3 +1,11 @@
+## Access cleanup and app count — December 29, 2026
+
+- **App count checked:** "10 free iPhone and iPad apps" is correct. Apple lists 12 apps for the developer, but Folio Studio and Home Page are Mac apps. Count only listings of kind `software`.
+- **Access:** the 2024 deploy key belonging to ZSDynamics V4.0 is disabled. This site's workflow uses a separate key from October 2025.
+- **Try it:** `curl -s https://zacharysturman.com/deployment.json` should show the latest commit after a push.
+
+---
+
 ## Mac Pulse 1.0.2 — December 29, 2026
 
 - **Changed:** download links and version now point to 1.0.2. The description no longer says duplicates and large files can be safely cleared; the owner approved the new wording.
@@ -27,7 +35,8 @@
 - **Why:** `zachary-sturman.com` lapsed and someone else registered it in October 2026, but the live Worker still accepted it as an allowed origin.
 - **Done and deployed:** the Worker (version `b34bcc43`) accepts only the apex and `www` domains, with tests. The session collector and `scripts/analytics-verify.mjs` count the old domain as an outside referrer, and the preview bot names the current one. The deploy also dropped `SOCIAL_POSTS_DATA_SOURCE_ID`, an unused variable renamed on December 13.
 - **Kept on purpose:** `lib/sync_articles.py` still rewrites the old domain in imported articles.
-- **Open:** remove the old hostname from the Turnstile widget and from Firebase Hosting and Authentication, if listed. Missed-post alerts stay off until `SOCIAL_NOTION_TOKEN` is stored with `worker/scripts/configure-missed-post-alerts.sh`.
+- **Done December 29:** both old hostnames were removed from Firebase Hosting (restorable until January 28, 2027). Firebase Authentication is not set up on this project. A leftover Turnstile hostname would be harmless, because the Worker rejects that origin.
+- **Open:** missed-post alerts stay off until `SOCIAL_NOTION_TOKEN` is stored with `worker/scripts/configure-missed-post-alerts.sh`.
 - **Known test issue:** `npm run test:contact` can fail two tests when parallel workers wait on the dev server's first compile; `npm run test:contact -- --workers=1` passes.
 - **Try it:** `npm test --prefix worker`. A POST to `https://api.zacharysturman.com/contact` with `Origin: https://zachary-sturman.com` must return 403.
 - **Roll back:** from `worker/`, `npx wrangler rollback 030baefc-a238-4a05-9f4e-6c31c135149a`. That version trusts the old domain again.
