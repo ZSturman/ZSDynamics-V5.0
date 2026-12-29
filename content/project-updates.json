@@ -296,12 +296,12 @@
       },
       {
         "type": "website",
-        "label": "Portfolio 1.0 (2021)",
+        "label": "Portfolio 1.0",
         "url": "https://zsturman.github.io/ZSDynamics-V1.0/"
       },
       {
         "type": "website",
-        "label": "Portfolio 1.1 (2022)",
+        "label": "Portfolio 1.1",
         "url": "https://zsturman.github.io/ZSDynamics-V1.1/"
       },
       {
@@ -320,7 +320,8 @@
         "url": "https://github.com/ZSturman/ZSDynamics-V3.0"
       }
     ],
-    "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared."
+    "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site to the Next.js builds that preceded this one, plus the React component library they shared.",
+    "createdAt": ""
   },
   "production-scheduling-web-app": {
     "resources": [
@@ -577,7 +578,8 @@
   },
   "lost-and-hound": {
     "oneLiner": "An archived prototype of a community app for reuniting lost pets with their owners by turning scattered sightings into a shared, searchable system.",
-    "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. I was the project partner: I proposed the app and wrote its brief, and a University of Melbourne student team built it. It is a React Native application with a Node backend and Firebase for data and authentication, extended with computer vision that compared uploaded images of spotted animals against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person."
+    "summary": "Lost & Hound is a mobile application designed to make it easier to reconnect lost pets with the people looking for them. Instead of relying on flyers, chance encounters, or social media posts that quickly disappear, the app provides a centralized place to report lost pets and log sightings in real time. Users can post details, photos, and locations, browse nearby reports, and reach out directly when something looks like a match.\n\nThe app was built for use in Australia, where it was tested. I was the project partner: I proposed the app and wrote its brief, and a University of Melbourne student team built it. It is a React Native application with a Node backend and Firebase for data and authentication, extended with computer vision that compared uploaded images of spotted animals against photos of missing pets. The goal was not to replace human judgment, but to reduce friction and shorten the path between seeing an animal and contacting the right person.",
+    "privateRepository": "https://github.com/ZSturman/Lost-Hound"
   },
   "train-of-thought-agent": {
     "portfolioCategory": "devtools",
@@ -708,5 +710,8 @@
       "Tauri",
       "Windows"
     ]
+  },
+  "drifting-priorities": {
+    "privateRepository": "https://github.com/ZSturman/Drifting-Priorities"
   }
 }

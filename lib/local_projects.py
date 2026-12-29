@@ -92,16 +92,42 @@ def merge_local_projects(projects: list[dict], destination: Path,
         log_ids = {log["id"] for log in additions}
         merged[index] = {
             **project,
-            **{key: value for key, value in update.items() if key != "workLogs"},
+            **{key: value for key, value in update.items() if key not in ("workLogs", "privateRepository")},
             # Replace only the named image roles; keep the synced ones.
             **({"images": {**(project.get("images") or {}), **update["images"]}} if update.get("images") else {}),
             "workLogs": additions + [log for log in project.get("workLogs", [])
                                      if log.get("id") not in log_ids],
         }
+        if update.get("privateRepository"):
+            merged[index] = unlink_repository(merged[index], update["privateRepository"])
     for project in merged:
         if project.get("workLogs"):
             project["workLogs"] = scrub_local_paths(project["workLogs"])
     return merged
+
+
+def unlink_repository(project: dict, url: str) -> dict:
+    """Remove links to a repository that visitors cannot open, keeping the text.
+
+    Set "privateRepository" in content/project-updates.json while a repository
+    is private, and delete it when the repository is public again.
+    """
+    link = re.compile(re.escape(url) + r"(?:\.git)?(?![\w.-])[^\s)\"'<>`]*", re.IGNORECASE)
+    markdown = re.compile(r"\[([^\]]+)\]\(" + link.pattern + r"\)", re.IGNORECASE)
+    project = {**project, "resources": [r for r in project.get("resources") or []
+                                        if not link.match(str(r.get("url") or ""))]}
+    readme = project.get("readme")
+    if isinstance(readme, dict):
+        # Images served from a private repository would show as broken.
+        raw = re.escape(url.replace("https://github.com/", "https://raw.githubusercontent.com/", 1))
+        content = re.sub(r"!\[[^\]]*\]\((?:" + raw + "|" + re.escape(url) + r")/[^)]*\)\n*", "",
+                         str(readme.get("content") or ""), flags=re.IGNORECASE)
+        content = markdown.sub(r"\1", content)
+        readme = {**readme, "content": link.sub("<repository-url>", content)}
+        if link.match(str(readme.get("sourceUrl") or "")):
+            readme.pop("sourceUrl")
+        project["readme"] = readme
+    return project
 
 
 def publish_link_preview_images(node, public: Path) -> int:

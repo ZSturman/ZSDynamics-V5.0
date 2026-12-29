@@ -1,3 +1,12 @@
+## Accuracy fixes and private repositories — December 29, 2026
+
+- **Wording (owner approved):** Production Scheduling now says it schedules around working hours and holidays, not capacity.
+- **Portfolio history:** removed the unverified 2020, 2021 and 2022 dates from Frontend Collection. The earliest verified code is from December 2022 (Portfolio 1.1); the real start date is unknown, so do not state one.
+- **Private repositories:** Drifting Priorities and Lost & Hound have no source links while their repositories are private for a privacy review. `privateRepository` in `content/project-updates.json` controls this; delete that line when a repository is public again, then run `npm run sync:local-projects`.
+- **Try it:** open `/projects/production-scheduling-web-app`, `/projects/frontend-collection`, `/projects/drifting-priorities` and `/projects/lost-and-hound`.
+
+---
+
 ## Mac Pulse 1.0.1 — December 28, 2026
 
 - **Changed:** download links and version now point to 1.0.1. New Overview, Storage and Cleanup review screenshots (Storage uses sample data), and a purpose-made share card. Wording is unchanged.

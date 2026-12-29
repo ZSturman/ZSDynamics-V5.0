@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-29T02:48:26.627679+00:00",
+  "generated_at": "2026-12-29T12:45:18.575907+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -388,7 +388,7 @@
       "slug": "frontend-collection",
       "title": "Frontend Collection",
       "summary": "Across these versions, you can see me going from basic experiments with servers and deployment to paying more attention to how things actually feel to use. What started as me trying to learn the fundamentals turned into a steady process of trying something, seeing what worked, and adjusting. Each version added a small piece—a backend tweak, a visual idea, a different layout—and the whole set basically shows how I learn by building, fixing, and trying again.",
-      "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared.",
+      "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site to the Next.js builds that preceded this one, plus the React component library they shared.",
       "tags": [
         "Flask",
         "Portfolio",

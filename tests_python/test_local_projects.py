@@ -168,3 +168,17 @@ def test_wolf_project_local_entry_replaces_stale_notion_record(tmp_path):
     assert "the-wolf-project" not in exclusions["slugs"]
     updates = json.loads((root / "content" / "project-updates.json").read_text())
     assert "the-wolf-project" not in updates  # no stale overlay re-applied after merge
+
+
+def test_links_to_a_private_repository_are_removed_but_text_stays(tmp_path):
+    repo = "https://github.com/example/Demo"
+    (tmp_path / "project-updates.json").write_text(json.dumps({"demo": {"privateRepository": repo}}))
+    project = {"id": "1", "slug": "demo", "resources": [
+        {"type": "github", "url": repo}, {"type": "github", "url": repo + "-Other"}],
+        "readme": {"content": f"![Hero](https://raw.githubusercontent.com/example/Demo/main/hero.svg)\n\nSee [docs]({repo}/blob/main/a.md).\n  git clone {repo}\n[Other]({repo}-Other)",
+                   "sourceUrl": repo + "/blob/main/README.md"}}
+    [result] = merge_local_projects([project], tmp_path / "public", tmp_path / "content")
+    assert [r["url"] for r in result["resources"]] == [repo + "-Other"]
+    assert result["readme"] == {"content": f"See docs.\n  git clone <repository-url>\n[Other]({repo}-Other)"}
+    assert "privateRepository" not in result
+    assert project["resources"][0]["url"] == repo

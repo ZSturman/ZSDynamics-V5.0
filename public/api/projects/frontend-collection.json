@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.844450+00:00",
+  "generated_at": "2026-12-29T12:44:27.618981+00:00",
   "data": {
     "id": "306aec94-4d3c-803b-a895-e775003b0f5d",
     "slug": "frontend-collection",
@@ -10,14 +10,14 @@
     "name": "Frontend Collection",
     "subtitle": "A collection of my previous portfolio pages",
     "summary": "Across these versions, you can see me going from basic experiments with servers and deployment to paying more attention to how things actually feel to use. What started as me trying to learn the fundamentals turned into a steady process of trying something, seeing what worked, and adjusting. Each version added a small piece—a backend tweak, a visual idea, a different layout—and the whole set basically shows how I learn by building, fixing, and trying again.",
-    "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site in 2021 to the Next.js builds that preceded this one, plus the React component library they shared.",
+    "oneLiner": "Every earlier version of this portfolio, from a self-hosted Flask site to the Next.js builds that preceded this one, plus the React component library they shared.",
     "domain": "Technology",
     "category": "Web",
     "status": "Maintained",
     "phase": "Maintenance",
     "featured": false,
     "featuredOrder": 5,
-    "createdAt": "2020-12-01",
+    "createdAt": "",
     "updatedAt": "2026-03-24",
     "isPublic": true,
     "tags": [
@@ -52,12 +52,12 @@
       },
       {
         "type": "website",
-        "label": "Portfolio 1.0 (2021)",
+        "label": "Portfolio 1.0",
         "url": "https://zsturman.github.io/ZSDynamics-V1.0/"
       },
       {
         "type": "website",
-        "label": "Portfolio 1.1 (2022)",
+        "label": "Portfolio 1.1",
         "url": "https://zsturman.github.io/ZSDynamics-V1.1/"
       },
       {
