@@ -1,3 +1,11 @@
+## ZSDynamics archive repositories replaced — December 29, 2026
+
+- **Done (owner approved):** the V1.0, V1.1, V2.0, V3.0 and V4.0 repositories were republished at the same addresses with cleaned history. Repository and archive-site links in the Frontend Collection did not need to change.
+- **Effect:** commit IDs changed, so old links to individual commits no longer work. This site had none. Re-clone instead of pulling into an old copy.
+- **Try it:** open `/projects/frontend-collection` and follow each version's links.
+
+---
+
 ## Article sync repaired and run — December 29, 2026
 
 - **Fixed:** the sync could not read the Articles repository's newer files and would have removed all nine articles from the site. It now reads them, and it stops without replacing anything if a published article cannot be read ([articles](setup/articles.md)). `requirements.txt` gained PyYAML; run `.venv/bin/python -m pip install -r requirements.txt`. The disabled Pi image needs a rebuild too.
