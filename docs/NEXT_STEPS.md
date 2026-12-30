@@ -1,3 +1,10 @@
+## Mac Pulse 1.0.3 — December 29, 2026
+
+- **Changed:** download links and version now point to 1.0.3. The project README explains what a storage scan reads, that a few cleanup commands delete permanently, and what hasn't been tested. The approved description is unchanged.
+- **Try it:** open `/projects/mac-pulse` and `/software`.
+
+---
+
 ## ZSDynamics archive repositories replaced — December 29, 2026
 
 - **Done (owner approved):** the V1.0, V1.1, V2.0, V3.0 and V4.0 repositories were republished at the same addresses with cleaned history. Repository and archive-site links in the Frontend Collection did not need to change.

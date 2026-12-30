@@ -43,7 +43,7 @@
     {
       "type": "download",
       "label": "Download for Mac",
-      "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.2/MacPulse-1.0.2.zip"
+      "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.3/MacPulse-1.0.3.zip"
     },
     {
       "type": "download",
@@ -58,7 +58,7 @@
     {
       "type": "website",
       "label": "Release notes",
-      "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.2"
+      "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.3"
     }
   ],
   "assets": [
