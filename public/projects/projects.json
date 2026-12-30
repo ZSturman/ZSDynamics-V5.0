@@ -5157,10 +5157,11 @@
     "isPublic": true,
     "featured": false,
     "createdAt": "2026-04-20",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "tags": [
       "Python",
       "CLI",
+      "PyPI",
       "Computer vision",
       "Research",
       "Generative models"
@@ -5187,8 +5188,8 @@
       },
       {
         "type": "download",
-        "label": "Install 0.2.0a1 (alpha) from GitHub",
-        "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
+        "label": "Install 0.2.0a1 (alpha) from PyPI",
+        "url": "https://pypi.org/project/agvm/"
       },
       {
         "type": "github",
@@ -5205,7 +5206,7 @@
       }
     ],
     "readme": {
-      "content": "# Adaptive Generative Visual Memory\n\nA command-line tool, Python library and [browser demo](https://zsturman.github.io/Adaptive-Generative-Visual-Memory/) that redraw a photo as a small program of shapes. The program can be drawn again at any size, edited, labeled and gradually forgotten: detail goes first, broad color and layout last.\n\n**Status: alpha research project.** It is not an image compressor and not a model of human memory.\n\n## Install\n\nVersion 0.2.0a1, from GitHub:\n\n```sh\npipx install git+https://github.com/ZSturman/Adaptive-Generative-Visual-Memory@620e872\n```\n\n```sh\nagvm forget photo.jpg -o photo.gif             # watch it fade\nagvm encode photo.jpg -o photo.json            # picture to shapes\nagvm render photo.json --size 1600x1200        # draw it at any size\n```\n\n## What the tests show\n\n- An image-recognition model could pick out the right photo from a detailed rendering 96% of the time, over 28 photos.\n- Forgetting the least important shapes first keeps the subject longer than forgetting at random.\n- A plain blur with the same error keeps the subject recognizable for longer than forgetting by shapes. So this is a visual style, not the best way to keep meaning.\n- No people have been tested yet. A small study is planned.\n\nMethods and full results are in the [repository](https://github.com/ZSturman/Adaptive-Generative-Visual-Memory).\n\nFree and MIT licensed. The tool runs locally with NumPy and Pillow only, and pictures in the demo are not uploaded.\n",
+      "content": "# Adaptive Generative Visual Memory\n\nA command-line tool, Python library and [browser demo](https://zsturman.github.io/Adaptive-Generative-Visual-Memory/) that redraw a photo as a small program of shapes. The program can be drawn again at any size, edited, labeled and gradually forgotten: detail goes first, broad color and layout last.\n\n**Status: alpha research project.** It is not an image compressor and not a model of human memory.\n\n## Install\n\nVersion 0.2.0a1, from [PyPI](https://pypi.org/project/agvm/):\n\n```sh\npipx install agvm==0.2.0a1\n```\n\n```sh\nagvm forget photo.jpg -o photo.gif             # watch it fade\nagvm encode photo.jpg -o photo.json            # picture to shapes\nagvm render photo.json --size 1600x1200        # draw it at any size\n```\n\n## What the tests show\n\n- An image-recognition model could pick out the right photo from a detailed rendering 96% of the time, over 28 photos.\n- Forgetting the least important shapes first keeps the subject longer than forgetting at random.\n- A plain blur with the same error keeps the subject recognizable for longer than forgetting by shapes. So this is a visual style, not the best way to keep meaning.\n- No people have been tested yet. A small study is planned.\n\nMethods and full results are in the [repository](https://github.com/ZSturman/Adaptive-Generative-Visual-Memory).\n\nFree and MIT licensed. The tool runs locally with NumPy and Pillow only, and pictures in the demo are not uploaded.\n",
       "sourceUrl": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/README.md"
     }
   },

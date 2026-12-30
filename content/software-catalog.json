@@ -182,7 +182,7 @@
           "version": "0.2.0a1",
           "action": "Open demo",
           "url": "https://zsturman.github.io/Adaptive-Generative-Visual-Memory/",
-          "install": "pipx install git+https://github.com/ZSturman/Adaptive-Generative-Visual-Memory@620e872",
+          "install": "pipx install agvm==0.2.0a1",
           "license": "MIT"
         },
         {

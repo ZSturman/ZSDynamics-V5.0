@@ -26,7 +26,7 @@
 ## Adaptive Generative Visual Memory 0.2.0a1 — December 29, 2026
 
 - **Changed (owner approved the description):** new description, install command, links and README for version 0.2.0a1, plus a link to the browser demo. The picture now shows output of 0.2.0a1. Removed the "PyPI" tag because the package is not there yet.
-- **Open:** after 0.2.0a1 is on PyPI, change the install command in the project README and `content/software-catalog.json` to `pipx install agvm==0.2.0a1`, and add the tag again.
+- **Done December 30, 2026:** 0.2.0a1 is on PyPI. The install command is `pipx install agvm==0.2.0a1`, the install link opens the PyPI page, and the "PyPI" tag is back.
 - **Try it:** open `/projects/agvm` and `/software`.
 
 ---

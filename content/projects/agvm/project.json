@@ -15,10 +15,11 @@
   "isPublic": true,
   "featured": false,
   "createdAt": "2026-04-20",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "tags": [
     "Python",
     "CLI",
+    "PyPI",
     "Computer vision",
     "Research",
     "Generative models"
@@ -45,8 +46,8 @@
     },
     {
       "type": "download",
-      "label": "Install 0.2.0a1 (alpha) from GitHub",
-      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory#install"
+      "label": "Install 0.2.0a1 (alpha) from PyPI",
+      "url": "https://pypi.org/project/agvm/"
     },
     {
       "type": "github",

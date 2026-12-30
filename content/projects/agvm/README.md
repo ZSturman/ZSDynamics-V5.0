@@ -6,10 +6,10 @@ A command-line tool, Python library and [browser demo](https://zsturman.github.i
 
 ## Install
 
-Version 0.2.0a1, from GitHub:
+Version 0.2.0a1, from [PyPI](https://pypi.org/project/agvm/):
 
 ```sh
-pipx install git+https://github.com/ZSturman/Adaptive-Generative-Visual-Memory@620e872
+pipx install agvm==0.2.0a1
 ```
 
 ```sh
