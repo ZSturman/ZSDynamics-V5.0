@@ -5,8 +5,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 sys.path.insert(0, str((Path(__file__).resolve().parent.parent / "lib")))
 
+import sync_articles  # noqa: E402
 from sync_articles import _article_source_url, build_articles_from_directory, replace_superseded_urls, unlink_private_repositories  # noqa: E402
 
 
@@ -871,3 +874,56 @@ def test_article_images_get_a_compressed_copy(tmp_path):
     assert Image.open(images / "small-optimized.webp").size == (300, 200)
     assert (images / "wide.PNG").exists()
     assert not (images / "clip-optimized.webp").exists()
+
+
+RELEASED_FRONTMATTER = """---
+approvedAssetHashes:
+  images/hero.png: abc
+one liner: A long line that the release step
+  wraps onto a second line.
+publishedAt: 2026-04-28
+summary: 'It''s wrapped: over
+  two lines.'
+tags:
+- One
+title: {title}
+updatedAt: '2026-12-29T02:32:41+00:00'
+---
+
+Body.
+"""
+
+
+def _write_article(root, slug, text):
+    folder = root / "published" / slug
+    folder.mkdir(parents=True)
+    (folder / "index.md").write_text(text, encoding="utf-8")
+
+
+def test_released_frontmatter_with_wrapped_lines_is_imported(tmp_path):
+    _write_article(tmp_path / "source", "wrapped", RELEASED_FRONTMATTER.format(title="Wrapped"))
+    manifest = sync_articles.build_articles_from_directory(
+        source_repo_root=tmp_path / "source", output_dir=tmp_path / "out", repo="o/r", ref="main"
+    )
+    assert [article["slug"] for article in manifest] == ["wrapped"]
+    assert manifest[0]["summary"] == "It's wrapped: over two lines."
+    assert manifest[0]["oneLiner"] == "A long line that the release step wraps onto a second line."
+    assert manifest[0]["publishedAt"] == "2026-04-28"
+    assert manifest[0]["tags"] == ["One"]
+
+
+def test_frontmatter_that_is_not_valid_yaml_uses_the_line_parser():
+    parsed = sync_articles.parse_frontmatter_block("title: Part one: the start\ntags:\n  - a\n")
+    assert parsed == {"title": "Part one: the start", "tags": ["a"]}
+
+
+def test_sync_keeps_the_site_when_a_published_article_cannot_be_read(tmp_path):
+    source, target = tmp_path / "source", tmp_path / "site"
+    _write_article(source, "keep", RELEASED_FRONTMATTER.format(title="Keep"))
+    sync_articles.sync_articles(repo="o/r", ref="main", target_dir=target, local_repo_path=source)
+    before = (target / "articles.json").read_text(encoding="utf-8")
+    (source / "published" / "keep" / "index.md").write_text("no frontmatter", encoding="utf-8")
+    with pytest.raises(sync_articles.ArticleSyncError, match="nothing was replaced"):
+        sync_articles.sync_articles(repo="o/r", ref="main", target_dir=target, local_repo_path=source)
+    assert (target / "articles.json").read_text(encoding="utf-8") == before
+    assert (target / "keep" / "index.md").is_file()

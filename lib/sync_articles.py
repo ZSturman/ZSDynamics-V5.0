@@ -18,6 +18,7 @@ from urllib.error import URLError
 from urllib.parse import parse_qs, quote, unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
+import yaml
 from PIL import Image, ImageOps
 
 DEFAULT_REPO = "ZSturman/Articles"
@@ -386,6 +387,21 @@ def _parse_inline_list(value: str) -> List[str]:
 
 
 def parse_frontmatter_block(block: str) -> Dict[str, Any]:
+    """Read frontmatter as YAML, keeping every scalar as text.
+
+    Released articles wrap long values over several lines. Older hand-written ones may
+    hold unquoted colons that are not valid YAML, so those use the line parser.
+    """
+    try:
+        parsed = yaml.load(block, Loader=yaml.BaseLoader)
+    except yaml.YAMLError:
+        return _parse_frontmatter_lines(block)
+    if not isinstance(parsed, dict):
+        return _parse_frontmatter_lines(block)
+    return {str(key): [] if value == "" else value for key, value in parsed.items()}
+
+
+def _parse_frontmatter_lines(block: str) -> Dict[str, Any]:
     result: Dict[str, Any] = {}
     current_key: Optional[str] = None
 
@@ -1211,6 +1227,21 @@ def build_articles_from_directory(
     return manifest
 
 
+def _assert_no_published_article_lost(new_dir: Path, current_dir: Path) -> None:
+    """Stop before replacing the site's articles when a published one could not be read."""
+    current_manifest = current_dir / "articles.json"
+    if not current_manifest.is_file():
+        return
+    published = {article["slug"] for article in json.loads(current_manifest.read_text(encoding="utf-8"))}
+    report = json.loads((new_dir / "sync-report.json").read_text(encoding="utf-8"))
+    lost = [item for item in report["skipped"] if item["slug"] in published]
+    if lost:
+        details = "; ".join(f"{item['slug']}: {item['reason']}" for item in lost)
+        raise ArticleSyncError(f"Published article(s) could not be read, so nothing was replaced. {details}")
+    if published and not report["discovered"]:
+        raise ArticleSyncError("The article source is empty, so nothing was replaced.")
+
+
 def sync_articles(
     *,
     repo: str,
@@ -1235,6 +1266,7 @@ def sync_articles(
             ref=ref,
         )
 
+        _assert_no_published_article_lost(temp_output_dir, target_dir)
         optimize_article_images(temp_output_dir)
         if target_dir.exists():
             shutil.rmtree(target_dir)

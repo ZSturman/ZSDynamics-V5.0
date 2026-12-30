@@ -160,6 +160,8 @@ Notion project metadata
 
 ```
 
+*Update, December 2026: a Python script replaced the n8n step in May 2026. It reads the same Notion databases.*
+
 This setup does not give me the same feeling of total control that the custom app did, but it does solve the actual problem more effectively. I can keep project metadata in one place, automate the parts that benefit from automation, and avoid maintaining a custom metadata generator that introduces more overhead than it removes.
 
 Some things are still manual, and I want them to stay that way. I still enter information in Notion myself. I still build and push the portfolio manually because I want to visually inspect added work before it goes live. That is not a missing feature. That is the point. I no longer think every manual step is a flaw.

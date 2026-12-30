@@ -136,4 +136,4 @@ If you want to follow along you can find the repo here:
 
 - Portfolio: [zacharysturman.com](https://zacharysturman.com/)
 
-- Email: [Zasturman@gmail.com](mailto:Zasturman@gmail.com)
+- Contact: [zacharysturman.com/contact](https://zacharysturman.com/contact)

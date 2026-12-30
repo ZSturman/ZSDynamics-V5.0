@@ -6,6 +6,8 @@ That is the setup I use now.
 
 At a high level, the process is simple: I manage project information in Notion, use n8n to assemble that data into a JSON export, run local Python build scripts to turn that export into a static content layer, optimize the media, sync in articles from a separate source, then let Next.js export the site and Firebase serve it.
 
+*Update, December 2026: a Python script, `notion_projects_export.py`, replaced the n8n workflow described below in May 2026. It reads the same Notion databases and writes the same `new_projects.json` file, so the steps after it work the same way. Some projects now also come from files kept in the site's repository.*
+
 A lot of the structure in this pipeline is also a holdover from an older project of mine called Folio. The current site no longer runs through Folio itself, but parts of the naming and architecture still come from that earlier phase. That is why one of the main scripts is still called lib/folio-prebuild.py even though the portfolio is now built from Notion, n8n, JSON exports, and static publishing.
 
 I am writing more about that backstory separately at [zacharysturman.com/articles/the-art-of-turning-a-90-minute-task-into-a-2-month](https://zacharysturman.com/articles/the-art-of-turning-a-90-minute-task-into-a-2-month), but the short version is that I spent a long time trying to build a structured project record that could feed multiple outputs. I no longer use that system directly, but the output-oriented thinking survived, and this pipeline is what that evolved into.
@@ -138,7 +140,7 @@ This is where the portfolio stops being “my project data” and starts being �
 
 ## **Every project gets a canonical route and a stable public folder**
 
-![browser - topnote.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_topnote-vd8eef8f7.png)
+![Top Note project page on zacharysturman.com](/articles/how-i-sync-my-portfolio-using-notion/images/site-top-note-vfbd40654.png)
 
 One of the important outcomes of the build step is that each project gets a canonical route and a stable public folder.
 
@@ -170,7 +172,7 @@ The frontend does not need to negotiate the messy version of the data. It only h
 
 ## **Articles are a second content source**
 
-![browser - articles.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_articles-vc2476149.png)
+![Writing page on zacharysturman.com](/articles/how-i-sync-my-portfolio-using-notion/images/site-articles-v7286c4b1.png)
 
 The portfolio is not built from project JSON alone.
 
@@ -226,7 +228,7 @@ That is also why the Git strategy makes sense the way it does. The optimized der
 
 ## **The frontend treats the generated output like a static content API**
 
-![browser - home page.png](/articles/how-i-sync-my-portfolio-using-notion/images/browser_-_home_page-vcda1c40e.png)
+![Home page of zacharysturman.com](/articles/how-i-sync-my-portfolio-using-notion/images/site-home-v9e07b3f8.png)
 
 Once the project build, article sync, and media optimization steps are finished, Next.js can treat the generated files as a content layer.
 

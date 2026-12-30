@@ -5,7 +5,7 @@
     "summary": "The article traces the evolution of four systems - Obsidian + Project Management App, OPE, RPOVault, and Folio - built to keep project metadata, files, and a public portfolio in sync without constant duplication. Each version clarified the value of structured project records, but also exposed the growing maintenance cost of owning every layer, especially around files, media, and editing workflows. The final takeaway is that integrating existing tools like Notion, n8n, GitHub Actions, and Firebase solves the real problem more effectively than continuing to maintain a complex custom application.",
     "oneLiner": "A reflection on building four generations of project-and-portfolio management tools, and why a simpler integrated workflow ultimately beat a fully custom app.",
     "publishedAt": "2026-06-21",
-    "updatedAt": "2026-04-08",
+    "updatedAt": "2026-12-29T12:31:14.238427+00:00",
     "series": "My Notion Pipeline",
     "tags": [
       "Automation",
@@ -19,7 +19,8 @@
       "macOS"
     ],
     "projectIds": [
-      "324aec94-4d3c-8068-a8a7-ed6d1d4d1790"
+      "324aec94-4d3c-8068-a8a7-ed6d1d4d1790",
+      "304aec94-4d3c-8029-a1b1-ea0f92487137"
     ],
     "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/the-art-of-turning-a-90-minute-task-into-a-2-month/index.md",
     "href": "/articles/the-art-of-turning-a-90-minute-task-into-a-2-month",
@@ -31,7 +32,7 @@
     "summary": "This Notion setup is a guided project intake workflow rather than a simple notes system: each project starts from a template, highlights the highest-priority next step, and builds toward execution, portfolio readiness, and future automation. By checking key setup steps automatically and separating projects, tasks, assets, resources, and milestones into linked systems, it reduces friction and makes the workflow easier to manage as it scales.",
     "oneLiner": null,
     "publishedAt": "2026-06-21",
-    "updatedAt": "2026-04-01",
+    "updatedAt": "2026-12-29T02:32:41.458303+00:00",
     "series": "My Notion Pipeline",
     "tags": [
       "AI",
@@ -66,7 +67,7 @@
     "summary": "This piece traces the consolidation of several related experiments into one canonical episodic memory project, built around a single Python package, a shared artifact contract, and a dashboard and notebook workflow that inspect the same persisted runs. It argues that memory systems become more useful when they are transparent, offline-first, and structured around evidence, decision traces, and revisitable artifacts rather than hidden runtime state. Running through all of it is a broader research view, that location and whereabouts are not secondary details, but central signals in how a system interprets scenes, updates memory, and reasons about revisitation.",
     "oneLiner": "This project is becoming a single offline-first episodic memory system that brings runtime, artifacts, and inspection into one coherent architecture, with location playing a central role in how memory is formed and understood.",
     "publishedAt": "2026-06-21",
-    "updatedAt": "2026-04-11",
+    "updatedAt": "2026-12-29T02:32:41.193428+00:00",
     "series": "Engineering AI for Recognition and Memory",
     "tags": [
       "Dashboard",
@@ -88,7 +89,7 @@
     "summary": "This article traces how ChewSense evolved from early experiments with raw AirPods motion signals into a structured pipeline for session collection, video-assisted labeling, feature extraction, model training, and on-device inference. The core lesson is that the hardest part of applied ML was not just training a model, but building the surrounding system needed to collect trustworthy data, preserve feature parity, and make runtime behavior believable.",
     "oneLiner": "A first-person build story about turning AirPods motion data, synchronized video, and disciplined tooling into a believable on-device chewing-detection ML pipeline.",
     "publishedAt": "2026-06-21",
-    "updatedAt": "2026-04-07",
+    "updatedAt": "2026-12-29T12:42:26.960872+00:00",
     "series": "ChewSense",
     "tags": [
       "AirPods",
@@ -117,7 +118,7 @@
     "summary": "This project began after seeing a manufacturer manage production schedules through emailed Excel files, which exposed how much critical operational work was being held together by fragile spreadsheet workflows. It started as a desktop app built around those existing habits, but the bigger lesson was that the real challenge was not just replacing spreadsheets, it was reducing the friction of adoption. That led to a web-based version focused on easier onboarding, configuration, and reusable workflow views, with the project ultimately becoming a lesson in testing earlier and designing for usability before technical ambition.",
     "oneLiner": "A manufacturing scheduling project that evolved from a desktop app built around spreadsheet workflows into a web-based system focused on reducing adoption friction.",
     "publishedAt": "2026-06-07",
-    "updatedAt": "2026-04-07",
+    "updatedAt": "2026-12-29T02:32:11.339327+00:00",
     "series": "Using Google Sheets as an Application Database",
     "tags": [
       "Desktop App",
@@ -140,7 +141,7 @@
     "summary": "A bidirectional sync engine that keeps Notion and Linear aligned by normalizing their data into shared models, reconciling meaningful changes, and preserving relationships and identity across systems.",
     "oneLiner": "A reliable sync layer that makes Notion planning and Linear execution behave like a single system.",
     "publishedAt": "2026-05-18",
-    "updatedAt": "2026-03-25",
+    "updatedAt": "2026-12-29T02:32:11.258928+00:00",
     "series": "Notion as a Source of Truth",
     "tags": [
       "API Integration",
@@ -164,7 +165,7 @@
     "summary": "How a portfolio can be built as a publishing pipeline, with Notion as the source of truth, n8n creating a JSON handoff, Python scripts normalizing content and media, and Next.js exporting the final static site. The result is a cleaner separation between editing, transformation, and publishing, making the site more predictable and maintainable.",
     "oneLiner": "A portfolio architecture that turns structured project data into a static site through a local publishing pipeline.",
     "publishedAt": "2026-05-12",
-    "updatedAt": "2026-04-08",
+    "updatedAt": "2026-12-29T12:31:14.082243+00:00",
     "series": null,
     "tags": [
       "Automation",
@@ -176,7 +177,9 @@
       "Python",
       "n8n"
     ],
-    "projectIds": [],
+    "projectIds": [
+      "304aec94-4d3c-8029-a1b1-ea0f92487137"
+    ],
     "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/how-i-sync-my-portfolio-using-notion/index.md",
     "href": "/articles/how-i-sync-my-portfolio-using-notion",
     "coverImage": "/articles/how-i-sync-my-portfolio-using-notion/images/Hero_image-v3970d16c.png",
@@ -200,7 +203,7 @@
     "summary": "An inspectable Python CLI agent that learns locations from sensor observations and stores state plainly, evolving from grayscale place memory into richer, modality-neutral concepts and broader memory processes.",
     "oneLiner": "A location-first learning agent that turns user and sensor input into inspectable memory, then grows toward a broader synthetic memory-and-attention engine.",
     "publishedAt": "2026-05-02",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-12-29T12:31:14.363183+00:00",
     "series": "Engineering AI for Recognition and Memory",
     "tags": [
       "AI",
@@ -215,7 +218,8 @@
       "Synthetic Memory"
     ],
     "projectIds": [
-      "332aec94-4d3c-807a-ba3b-d0950cd03a66"
+      "332aec94-4d3c-807a-ba3b-d0950cd03a66",
+      "306aec94-4d3c-8005-97ab-d4572f1ab679"
     ],
     "sourceUrl": "https://github.com/ZSturman/Articles/blob/main/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness/index.md",
     "href": "/articles/building-a-location-first-learning-agent-to-explore-context-memory-and-consciousness",
@@ -227,7 +231,7 @@
     "summary": "After discovering The Wolf Project through a Dodo video, I connected with the team and began rebuilding their website to better support their needs. The new version introduces structured data, dynamic content, and scalable infrastructure using Next.js, Firebase, and Cloudinary. It’s now a usable foundation that can evolve into a more complete system for showcasing cases, managing content, and supporting contributions.",
     "oneLiner": "Rebuilding The Wolf Project’s site into a structured, scalable platform to better support real rescue work.",
     "publishedAt": "2026-04-28",
-    "updatedAt": "2026-04-18",
+    "updatedAt": "2026-12-29T02:32:41.670008+00:00",
     "series": "The Wolf Project",
     "tags": [
       "Dogs",
@@ -264,16 +268,18 @@
         "siteName": "Instagram",
         "hostname": "www.instagram.com",
         "displayUrl": "instagram.com/_wolf_project",
-        "description": "9,891 Followers, 70 Following, 62 Posts - See Instagram photos and videos from The Wolf Project (@_wolf_project)"
+        "description": "9,893 Followers, 70 Following, 62 Posts - See Instagram photos and videos from The Wolf Project (@_wolf_project)"
       },
       {
         "url": "https://the-wolf-pack.vercel.app/",
         "kind": "card",
         "provider": "the-wolf-pack.vercel.app",
-        "title": "the-wolf-pack.vercel.app",
-        "siteName": "The-Wolf-Project-14Stqkkgr-Zsturmans-Projects Vercel App",
+        "title": "The Wolf Project | Your Dog Can Stay",
+        "siteName": "The-Wolf-Pack Vercel App",
         "hostname": "the-wolf-pack.vercel.app",
-        "displayUrl": "the-wolf-pack.vercel.app"
+        "displayUrl": "the-wolf-pack.vercel.app",
+        "description": "When treatment exists but access to care doesn't, The Wolf Project helps families keep dogs where they belong — at home.",
+        "image": "https://the-wolf-pack.vercel.app/brand/wolf-project-logo.png"
       },
       {
         "url": "https://yourdogcanstay.com/",

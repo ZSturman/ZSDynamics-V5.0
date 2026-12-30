@@ -36,18 +36,21 @@ re-reading logs.
 
 ## Failure isolation
 
-One malformed article (missing frontmatter, a required field missing, or any unexpected parse
-error) is skipped — logged with its slug and reason — and does not prevent the rest of the
-articles from importing, or the broader portfolio pipeline from continuing. This is covered by
-`tests_python/test_sync_articles.py::test_one_broken_article_does_not_prevent_siblings_from_importing`.
+One malformed new article (missing frontmatter, a required field missing, or any unexpected parse
+error) is skipped, logged with its slug and reason, and does not prevent the rest from importing.
 
-## Known source-content correction
+An article that is already on the site is never dropped this way. If one cannot be read, or the source
+is empty, the sync stops with an error before it replaces anything. (On December 29, 2026 a rehearsal
+showed that the released files' wrapped YAML lines were unreadable to the old line-by-line parser; a
+real run would have removed all nine articles.) Frontmatter is now read with PyYAML, with the old parser
+kept for older files that are not valid YAML.
 
-The source repository's articles carry a recurring self-referential typo: `zachary-sturman.com`
-(with a hyphen) instead of the real domain `zacharysturman.com`. Since the source repo is external
-and not owned by this build, `lib/sync_articles.py` corrects this one confirmed, narrow string at
-ingestion time (`fix_self_domain_typo`) rather than rewriting arbitrary content, and logs every
-correction it makes. It does not touch any other content.
+## Corrections made during the sync
+
+- Links to `zachary-sturman.com` become `zacharysturman.com`. The hyphenated domain lapsed and belongs to
+  someone else since October 2026. The source articles were corrected on December 29, 2026; this stays as a safeguard.
+- `_SUPERSEDED_URLS` replaces expired deployment addresses. `_PRIVATE_REPOSITORIES` turns links to private
+  repositories into plain text; remove an entry when that repository is public.
 
 ## Testing
 

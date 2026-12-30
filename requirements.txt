@@ -3,6 +3,9 @@
 # Image processing (required for media optimization)
 Pillow>=10.0.0
 
+# Article frontmatter (required for sync_articles.py)
+PyYAML>=6.0
+
 # Firebase Admin SDK (optional - for Firebase Storage uploads)
 firebase-admin>=6.0.0
 

@@ -1,3 +1,13 @@
+## Article sync repaired and run — December 29, 2026
+
+- **Fixed:** the sync could not read the Articles repository's newer files and would have removed all nine articles from the site. It now reads them, and it stops without replacing anything if a published article cannot be read ([articles](setup/articles.md)). `requirements.txt` gained PyYAML; run `.venv/bin/python -m pip install -r requirements.txt`. The disabled Pi image needs a rebuild too.
+- **Changed on the site:** Google Sheets and Location-First link to the contact page instead of a Gmail address; the two n8n articles have the December note; How I Sync My Portfolio has current screenshots; the Wolf Project demo card shows its real address and title. Articles show "Updated December 29, 2026"; publication dates are unchanged.
+- **Checked, nothing to change:** Resend lists only `zacharysturman.com` (verified), Firebase Authentication is not configured, and the contact form refuses the old domain (403). All 115 pages load, and none mentions the old domain.
+- **Open:** the `portfolio` policy is still paused; this was an article-only sync pushed by hand. ChewSense repositories stay private until GitHub removes the old commits.
+- **Try it:** `npm run generate-articles && npm run version-media`, then `git diff --stat public/articles`.
+
+---
+
 ## Adaptive Generative Visual Memory 0.2.0a1 — December 29, 2026
 
 - **Changed (owner approved the description):** new description, install command, links and README for version 0.2.0a1, plus a link to the browser demo. The picture now shows output of 0.2.0a1. Removed the "PyPI" tag because the package is not there yet.
