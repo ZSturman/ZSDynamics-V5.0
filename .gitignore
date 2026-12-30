@@ -55,6 +55,8 @@ yarn-error.log*
 !/content/projects/welfaretrace/**
 !/content/projects/the-wolf-project/
 !/content/projects/the-wolf-project/**
+!/content/projects/checkdown/
+!/content/projects/checkdown/**
 !/content/projects/agvm/
 !/content/projects/agvm/**
 !/content/projects/better-workspace/

@@ -1,3 +1,11 @@
+## Checkdown published — December 30, 2026
+
+- **Added (owner requested):** a project entry and a Mac download for Checkdown, a stopped experiment in asking Claude for a poker bot. Source: `ZSturman/Checkdown`.
+- **Known limits:** no iPhone download. Playing on an iPhone through the Mac was never tested. No further work is planned.
+- **Try it:** open `/projects/checkdown` and `/software`.
+
+---
+
 ## Mac Pulse 1.0.3 — December 29, 2026
 
 - **Changed:** download links and version now point to 1.0.3. The project README explains what a storage scan reads, that a few cleanup commands delete permanently, and what hasn't been tested. The approved description is unchanged.

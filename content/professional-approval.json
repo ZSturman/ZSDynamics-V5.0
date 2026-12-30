@@ -1,6 +1,6 @@
 {
-  "approvedAt": "2026-12-29T12:58:38.466Z",
-  "note": "Owner approved the Mac Pulse description wording on December 29, 2026",
+  "approvedAt": "2026-12-30T23:56:42.161Z",
+  "note": "Owner reviewed and approved the new Checkdown project entry (Archived, Experiment ended) and its publication on December 30, 2026",
   "approved": {
     "content/selected-work.json": [
       "f62afbf9d581c35704a59f32c2be988f"
@@ -43,6 +43,9 @@
     ],
     "project:camera-monitor": [
       "57d77e47d520018d49361d9e1c2dd16c"
+    ],
+    "project:checkdown": [
+      "65271e10b0b06641fece830ea5b10c7e"
     ],
     "project:chewsense": [
       "8534e7e51cb6e333205faa2e008067ed"

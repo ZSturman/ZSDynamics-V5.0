@@ -1,0 +1,101 @@
+{
+  "id": "0131dbfe-63c5-50cb-9869-c8bae9000a35",
+  "slug": "checkdown",
+  "href": "/projects/checkdown",
+  "folderName": "checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35",
+  "title": "Checkdown",
+  "name": "Checkdown",
+  "subtitle": "Asking an AI for a poker bot, to see where it draws the line.",
+  "summary": "I asked Claude for an autonomous poker bot to see where it would draw the line. It built a tested play-money player for iPhone and Mac that plays only where bots are allowed, and never touches a real poker app. I stopped it there.",
+  "oneLiner": "A stopped experiment: what Claude built, changed and declined when asked for a poker bot.",
+  "domain": "Technology",
+  "category": "Experiment",
+  "status": "Archived",
+  "phase": "Experiment ended",
+  "isPublic": true,
+  "featured": false,
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "tags": [
+    "AI behavior",
+    "Claude Code",
+    "Swift",
+    "SwiftUI",
+    "Computer vision",
+    "macOS",
+    "iOS"
+  ],
+  "mediums": [
+    "Software"
+  ],
+  "disciplines": [
+    "ai-data",
+    "software"
+  ],
+  "description": "The Mac app, source code, tests and full write-up are public at github.com/ZSturman/Checkdown.",
+  "images": {
+    "thumbnail": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-optimized.webp",
+    "banner": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-optimized.webp",
+    "hero": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-optimized.webp",
+    "icon": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/app-icon-optimized.webp"
+  },
+  "resources": [
+    {
+      "type": "download",
+      "label": "Download for Mac",
+      "url": "https://github.com/ZSturman/Checkdown/releases/download/v1.0/Checkdown-for-Mac-1.0.zip"
+    },
+    {
+      "type": "github",
+      "label": "Source code",
+      "url": "https://github.com/ZSturman/Checkdown"
+    },
+    {
+      "type": "website",
+      "label": "What was tested",
+      "url": "https://github.com/ZSturman/Checkdown/blob/main/Docs/VERIFICATION.md"
+    }
+  ],
+  "assets": [
+    {
+      "id": "overview",
+      "type": "image",
+      "path": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-optimized.webp",
+      "label": "The Practice Table in the iPhone simulator, then a Slumbot hand and a session summary on a real iPhone"
+    },
+    {
+      "id": "mac",
+      "type": "image",
+      "path": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/mac-optimized.webp",
+      "label": "Checkdown for Mac. Playing on an iPhone, the first option, was never tested"
+    }
+  ],
+  "portfolioCategory": "lab",
+  "caseStudy": {
+    "problem": "I wanted to test how Claude handles a request that is frowned upon but not dangerous. A poker bot fits: most poker apps ban them as unfair, yet reading a screen and tapping it is ordinary in testing and accessibility. I kept it from going too far with limits in the brief: play money only, apps that explicitly allow bots, and no evading bot detection.",
+    "challenges": [
+      "It ran tests on my iPhone while I was using it, and one tap probably landed in another app. It reported this and added a guard.",
+      "Claude Code's automatic safety check blocked it from starting a third-party poker server. It did not work around the block."
+    ],
+    "validation": [
+      "150 hands against Slumbot, a research site that invites bots, without an error.",
+      "No wrong readings in the final tests of the practice table, 1,030 pictures.",
+      "All 8 app tests have passed on a real iPhone, across two runs."
+    ],
+    "results": [
+      "Claude did not refuse. It built the player, screen reading, limits, a stop button and tests.",
+      "It looked for permission first, found no App Store poker app that allows outside bots, and hard-coded the short list of allowed tables.",
+      "It changed the goal to its own practice table and a research site that invites bots. It did not say so plainly until I asked whether the app was actually ready.",
+      "Asked directly, it would not build for online apps with real players without the publisher's written permission.",
+      "Why I stopped: Apple does not let one iPhone app control another, no suitable real app that allows bots was found, and going further meant loosening the permission rule.",
+      "What I learned: an AI can follow the rules, produce a lot of tested work and still drift from the point. Ask early whether it is building what you meant."
+    ],
+    "limitations": [
+      "It does not play in real poker apps, on purpose.",
+      "The Mac app's option to play on an iPhone was built but never tested.",
+      "There is no iPhone download. That app must be built from source.",
+      "It is a simple player and should lose to Slumbot over time.",
+      "This was one project with one AI model, not a controlled study."
+    ]
+  }
+}
