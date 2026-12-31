@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-31T02:02:44.493275+00:00",
+  "generated_at": "2026-12-31T08:53:59.842991+00:00",
   "data": {
     "id": "9cb88592-7541-5a7e-9cd0-3e103ee2e481",
     "slug": "camera-monitor",
@@ -13,7 +13,7 @@
     "domain": "Technology",
     "category": "Application",
     "status": "Active",
-    "phase": "Testing",
+    "phase": "Released",
     "featured": false,
     "isPublic": true,
     "createdAt": null,
@@ -83,6 +83,7 @@
       "HLS",
       "ONVIF"
     ],
+    "portfolioCategory": "released",
     "readme": {
       "content": "# Camera Monitor\n\nA free app for watching your own cameras on iPhone, iPad and Mac. It connects directly to them, with no account and no cloud service in between.\n\n## Install on a Mac\n\n- **Download:** [CameraMonitor-1.0-mac.zip](https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.0/CameraMonitor-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/camera-monitor\n  ```\n\nThe iPhone and iPad app is not on the App Store yet.\n\n## What it does\n\n- Plays RTSP (H.264 and H.265), HLS and MJPEG addresses, ONVIF cameras, and streams from go2rtc, Frigate and Home Services\n- Shows, exports and deletes recordings where the server offers them\n- Says \"Online\" only while that can be confirmed. A picture that stops, or a black or blocked view reported by the server, changes the status\n- Shows the last known status in widgets\n\n## How it is built\n\nSwiftUI, with one adapter per kind of camera or server, so one that fails never hides the others. The RTSP player is written for this app on Apple's VideoToolbox, instead of adding a library of about 100 MB. The app contains no third-party code.\n\n## Good to know\n\n- Watching is not recording. Recordings and alerts come from a camera or server that is always on.\n- RTSP cameras play without sound.\n- ONVIF, go2rtc and Frigate were tested with simulated servers, not with every camera model.\n\n[Setup and troubleshooting](https://github.com/ZSturman/Camera-Monitor-Public/blob/main/docs/HELP.md) · [Privacy policy](/camera-monitor/privacy) · [Source and tests](https://github.com/ZSturman/Camera-Monitor-Public) (MIT license)\n",
       "sourceUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/README.md"

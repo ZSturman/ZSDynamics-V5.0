@@ -9,7 +9,7 @@
   "domain": "Technology",
   "category": "Application",
   "status": "Active",
-  "phase": "Testing",
+  "phase": "Released",
   "featured": false,
   "isPublic": true,
   "createdAt": null,
@@ -78,5 +78,6 @@
     "RTSP",
     "HLS",
     "ONVIF"
-  ]
+  ],
+  "portfolioCategory": "released"
 }

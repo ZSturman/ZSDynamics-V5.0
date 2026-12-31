@@ -1,6 +1,6 @@
 {
-  "approvedAt": "2026-12-30T23:56:42.161Z",
-  "note": "Owner reviewed and approved the new Checkdown project entry (Archived, Experiment ended) and its publication on December 30, 2026",
+  "approvedAt": "2026-12-31T08:54:39.654Z",
+  "note": "Owner approved Released status for Home Services and Camera Monitor (public releases verified) and the new Files & Backups page and software entry on December 31, 2026",
   "approved": {
     "content/selected-work.json": [
       "f62afbf9d581c35704a59f32c2be988f"
@@ -42,7 +42,7 @@
       "53621962351e9726b5066eaa9613b74f"
     ],
     "project:camera-monitor": [
-      "57d77e47d520018d49361d9e1c2dd16c"
+      "4cac2082a44da000efacb0e8a5d60ffc"
     ],
     "project:checkdown": [
       "65271e10b0b06641fece830ea5b10c7e"
@@ -64,6 +64,9 @@
     ],
     "project:episodic-memory-agent": [
       "499a912c179f7cd3f4c5b2a25eb67d28"
+    ],
+    "project:files-backups": [
+      "4cac2082a44da000efacb0e8a5d60ffc"
     ],
     "project:finder-workspace-extensions": [
       "d7053b98f261bfc2ef4ba2e3d7efae62"
@@ -93,7 +96,7 @@
       "4cac2082a44da000efacb0e8a5d60ffc"
     ],
     "project:home-services": [
-      "e0a13c3905c0374708cbaaefcb21b12a"
+      "4cac2082a44da000efacb0e8a5d60ffc"
     ],
     "project:hue-light-control": [
       "29fb94cba4947d6d65458ac5c59f1373"

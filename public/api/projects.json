@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-31T08:53:02.606490+00:00",
+  "generated_at": "2026-12-31T08:53:59.836265+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -955,6 +955,30 @@
       "updatedAt": "2026-12-14"
     },
     {
+      "id": "1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
+      "slug": "files-backups",
+      "title": "Files & Backups",
+      "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, and move files with transfers that resume, are checked and never overwrite.",
+      "oneLiner": "Move files between your iPhone, iPad or Mac and the drives you already own.",
+      "tags": [
+        "SwiftUI",
+        "iOS",
+        "iPadOS",
+        "macOS",
+        "SMB",
+        "SFTP",
+        "WebDAV",
+        "Backups"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Application",
+      "href": "/projects/files-backups",
+      "primaryImageUrl": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-v4aff8fd1-optimized.webp",
+      "updatedAt": "2026-12-30"
+    },
+    {
       "id": "99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c",
       "slug": "finder-workspace-extensions",
       "title": "Finder Workspace Extensions",
@@ -1352,5 +1376,5 @@
       "updatedAt": "2026-11-12"
     }
   ],
-  "count": 61
+  "count": 62
 }

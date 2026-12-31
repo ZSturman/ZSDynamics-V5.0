@@ -58,7 +58,7 @@ test("unfinished work is labelled with its specific stage; finished work is not"
   const unfinished = { Research: "Research experiment", Testing: "In testing", Beta: "In testing", "Waiting for App Review": "Working · still in development", "Approved, awaiting release": "Approved · awaiting release", "Private pilot": "Working · still in development", "Pre-release": "Pre-release" };
   for (const [phase, label] of Object.entries(unfinished)) assert.equal(getUnfinishedStageLabel({ status: "Active", phase }), label);
   assert.equal(getUnfinishedStageLabel(manifest.find((p) => p.slug === "grounded-memory")), "Active development");
-  assert.equal(getUnfinishedStageLabel(manifest.find((p) => p.slug === "camera-monitor")), "In testing");
+  for (const slug of ["camera-monitor", "files-backups", "home-services"]) assert.equal(getUnfinishedStageLabel(manifest.find((p) => p.slug === slug)), null, slug);
 });
 
 test("without a ranked list, selected work uses featuredOrder, then unranked featured, capped at six", () => {

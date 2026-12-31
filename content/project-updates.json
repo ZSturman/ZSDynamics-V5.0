@@ -630,7 +630,7 @@
     "portfolioCategory": "lab"
   },
   "home-services": {
-    "portfolioCategory": "lab",
+    "portfolioCategory": "released",
     "summary": "An optional private server for a Raspberry Pi, with two free apps: Camera Monitor for your own cameras, and Files & Backups for your own drives. Both apps also work without the server.",
     "resources": [
       {
@@ -644,9 +644,9 @@
         "url": "/projects/camera-monitor"
       },
       {
-        "type": "github",
+        "type": "website",
         "label": "Files & Backups",
-        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
+        "url": "/projects/files-backups"
       },
       {
         "type": "github",
