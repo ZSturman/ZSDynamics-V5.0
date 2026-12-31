@@ -631,22 +631,32 @@
   },
   "home-services": {
     "portfolioCategory": "lab",
-    "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps. Camera Monitor uses it for recordings and alerts; a companion Files & Backups client for iPhone, iPad and Mac browses its storage and is in private testing.",
+    "summary": "An optional private server for a Raspberry Pi, with two free apps: Camera Monitor for your own cameras, and Files & Backups for your own drives. Both apps also work without the server.",
     "resources": [
       {
+        "type": "download",
+        "label": "Install guide",
+        "url": "https://github.com/ZSturman/Home-Services-Public/blob/main/docs/INSTALL.md"
+      },
+      {
         "type": "website",
-        "label": "Explore Camera Monitor",
+        "label": "Camera Monitor",
         "url": "/projects/camera-monitor"
       },
       {
         "type": "github",
-        "label": "View source & tests",
-        "url": "https://github.com/ZSturman/Home-Services-Public"
+        "label": "Files & Backups",
+        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
       },
       {
         "type": "github",
-        "label": "Files & Backups client source",
-        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Home-Services-Public"
+      },
+      {
+        "type": "website",
+        "label": "Release notes",
+        "url": "https://github.com/ZSturman/Home-Services-Public/releases/tag/v0.5.10"
       }
     ]
   },

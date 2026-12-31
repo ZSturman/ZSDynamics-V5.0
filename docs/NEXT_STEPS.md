@@ -1,3 +1,12 @@
+## Home Services, Camera Monitor and Files & Backups 1.0 — December 30, 2026
+
+- **Changed:** Home Services is described as a server with two apps. Camera Monitor has its public Mac download, new text and screenshots, and is on `/software`. Added `/files-backups/privacy`, used by the app and the App Store.
+- **Waiting for the owner's approval:** the status of Home Services (now "Deployed privately") and Camera Monitor (now "Testing"), and publishing the Files & Backups page. Its content is ready in `content/projects/files-backups`; remove it from `content/project-exclusions.json`, and add it to `content/software-catalog.json`.
+- **Not released:** the iPhone and iPad apps are not on the App Store. Change "private beta" and the README lines when they are.
+- **Try it:** open `/projects/home-services`, `/projects/camera-monitor`, `/files-backups/privacy` and `/software`.
+
+---
+
 ## Checkdown published — December 30, 2026
 
 - **Added (owner requested):** a project entry and a Mac download for Checkdown, a stopped experiment in asking Claude for a poker bot. Source: `ZSturman/Checkdown`.

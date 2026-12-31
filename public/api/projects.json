@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-31T00:45:29.603121+00:00",
+  "generated_at": "2026-12-31T02:03:11.899324+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -890,8 +890,8 @@
       "id": "9cb88592-7541-5a7e-9cd0-3e103ee2e481",
       "slug": "camera-monitor",
       "title": "Camera Monitor",
-      "summary": "A native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.",
-      "oneLiner": "A native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.",
+      "summary": "A free app for watching your own cameras on iPhone, iPad and Mac. It connects directly to RTSP, HLS, MJPEG and ONVIF cameras, go2rtc, Frigate and Home Services, with no account or cloud service.",
+      "oneLiner": "Watch your own cameras on iPhone, iPad and Mac, without an account or a cloud service.",
       "tags": [
         "SwiftUI",
         "iOS",
@@ -908,7 +908,7 @@
       "category": "Application",
       "href": "/projects/camera-monitor",
       "primaryImageUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/thumbnail-v2a77f1f5.svg",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "0131dbfe-63c5-50cb-9869-c8bae9000a35",
@@ -1047,8 +1047,8 @@
       "id": "d4ea7bc6-6816-5397-867d-289ba6d1518f",
       "slug": "home-services",
       "title": "Home Services",
-      "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps. Camera Monitor uses it for recordings and alerts; a companion Files & Backups client for iPhone, iPad and Mac browses its storage and is in private testing.",
-      "oneLiner": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps.",
+      "summary": "An optional private server for a Raspberry Pi, with two free apps: Camera Monitor for your own cameras, and Files & Backups for your own drives. Both apps also work without the server.",
+      "oneLiner": "An optional private server for a Raspberry Pi, with two apps for your own files and cameras.",
       "tags": [
         "Raspberry Pi",
         "Linux",
@@ -1061,8 +1061,8 @@
       "domain": "Technology",
       "category": "Infrastructure",
       "href": "/projects/home-services",
-      "primaryImageUrl": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg",
-      "updatedAt": "2026-11-12"
+      "primaryImageUrl": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v937112e4-optimized.svg",
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",

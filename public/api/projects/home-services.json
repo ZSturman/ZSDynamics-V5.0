@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.848981+00:00",
+  "generated_at": "2026-12-31T01:58:08.708247+00:00",
   "data": {
     "id": "d4ea7bc6-6816-5397-867d-289ba6d1518f",
     "slug": "home-services",
     "href": "/projects/home-services",
     "folderName": "home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f",
     "title": "Home Services",
-    "summary": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps. Camera Monitor uses it for recordings and alerts; a companion Files & Backups client for iPhone, iPad and Mac browses its storage and is in private testing.",
-    "oneLiner": "A Raspberry Pi backend for camera recording, file recovery and secure handoffs between Apple apps.",
+    "summary": "An optional private server for a Raspberry Pi, with two free apps: Camera Monitor for your own cameras, and Files & Backups for your own drives. Both apps also work without the server.",
+    "oneLiner": "An optional private server for a Raspberry Pi, with two apps for your own files and cameras.",
     "domain": "Technology",
     "category": "Infrastructure",
     "status": "Active",
     "phase": "Deployed privately",
     "featured": false,
     "isPublic": true,
-    "updatedAt": "2026-11-12",
+    "updatedAt": "2026-12-30",
     "tags": [
       "Raspberry Pi",
       "Linux",
@@ -29,42 +29,55 @@
       "hardware"
     ],
     "images": {
-      "thumbnail": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg",
-      "banner": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v31d61eeb-optimized.svg"
+      "thumbnail": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v937112e4-optimized.svg",
+      "banner": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v937112e4-optimized.svg"
     },
     "resources": [
       {
+        "type": "download",
+        "label": "Install guide",
+        "url": "https://github.com/ZSturman/Home-Services-Public/blob/main/docs/INSTALL.md"
+      },
+      {
         "type": "website",
-        "label": "Explore Camera Monitor",
+        "label": "Camera Monitor",
         "url": "/projects/camera-monitor"
       },
       {
         "type": "github",
-        "label": "View source & tests",
-        "url": "https://github.com/ZSturman/Home-Services-Public"
+        "label": "Files & Backups",
+        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
       },
       {
         "type": "github",
-        "label": "Files & Backups client source",
-        "url": "https://github.com/ZSturman/Files-and-Backups-Public"
+        "label": "Source code",
+        "url": "https://github.com/ZSturman/Home-Services-Public"
+      },
+      {
+        "type": "website",
+        "label": "Release notes",
+        "url": "https://github.com/ZSturman/Home-Services-Public/releases/tag/v0.5.10"
       }
     ],
     "caseStudy": {
-      "problem": "A Mac can sleep or disconnect while cameras, backups and mobile workflows still need an always-available endpoint.",
-      "role": "I designed and deployed the service contracts, Raspberry Pi runtime and Mac status tooling.",
+      "problem": "A Mac sleeps and leaves the house, while cameras, backups and a phone still need something at home that is always on.",
+      "role": "I designed and built the server, its API contract, both SwiftUI apps, and the Mac backup companion.",
       "architecture": [
-        "Camera Monitor and Files & Backups can use a versioned API on the Pi with scoped tokens.",
-        "Private relays can queue selected editorial and opportunity edits for a Mac. The Chew Sense mailbox accepts encrypted recording deposits."
+        "A FastAPI gateway and separate workers for storage, backups and cameras, supervised by systemd, with SQLite state.",
+        "Camera Monitor and Files & Backups talk to it through a versioned API with a limited token for each device."
       ],
       "decisions": [
-        "Keep the camera and file apps usable with their direct providers. Separate status, write access and publication permissions."
+        "Both apps work without the server and connect directly to cameras, drives and file servers.",
+        "The server checks the disk's identity before every write, and never creates or prunes a backup repository.",
+        "Statuses are shown only while they can be confirmed. Unknown is never shown as online or protected."
       ],
       "validation": [
-        "Camera and file provider adapters have been exercised against the deployed Pi. The encrypted recording mailbox is deployed."
+        "Transfers were interrupted on purpose against real Samba, SFTP, WebDAV and Home Services servers, and continued without damage or duplicates.",
+        "The install guide was followed on a clean Debian 13 system; removing the disk stopped all writes."
       ]
     },
     "readme": {
-      "content": "# Home Services\n\n[Public source and tests](https://github.com/ZSturman/Home-Services-Public)\n\nA small server runs continuously on a Raspberry Pi. It handles managed camera recordings, backup status and recovery, and selected app handoffs. The Mac status console shows disk space, schedules and recent jobs.\n\nMobile clients use scoped access for the services they need. When the Mac is asleep, the Pi can hold selected edits or encrypted captures for later processing. Publication and other source-owned decisions stay with the apps that own them.\n\nThe architecture diagram shows how the apps connect to this private deployment.\n",
+      "content": "# Home Services\n\nA small private server for a Raspberry Pi or another Linux computer, and two apps that work with or without it.\n\n| Part | What it does | Get it |\n| --- | --- | --- |\n| Camera Monitor | Watch your own cameras on iPhone, iPad and Mac | [Mac download](https://github.com/ZSturman/Camera-Monitor-Public/releases/latest) |\n| Files & Backups | Move files to and from your own drives and servers | [Mac download](https://github.com/ZSturman/Files-and-Backups-Public/releases/latest) |\n| Home Services 0.5.10 | Optional server for both apps | [Install guide](https://github.com/ZSturman/Home-Services-Public/blob/main/docs/INSTALL.md) |\n\n## The problem\n\nA Mac sleeps and leaves the house. Cameras, backups and a phone still need something at home that is always on, and that does not send private files through a company's cloud.\n\n## What the server does\n\n- Keeps uploads safe: they resume after a lost connection, are checked by SHA-256, and deleted files stay in a Trash for 7 days\n- Checks before every write that the right disk is mounted. With another disk, or none, it writes nothing\n- Shows the history of an existing restic backup and restores files into a new folder\n- Records cameras, keeps motion longer, and reports a black, blocked or frozen picture\n- Gives every device its own limited token, which can be revoked at any time\n\n## How it is built\n\nPython and FastAPI behind a versioned API contract. The gateway and each worker run as separate systemd services, so a failed restore cannot stop a camera recording. State is in SQLite. The apps are SwiftUI and share no code with the server, only the contract and its generated examples.\n\n## Tested\n\nThe server has 220 automated tests; those that need a live server run separately. The install guide was followed from start to finish on a clean Debian 13 system. It runs every day on a Raspberry Pi 5.\n\n## Good to know\n\nSetup needs a terminal, and there is no web page to manage it. It must stay in a private network, such as Tailscale, and refuses public addresses. One disk is one copy: keep a second backup.\n\nOpen source under the MIT license: [source and tests](https://github.com/ZSturman/Home-Services-Public).\n",
       "sourceUrl": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/README.md"
     },
     "portfolioCategory": "lab",

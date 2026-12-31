@@ -1,11 +1,34 @@
 # Camera Monitor
 
-[Public source and tests](https://github.com/ZSturman/Camera-Monitor-Public)
+A free app for watching your own cameras on iPhone, iPad and Mac. It connects directly to them, with no account and no cloud service in between.
 
-A native camera dashboard for iPhone, iPad, and Mac, with direct providers and optional Home Services connections.
+## Install on a Mac
 
-Connect supported RTSP, HLS, MJPEG, ONVIF, go2rtc, Frigate, or Home Services sources. Organize cameras, inspect snapshots and available recordings, and see connection status. Provider capabilities vary; live viewing does not imply recording support.
+- **Download:** [CameraMonitor-1.0-mac.zip](https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.0/CameraMonitor-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.
+- **Homebrew:**
 
-Version 0.1.0 (4) refreshes the private TestFlight beta with current Connected Apps support. No public App Store download or open beta invitation is advertised. Camera streams and recording controls require their own provider configuration and permissions; approving a status summary does not authorize stream access.
+  ```sh
+  brew trust --tap zsturman/tap
+  brew install --cask zsturman/tap/camera-monitor
+  ```
 
-A local backend is optional. Hardware compatibility, network conditions, and extended camera sessions remain separate acceptance checks.
+The iPhone and iPad app is not on the App Store yet.
+
+## What it does
+
+- Plays RTSP (H.264 and H.265), HLS and MJPEG addresses, ONVIF cameras, and streams from go2rtc, Frigate and Home Services
+- Shows, exports and deletes recordings where the server offers them
+- Says "Online" only while that can be confirmed. A picture that stops, or a black or blocked view reported by the server, changes the status
+- Shows the last known status in widgets
+
+## How it is built
+
+SwiftUI, with one adapter per kind of camera or server, so one that fails never hides the others. The RTSP player is written for this app on Apple's VideoToolbox, instead of adding a library of about 100 MB. The app contains no third-party code.
+
+## Good to know
+
+- Watching is not recording. Recordings and alerts come from a camera or server that is always on.
+- RTSP cameras play without sound.
+- ONVIF, go2rtc and Frigate were tested with simulated servers, not with every camera model.
+
+[Setup and troubleshooting](https://github.com/ZSturman/Camera-Monitor-Public/blob/main/docs/HELP.md) · [Privacy policy](/camera-monitor/privacy) · [Source and tests](https://github.com/ZSturman/Camera-Monitor-Public) (MIT license)

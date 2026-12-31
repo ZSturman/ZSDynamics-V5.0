@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (landing && !pages.includes(landing)) pages.push(landing);
   }
   pages.push(...["recallable", "better-workspace", "better-signals", "content-manager", "home-page", "screenshot-to-calendar", "iphone-microscope"].flatMap((slug) => [`/${slug}/privacy`, `/${slug}/support`]));
+  pages.push("/camera-monitor/privacy", "/files-backups/privacy");
   pages.push("/recallable/demo", "/better-workspace/demo", "/content-manager/demo", "/transactions/demo");
   return [
     ...pages.map((path) => ({ url: `${SITE_URL}${path}` })),

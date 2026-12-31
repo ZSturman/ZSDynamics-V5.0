@@ -1,11 +1,35 @@
 # Files & Backups
 
-[Public source and tests](https://github.com/ZSturman/Files-and-Backups-Public)
+A free app for the files on your own drives. Browse them and move files to and from your iPhone, iPad or Mac, with no account and no cloud service in between.
 
-A native file and backup browser for iPhone, iPad, and Mac, with explicit provider configuration.
+## Install on a Mac
 
-Browse configured SMB, WebDAV, SFTP, local Mac folders, or Home Services storage. Manage transfers, inspect file details, and use provider-supported backup and restore features. Home Services adds managed Trash and snapshot browsing; capabilities are specific to each provider.
+- **Download:** [FilesBackups-1.0-mac.zip](https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.0/FilesBackups-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.
+- **Homebrew:**
 
-Version 0.1 (4) refreshes the private TestFlight beta with current Connected Apps support. No public App Store download or open beta link is advertised. Summary-sharing consent is separate from storage credentials, file operations, and restore permissions.
+  ```sh
+  brew trust --tap zsturman/tap
+  brew install --cask zsturman/tap/files-and-backups
+  ```
 
-The companion backup agent and Home Services are independent installations. Installing the app does not install a server or begin backups. Real restores and provider/hardware checks remain separate from build and permission tests.
+The iPhone and iPad app is not on the App Store yet.
+
+## What it does
+
+- Opens folders and USB drives, shared drives (SMB), SFTP, secure WebDAV, and Home Services
+- Continues transfers after a lost connection or a restart
+- Checks every upload before it gets its final name, and never overwrites a file
+- Copies new photos, videos and chosen folders from an iPhone or iPad to your own drive when you open the app
+- Shows the status of Mac backups made with the separate, free backup companion
+
+## How it is built
+
+SwiftUI over one storage interface with an adapter for each protocol. Every transfer is a saved state machine: copy, upload under a temporary name, compare SHA-256, then rename. Tests stop and restart real Samba, SFTP and WebDAV servers in the middle of a transfer.
+
+## Good to know
+
+- Copying photos is not a full device backup. Messages, apps and settings need iCloud Backup or a Finder backup.
+- One disk is one copy. Keep a second one.
+- Before iOS 26, transfers pause when you leave the app.
+
+[Setup and troubleshooting](https://github.com/ZSturman/Files-and-Backups-Public/blob/main/docs/HELP.md) · [Privacy policy](/files-backups/privacy) · [Source and tests](https://github.com/ZSturman/Files-and-Backups-Public) (MIT license)
