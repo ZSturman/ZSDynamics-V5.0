@@ -22,7 +22,8 @@ Free native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that e
 ## Good to know
 
 - Scans read file sizes and dates. To confirm duplicates, they also read the contents of same-size files of 20 MB or more in your own folders. Nothing is uploaded.
-- Tested on a Mac with Apple silicon and macOS 27, and on macOS 15 and 26 virtual machines, both Apple silicon and Intel. macOS 14 is supported but hasn't been tested, and neither has a real Intel Mac.
+- Tested on a Mac with Apple silicon and macOS 27, and on virtual machines running macOS 15 (Apple silicon and Intel) and macOS 26 (Apple silicon, with only basic checks on Intel). It's built to run on macOS 14, but that hasn't been tested, and neither has a real Intel Mac.
+- Other apps have similar names, including the paid MacPulse on Setapp. This is a separate project and isn't affiliated with them.
 - It doesn't show fans, temperatures, network, GPU or battery.
 
 No account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).

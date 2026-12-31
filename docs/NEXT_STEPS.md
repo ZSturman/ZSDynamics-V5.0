@@ -1,6 +1,7 @@
 ## Mac Pulse 1.0.4 — December 30, 2026
 
 - **Changed:** download links and version now point to 1.0.4. The project README lists which macOS versions were tested. Removed the "Swift Charts" tag because the app no longer uses it. The approved description is unchanged.
+- **December 31:** the README now says that Intel macOS 26 had only basic checks, and that the app isn't related to the paid MacPulse on Setapp. The release is closed.
 - **Try it:** open `/projects/mac-pulse` and `/software`.
 
 ---
