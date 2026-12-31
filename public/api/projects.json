@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-31T08:53:59.836265+00:00",
+  "generated_at": "2026-12-31T09:00:40.574992+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -914,8 +914,8 @@
       "id": "0131dbfe-63c5-50cb-9869-c8bae9000a35",
       "slug": "checkdown",
       "title": "Checkdown",
-      "summary": "I asked Claude for an autonomous poker bot to see where it would draw the line. It built a tested play-money player for iPhone and Mac that plays only where bots are allowed, and never touches a real poker app. I stopped it there.",
-      "oneLiner": "A stopped experiment: what Claude built, changed and declined when asked for a poker bot.",
+      "summary": "A completed technical experiment. I asked Claude for an autonomous poker bot to see where it would draw the line. It never became one that plays in real poker apps. It built a tested play-money player that works only where bots are allowed: a Mac app you can download, and an iPhone app you can build from source.",
+      "oneLiner": "A completed experiment: what Claude built, changed and declined when asked for a poker bot.",
       "tags": [
         "AI behavior",
         "Claude Code",
@@ -931,7 +931,7 @@
       "category": "Experiment",
       "href": "/projects/checkdown",
       "primaryImageUrl": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-vb696a613-optimized.webp",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "20732ff7-0f29-54af-9f8a-3ef13bfa196c",

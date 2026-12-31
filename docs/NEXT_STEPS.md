@@ -15,6 +15,13 @@
 
 ---
 
+## Checkdown closed out — December 31, 2026
+
+- **Changed (owner requested):** the page now calls Checkdown a completed experiment, says plainly that the original goal was not achieved, explains how it works, and separates the Mac download from the source-only iPhone app. The project now has an MIT license. The approved status and phase are unchanged.
+- **Try it:** open `/projects/checkdown` and `/software`.
+
+---
+
 ## Checkdown published — December 30, 2026
 
 - **Added (owner requested):** a project entry and a Mac download for Checkdown, a stopped experiment in asking Claude for a poker bot. Source: `ZSturman/Checkdown`.

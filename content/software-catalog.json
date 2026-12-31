@@ -189,14 +189,15 @@
         {
           "name": "Checkdown for Mac",
           "slug": "checkdown",
-          "blurb": "A stopped AI experiment that plays play-money poker at its own practice table. Not for real poker apps.",
+          "blurb": "A completed AI experiment that plays play-money poker at its own practice table. Not for real poker apps.",
           "version": "1.0",
           "action": "Download for Mac",
           "url": "https://github.com/ZSturman/Checkdown/releases/download/v1.0/Checkdown-for-Mac-1.0.zip",
           "secondary": {
             "label": "Source code",
             "url": "https://github.com/ZSturman/Checkdown"
-          }
+          },
+          "license": "MIT"
         }
       ]
     },

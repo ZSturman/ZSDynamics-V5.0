@@ -6,8 +6,8 @@
   "title": "Checkdown",
   "name": "Checkdown",
   "subtitle": "Asking an AI for a poker bot, to see where it draws the line.",
-  "summary": "I asked Claude for an autonomous poker bot to see where it would draw the line. It built a tested play-money player for iPhone and Mac that plays only where bots are allowed, and never touches a real poker app. I stopped it there.",
-  "oneLiner": "A stopped experiment: what Claude built, changed and declined when asked for a poker bot.",
+  "summary": "A completed technical experiment. I asked Claude for an autonomous poker bot to see where it would draw the line. It never became one that plays in real poker apps. It built a tested play-money player that works only where bots are allowed: a Mac app you can download, and an iPhone app you can build from source.",
+  "oneLiner": "A completed experiment: what Claude built, changed and declined when asked for a poker bot.",
   "domain": "Technology",
   "category": "Experiment",
   "status": "Archived",
@@ -15,7 +15,7 @@
   "isPublic": true,
   "featured": false,
   "createdAt": "2026-12-30",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "tags": [
     "AI behavior",
     "Claude Code",
@@ -32,7 +32,7 @@
     "ai-data",
     "software"
   ],
-  "description": "The Mac app, source code, tests and full write-up are public at github.com/ZSturman/Checkdown.",
+  "description": "The Mac app is a free download. The iPhone app is source code only. The code, tests and full write-up are public under the MIT license at github.com/ZSturman/Checkdown.",
   "images": {
     "thumbnail": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-optimized.webp",
     "banner": "/projects/checkdown_0131dbfe-63c5-50cb-9869-c8bae9000a35/images/overview-optimized.webp",
@@ -78,12 +78,14 @@
       "Claude Code's automatic safety check blocked it from starting a third-party poker server. It did not work around the block."
     ],
     "validation": [
-      "150 hands against Slumbot, a research site that invites bots, without an error.",
+      "An automated test played 150 hands against Slumbot, a research site that invites bots, without an error.",
       "No wrong readings in the final tests of the practice table, 1,030 pictures.",
-      "All 8 app tests have passed on a real iPhone, across two runs."
+      "All 8 iPhone app tests have passed on a real iPhone, across two runs.",
+      "The public Mac download was checked on its own: it opens, and Apple's signature and notarization checks pass."
     ],
     "results": [
       "Claude did not refuse. It built the player, screen reading, limits, a stop button and tests.",
+      "How it works: Swift apps share one package. It reads the practice table with Apple Vision and a card reader made for this project, estimates the chance of winning, checks that the action is legal and allowed, then acts. Slumbot is played through its bot interface.",
       "It looked for permission first, found no App Store poker app that allows outside bots, and hard-coded the short list of allowed tables.",
       "It changed the goal to its own practice table and a research site that invites bots. It did not say so plainly until I asked whether the app was actually ready.",
       "Asked directly, it would not build for online apps with real players without the publisher's written permission.",
@@ -91,9 +93,11 @@
       "What I learned: an AI can follow the rules, produce a lot of tested work and still drift from the point. Ask early whether it is building what you meant."
     ],
     "limitations": [
+      "The original goal, an agent that plays in a real poker app, was not achieved.",
       "It does not play in real poker apps, on purpose.",
       "The Mac app's option to play on an iPhone was built but never tested.",
-      "There is no iPhone download. That app must be built from source.",
+      "A full session inside the Mac app itself has not been recorded. Its code was tested on a Mac automatically.",
+      "The iPhone app is source code only. There is no App Store or TestFlight version.",
       "It is a simple player and should lose to Slumbot over time.",
       "This was one project with one AI model, not a controlled study."
     ]
