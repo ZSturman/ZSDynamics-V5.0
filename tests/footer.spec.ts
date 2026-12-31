@@ -175,18 +175,20 @@ test.describe("Site Footer", () => {
     await expect(page.getByTestId("site-footer")).toBeVisible();
   });
 
-  test("uses source-backed links, removes Hashnode, and exposes resume actions", async ({ page }) => {
+  test("shows a short set of source-backed links", async ({ page }) => {
     await gotoHomeReady(page);
 
     const footer = page.getByTestId("site-footer");
     await expect(footer).toBeVisible();
     await expect(footer.getByText("Hashnode", { exact: false })).toHaveCount(0);
 
-    await expect(footer.getByRole("navigation", { name: "Footer", exact: true }).getByRole("link")).toHaveCount(4);
+    await expect(footer.getByRole("navigation", { name: "Footer", exact: true }).getByRole("link")).toHaveCount(2);
     await expect(footer.getByRole("link", { name: "Résumé" })).toHaveAttribute("href", "/resume");
     await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
 
-    for (const link of personalLinks) {
+    const shownLinks = personalLinks.filter(({ key }) => ["email", "github", "linkedin"].includes(key));
+    await expect(footer.getByTestId("site-footer-profiles").getByRole("link")).toHaveCount(shownLinks.length);
+    for (const link of shownLinks) {
       const footerLink = footer.getByTestId(`site-footer-profile-link-${link.key}`);
       await expect(footerLink).toBeVisible();
       await expect(footerLink).toHaveAttribute("href", link.href);
@@ -196,19 +198,5 @@ test.describe("Site Footer", () => {
     await expect(footer.getByTestId("site-footer-profile-link-email")).not.toHaveAttribute("target", "_blank");
     await expect(footer.getByTestId("site-footer-profile-link-github")).toHaveAttribute("target", "_blank");
     await expect(footer.getByTestId("site-footer-profile-link-linkedin")).toHaveAttribute("target", "_blank");
-    await expect(footer.getByTestId("site-footer-profile-link-x")).toHaveAttribute("target", "_blank");
-    await expect(footer.getByTestId("site-footer-profile-link-bluesky")).toHaveAttribute("target", "_blank");
-    await expect(footer.getByTestId("site-footer-profile-link-imdb")).toHaveAttribute("target", "_blank");
-
-    const resumeView = footer.getByTestId("site-footer-resume-view");
-    const resumeDownload = footer.getByTestId("site-footer-resume-download");
-
-    await expect(resumeView).toBeVisible();
-    await expect(resumeView).toHaveAttribute("href", /Zachary(?:\s|%20)Sturman(?:\s|%20)Resume\.pdf$/);
-    await expect(resumeView).toHaveAttribute("target", "_blank");
-
-    await expect(resumeDownload).toBeVisible();
-    await expect(resumeDownload).toHaveAttribute("href", /Zachary(?:\s|%20)Sturman(?:\s|%20)Resume\.pdf$/);
-    await expect(resumeDownload).toHaveAttribute("download", "Zachary Sturman Resume.pdf");
   });
 });

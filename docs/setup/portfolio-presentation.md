@@ -1,6 +1,6 @@
 # Portfolio presentation controls
 
-The name links home. Work (`/projects`) opens with Featured work, then every project grouped by category. Lab and Earlier work start collapsed; searching or filtering opens them, and a visitor's own toggles last for the browser session. Software (`/software`) holds everything installable; `/apps` redirects to it. About links to Experience and Résumé. Writing (`/articles`) links to development logs. Contact remains a primary destination. Notion and the Workspace supply projects and work logs. `lib/local_projects.py` layers authored entries and reviewed overrides over synced content.
+The site covers portfolio work only: leave out unrelated employment (owner decision, December 31, 2026). The home page is the introduction, Selected work and one link to every project; keep it that short. The navigation has four entries: Projects, About, Writing and Contact. Projects (`/projects`) lists everything by category. Creative, Writing, Lab and Earlier work start collapsed; searching or filtering opens them, and a visitor's own toggles last for the browser session. Projects links to Software (`/software`), which holds everything installable; `/apps` redirects to it. About links to Résumé, which holds the full experience; `/experience` redirects to it. Writing (`/articles`) links to development logs. Notion and the Workspace supply projects and work logs. `lib/local_projects.py` layers authored entries and reviewed overrides over synced content.
 
 ## Where each thing lives
 
@@ -10,7 +10,7 @@ The name links home. Work (`/projects`) opens with Featured work, then every pro
 | Homepage Selected Work order | `content/selected-work.json` | Single ranking control; Notion Featured is the fallback. |
 | Authored product entries | `content/projects/<slug>/project.json` | Unchanged; same merge. |
 | Small reviewed changes to Notion-owned projects | `content/project-updates.json` | Keys overlay the Notion record; `workLogs` merge by ID. |
-| Intro, About, Experience, Education, Skills, How I Work, hardware equipment | `lib/site-content.ts` | One file feeds the homepage, `/about`, `/experience`, `/resume`, and JSON-LD. |
+| Intro, About, Experience, Education, Skills, hardware equipment | `lib/site-content.ts` | One file feeds the homepage, `/about`, `/resume`, and JSON-LD. |
 | Public résumé PDF | `public/Zachary Sturman Resume.pdf` | Single public version. Replacing it needs [approval](professional-approval.md). |
 | Focus areas and stage labels | `lib/project-presentation.ts` | Derived from existing tags/category/medium/status/phase. |
 
@@ -29,7 +29,7 @@ Ranking has exactly **one control**: the ordered slug list in `content/selected-
 - If the list is empty or missing, Selected Work falls back to Notion **Featured** projects
   ranked by **Featured Order**, then most recent update.
 
-Work shows the same list as Featured work. Use existing media and select projects that represent different kinds of work. An empty list (`"projects": []`) uses the Notion ranking.
+Use existing media and select projects that represent different kinds of work. An empty list (`"projects": []`) uses the Notion ranking.
 
 ## Focus areas and role-specific links
 
@@ -49,7 +49,7 @@ Shareable views for applications:
 - Filtered archive: `/projects?focus=hardware`, `/projects?has=demo,source`
 
 Archive filters (`focus`, `has=demo|download|source`) combine with the existing search,
-domain, status, tag, sort, group and view parameters.
+domain, status, tag, sort, group and view parameters. The `has` buttons appear only on links that use them.
 
 ## Stage labels
 
@@ -112,12 +112,12 @@ private workspace information before adding media to the public export.
 
 Edit `lib/site-content.ts`:
 
-- `profile` — headline, introduction, location, availability, personal statement.
+- `profile` — introduction, background, location, availability.
 - `portfolioData.experience.roles` — copy from the public résumé; keep `engagement`
-  accurate (Contract, Client project, Collaboration, Employment). `projectSlug` links a
+  accurate (Contract, Client project, Volunteer, Partner). `projectSlug` links a
   related portfolio project.
 - `portfolioData.skills` — skills, education, certifications.
-- `aboutSections`, `howIWork`, `hardwareCapabilities`.
+- `aboutSections`, `hardwareCapabilities`.
 
 When the résumé changes, replace `public/Zachary Sturman Resume.pdf` and update the roles
 to match. Keep application-specific résumés out of `public/`.

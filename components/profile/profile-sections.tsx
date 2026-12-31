@@ -9,7 +9,7 @@ import type { Project } from "@/types";
 
 const SECTION_HEADING = "mb-5 text-xl font-semibold text-foreground md:text-2xl";
 
-function RoleEntry({ role, projects, compact }: { role: TimelineItem; projects: Project[]; compact?: boolean }) {
+function RoleEntry({ role, projects }: { role: TimelineItem; projects: Project[] }) {
   const project = role.projectSlug ? projects.find((item) => item.slug === role.projectSlug) : undefined;
 
   return (
@@ -22,14 +22,14 @@ function RoleEntry({ role, projects, compact }: { role: TimelineItem; projects: 
         {role.subtitle}
         {role.engagement ? <span data-testid="experience-engagement"> · {role.engagement}</span> : null}
       </p>
-      {!compact && role.details?.length ? (
+      {role.details?.length ? (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-foreground/90">
           {role.details.map((detail) => (
             <li key={detail}>{detail}</li>
           ))}
         </ul>
       ) : null}
-      {!compact && role.technologies?.length ? (
+      {role.technologies?.length ? (
         <p className="mt-2 text-xs text-muted-foreground">{role.technologies.join(" · ")}</p>
       ) : null}
       {project ? (
@@ -41,20 +41,19 @@ function RoleEntry({ role, projects, compact }: { role: TimelineItem; projects: 
   );
 }
 
-export function ExperienceList({ projects, compact = false }: { projects: Project[]; compact?: boolean }) {
-  const { roles, independentWork, employment } = portfolioData.experience;
+export function ExperienceList({ projects }: { projects: Project[] }) {
+  const { roles, independentWork } = portfolioData.experience;
   const groups = [
     { id: "experience", title: "Software experience", note: "Contract, client, volunteer and partner projects.", items: roles },
     { id: "independent", title: "Independent software", note: "Self-directed work, not employment or client work.", items: independentWork },
-    { id: "employment", title: "Employment", note: null, items: employment },
   ];
   return groups.map(({ id, title, note, items }) => (
     <section key={id} aria-labelledby={`${id}-heading`} data-testid={`${id}-section`} className="mb-12">
-      <h2 id={`${id}-heading`} className={cn(SECTION_HEADING, note && "mb-1")}>{title}</h2>
-      {note ? <p className="mb-5 text-sm text-muted-foreground">{note}</p> : null}
+      <h2 id={`${id}-heading`} className={cn(SECTION_HEADING, "mb-1")}>{title}</h2>
+      <p className="mb-5 text-sm text-muted-foreground">{note}</p>
       <ul className="space-y-7">
         {items.map((role) => (
-          <RoleEntry key={`${role.title}-${role.subtitle}`} role={role} projects={projects} compact={compact} />
+          <RoleEntry key={`${role.title}-${role.subtitle}`} role={role} projects={projects} />
         ))}
       </ul>
     </section>
@@ -133,9 +132,6 @@ export function ResumeActions({ testIdPrefix = "resume" }: { testIdPrefix?: stri
         >
           View PDF
         </FooterAnalyticsLink>
-      </Button>
-      <Button asChild variant="outline">
-        <Link href="/contact" data-analytics-surface={testIdPrefix}>Contact me</Link>
       </Button>
     </div>
   );

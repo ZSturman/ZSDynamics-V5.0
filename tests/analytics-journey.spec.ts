@@ -126,11 +126,10 @@ test("failed and rate-limited submissions are never recorded as sent", async ({ 
 });
 
 test("archive filters record one event per change and a settled search keyword", async ({ page }) => {
-  await page.goto("/projects");
+  await page.goto("/projects?has=demo");
   await page.getByTestId("project-focus-hardware").click();
-  await page.getByText("Filter by available evidence").click();
   await page.getByTestId("project-evidence-source").click();
-  await page.getByPlaceholder("Search projects or use tags:react").fill("visitor@example.invalid");
+  await page.getByPlaceholder("Search projects").fill("visitor@example.invalid");
   await expect.poll(async () => named(await events(page), "portfolio_filter_change").length, { timeout: 8000 }).toBe(3);
   await page.waitForTimeout(1500);
   const filters = named(await events(page), "portfolio_filter_change").map((event) => `${event.params.filter_type}=${event.params.filter_value}`);

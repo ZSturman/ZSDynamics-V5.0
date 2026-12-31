@@ -340,7 +340,7 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
     }
   }, [getCurrentState, initialized, persistHomeState]);
 
-  // Lab and earlier work start closed, but never hide matches while searching or
+  // Writing, lab and earlier work start closed, but never hide matches while searching or
   // filtering, so toggles made in each situation are remembered separately.
   const isNarrowed =
     filters.search.trim() !== "" ||
@@ -548,7 +548,7 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
   return (
     <>
       <div id="projects" className="mb-4 scroll-mt-6">
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">All projects</h2>
+        <h2 className="sr-only">All projects</h2>
         <p data-testid="project-archive-scope" aria-live="polite" className="mt-1 text-sm text-muted-foreground">
           {sortedProjects.length} of {publicProjects.length} projects{projectHeading === "All Projects" ? "" : ` · ${projectHeading}`}
         </p>
@@ -611,8 +611,8 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
               );
             })}
           </div>
-          <details className="mb-4 text-sm">
-            <summary className="w-fit py-2 text-muted-foreground">Filter by available evidence</summary>
+          {/* Only for shared links such as /projects?has=demo, so the filter can be seen and cleared. */}
+          {evidence.length > 0 ? (
             <div role="group" aria-label="Available evidence" className="flex flex-wrap gap-2 pb-2">
             {EVIDENCE_FILTERS.map((filter) => {
               const active = evidence.includes(filter.key);
@@ -635,7 +635,7 @@ export function PortfolioClient({ projects }: PortfolioClientProps) {
               );
             })}
             </div>
-          </details>
+          ) : null}
         </div>
       ) : null}
 

@@ -50,7 +50,7 @@ export default function ProjectDetails({ project, requestedCollectionItemId }: {
       className="max-w-6xl py-5 pb-14 md:py-9 md:pb-20"
     >
       <Link href="/projects" className="mb-4 inline-flex min-h-11 items-center text-sm text-link underline underline-offset-4">
-        <span aria-hidden="true" className="mr-2">←</span> Work
+        <span aria-hidden="true" className="mr-2">←</span> Projects
       </Link>
       <ProjectHeader
         project={project}

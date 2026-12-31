@@ -28,7 +28,7 @@ export default async function ResumePage() {
           {profile.location} · {profile.email}
         </p>
       </div>
-      <ExperienceList projects={projects} compact />
+      <ExperienceList projects={projects} />
       <EducationAndCertifications />
       <TagGroups id="resume-skills-heading" title="Technical skills" groups={portfolioData.skills.tagGroups} />
     </ContentPage>

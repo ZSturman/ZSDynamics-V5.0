@@ -66,7 +66,7 @@ test.describe("Project Details Page", () => {
   test("should load project details for the canonical slug route", async ({ page }) => {
     await gotoProjectReady(page, defaultProject.id, defaultProject.title, getProjectRoute(defaultProject));
     await expect(page).toHaveURL(new RegExp(`${getProjectRoute(defaultProject)}$`));
-    await expect(page.getByRole("main").getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/projects");
+    await expect(page.getByRole("main").getByRole("link", { name: "Projects", exact: true })).toHaveAttribute("href", "/projects");
     await expect(page.getByRole("heading", { level: 1, name: defaultProject.title })).toBeVisible();
   });
 

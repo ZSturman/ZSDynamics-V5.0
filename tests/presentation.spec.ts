@@ -11,7 +11,7 @@ const VIEWPORTS = [
   { name: "tablet", width: 820, height: 1180 },
   { name: "desktop", width: 1280, height: 900 },
 ];
-const PAGES = ["/software", "/lab", "/articles", "/work-logs", "/recallable", "/home-page","/", "/projects", "/about", "/experience", "/resume", "/explore/hardware", "/projects/hue-light-control"];
+const PAGES = ["/software", "/lab", "/articles", "/work-logs", "/recallable", "/home-page","/", "/projects", "/about", "/resume", "/explore/hardware", "/projects/hue-light-control"];
 
 async function expectNoHorizontalOverflow(page: Page) {
   await expect
@@ -36,7 +36,7 @@ test.describe("Professional presentation", () => {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
         await expect(page.getByTestId("site-nav")).toBeVisible();
-        await expect(page.getByTestId("site-nav").getByRole("link")).toHaveCount(5);
+        await expect(page.getByTestId("site-nav").getByRole("link")).toHaveCount(4);
         await expectNoHorizontalOverflow(page);
         // WebKit can surface canceled export prefetches as page errors if a
         // test replaces the document immediately after checking its heading.
@@ -51,7 +51,7 @@ test.describe("Professional presentation", () => {
     const nav = page.getByTestId("site-nav");
     await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
     for (const [name, path, heading] of [
-      ["Work", "/projects", "Work"],
+      ["Projects", "/projects", "Projects"],
       ["About", "/about", "About"],
       ["Writing", "/articles", "Writing"],
       ["Contact", "/contact", "Contact"],
@@ -89,7 +89,7 @@ test.describe("Professional presentation", () => {
     await expect(page.locator("html")).not.toHaveClass(/dark/);
   });
 
-  test("résumé is downloadable from the homepage, footer, and résumé page", async ({ page, request }) => {
+  test("résumé is downloadable from the homepage and résumé page", async ({ page, request }) => {
     const response = await request.get("/Zachary Sturman Resume.pdf");
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("pdf");
@@ -102,22 +102,26 @@ test.describe("Professional presentation", () => {
   });
 
   test("experience distinguishes engagement types and links related projects", async ({ page }) => {
-    await page.goto("/experience");
+    await page.goto("/resume");
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Contract" })).toHaveCount(1);
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Client project" })).toHaveCount(1);
     await expect(page.getByTestId("experience-engagement").filter({ hasText: "Volunteer" })).toHaveCount(1);
     await expect(page.getByRole("heading", { name: "Project Partner" })).toBeVisible();
-    // Independent work and casino employment are never listed as software jobs.
     const software = page.getByTestId("experience-section");
     await expect(software.getByTestId("experience-role")).toHaveCount(4);
-    await expect(software).not.toContainText(/Casino|Independent/);
+    await expect(software).not.toContainText("Independent");
     await expect(page.getByTestId("independent-section")).toContainText("not employment or client work");
-    const employment = page.getByTestId("employment-section").getByTestId("experience-role");
-    await expect(employment).toHaveCount(2);
-    await expect(employment.filter({ hasText: "Ameristar" }).getByRole("heading")).toHaveText("Casino Dealer");
     await expect(page.locator("main")).not.toContainText("Business Intelligence");
     await page.getByRole("link", { name: /Related project: Lost & Hound/ }).click();
     await expect(page).toHaveURL(/\/projects\/lost-and-hound$/);
+  });
+
+  // Owner decision, December 31, 2026: the site covers portfolio work only.
+  test("profile pages leave out employment unrelated to the portfolio", async ({ page }) => {
+    for (const route of ["/", "/about", "/resume"]) {
+      await page.goto(route);
+      await expect(page.locator("body")).not.toContainText(/casino|dealer|ameristar/i);
+    }
   });
 
   test("focus views are shareable and filter the archive", async ({ page }) => {
@@ -137,8 +141,10 @@ test.describe("Professional presentation", () => {
 
     await page.getByTestId("project-focus-all").click();
     await expect(page).not.toHaveURL(/focus=/);
-    await page.getByText("Filter by available evidence").click();
-    await page.getByTestId("project-evidence-download").click();
+    // Evidence filters appear only for shared links that use them.
+    await expect(page.getByTestId("project-evidence-download")).toHaveCount(0);
+    await page.goto("/projects?has=download");
+    await expect(page.getByTestId("project-evidence-download")).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(/has=download/);
     await expect(rows.first()).toBeVisible();
   });
@@ -174,7 +180,7 @@ test.describe("Professional presentation", () => {
 
   test("internal links on new pages resolve", async ({ page, request }) => {
     const hrefs = new Set<string>();
-    for (const path of ["/", "/about", "/experience", "/resume", "/explore/software", "/explore/research"]) {
+    for (const path of ["/", "/about", "/resume", "/explore/software", "/explore/research"]) {
       await page.goto(path);
       const links = await page.locator("main a[href^='/'], header a[href^='/'], section a[href^='/']").evaluateAll(
         (anchors) => anchors.map((anchor) => anchor.getAttribute("href") || "")

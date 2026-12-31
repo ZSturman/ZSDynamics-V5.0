@@ -15,11 +15,11 @@ test("the homepage presents a complete, curated overview", async ({ page }) => {
   await gotoHomeReady(page);
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Zachary Sturman");
-  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Selected work", "Get my software", "Areas of work", "Background", "Selected writing", "Contact"]);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Selected work"]);
   await expect(page.getByTestId("profile-headline")).toContainText("Python automation");
   await expect(page.getByTestId("profile-availability")).toContainText("Seattle");
   await expect(page.getByTestId("profile-availability")).toContainText("Open to on-site, hybrid, remote, and contract opportunities.");
-  await expect(page.getByTestId("profile-capabilities").getByRole("term")).toHaveCount(4);
+  await expect(page.getByTestId("home-all-projects")).toHaveAttribute("href", "/projects");
   // Featured cards mix released apps with prototypes, so each one states its stage.
   await expect(page.getByTestId("selected-work").getByTestId("project-stage-label")).toHaveCount(selectedSlugs.length);
   await expect(page.getByTestId("hero-resume-download")).toHaveAttribute("href", "/Zachary Sturman Resume.pdf");
@@ -33,10 +33,10 @@ test("the homepage presents a complete, curated overview", async ({ page }) => {
 test("the complete archive starts with all domains and supports search, list, grid, sorting and grouping", async ({ page }) => {
   await page.goto("/projects#projects");
   await expect(page.getByTestId("project-archive-scope")).toContainText(`${projects.length} of ${projects.length} projects`);
-  // Lab and earlier work start closed but stay one click away.
+  // Creative, writing, lab and earlier work start closed but stay one click away.
   const openCount = projects.filter((project) => !COLLAPSED_CATEGORIES.has(getProjectCategory(project as unknown as Project).key)).length;
   await expect(page.locator(archiveRows)).toHaveCount(openCount);
-  for (const name of [/^Lab/, /^Earlier work/]) {
+  for (const name of [/^3D, animation/, /^Writing/, /^Lab/, /^Earlier work/]) {
     const toggle = page.getByTestId("project-group-list").getByRole("button", { name });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.click();

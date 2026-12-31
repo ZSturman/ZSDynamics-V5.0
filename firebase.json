@@ -11,7 +11,8 @@
     "trailingSlash": false,
 
     "redirects": [
-      { "source": "/apps", "destination": "/software", "type": 301 }
+      { "source": "/apps", "destination": "/software", "type": 301 },
+      { "source": "/experience", "destination": "/resume", "type": 301 }
     ],
 
     "rewrites": [

@@ -52,7 +52,7 @@ export function PortfolioPageClient({ projects, children }: { projects: Project[
   return (
     <PageFrame as="main" data-testid="site-page-frame" className="py-8 md:py-12">
       {children}
-      <section className="mt-12 border-t border-border pt-6" aria-label="Project archive">
+      <section aria-label="Project archive">
         <PortfolioClient projects={projects} />
       </section>
       {legacyPreview && <ProjectModal project={legacyPreview} isOpen onClose={closePreview} />}

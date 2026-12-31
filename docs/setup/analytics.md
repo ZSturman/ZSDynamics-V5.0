@@ -18,8 +18,8 @@ Google Analytics 4 (via Firebase Analytics SDK), first-party UTM capture, and an
   | `outbound_click` | Any anchor to an external host (delegated capture-phase listener). |
   | `social_click` | Footer and homepage profile links (LinkedIn, GitHub, etc.). |
   | `resume_view` | Résumé PDF opened in a new tab ("View PDF"). |
-  | `resume_download` | Résumé download link activated (homepage, footer, résumé/experience/about pages); `surface` says where. |
-  | `contact_click` | Any link to `/contact` or `mailto:` (navigation, homepage, résumé actions, footer). Intent only. |
+  | `resume_download` | Résumé download link activated (homepage, résumé and about pages); `surface` says where. |
+  | `contact_click` | Any link to `/contact` or `mailto:` (navigation, homepage, footer email). Intent only. |
   | `contact_submit` | **Only** after the contact API accepted the message. |
   | `contact_submit_failed` | Contact attempt rejected (`status` = `error` / `rate_limited`, `error_code`). Diagnostic. |
   | `newsletter_interest` / `newsletter_interest_failed` | Writing-update signup accepted / rejected. |

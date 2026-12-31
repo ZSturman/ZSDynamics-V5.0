@@ -32,7 +32,6 @@ export interface StorySection {
 export interface ExperienceSection {
   roles: TimelineItem[]              // client, contract and team software work
   independentWork: TimelineItem[]    // self-directed; never employment or client work
-  employment: TimelineItem[]         // paid jobs, under the employer's own title
   resumeUrl: string                  // downloadable PDF
 }
 
@@ -104,8 +103,8 @@ export const portfolioData: Portfolio = {
 experience: {
   // Keep this in step with the public résumé PDF. Do not upgrade a client
   // project, contract, collaboration or independent work to employment.
-  // Ameristar is Casino Dealer (confirmed by the owner, December 27, 2026)., 2017
-  // to 2023, with some reporting and Python work alongside dealing. Never a tech title; no SQL claim.
+  // The site covers portfolio work only; other employment is left out on purpose
+  // (owner decision, December 31, 2026). Every role here links to a project.
   // Lost & Hound: project partner. The Wolf Project: volunteer. Claim no Lost & Hound coding.
   // Changes here need approval: see docs/setup/professional-approval.md.
   roles: [
@@ -183,27 +182,6 @@ experience: {
       ],
     },
   ],
-  employment: [
-    {
-      title: "Casino Dealer",
-      subtitle: "Snoqualmie Casino — Snoqualmie, WA",
-      period: "Apr 2025 – Present",
-      engagement: "Employment",
-      details: [
-        "Maintain accurate transaction records and resolve discrepancies in a high-volume environment.",
-      ],
-    },
-    {
-      title: "Casino Dealer",
-      subtitle: "Ameristar Casino — Colorado",
-      period: "2017 – 2023",
-      engagement: "Employment",
-      details: [
-        "Managed high-volume table operations requiring accuracy, risk awareness, and real-time customer communication.",
-        "Alongside dealing, did reporting work and wrote Python.",
-      ],
-    },
-  ],
   resumeUrl: "/Zachary Sturman Resume.pdf"
 },
 
@@ -238,28 +216,17 @@ tagGroups: [
   }
 }
 // ===== Professional presentation =====
-// Single source for the homepage introduction, About, Experience and Résumé
-// pages. Facts come from the public résumé, published project records, and
+// Single source for the homepage introduction, About and Résumé pages. Facts come from the public résumé, published project records, and
 // the owner's own brief; open questions are listed in docs/CONTENT_REVIEW.md.
 
 export const profile = {
   name: "Zachary Sturman",
-  headline: ["Software Engineering", "Automation", "AI & Data", "Hardware Prototyping"],
-  // Every tool here also appears in the skills list below or in a published project.
-  capabilities: [
-    { area: "Web and backend", tools: "TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Firebase" },
-    { area: "Apple platforms", tools: "Swift and SwiftUI apps for iPhone, iPad, Mac and Apple Watch" },
-    { area: "AI, data and automation", tools: "PyTorch, OpenCV, Pandas, GitHub Actions, API integrations" },
-    { area: "Hardware prototyping", tools: "ESP32, Raspberry Pi, sensors, displays, soldering, 3D printing" },
-  ],
   intro:
     "I build software and connected systems, from Python automation and native Apple apps to infrastructure tools and ESP32 prototypes.",
   background:
     "My background combines software development, data analytics, and media production. I'm studying mathematics at Seattle Central College and working toward a deeper understanding of physics and engineering.",
   location: "Based near Seattle, Washington",
   opportunities: "Open to on-site, hybrid, remote, and contract opportunities.",
-  statement:
-    "I think a lot about how design influences trust, and how AI can support human judgment instead of replacing it.",
   email: "zasturman@gmail.com",
   resumeUrl: portfolioData.experience.resumeUrl,
   resumeFileName: "Zachary Sturman Resume.pdf",
@@ -273,86 +240,26 @@ export interface ProseSection {
 
 export const aboutSections: ProseSection[] = [
   {
-    heading: "Where I started",
+    heading: "Background",
     paragraphs: [
-      "I came to software from media. I earned a Bachelor of Science in Film from Full Sail University, and my early work was in film, acting, and storytelling. That background still shapes how I build: I pay attention to what connects one moment to the next, what holds attention, and what quietly breaks someone's trust in a tool.",
+      "I came to software from media. I earned a Bachelor of Science in Film from Full Sail University, then taught myself to program by building things I wanted to use. That background still shapes how I build: I pay attention to what connects one moment to the next, what holds attention, and what quietly breaks someone's trust in a tool.",
+      "Since then I've built contract and client web applications, volunteered as a developer for The Wolf Project, and released my own apps and tools.",
     ],
-  },
-  {
-    heading: "Moving into software and data",
-    paragraphs: [
-      "I taught myself to program by building things I wanted to use. I did that alongside my work as a casino dealer, where I also did some reporting and Python work.",
-      "Since then I've partnered with a University of Melbourne student team on Lost & Hound, built contract and client web applications, and volunteered as a developer for The Wolf Project. Alongside that work I build and release my own apps and tools.",
-    ],
-    links: [{ label: "Experience", href: "/experience" }],
+    links: [{ label: "Résumé", href: "/resume" }],
   },
   {
     heading: "What I build now",
     paragraphs: [
-      "Most of my current work is in three areas: Python automation that keeps systems in sync (this site publishes itself daily from my project workspace and Notion), native Apple apps built with SwiftUI and tested on real devices, and small AI and data experiments where I try to stay honest about what a model actually shows.",
+      "Python automation that keeps systems in sync, native Apple apps built with SwiftUI and tested on real devices, small AI and data experiments, and personal electronics projects such as an ESP32 controller for my room lights.",
     ],
-    links: [{ label: "Selected work", href: "/#selected-work" }],
+    links: [{ label: "Projects", href: "/projects" }],
   },
   {
-    heading: "Hands-on electronics",
+    heading: "What I'm studying",
     paragraphs: [
-      "I like problems that leave the screen. I've built an ESP32 controller with a rotary encoder and OLED for my room lights, run Linux services on a Raspberry Pi 5, and prototyped on breadboards with sensors, cameras, a multimeter, an oscilloscope, a soldering iron, and a 3D printer. These are personal projects, not professional hardware engineering, but they're where I learn how software meets the physical world.",
+      "I'm taking mathematics courses at Seattle Central College. The longer-term goal is physics and scientific computing. Projects like Mass and Time are where I practice that on my own terms.",
     ],
-    links: [{ label: "Hardware & electronics", href: "/explore/hardware" }],
-  },
-  {
-    heading: "Studying math, aiming at physics",
-    paragraphs: [
-      "I'm currently taking mathematics courses at Seattle Central College. The longer-term goal is physics and scientific computing, the kind of work where simulation, measurement, and careful reasoning have to agree. Projects like Mass and Time are where I practice that on my own terms.",
-    ],
-  },
-  {
-    heading: "How I learn",
-    paragraphs: [
-      "I learn by building a small working version, testing it against something real, and writing down what broke. Work logs and articles on this site are part of that habit: they show the development history, including the parts that didn't work the first time.",
-    ],
-    links: [
-      { label: "Writing", href: "/articles" },
-      { label: "Work logs", href: "/work-logs" },
-    ],
-  },
-]
-
-export interface WorkPrinciple {
-  title: string
-  body: string
-  examples: { label: string; href: string }[]
-}
-
-export const howIWork: WorkPrinciple[] = [
-  {
-    title: "Understand the problem first",
-    body: "I start with the failure people actually feel. Recallable began with flashcard apps that turn into an overdue backlog, so its scheduler treats the queue as an ordering, never a debt.",
-    examples: [{ label: "Recallable", href: "/projects/recallable" }],
-  },
-  {
-    title: "Build small, then test the assumption",
-    body: "Research projects start as runnable prototypes with an explicit question. Mass and Time keeps simulation output separate from interpretation; Train of Thought Agent tests whether memory becomes more useful when it starts from place.",
-    examples: [
-      { label: "Mass and Time", href: "/projects/mass-and-time" },
-      { label: "Train of Thought Agent", href: "/projects/train-of-thought-agent" },
-    ],
-  },
-  {
-    title: "Make failures visible",
-    body: "Reliability is designed in. Recallable's scheduling logic lives in a unit-tested package with UI tests on physical devices; the Hue controller shows its own Wi-Fi, bridge, and I2C diagnostics on its screen; this site checks its live deployment in a browser before it emails a report.",
-    examples: [
-      { label: "Hue Light Control", href: "/projects/hue-light-control" },
-      { label: "How this site publishes itself", href: "/articles/how-i-sync-my-portfolio-using-notion" },
-    ],
-  },
-  {
-    title: "Connect disciplines",
-    body: "Film taught me pacing and clarity, data work taught me to distrust a chart until I know where it came from, and math and electronics keep me close to how things actually behave. Most of my projects sit where two of those meet.",
-    examples: [
-      { label: "ChewSense", href: "/projects/chewsense" },
-      { label: "About me", href: "/about" },
-    ],
+    links: [{ label: "Mass and Time", href: "/projects/mass-and-time" }],
   },
 ]
 

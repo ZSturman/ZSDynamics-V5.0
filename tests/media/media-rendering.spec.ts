@@ -62,7 +62,7 @@ test.describe("@smoke @matrix media rendering", () => {
   test("every archive card image loads in the default grouped view, including groups that start closed", async ({ page }) => {
     await gotoHomeReady(page, "/projects");
     const list = page.getByTestId("project-group-list");
-    for (const name of [/^Lab/, /^Earlier work/]) {
+    for (const name of [/^3D, animation/, /^Writing/, /^Lab/, /^Earlier work/]) {
       const toggle = list.getByRole("button", { name });
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
       await toggle.click();

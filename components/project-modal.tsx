@@ -37,7 +37,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
   }, [isOpen, project]);
   const goToProjectPage = () => {
     if (!project) return;
-    setPreviousPath("/projects", "Work");
+    setPreviousPath("/projects", "Projects");
     const { search, hash } = window.location;
     const params = new URLSearchParams(search);
     params.delete("project");

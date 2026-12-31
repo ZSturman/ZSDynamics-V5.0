@@ -454,7 +454,7 @@ export function ProjectFilters({
             <Input
               ref={searchInputRef}
               aria-label="Search projects"
-              placeholder="Search projects or use tags:react"
+              placeholder="Search projects"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               className="h-11 pl-9 pr-9"

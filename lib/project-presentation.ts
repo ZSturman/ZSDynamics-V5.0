@@ -283,7 +283,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 ];
 
 /** Groups that start closed on the Work page. Searching or filtering opens them. */
-export const COLLAPSED_CATEGORIES: ReadonlySet<string> = new Set<ProjectCategoryKey>(["lab", "archive"]);
+export const COLLAPSED_CATEGORIES: ReadonlySet<string> = new Set<ProjectCategoryKey>(["creative", "writing", "lab", "archive"]);
 
 const CATEGORY_BY_KEY = new Map(PROJECT_CATEGORIES.map((category) => [category.key, category]));
 

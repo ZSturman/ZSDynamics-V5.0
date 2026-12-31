@@ -3,17 +3,19 @@ import Link from "next/link";
 import { PageFrame } from "@/components/layout/page-frame";
 import { FooterAnalyticsLink } from "@/components/analytics/footer-analytics-link";
 import { loadPersonalLinks } from "@/lib/personal-links";
-import { profile } from "@/lib/site-content";
 
 const linkClass = "inline-flex min-h-9 items-center text-sm underline decoration-border underline-offset-4 hover:text-link hover:decoration-current";
 
+/** The other profiles stay in the structured data (person-json-ld.tsx). */
+const FOOTER_PROFILES: ReadonlySet<string> = new Set(["email", "github", "linkedin"]);
+
 export function SiteFooter() {
-  const { links } = loadPersonalLinks();
+  const links = loadPersonalLinks().links.filter(({ key }) => FOOTER_PROFILES.has(key));
 
   return (
     <footer data-testid="site-footer" className="border-t border-border text-muted-foreground">
-      <PageFrame className="grid gap-x-8 gap-y-3 py-7 md:grid-cols-[1fr_auto] md:items-center">
-        <p className="text-sm">© {new Date().getFullYear()} Zachary Sturman</p>
+      <PageFrame className="flex flex-wrap items-center gap-x-4 gap-y-2 py-7">
+        <p className="w-full text-sm sm:mr-auto sm:w-auto">© {new Date().getFullYear()} Zachary Sturman</p>
         <nav aria-label="Professional profiles" data-testid="site-footer-profiles" className="flex flex-wrap gap-x-4">
           {links.map(({ key, href, label }) => (
             <FooterAnalyticsLink
@@ -31,14 +33,8 @@ export function SiteFooter() {
             </FooterAnalyticsLink>
           ))}
         </nav>
-        <nav aria-label="Footer" data-testid="site-footer-resume" className="flex flex-wrap gap-x-4 md:col-span-2">
+        <nav aria-label="Footer" data-testid="site-footer-resume" className="flex flex-wrap gap-x-4">
           <Link href="/resume" className={linkClass}>Résumé</Link>
-          <FooterAnalyticsLink href={profile.resumeUrl} target="_blank" rel="noreferrer" data-testid="site-footer-resume-view" data-analytics-skip="true" data-analytics-surface="site_footer" analytics={{ type: "resume_view", url: profile.resumeUrl }} className={linkClass}>
-            View PDF
-          </FooterAnalyticsLink>
-          <FooterAnalyticsLink href={profile.resumeUrl} download={profile.resumeFileName} data-testid="site-footer-resume-download" data-analytics-skip="true" data-analytics-surface="site_footer" analytics={{ type: "resume_download", url: profile.resumeUrl }} className={linkClass}>
-            Download PDF
-          </FooterAnalyticsLink>
           <Link href="/privacy" className={linkClass}>Privacy</Link>
         </nav>
       </PageFrame>

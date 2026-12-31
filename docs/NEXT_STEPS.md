@@ -1,3 +1,12 @@
+## Simpler site, portfolio work only — December 31, 2026
+
+- **Changed (owner requested):** removed the casino jobs from the résumé page and About. The home page is now the introduction, six projects and a link to the rest. The navigation has four entries, the footer five links, and `/experience` redirects to `/resume`. No project or article was removed.
+- **Approved December 31, 2026:** the owner approved the new wording and résumé v5, which has no "Other employment" section. The public PDF is replaced.
+- **Not changed:** LinkedIn and the seven role résumés used for outreach still list the casino jobs.
+- **Try it:** open `/`, `/projects`, `/about` and `/resume` on a phone and a computer.
+
+---
+
 ## Trackables 1.1.0 — December 31, 2026
 
 - **Changed:** added a work log, two images of the new version, and README sections on how the app is built and what 1.1.0 brings. All of them say 1.1.0 is in App Store review.

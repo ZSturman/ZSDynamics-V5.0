@@ -16,6 +16,12 @@ test("unknown project and article paths return the exported 404 page", async ({ 
   expect(errors).toEqual([]);
 });
 
+test("the former Experience page redirects to Résumé", async ({ request }) => {
+  const response = await request.get("/experience", { maxRedirects: 0 });
+  expect(response.status()).toBe(301);
+  expect(response.headers().location).toBe("/resume");
+});
+
 test("the former Apps page redirects to Software", async ({ page, request }) => {
   const response = await request.get("/apps", { maxRedirects: 0 });
   expect(response.status()).toBe(301);

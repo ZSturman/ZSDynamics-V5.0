@@ -1,12 +1,12 @@
 {
-  "approvedAt": "2026-12-31T08:54:39.654Z",
-  "note": "Owner approved Released status for Home Services and Camera Monitor (public releases verified) and the new Files & Backups page and software entry on December 31, 2026",
+  "approvedAt": "2026-12-31T19:51:04.843Z",
+  "note": "Owner approved on December 31, 2026: portfolio-only About and Résumé wording, and résumé PDF v5 without Other employment",
   "approved": {
     "content/selected-work.json": [
       "f62afbf9d581c35704a59f32c2be988f"
     ],
     "lib/site-content.ts": [
-      "10eb558e1f5867381f2923477850f83f"
+      "228302fd72b370411184dd22d4e80e44"
     ],
     "project:3d-models-collection": [
       "2e2992ee9d269b550c0c5457024b3f25"
@@ -195,7 +195,7 @@
       "499a912c179f7cd3f4c5b2a25eb67d28"
     ],
     "public/Zachary Sturman Resume.pdf": [
-      "446fdb56e261e3eaa45ed496741829c5"
+      "3f10335d4fcfef499d1a9cd5a435c1ac"
     ]
   }
 }
