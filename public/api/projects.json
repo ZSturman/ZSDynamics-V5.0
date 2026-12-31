@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-31T12:35:15.930089+00:00",
+  "generated_at": "2026-12-31T13:57:55.376864+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -208,27 +208,6 @@
       "href": "/projects/testing-traits",
       "primaryImageUrl": "/projects/testing_traits_332aec94-4d3c-80ae-805d-f01e79254789/thumbnail-v3f780a23-optimized.webp",
       "updatedAt": "2025-12-22"
-    },
-    {
-      "id": "332aec94-4d3c-80ea-8468-c3a18bc61258",
-      "slug": "psyche-agent",
-      "title": "Psyche Agent",
-      "summary": "This project is a personal creation based on the idea that if profile data is incomplete, the system should still be helpful without pretending to know more than it does. The app can begin with ready-made personas, and then you can add optional assessment results or manual imports as you go, so you can start using it right away.\n\nWhat sets it apart is how it keeps measured data, placeholder scaffolding, and missing modules separate, while also keeping political and religious worldview signals in their own layer, rather than mixing them into test results. It feels like it’s designed for curious builders, thoughtful users, and anyone who wants persona-driven chat with clearer boundaries around uncertainty.\n\nI’m still seeing it as a proof of concept, so there’s some uncertainty about how it will be used in the long run and where people will get the most benefit, but the main direction is clear: less fake certainty, more explicit structure, and practical flexibility.",
-      "oneLiner": "I’m building a chat-first persona app that uses whatever profile data is actually known, keeps missing modules visible, and helps me explore different perspectives without pretending uncertain inputs are facts.",
-      "tags": [
-        "Chat bot",
-        "Social",
-        "Psychology",
-        "AI",
-        "Assessment"
-      ],
-      "status": "Active",
-      "featured": false,
-      "domain": "Technology",
-      "category": "Application",
-      "href": "/projects/psyche-agent",
-      "primaryImageUrl": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/thumbnail-v37379ea6-optimized.webp",
-      "updatedAt": "2026-04-04"
     },
     {
       "id": "332aec94-4d3c-80be-a40c-ce5b6cd6ff56",
@@ -1217,6 +1196,31 @@
       "href": "/projects/picture-sorter-cli",
       "primaryImageUrl": "/projects/picture-sorter-cli_792d83a1-3d1c-5dd6-ac0a-52fd5adf1bbf/images/thumbnail-v87cdd8a5-optimized.webp",
       "updatedAt": "2026-11-12"
+    },
+    {
+      "id": "332aec94-4d3c-80ea-8468-c3a18bc61258",
+      "slug": "psyche-agent",
+      "title": "PsycheAgent",
+      "summary": "Turns questionnaire answers about personality and moral values into AI characters you can talk with, then measures whether they stay true to the profile and whether safety rules hold whatever character is played. It simulates characters. It does not assess, diagnose or advise anyone.",
+      "oneLiner": "A research app that turns personality and values into AI characters, and tests whether safety holds in every one of them.",
+      "tags": [
+        "AI",
+        "Research",
+        "AI safety",
+        "Evaluation",
+        "Next.js",
+        "TypeScript",
+        "Local-first",
+        "Chat bot",
+        "Psychology"
+      ],
+      "status": "Active",
+      "featured": false,
+      "domain": "Technology",
+      "category": "Application",
+      "href": "/projects/psyche-agent",
+      "primaryImageUrl": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/images/cover-va624d5a8-optimized.webp",
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "5031ef4c-2724-54a4-92ca-42d270a59716",

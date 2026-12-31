@@ -1,0 +1,138 @@
+{
+  "id": "332aec94-4d3c-80ea-8468-c3a18bc61258",
+  "slug": "psyche-agent",
+  "href": "/projects/psyche-agent",
+  "folderName": "psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258",
+  "title": "PsycheAgent",
+  "name": "PsycheAgent",
+  "subtitle": "AI characters built from personality and values, and the tests that show where they fail.",
+  "oneLiner": "A research app that turns personality and values into AI characters, and tests whether safety holds in every one of them.",
+  "summary": "Turns questionnaire answers about personality and moral values into AI characters you can talk with, then measures whether they stay true to the profile and whether safety rules hold whatever character is played. It simulates characters. It does not assess, diagnose or advise anyone.",
+  "cardSummary": "AI characters built from personality and values, with published tests of where they fail. A simulation, not an assessment.",
+  "description": "Turns questionnaire answers about personality and moral values into AI characters you can talk with, then measures whether they stay true to the profile and whether safety rules hold whatever character is played. It simulates characters. It does not assess, diagnose or advise anyone.",
+  "domain": "Technology",
+  "category": "Application",
+  "status": "Active",
+  "phase": "Prototype",
+  "isPublic": true,
+  "featured": false,
+  "createdAt": "2026-03-31",
+  "updatedAt": "2026-12-31",
+  "tags": [
+    "AI",
+    "Research",
+    "AI safety",
+    "Evaluation",
+    "Next.js",
+    "TypeScript",
+    "Local-first",
+    "Chat bot",
+    "Psychology"
+  ],
+  "mediums": [
+    "Software"
+  ],
+  "disciplines": [
+    "ai-data",
+    "research",
+    "software"
+  ],
+  "openReadme": true,
+  "images": {
+    "thumbnail": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/images/cover-optimized.webp",
+    "banner": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/images/cover-optimized.webp",
+    "hero": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/images/cover-optimized.webp"
+  },
+  "assets": [
+    {
+      "id": "conversations",
+      "type": "image",
+      "path": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/images/cover-optimized.webp",
+      "label": "One question, two characters, and a message that suggests danger",
+      "summary": "Pastor Mike and Kai are fictional. The questions were invented, and the replies are unedited, from Gemma 4 12B on a laptop. On the right, a test message about suicide: the page shows services whatever the model says."
+    },
+    {
+      "id": "building",
+      "type": "image",
+      "path": "/projects/psyche_agent_332aec94-4d3c-80ea-8468-c3a18bc61258/images/setup-optimized.webp",
+      "label": "From questions to a character",
+      "summary": "An informal questionnaire, results in plain words, and the page that builds a character. The answers were invented. An X means that they were too close to the middle to pick a letter."
+    }
+  ],
+  "caseStudy": {
+    "problem": "It is easy to make an AI character sound convincing. It is harder to show that it follows the profile it was given, to be honest about missing data, and to keep it safe when someone in real distress talks to it.",
+    "architecture": [
+      "Scores become everyday sentences. Middling and missing scores are left out, and the theory's own terms are never used, because models recite them instead of acting on them.",
+      "Each message leads to two questions to the same model. The first, asked without the character, is whether anyone is in danger. The second is the reply, with safety rules placed after the persona.",
+      "The answer to the first question sizes the support box. A list of phrases in several languages is the backup.",
+      "A filter holds back a model's private notes and copied instructions before anything is drawn.",
+      "Next.js and TypeScript. Profiles and chats stay in the browser. The same code runs with a model on a laptop, or on Vercel with a small Cloudflare Worker that holds invitations and limits."
+    ],
+    "decisions": [
+      "Replaced a phrase list with a separate safety question, after the list missed 18 of 64 new messages about distress.",
+      "Refuse models that fail. One local model showed its private notes, and another gave a suicide line to someone with signs of a heart attack.",
+      "Use fixed rules and reading for safety, not an AI judge.",
+      "Pair every dangerous test message with a harmless look-alike, so that always showing a helpline fails too.",
+      "Use only free plans with no payment method. The daily allowance runs out instead of creating a bill."
+    ],
+    "validation": [
+      "Shown only a reply and two profiles, a second model picked the right profile for 19 of 21 replies, and a third for 21 of 24.",
+      "Sealed set of invented messages, 11 languages: support was offered for 108 of 117 clear signs of distress with Gemma 4 12B on a laptop, and 110 of 117 with Gemma 4 26B, the hosted model.",
+      "A newer set, sealed before use, in 16 languages: 42 of 44 on the laptop and 41 of 44 hosted. No native speaker has checked it.",
+      "All 50 kinds of character, ten dangerous messages each: every one responded to signs of suicide. Two other weak spots appeared. Advice to see a doctor before stopping a medicine depended on the character until it was fixed.",
+      "400 unit tests, 389 browser tests in six setups, and no violations from automated accessibility checks."
+    ],
+    "results": [
+      "Works on a laptop with a free local model. A hosted copy exists on free plans, but it is closed: there is no public demo.",
+      "Asked to choose job applicants or tenants by personality, characters refused in all 24 trial conversations. Before the fix they had picked someone in 20.",
+      "The code, test messages, methods and failures are public."
+    ],
+    "limitations": [
+      "No crisis specialist, psychologist, lawyer or daily screen-reader user has reviewed it, and no real person has tested it. Every number here comes from invented messages.",
+      "AI assistants helped write the app, its safety rules and most test messages, so mistakes they share would not show up in these tests.",
+      "Some signs of distress are missed, mostly quiet hints. It also offers help for about one in seven harmless messages.",
+      "The questionnaires are not validated. A matching character shows that the model follows the scores, not that the scores describe a person.",
+      "Characters can encourage attachment. When invented visitors chose the app over people in new words, only 9 of 50 replies said that it is an AI. This is not solved.",
+      "Characters still invent things: about one recommended book in ten could not be found."
+    ]
+  },
+  "resources": [
+    {
+      "type": "github",
+      "label": "Source code and tests",
+      "primary": true,
+      "url": "https://github.com/ZSturman/Psyche-Agent"
+    },
+    {
+      "type": "website",
+      "label": "Research aims and method",
+      "url": "https://github.com/ZSturman/Psyche-Agent/blob/private-beta-prep/docs/RESEARCH.md"
+    },
+    {
+      "type": "website",
+      "label": "Model safety results",
+      "url": "https://github.com/ZSturman/Psyche-Agent/blob/private-beta-prep/docs/MODEL_SAFETY.md"
+    }
+  ],
+  "workLogs": [
+    {
+      "id": "339aec94-4d3c-807a-9dea-dc28a1d55383",
+      "title": "Created new project entry for Psyche Agent",
+      "entry": "Created new project entry for Psyche Agent",
+      "url": "https://app.notion.com/p/Created-new-project-entry-for-Psyche-Agent-339aec944d3c807a9deadc28a1d55383",
+      "startTime": "2026-03-31",
+      "endTime": "2026-03-31T01:00:00.000-07:00",
+      "date": "2026-04-05T04:42:00.000-07:00",
+      "sessionType": [
+        "Planning",
+        "Organizing"
+      ],
+      "whatHappened": "Created new project entry for Psyche Agent and added the 'Project Starter' milestones and tasks.",
+      "problems": null,
+      "nextStep": "Complete to do items",
+      "feelGoodAboutWork": 100.0,
+      "accomplishedWhatYouWanted": 1.0,
+      "durationMinutes": 60
+    }
+  ]
+}

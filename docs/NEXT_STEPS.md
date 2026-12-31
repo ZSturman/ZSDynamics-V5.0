@@ -1,3 +1,11 @@
+## PsycheAgent case study — December 31, 2026
+
+- **Changed (owner requested):** the entry now describes PsycheAgent as a research and engineering project: aims, architecture, tests, safety work, results and known failures. New screenshots, all with invented people. The approved status and phase are unchanged.
+- **Known limits:** there is no public demo, on purpose. The numbers are from invented messages. Update them, and the links to the `private-beta-prep` branch, when that branch is merged. No "role" is stated, because the owner has not approved wording.
+- **Try it:** open `/projects/psyche-agent`.
+
+---
+
 ## Transactions 1.1.0 widgets — December 31, 2026
 
 - **Changed:** added a work log and two screenshots of the new Balance and Quick Log widgets to the Transactions page. They say 1.1.0 is in App Store review.
