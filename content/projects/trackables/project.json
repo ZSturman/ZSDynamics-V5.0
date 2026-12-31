@@ -13,7 +13,7 @@
   "featured": true,
   "isPublic": true,
   "createdAt": null,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-31",
   "application": {
     "landingPath": "/projects/trackables",
     "platforms": [
@@ -30,7 +30,18 @@
       "url": "https://apps.apple.com/app/id6826155743"
     }
   ],
-  "workLogs": [],
+  "workLogs": [
+    {
+      "id": "trackables-1-1-0-2026-12-31",
+      "title": "Submitted Trackables 1.1.0 for Apple review",
+      "entry": "Submitted Trackables 1.1.0 for Apple review",
+      "date": "2026-12-31",
+      "sessionType": [
+        "Build"
+      ],
+      "whatHappened": "Added an evening check-in: one notification asks what happened that day, about when, and any details, and can be answered without opening the app. The app, the notification and a new Today widget draw the same check-in, so an answer in one shows in the others. Also added Undo in widgets, Lock Screen widgets, a Control Center button and a redesigned app. Updating a copy of 1.0.2 with 1,060 recordings lost and changed none of them. Tested in iPhone, iPad and Apple Watch simulators, not yet on hardware. Version 1.1.0 (build 21) is waiting for Apple's review; the App Store still has 1.0.2."
+    }
+  ],
   "images": {
     "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-optimized.webp",
     "icon": "images/app-icon.png",
@@ -54,6 +65,18 @@
       "type": "image",
       "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-optimized.webp",
       "label": "Home Screen widget with sample coffee choices"
+    },
+    {
+      "id": "version-1-1-check-in",
+      "type": "image",
+      "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/version-1-1-check-in-optimized.webp",
+      "label": "Evening check-in in a notification and in widgets, version 1.1.0 (in App Store review) — invented data"
+    },
+    {
+      "id": "version-1-1-app",
+      "type": "image",
+      "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/version-1-1-app-optimized.webp",
+      "label": "Today, History and Explore, version 1.1.0 (in App Store review) — invented data"
     }
   ],
   "tags": [

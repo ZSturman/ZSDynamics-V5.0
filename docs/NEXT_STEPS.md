@@ -1,3 +1,13 @@
+## Trackables 1.1.0 — December 31, 2026
+
+- **Changed:** added a work log, two images of the new version, and README sections on how the app is built and what 1.1.0 brings. All of them say 1.1.0 is in App Store review.
+- **Not released:** the App Store still has 1.0.2. When 1.1.0 is live, follow "After Apple approves" in the Trackables repository's `docs/release/CHECKLIST.md`: it lists the labels, version and text to change, and the check to run.
+- **Waiting for the owner:** the description still covers 1.0.2 only. Trackables is a featured project, so new wording needs approval first. A draft is in that checklist.
+- **Images:** project pages crop to a wide strip, so tall phone screenshots lose most of their content. Place several screens side by side in a 16:9 image instead.
+- **Try it:** open `/projects/trackables`.
+
+---
+
 ## Train of Thought Agent 0.8.0 — December 31, 2026
 
 - **Changed:** new description, engineering notes, two screenshots, links and a work log for version 0.8.0. The main button and the `/software` card now open the browser demo. Status and phase are unchanged ("Active", "Research"). The setup text on the page is the current GitHub README.

@@ -7453,7 +7453,7 @@
     "featured": true,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-31",
     "application": {
       "landingPath": "/projects/trackables",
       "platforms": [
@@ -7470,7 +7470,18 @@
         "url": "https://apps.apple.com/app/id6826155743"
       }
     ],
-    "workLogs": [],
+    "workLogs": [
+      {
+        "id": "trackables-1-1-0-2026-12-31",
+        "title": "Submitted Trackables 1.1.0 for Apple review",
+        "entry": "Submitted Trackables 1.1.0 for Apple review",
+        "date": "2026-12-31",
+        "sessionType": [
+          "Build"
+        ],
+        "whatHappened": "Added an evening check-in: one notification asks what happened that day, about when, and any details, and can be answered without opening the app. The app, the notification and a new Today widget draw the same check-in, so an answer in one shows in the others. Also added Undo in widgets, Lock Screen widgets, a Control Center button and a redesigned app. Updating a copy of 1.0.2 with 1,060 recordings lost and changed none of them. Tested in iPhone, iPad and Apple Watch simulators, not yet on hardware. Version 1.1.0 (build 21) is waiting for Apple's review; the App Store still has 1.0.2."
+      }
+    ],
     "images": {
       "thumbnail": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/cover-v56356973-optimized.webp",
       "icon": "images/app-icon-v30bc10fd.png",
@@ -7494,6 +7505,18 @@
         "type": "image",
         "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/quick-entry-widget-v5b2dfbf5-optimized.webp",
         "label": "Home Screen widget with sample coffee choices"
+      },
+      {
+        "id": "version-1-1-check-in",
+        "type": "image",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/version-1-1-check-in-v3e179538-optimized.webp",
+        "label": "Evening check-in in a notification and in widgets, version 1.1.0 (in App Store review) — invented data"
+      },
+      {
+        "id": "version-1-1-app",
+        "type": "image",
+        "path": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/images/version-1-1-app-v9dcf9f90-optimized.webp",
+        "label": "Today, History and Explore, version 1.1.0 (in App Store review) — invented data"
       }
     ],
     "tags": [
@@ -7507,7 +7530,7 @@
     ],
     "description": "Trackables records counts, choices, amounts and durations with a single tap, from the app, from Home Screen widgets, or from an Apple Watch that keeps recording offline. Each trackable keeps its own history, and backups and exports keep the data portable.\n\nVersion 1.0.2 is on the App Store for iPhone, iPad and Apple Watch, and runs on Apple silicon Macs as the iPad app. It improves migration backup and export, fixes Settings on the Mac, and adds quick entries and daily checks through an explicit Home Page connection.",
     "readme": {
-      "content": "# Trackables\n\nA personal recorder for counts, choices, amounts and duration. Create a Trackable, record in a tap, or add typed fields and reusable answers. Review History, inspect descriptive charts, and export CSV or JSON.\n\nTrackables is available for iPhone, iPad and Apple silicon Mac. The iPhone and iPad app includes widgets, and the Apple Watch companion can queue records offline. Optional Connected Apps summaries require approval in the source app.\n",
+      "content": "# Trackables\n\nA personal recorder for counts, choices, amounts and duration. Create a Trackable, record in a tap, or add typed fields and reusable answers. Review History, inspect descriptive charts, and export CSV or JSON.\n\nTrackables is available for iPhone, iPad and Apple silicon Mac. The iPhone and iPad app includes widgets, and the Apple Watch companion can queue records offline. Optional Connected Apps summaries require approval in the source app.\n\n## How it is built\n\n- **One store, one way to write to it.** The app, widgets and shortcuts share a SwiftData store. Every change is validated, made under a lock between processes, and saved with a receipt, so a repeated tap or a retried shortcut counts once.\n- **History keeps its meaning.** Each recording stores the question, answer and unit as they were. Editing a Trackable later doesn't change old recordings.\n- **Private sync.** iPhone, iPad and Mac sync through the owner's private iCloud database using CKSyncEngine. The watch exchanges records with the iPhone and works offline.\n- **Apple frameworks only.** SwiftUI, SwiftData, WidgetKit, App Intents and WatchConnectivity. There is no account, server or third-party package.\n\n## Version 1.1.0 (in App Store review)\n\nThe App Store still has 1.0.2. These features arrive with 1.1.0:\n\n- **Evening check-in.** One notification asks what happened that day, about when, and any details, such as what you ate or which medication you took. It can be answered inside the notification.\n- **Today widget.** The same questions on the Home Screen, plus the day's recordings. Progress is shared with the app and the notification.\n- **More ways to record.** Undo in widgets, Lock Screen widgets and a Control Center button.\n- **Redesigned app.** Today, History and Explore replace the old screens, and each Trackable has its own icon and color.\n",
       "sourceUrl": "/projects/trackables_1a1e475d-baba-58a5-9b13-c05f5d074bfa/README.md"
     }
   },
