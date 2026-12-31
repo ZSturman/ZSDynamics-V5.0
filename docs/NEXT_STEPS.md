@@ -1,3 +1,12 @@
+## Transactions 1.1.0 widgets — December 31, 2026
+
+- **Changed:** added a work log and two screenshots of the new Balance and Quick Log widgets to the Transactions page. They say 1.1.0 is in App Store review.
+- **Not released:** the App Store still has 1.0.0. When 1.1.0 is live, change the two screenshot labels, the work log and the version in `content/software-catalog.json`.
+- **Waiting for the owner:** the description still says 1.0.0. Transactions is a featured project, so new wording needs approval first.
+- **Try it:** open `/projects/transactions`.
+
+---
+
 ## Mac Pulse 1.0.4 — December 30, 2026
 
 - **Changed:** download links and version now point to 1.0.4. The project README lists which macOS versions were tested. Removed the "Swift Charts" tag because the app no longer uses it. The approved description is unchanged.

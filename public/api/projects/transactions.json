@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-19T11:53:20.841754+00:00",
+  "generated_at": "2026-12-31T10:15:26.910080+00:00",
   "data": {
     "id": "35eaec94-4d3c-80bc-9273-c1403b6c02ad",
     "slug": "transactions",
@@ -18,7 +18,7 @@
     "featured": true,
     "featuredOrder": 8,
     "createdAt": "2024-08-12",
-    "updatedAt": "2026-11-12",
+    "updatedAt": "2026-12-31",
     "isPublic": true,
     "tags": [
       "Next.js",
@@ -84,10 +84,32 @@
         "type": "image",
         "path": "/transactions/images/ipad-vaacf1265-optimized.webp",
         "label": "Native ipad dashboard — synthetic accounts"
+      },
+      {
+        "id": "widget-quick-log",
+        "type": "image",
+        "path": "/transactions/images/widget-quick-log-vcf01e41f-optimized.webp",
+        "label": "Quick Log widget, version 1.1.0 (in App Store review) — synthetic accounts"
+      },
+      {
+        "id": "widget-balance",
+        "type": "image",
+        "path": "/transactions/images/widget-balance-vb04fd2e3-optimized.webp",
+        "label": "Balance widget, version 1.1.0 (in App Store review) — synthetic accounts"
       }
     ],
     "collection": {},
     "workLogs": [
+      {
+        "id": "transactions-ios-widgets-2026-12-31",
+        "title": "Submitted Balance and Quick Log widgets for Apple review",
+        "entry": "Submitted Balance and Quick Log widgets for Apple review",
+        "date": "2026-12-31",
+        "sessionType": [
+          "Build"
+        ],
+        "whatHappened": "Built two iPhone and iPad widgets for version 1.1.0. Balance shows what you owe and are owed, for everyone or one person. Quick Log records who owes whom without opening the app, with a review step before anything is sent. Both use the same Firestore records and approval rules as the app. Version 1.1.0 (build 2) is waiting for Apple's review; the App Store still has 1.0.0, without widgets."
+      },
       {
         "id": "403aec94-4d3c-819a-9c61-da0ae4d86a50",
         "title": "Refreshed Transactions mobile and public access status",
