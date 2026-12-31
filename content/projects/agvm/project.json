@@ -31,6 +31,7 @@
     "ai-data",
     "research"
   ],
+  "openReadme": true,
   "portfolioCategory": "devtools",
   "description": "Turns a photo into a small, editable program of shapes that can be redrawn at any size and gradually forgotten. An open experiment in abstraction, with published tests, including where plain blur does better.",
   "images": {
@@ -41,7 +42,8 @@
   "resources": [
     {
       "type": "website",
-      "label": "Try it in your browser",
+      "label": "Try the demo in your browser",
+      "primary": true,
       "url": "https://zsturman.github.io/Adaptive-Generative-Visual-Memory/"
     },
     {
@@ -50,17 +52,15 @@
       "url": "https://pypi.org/project/agvm/"
     },
     {
+      "type": "website",
+      "label": "Getting started guide",
+      "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/blob/main/docs/GETTING_STARTED.md"
+    },
+    {
       "type": "github",
       "label": "Source code",
       "url": "https://github.com/ZSturman/Adaptive-Generative-Visual-Memory"
     }
   ],
-  "assets": [
-    {
-      "id": "forgetting",
-      "type": "image",
-      "path": "/projects/agvm_fc76b462-5675-53c8-883d-4bc93325902d/images/forgetting-optimized.webp",
-      "label": "Two photos, their versions made of shapes, and the same after 30% and 70% has been forgotten. Made with 0.2.0a1"
-    }
-  ]
+  "assets": []
 }

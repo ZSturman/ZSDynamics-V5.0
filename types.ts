@@ -21,6 +21,8 @@ export interface Resource {
   category?: string;
   iconUrl?: string;
   linkPreview?: LinkPreviewCard;
+  /** Make this the main button, ahead of the usual order. */
+  primary?: boolean;
 }
 
 export type ArticleLinkPreviewKind = "youtube" | "card";
@@ -215,6 +217,8 @@ export interface Project {
   workLogs?: WorkLog[];
   articles?: ProjectArticleReference[];
   readme?: ProjectReadme;
+  /** Show the README openly on the project page, for projects whose README is a visitor guide. */
+  openReadme?: boolean;
 
   details?: [
     {

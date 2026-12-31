@@ -18,6 +18,11 @@ import { PageFrame } from "@/components/layout/page-frame";
 import { formatTextWithNewlines } from "@/lib/utils";
 import type { Project } from "@/types";
 
+/** The page already shows the title, so drop the README's own first heading. */
+function withoutReadmeTitle(project: Project): Project {
+  return { ...project, readme: { ...project.readme, content: String(project.readme?.content ?? "").replace(/^\s*# .*\n+/, "") } };
+}
+
 export default function ProjectDetails({ project, requestedCollectionItemId }: { project: Project; requestedCollectionItemId?: string }) {
   const slug = getProjectSlug(project);
   const overview = [project.subtitle, project.summary].map((text) => text?.trim()).filter((text): text is string =>
@@ -28,7 +33,9 @@ export default function ProjectDetails({ project, requestedCollectionItemId }: {
   const hasMoreResources = project.resources?.some((resource) => resource.url && resource !== primary);
   const hasCollection = hasProjectCollectionItems(project, { excludeAssets: true });
   const hasAssets = hasStandaloneProjectAssets(project);
-  const hasReadme = Boolean(project.readme?.content?.trim());
+  // `openReadme` shows an instructive README on the page itself, not behind "Documentation and setup".
+  const openReadme = project.openReadme === true && Boolean(project.readme?.content?.trim());
+  const hasReadme = !openReadme && Boolean(project.readme?.content?.trim());
   const hasArticles = Boolean(project.articles?.length);
   const hasWorkLogs = Boolean(project.workLogs?.length);
 
@@ -65,6 +72,7 @@ export default function ProjectDetails({ project, requestedCollectionItemId }: {
           </section>
         )}
         <ProjectContent project={project} showReadme={false} />
+        {openReadme && <ProjectContent project={withoutReadmeTitle(project)} showNarrative={false} />}
         <ProjectCaseStudy project={project} />
         {hasCollection && (
           <section id="collection" className="min-w-0 scroll-mt-6" data-analytics-section="project_collection">

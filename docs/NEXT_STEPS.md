@@ -31,6 +31,14 @@
 
 ---
 
+## Adaptive Generative Visual Memory guide — December 30, 2026
+
+- **Changed (owner asked for it):** the project page now explains how it works, what it is for, and how to start on iPhone, Android, Mac, Windows and Linux, with one explaining picture and a link to the full guide. The approved description is unchanged.
+- **Open:** update version numbers here when AGVM 0.3.0 is released.
+- **Try it:** open `/projects/agvm` on a phone and a computer.
+
+---
+
 ## Adaptive Generative Visual Memory 0.2.0a1 — December 29, 2026
 
 - **Changed (owner approved the description):** new description, install command, links and README for version 0.2.0a1, plus a link to the browser demo. The picture now shows output of 0.2.0a1. Removed the "PyPI" tag because the package is not there yet.
