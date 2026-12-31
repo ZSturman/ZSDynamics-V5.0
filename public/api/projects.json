@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-31T13:57:55.376864+00:00",
+  "generated_at": "2026-12-31T14:40:36.482069+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -235,16 +235,17 @@
       "id": "332aec94-4d3c-807a-ba3b-d0950cd03a66",
       "slug": "train-of-thought-agent",
       "title": "Train of Thought Agent",
-      "summary": "I’m using this project to test whether memory and recognition should begin with location and context instead of detached labels. Right now it is a plain, inspectable learning system that can take simple observations and file-backed sensor inputs, learn names, keep aliases and nested context straight, and show its state instead of hiding it.\n\nThat makes it useful less as a finished product and more as a research tool and portfolio case study for technically curious readers, AI builders, and engineers who care about systems they can trace, correct, and inspect. What makes it distinct is the combination of restraint and ambition: it stays grounded in user or sensor evidence, it is careful not to pretend temporary sensing shortcuts are full perception, and it keeps a clear path toward a broader memory-and-attention engine.\n\nThere is still real uncertainty around the final product shape, because the long-range memory system is mostly roadmap while the current learning loop is real and working. The overall character is thoughtful, methodical, and a little provisional on purpose, more like a careful research notebook than a polished AI launch.",
-      "oneLiner": "I’m building a location-first learning agent to test whether memory becomes more useful, and more inspectable, when it begins with place, context, and correction instead of detached labels.",
+      "summary": "Many learning systems are hard to look inside and harder to repair. This experiment goes the other way. You show the agent how bright a place is and tell it where that was. It guesses the next one and says why. When it is wrong, you correct it, and every example it holds is there to see, rename or remove.\n\nYou can try it in the browser with nothing to install. The same page also runs on your own computer, and there is a terminal version, a Python library and a web service. It is for anyone curious about how learning from correction works, for teaching, and for developers who want a memory they can inspect.\n\nIt is still research. Brightness is its only sense, so it recognizes light rather than what a picture shows, and two equally bright rooms look the same to it. The longer question is whether memory becomes more useful when it starts from place and context.",
+      "oneLiner": "A small Python agent that learns places from examples, explains its guesses, takes corrections, and shows everything it remembers.",
       "tags": [
         "AI",
+        "Python",
         "CLI",
+        "PyPI",
         "Machine Learning",
-        "Location-first",
+        "Human in the loop",
         "Inspectable memory",
-        "Computer Vision",
-        "Cognition",
+        "Location-first",
         "Developer Tools",
         "Research"
       ],
@@ -254,7 +255,7 @@
       "category": "AI Model",
       "href": "/projects/train-of-thought-agent",
       "primaryImageUrl": "/projects/train_of_thought_agent_332aec94-4d3c-807a-ba3b-d0950cd03a66/thumbnail-v74357d4a-optimized.webp",
-      "updatedAt": "2026-04-05"
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "332aec94-4d3c-8040-87a1-e4f349ef0994",

@@ -1,3 +1,12 @@
+## Train of Thought Agent 0.8.0 — December 31, 2026
+
+- **Changed:** new description, engineering notes, two screenshots, links and a work log for version 0.8.0. The main button and the `/software` card now open the browser demo. Status and phase are unchanged ("Active", "Research"). The setup text on the page is the current GitHub README.
+- **Removed:** the "Computer Vision" and "Cognition" tags, because the agent only measures brightness.
+- **When a new version is released:** change the version in `content/software-catalog.json` and in the install link and screenshot labels in `content/project-updates.json`.
+- **Try it:** open `/projects/train-of-thought-agent` and `/software`.
+
+---
+
 ## PsycheAgent case study — December 31, 2026
 
 - **Changed (owner requested):** the entry now describes PsycheAgent as a research and engineering project: aims, architecture, tests, safety work, results and known failures. New screenshots, all with invented people. The approved status and phase are unchanged.

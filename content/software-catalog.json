@@ -209,10 +209,10 @@
         {
           "name": "tot-agent",
           "slug": "train-of-thought-agent",
-          "blurb": "A location-learning agent you teach from the terminal.",
-          "version": "0.7.0",
-          "action": "View on PyPI",
-          "url": "https://pypi.org/project/tot-agent/",
+          "blurb": "Teach a small agent to recognize places, correct it, and see everything it remembers.",
+          "version": "0.8.0",
+          "action": "Open demo",
+          "url": "https://zsturman.github.io/Train-of-Thought-Agent/",
           "install": "pipx install tot-agent",
           "license": "Apache-2.0"
         },
