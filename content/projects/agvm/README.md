@@ -30,7 +30,7 @@ Open the [demo](https://zsturman.github.io/Adaptive-Generative-Visual-Memory/), 
 
 ### Android
 
-In Chrome, *Choose a picture* offers your photos, and on most phones the camera. Saved files are in Downloads.
+In Chrome, *Choose a picture* offers your photos, and *Take a photo* opens the camera. Use JPEG or PNG; HEIC photos do not open there. Saved files are in Downloads.
 
 ### Mac, Windows and Linux
 
