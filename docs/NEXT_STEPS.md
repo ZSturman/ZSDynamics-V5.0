@@ -1,3 +1,10 @@
+## Mac Pulse 1.0.4 — December 30, 2026
+
+- **Changed:** download links and version now point to 1.0.4. The project README lists which macOS versions were tested. Removed the "Swift Charts" tag because the app no longer uses it. The approved description is unchanged.
+- **Try it:** open `/projects/mac-pulse` and `/software`.
+
+---
+
 ## Home Services, Camera Monitor and Files & Backups 1.0 — December 30, 2026
 
 - **Changed:** Home Services is described as a server with two apps. Camera Monitor has its public Mac download, new text and screenshots, and is on `/software`. Added `/files-backups/privacy`, used by the app and the App Store.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2026-12-31T02:03:11.899324+00:00",
+  "generated_at": "2026-12-31T02:32:32.572611+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -1118,7 +1118,6 @@
       "tags": [
         "SwiftUI",
         "macOS",
-        "Swift Charts",
         "WidgetKit",
         "Developer tools",
         "Local-first"
@@ -1129,7 +1128,7 @@
       "category": "Application",
       "href": "/projects/mac-pulse",
       "primaryImageUrl": "/projects/mac-pulse_12fa5836-9dc0-5bb3-bf75-a5c9a1772675/images/overview-vead6c8d6-optimized.webp",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "0b5d26e4-5e8f-5dc9-a42c-edb507b3de2b",

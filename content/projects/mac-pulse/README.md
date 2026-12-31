@@ -4,7 +4,7 @@ Free native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that e
 
 ## Install
 
-- **Download:** [MacPulse-1.0.3.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.3/MacPulse-1.0.3.zip) — signed with Developer ID and notarized by Apple.
+- **Download:** [MacPulse-1.0.4.zip](https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.4/MacPulse-1.0.4.zip) — signed with Developer ID and notarized by Apple.
 - **Homebrew:**
 
   ```sh
@@ -22,7 +22,7 @@ Free native macOS app (macOS 14 Sonoma or later, Apple silicon and Intel) that e
 ## Good to know
 
 - Scans read file sizes and dates. To confirm duplicates, they also read the contents of same-size files of 20 MB or more in your own folders. Nothing is uploaded.
-- Tested on macOS 27 with Apple silicon. Intel Macs and macOS 14–26 are supported by the build but haven't been tested on real hardware.
+- Tested on a Mac with Apple silicon and macOS 27, and on macOS 15 and 26 virtual machines, both Apple silicon and Intel. macOS 14 is supported but hasn't been tested, and neither has a real Intel Mac.
 - It doesn't show fans, temperatures, network, GPU or battery.
 
 No account, network service, analytics or tracking. Source: [github.com/ZSturman/Mac-Pulse](https://github.com/ZSturman/Mac-Pulse).

@@ -15,11 +15,10 @@
   "isPublic": true,
   "featured": true,
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "tags": [
     "SwiftUI",
     "macOS",
-    "Swift Charts",
     "WidgetKit",
     "Developer tools",
     "Local-first"
@@ -43,7 +42,7 @@
     {
       "type": "download",
       "label": "Download for Mac",
-      "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.3/MacPulse-1.0.3.zip"
+      "url": "https://github.com/ZSturman/Mac-Pulse/releases/download/v1.0.4/MacPulse-1.0.4.zip"
     },
     {
       "type": "download",
@@ -58,7 +57,7 @@
     {
       "type": "website",
       "label": "Release notes",
-      "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.3"
+      "url": "https://github.com/ZSturman/Mac-Pulse/releases/tag/v1.0.4"
     }
   ],
   "assets": [
