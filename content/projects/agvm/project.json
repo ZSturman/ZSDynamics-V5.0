@@ -15,7 +15,7 @@
   "isPublic": true,
   "featured": false,
   "createdAt": "2026-04-20",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "tags": [
     "Python",
     "CLI",
@@ -48,7 +48,7 @@
     },
     {
       "type": "download",
-      "label": "Install 0.2.0a1 (alpha) from PyPI",
+      "label": "Install 0.3.0 from PyPI",
       "url": "https://pypi.org/project/agvm/"
     },
     {

@@ -109,7 +109,8 @@
 ## Adaptive Generative Visual Memory guide — December 30, 2026
 
 - **Changed (owner asked for it):** the project page now explains how it works, what it is for, and how to start on iPhone, Android, Mac, Windows and Linux, with one explaining picture and a link to the full guide. The approved description is unchanged.
-- **Open:** update version numbers here when AGVM 0.3.0 is released.
+- **Done January 1, 2027:** AGVM 0.3.0 is released. The page has the new version, tested devices, known limits and the test of other ways to forget.
+- **Open:** the demo has not run on a real Android phone. Update the page when it has.
 - **Try it:** open `/projects/agvm` on a phone and a computer.
 
 ---
