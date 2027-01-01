@@ -18,7 +18,7 @@ Redraw a photo as a small program of shapes, then let it fade. Fine detail goes 
 - **Exploring a question:** how much of a picture can go before you no longer know what it shows?
 - **Building on it:** a Python library and an open file format.
 
-**Status: alpha research project.** It is not an image compressor and not a model of human memory.
+**Status: research project, version 0.3.0** ([what changed](https://github.com/ZSturman/Adaptive-Generative-Visual-Memory/releases/tag/v0.3.0)). It is not an image compressor and not a model of human memory.
 
 ## Your first minute
 
@@ -52,7 +52,7 @@ py -m venv .venv
 pip install agvm
 ```
 
-If you use pipx, `pipx install agvm==0.2.0a1` does the same in one line.
+If you use pipx, `pipx install agvm` does the same in one line.
 
 Then put a photo in the folder and use its name:
 
@@ -70,7 +70,15 @@ The [getting started guide](https://github.com/ZSturman/Adaptive-Generative-Visu
 - An image-recognition model could pick out the right photo from a detailed rendering 96% of the time, over 28 photos.
 - Forgetting the least important shapes first keeps the subject longer than forgetting at random.
 - A plain blur with the same error keeps the subject recognizable for longer than forgetting by shapes. So this is a visual style, not the best way to keep meaning.
+- **Experimental:** version 0.3.0 adds six other ways to forget. Losing focus helped two vision models name the subject more often than removing shapes, 47% against 31% over 84 photos at the same error. Plain blur reached 62%. Removing shapes stays the default.
 - No people have been tested yet. A small study is planned.
+
+## Tested devices and known limits
+
+- **Real devices:** the demo passes its required checks on an iPhone 16 Pro Max and an iPad Pro in Safari, with the camera, the photo library, and JPEG, PNG and HEIC photos up to 48 megapixels.
+- **Android:** tested on an emulator only, not yet on a real phone.
+- **Computers:** the demo passes its checks in Chrome, Firefox and the engine of Safari. The Python package is tested on macOS, Windows and Linux.
+- **Quality:** the drawings are deliberately rough. A WebP file of the same size looks far better.
 
 Methods and full results are in the [repository](https://github.com/ZSturman/Adaptive-Generative-Visual-Memory). The package is on [PyPI](https://pypi.org/project/agvm/).
 
