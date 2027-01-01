@@ -1,3 +1,11 @@
+## Content Manager App Store availability — December 31, 2026
+
+- The overview, project description and install buttons point to the public App Store listing for iPhone, iPad and Mac. Version 1.0 is the current public release.
+- Check `/content-manager` and `/projects/content-manager`. Both should show an App Store action for all three platforms and open the same product page.
+- The next app version is in review. Update the portfolio version once Apple makes it available.
+
+---
+
 ## Transactions 1.1.0 — December 31, 2026
 
 - **Changed:** 1.1.0 is on the App Store, so the description, `/software` version, work log and widget image now say so. The owner approved the new description wording before release.
