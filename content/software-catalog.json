@@ -68,7 +68,7 @@
           "name": "Transactions",
           "slug": "transactions",
           "blurb": "Shared expenses, approvals and balances. Also on the web.",
-          "version": "1.0.0",
+          "version": "1.1.0",
           "action": "Download on the App Store",
           "url": "https://apps.apple.com/us/app/transactions-shared-ledger/id6826151834",
           "secondary": {
