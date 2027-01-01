@@ -98,9 +98,14 @@
   },
   "resources": [
     {
+      "type": "website",
+      "label": "Try the free public preview",
+      "primary": true,
+      "url": "https://psyche-agent-public.vercel.app"
+    },
+    {
       "type": "github",
       "label": "Source code and tests",
-      "primary": true,
       "url": "https://github.com/ZSturman/Psyche-Agent"
     },
     {

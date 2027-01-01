@@ -44,8 +44,8 @@
 ## PsycheAgent case study — December 31, 2026
 
 - **Changed (owner requested):** the entry now describes PsycheAgent as a research and engineering project: aims, architecture, tests, safety work, results and known failures. New screenshots, all with invented people. The approved status and phase are unchanged.
-- **Known limits:** there is no public demo, on purpose. The numbers are from invented messages. Update them, and the links to the `private-beta-prep` branch, when that branch is merged. No "role" is stated, because the owner has not approved wording.
-- **Try it:** open `/projects/psyche-agent`.
+- **Public preview:** the project page links to the questionnaires, score import, and persona builder on Vercel Hobby. Hosted AI chat remains in private testing. In the physical iPhone 16 Pro Max regression, all 12 invented messages sent on the first tap with the onscreen keyboard visible.
+- **Try it:** open `/projects/psyche-agent` and select **Try the free public preview**.
 
 ---
 

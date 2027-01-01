@@ -6,7 +6,9 @@ Talk with fictional AI characters who see things differently, or build one from 
 
 ## Can I use it?
 
-**There is no public site.** A private copy exists for testing. It stays closed until people trained in crisis support, psychology, privacy law and accessibility have looked at it, and real testers have tried it. The [exact criteria](https://github.com/ZSturman/Psyche-Agent/blob/private-beta-prep/docs/RELEASE_READINESS.md#criteria-for-release) are public.
+The [free public preview](https://psyche-agent-public.vercel.app) lets you take the questionnaires, import scores, and build a fictional character. Your profile stays in your browser. Hosted AI chat remains in private testing while the project works through its [release criteria](https://github.com/ZSturman/Psyche-Agent/blob/private-beta-prep/docs/RELEASE_READINESS.md#criteria-for-release).
+
+In the private chat build, all 12 messages in a regression test sent on the first tap on a physical iPhone 16 Pro Max with the onscreen keyboard visible. The test used a fake model.
 
 You can run it on your own computer, free and without an account. It needs [Node.js](https://nodejs.org) 22.13 or newer and, for chat, [LM Studio](https://lmstudio.ai) with Gemma 4 12B, a download of about 7 GB:
 
