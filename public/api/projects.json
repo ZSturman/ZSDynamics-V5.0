@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2027-01-01T11:46:56.962197+00:00",
+  "generated_at": "2027-01-01T14:27:24.192897+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -888,7 +888,7 @@
       "category": "Application",
       "href": "/projects/camera-monitor",
       "primaryImageUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/thumbnail-v2a77f1f5.svg",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-01"
     },
     {
       "id": "0131dbfe-63c5-50cb-9869-c8bae9000a35",
@@ -938,7 +938,7 @@
       "id": "1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
       "slug": "files-backups",
       "title": "Files & Backups",
-      "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, and move files with transfers that resume, are checked and never overwrite.",
+      "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, move files with transfers that resume, are checked and never overwrite, and see whether your backups are up to date.",
       "oneLiner": "Move files between your iPhone, iPad or Mac and the drives you already own.",
       "tags": [
         "SwiftUI",
@@ -955,8 +955,8 @@
       "domain": "Technology",
       "category": "Application",
       "href": "/projects/files-backups",
-      "primaryImageUrl": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-v4aff8fd1-optimized.webp",
-      "updatedAt": "2026-12-30"
+      "primaryImageUrl": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-backups-v793dcfa2-optimized.webp",
+      "updatedAt": "2027-01-01"
     },
     {
       "id": "99b2b1ae-e8df-5f6a-bfaa-2ee4711eb44c",
@@ -1066,7 +1066,7 @@
       "category": "Infrastructure",
       "href": "/projects/home-services",
       "primaryImageUrl": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/service-map-v937112e4-optimized.svg",
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2027-01-01"
     },
     {
       "id": "ca7748ce-f9b8-5bb9-a928-86ca6e8c95b1",

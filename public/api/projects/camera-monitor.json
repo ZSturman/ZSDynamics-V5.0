@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-31T08:53:59.842991+00:00",
+  "generated_at": "2027-01-01T14:27:24.195932+00:00",
   "data": {
     "id": "9cb88592-7541-5a7e-9cd0-3e103ee2e481",
     "slug": "camera-monitor",
@@ -17,7 +17,7 @@
     "featured": false,
     "isPublic": true,
     "createdAt": null,
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2027-01-01",
     "application": {
       "landingPath": "/projects/camera-monitor",
       "platforms": [
@@ -30,7 +30,7 @@
       {
         "type": "download",
         "label": "Download for Mac",
-        "url": "https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.0/CameraMonitor-1.0-mac.zip"
+        "url": "https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.1/CameraMonitor-1.1-mac.zip"
       },
       {
         "type": "github",
@@ -40,7 +40,7 @@
       {
         "type": "website",
         "label": "Release notes",
-        "url": "https://github.com/ZSturman/Camera-Monitor-Public/releases/tag/v1.0"
+        "url": "https://github.com/ZSturman/Camera-Monitor-Public/releases/tag/v1.1"
       },
       {
         "type": "website",
@@ -53,24 +53,29 @@
         "url": "/projects/home-services"
       }
     ],
-    "workLogs": [],
+    "workLogs": [
+      {
+        "id": "camera-monitor-1-1-2027-01-01",
+        "title": "Released Camera Monitor 1.1 for Mac",
+        "entry": "Released Camera Monitor 1.1 for Mac",
+        "date": "2027-01-01",
+        "sessionType": [
+          "Build"
+        ],
+        "whatHappened": "The camera list is now live, with up to four cameras playing at once, and the app opens on it. Added full-size pictures to save or share. Connections and technical details moved to Settings, and every problem says what it means and what to do. Testing found that a camera tile behind an open camera could report a failure while the picture in front played; that is fixed. Tested on a Mac and in iPhone and iPad simulators with test streams, and on an iPhone 16 Pro Max with a real camera. The iPhone and iPad version is ready in App Store Connect but not submitted."
+      }
+    ],
     "images": {
       "thumbnail": "images/thumbnail-v2a77f1f5.svg",
       "icon": "images/app-icon-v5f7deb47.png",
-      "hero": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-v0d64c9db-optimized.webp"
+      "hero": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-cameras-vc58b8a6f-optimized.webp"
     },
     "assets": [
       {
-        "id": "mac-hls-sample",
+        "id": "iphone-ipad-cameras",
         "type": "image",
-        "path": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/mac-hls-sample-v0d64c9db-optimized.webp",
-        "label": "Camera Monitor for Mac playing an HLS test pattern"
-      },
-      {
-        "id": "iphone",
-        "type": "image",
-        "path": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/iphone-v14b69113-optimized.webp",
-        "label": "iPhone: an RTSP test stream, and selecting recordings by time (test data)"
+        "path": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/images/iphone-ipad-cameras-vfb5c0cbe-optimized.webp",
+        "label": "iPhone and iPad: the live list and one camera (test patterns)"
       }
     ],
     "tags": [
@@ -85,7 +90,7 @@
     ],
     "portfolioCategory": "released",
     "readme": {
-      "content": "# Camera Monitor\n\nA free app for watching your own cameras on iPhone, iPad and Mac. It connects directly to them, with no account and no cloud service in between.\n\n## Install on a Mac\n\n- **Download:** [CameraMonitor-1.0-mac.zip](https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.0/CameraMonitor-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/camera-monitor\n  ```\n\nThe iPhone and iPad app is not on the App Store yet.\n\n## What it does\n\n- Plays RTSP (H.264 and H.265), HLS and MJPEG addresses, ONVIF cameras, and streams from go2rtc, Frigate and Home Services\n- Shows, exports and deletes recordings where the server offers them\n- Says \"Online\" only while that can be confirmed. A picture that stops, or a black or blocked view reported by the server, changes the status\n- Shows the last known status in widgets\n\n## How it is built\n\nSwiftUI, with one adapter per kind of camera or server, so one that fails never hides the others. The RTSP player is written for this app on Apple's VideoToolbox, instead of adding a library of about 100 MB. The app contains no third-party code.\n\n## Good to know\n\n- Watching is not recording. Recordings and alerts come from a camera or server that is always on.\n- RTSP cameras play without sound.\n- ONVIF, go2rtc and Frigate were tested with simulated servers, not with every camera model.\n\n[Setup and troubleshooting](https://github.com/ZSturman/Camera-Monitor-Public/blob/main/docs/HELP.md) · [Privacy policy](/camera-monitor/privacy) · [Source and tests](https://github.com/ZSturman/Camera-Monitor-Public) (MIT license)\n",
+      "content": "# Camera Monitor\n\nA free app for watching your own cameras on iPhone, iPad and Mac. It connects directly to them, with no account and no cloud service in between.\n\n## Install on a Mac\n\n- **Download:** [CameraMonitor-1.1-mac.zip](https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.1/CameraMonitor-1.1-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/camera-monitor\n  ```\n\nThe iPhone and iPad app is not on the App Store yet.\n\n## What it does\n\n- Opens on your cameras, with up to four playing live in the list\n- Plays RTSP (H.264 and H.265), HLS and MJPEG addresses, ONVIF cameras, and streams from go2rtc, Frigate and Home Services\n- Saves or shares the current picture in full size\n- Shows, exports and deletes recordings where the server offers them\n- Says \"Online\" only while that can be confirmed. A picture that stops, or a black or blocked view reported by the server, changes the status\n- Shows the last known status in widgets\n\n## How it is built\n\nSwiftUI, with one adapter per kind of camera or server, so one that fails never hides the others. The RTSP player is written for this app on Apple's VideoToolbox, instead of adding a library of about 100 MB. The app contains no third-party code.\n\n## Good to know\n\n- Watching is not recording. Recordings and alerts come from a camera or server that is always on.\n- RTSP cameras play without sound.\n- ONVIF, go2rtc and Frigate were tested with simulated servers, not with every camera model.\n\n[Setup and troubleshooting](https://github.com/ZSturman/Camera-Monitor-Public/blob/main/docs/HELP.md) · [Privacy policy](/camera-monitor/privacy) · [Source and tests](https://github.com/ZSturman/Camera-Monitor-Public) (MIT license)\n",
       "sourceUrl": "/projects/camera_monitor_9cb88592-7541-5a7e-9cd0-3e103ee2e481/README.md"
     }
   }

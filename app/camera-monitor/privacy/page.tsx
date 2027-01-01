@@ -15,7 +15,7 @@ export default function CameraMonitorPrivacyPage() {
       <PageColumn className="space-y-6 leading-relaxed">
         <Link href="/projects/camera-monitor" className="underline">Camera Monitor</Link>
         <h1 className="text-3xl font-semibold">Privacy Policy</h1>
-        <p className="text-muted-foreground">Effective December 14, 2026</p>
+        <p className="text-muted-foreground">Effective January 1, 2027</p>
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Camera feeds and connections</h2>
@@ -25,7 +25,7 @@ export default function CameraMonitorPrivacyPage() {
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Local storage and optional services</h2>
-          <p>The app stores connection profiles and cached previews on your device. Saved credentials use the Apple Keychain. If you set up ntfy alerts, the app connects to the alert server and topic you choose. If you export a recording, the copy goes to the destination you select.</p>
+          <p>The app stores connection profiles and cached previews on your device. Saved credentials use the Apple Keychain. If you set up ntfy alerts, the app connects to the alert server and topic you choose. If you export a recording or save a picture, the copy goes to the destination you select. Saving to Photos asks for permission to add pictures; the app cannot see your other photos.</p>
           <p>Remove a connection in the app or revoke Camera and Local Network access in system settings. Manage recordings held by a camera or server through that service. Exported copies can be deleted from the destination where you saved them.</p>
         </section>
 

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-31T02:33:16.026387+00:00",
+  "generated_at": "2027-01-01T14:27:24.196157+00:00",
   "data": {
     "id": "1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
     "slug": "files-backups",
     "href": "/projects/files-backups",
     "folderName": "files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
     "title": "Files & Backups",
-    "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, and move files with transfers that resume, are checked and never overwrite.",
+    "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, move files with transfers that resume, are checked and never overwrite, and see whether your backups are up to date.",
     "oneLiner": "Move files between your iPhone, iPad or Mac and the drives you already own.",
     "domain": "Technology",
     "category": "Application",
@@ -17,7 +17,7 @@
     "featured": false,
     "isPublic": true,
     "createdAt": "2026-10-20",
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2027-01-01",
     "application": {
       "landingPath": "/projects/files-backups",
       "platforms": [
@@ -30,7 +30,7 @@
       {
         "type": "download",
         "label": "Download for Mac",
-        "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.0/FilesBackups-1.0-mac.zip"
+        "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.1/FilesBackups-1.1-mac.zip"
       },
       {
         "type": "github",
@@ -40,7 +40,7 @@
       {
         "type": "website",
         "label": "Release notes",
-        "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/tag/v1.0"
+        "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/tag/v1.1"
       },
       {
         "type": "website",
@@ -53,11 +53,22 @@
         "url": "/projects/home-services"
       }
     ],
-    "workLogs": [],
+    "workLogs": [
+      {
+        "id": "files-backups-1-1-2027-01-01",
+        "title": "Released Files & Backups 1.1 for Mac",
+        "entry": "Released Files & Backups 1.1 for Mac",
+        "date": "2027-01-01",
+        "sessionType": [
+          "Build"
+        ],
+        "whatHappened": "Redesigned the app around four places: Files, Transfers, Backups and Settings. Backups now shows every backup, when it last worked and what to do if it did not; on the Mac it also creates and restores them through the separate backup helper. Fixed a fault in the helper: a backup that had to wait more than an hour for another one could be skipped until the next day without a message. It now stays queued until it has run. Tests with made-up data pass on a Mac, an iPhone 16 Pro Max and iPhone and iPad simulators; transfers over a real server pass on the iPhone. The iPhone and iPad version is ready in App Store Connect but not submitted."
+      }
+    ],
     "images": {
-      "thumbnail": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-v4aff8fd1-optimized.webp",
+      "thumbnail": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-backups-v793dcfa2-optimized.webp",
       "icon": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/app-icon-v268a3ae9-optimized.webp",
-      "hero": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-v4aff8fd1-optimized.webp"
+      "hero": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-backups-v793dcfa2-optimized.webp"
     },
     "portfolioCategory": "released",
     "tags": [
@@ -75,20 +86,14 @@
     ],
     "assets": [
       {
-        "id": "mac-browser",
+        "id": "iphone-files-backups",
         "type": "image",
-        "path": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-v4aff8fd1-optimized.webp",
-        "label": "Files & Backups for Mac showing a shared drive (made-up files)"
-      },
-      {
-        "id": "iphone-ipad",
-        "type": "image",
-        "path": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/iphone-ipad-v888f0add-optimized.webp",
-        "label": "iPhone and iPad: locations, transfers and a shared drive (made-up files)"
+        "path": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/iphone-files-backups-v1cea61bf-optimized.webp",
+        "label": "iPhone: a folder, the backups, and choosing files to restore (made-up data)"
       }
     ],
     "readme": {
-      "content": "# Files & Backups\n\nA free app for the files on your own drives. Browse them and move files to and from your iPhone, iPad or Mac, with no account and no cloud service in between.\n\n## Install on a Mac\n\n- **Download:** [FilesBackups-1.0-mac.zip](https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.0/FilesBackups-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/files-and-backups\n  ```\n\nThe iPhone and iPad app is not on the App Store yet.\n\n## What it does\n\n- Opens folders and USB drives, shared drives (SMB), SFTP, secure WebDAV, and Home Services\n- Continues transfers after a lost connection or a restart\n- Checks every upload before it gets its final name, and never overwrites a file\n- Copies new photos, videos and chosen folders from an iPhone or iPad to your own drive when you open the app\n- Shows the status of Mac backups made with the separate, free backup companion\n\n## How it is built\n\nSwiftUI over one storage interface with an adapter for each protocol. Every transfer is a saved state machine: copy, upload under a temporary name, compare SHA-256, then rename. Tests stop and restart real Samba, SFTP and WebDAV servers in the middle of a transfer.\n\n## Good to know\n\n- Copying photos is not a full device backup. Messages, apps and settings need iCloud Backup or a Finder backup.\n- One disk is one copy. Keep a second one.\n- Before iOS 26, transfers pause when you leave the app.\n\n[Setup and troubleshooting](https://github.com/ZSturman/Files-and-Backups-Public/blob/main/docs/HELP.md) · [Privacy policy](/files-backups/privacy) · [Source and tests](https://github.com/ZSturman/Files-and-Backups-Public) (MIT license)\n",
+      "content": "# Files & Backups\n\nA free app for the files on your own drives. Browse them and move files to and from your iPhone, iPad or Mac, with no account and no cloud service in between.\n\n## Install on a Mac\n\n- **Download:** [FilesBackups-1.1-mac.zip](https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.1/FilesBackups-1.1-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.\n- **Homebrew:**\n\n  ```sh\n  brew trust --tap zsturman/tap\n  brew install --cask zsturman/tap/files-and-backups\n  ```\n\nThe iPhone and iPad app is not on the App Store yet.\n\n## What it does\n\n- Opens folders and USB drives, shared drives (SMB), SFTP, secure WebDAV, and Home Services\n- Continues transfers after a lost connection or a restart\n- Checks every upload before it gets its final name, and never overwrites a file\n- Copies new photos, videos and chosen folders from an iPhone or iPad to your own drive when you open the app\n- Shows every backup on one page: when it last worked, when it runs next, and what to do if it did not\n- Shows which files have no second copy\n- On a Mac, creates scheduled backups and restores earlier versions with the separate, free [backup helper](https://github.com/ZSturman/Files-and-Backups-Public/blob/main/docs/MAC_COMPANION.md), which is installed from source\n\n## How it is built\n\nSwiftUI over one storage interface with an adapter for each protocol. Every transfer is a saved state machine: copy, upload under a temporary name, compare SHA-256, then rename. Tests stop and restart real Samba, SFTP and WebDAV servers in the middle of a transfer.\n\n## Good to know\n\n- Copying photos is not a full device backup. Messages, apps and settings need iCloud Backup or a Finder backup.\n- One disk is one copy. Keep a second one.\n- Before iOS 26, transfers pause when you leave the app.\n\n[Setup and troubleshooting](https://github.com/ZSturman/Files-and-Backups-Public/blob/main/docs/HELP.md) · [Privacy policy](/files-backups/privacy) · [Source and tests](https://github.com/ZSturman/Files-and-Backups-Public) (MIT license)\n",
       "sourceUrl": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/README.md"
     }
   }

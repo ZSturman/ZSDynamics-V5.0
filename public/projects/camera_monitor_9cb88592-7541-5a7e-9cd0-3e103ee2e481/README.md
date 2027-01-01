@@ -4,7 +4,7 @@ A free app for watching your own cameras on iPhone, iPad and Mac. It connects di
 
 ## Install on a Mac
 
-- **Download:** [CameraMonitor-1.0-mac.zip](https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.0/CameraMonitor-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.
+- **Download:** [CameraMonitor-1.1-mac.zip](https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.1/CameraMonitor-1.1-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.
 - **Homebrew:**
 
   ```sh
@@ -16,7 +16,9 @@ The iPhone and iPad app is not on the App Store yet.
 
 ## What it does
 
+- Opens on your cameras, with up to four playing live in the list
 - Plays RTSP (H.264 and H.265), HLS and MJPEG addresses, ONVIF cameras, and streams from go2rtc, Frigate and Home Services
+- Saves or shares the current picture in full size
 - Shows, exports and deletes recordings where the server offers them
 - Says "Online" only while that can be confirmed. A picture that stops, or a black or blocked view reported by the server, changes the status
 - Shows the last known status in widgets

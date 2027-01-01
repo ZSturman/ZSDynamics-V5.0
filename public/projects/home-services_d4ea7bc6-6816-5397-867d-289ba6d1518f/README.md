@@ -20,6 +20,10 @@ A Mac sleeps and leaves the house. Cameras, backups and a phone still need somet
 - Records cameras, keeps motion longer, and reports a black, blocked or frozen picture
 - Gives every device its own limited token, which can be revoked at any time
 
+## One place to see it all
+
+On my own setup, a Mac app and its widgets watch the server. The first line says whether everything works. Below it are the problems, each with the next step, and then backups, services, devices and recent activity. Buttons open the matching page in Files & Backups or Camera Monitor. This app is made for my setup and is not released.
+
 ## How it is built
 
 Python and FastAPI behind a versioned API contract. The gateway and each worker run as separate systemd services, so a failed restore cannot stop a camera recording. State is in SQLite. The apps are SwiftUI and share no code with the server, only the contract and its generated examples.

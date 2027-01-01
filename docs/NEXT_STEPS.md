@@ -1,3 +1,11 @@
+## Files & Backups 1.1, Camera Monitor 1.1 and the Home Services status app — January 1, 2027
+
+- **Changed:** downloads, versions, descriptions, pictures and work logs for both apps; a section and picture about the Mac status app on Home Services (it says that the app is not released); Camera Monitor's privacy policy now covers saving pictures.
+- **When Apple approves the iPhone and iPad versions:** add the App Store links, change "private beta" in both `project.json` files and "not on the App Store yet" in both READMEs, and add work logs.
+- **Try it:** `/projects/home-services`, `/projects/files-backups`, `/projects/camera-monitor`, `/software`, `/camera-monitor/privacy`.
+
+---
+
 ## Content Manager App Store availability — December 31, 2026
 
 - The overview, project description and install buttons point to the public App Store listing for iPhone, iPad and Mac. Version 1.0 is the current public release.

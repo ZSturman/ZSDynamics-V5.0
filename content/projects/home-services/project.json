@@ -12,7 +12,7 @@
   "phase": "Released",
   "featured": false,
   "isPublic": true,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "tags": [
     "Raspberry Pi",
     "Linux",
@@ -61,5 +61,25 @@
       "Transfers were interrupted on purpose against real Samba, SFTP, WebDAV and Home Services servers, and continued without damage or duplicates.",
       "The install guide was followed on a clean Debian 13 system; removing the disk stopped all writes."
     ]
-  }
+  },
+  "assets": [
+    {
+      "id": "status-app",
+      "type": "image",
+      "path": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/status-app-optimized.webp",
+      "label": "The Mac status app on my own setup, shown with made-up data"
+    }
+  ],
+  "workLogs": [
+    {
+      "id": "home-services-status-2-2027-01-01",
+      "title": "Rebuilt the status app as a control center",
+      "entry": "Rebuilt the status app as a control center",
+      "date": "2027-01-01",
+      "sessionType": [
+        "Build"
+      ],
+      "whatHappened": "The Mac app that watches my home server now answers one question first: is everything working? It lists what needs attention with a button that leads to the fix, then backups, services, devices and recent activity, and opens the right page in Files & Backups or Camera Monitor. Its widgets show the same answer and open the problem. A status that is too old is shown as unknown, never as healthy. I use it myself; it is not released."
+    }
+  ]
 }

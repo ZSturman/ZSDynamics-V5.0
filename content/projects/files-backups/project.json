@@ -4,7 +4,7 @@
   "href": "/projects/files-backups",
   "folderName": "files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6",
   "title": "Files & Backups",
-  "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, and move files with transfers that resume, are checked and never overwrite.",
+  "summary": "A free app for the files on your own drives. Browse USB drives, shared drives, SFTP and WebDAV servers, move files with transfers that resume, are checked and never overwrite, and see whether your backups are up to date.",
   "oneLiner": "Move files between your iPhone, iPad or Mac and the drives you already own.",
   "domain": "Technology",
   "category": "Application",
@@ -13,7 +13,7 @@
   "featured": false,
   "isPublic": true,
   "createdAt": "2026-10-20",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "application": {
     "landingPath": "/projects/files-backups",
     "platforms": [
@@ -26,7 +26,7 @@
     {
       "type": "download",
       "label": "Download for Mac",
-      "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.0/FilesBackups-1.0-mac.zip"
+      "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.1/FilesBackups-1.1-mac.zip"
     },
     {
       "type": "github",
@@ -36,7 +36,7 @@
     {
       "type": "website",
       "label": "Release notes",
-      "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/tag/v1.0"
+      "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/tag/v1.1"
     },
     {
       "type": "website",
@@ -49,11 +49,22 @@
       "url": "/projects/home-services"
     }
   ],
-  "workLogs": [],
+  "workLogs": [
+    {
+      "id": "files-backups-1-1-2027-01-01",
+      "title": "Released Files & Backups 1.1 for Mac",
+      "entry": "Released Files & Backups 1.1 for Mac",
+      "date": "2027-01-01",
+      "sessionType": [
+        "Build"
+      ],
+      "whatHappened": "Redesigned the app around four places: Files, Transfers, Backups and Settings. Backups now shows every backup, when it last worked and what to do if it did not; on the Mac it also creates and restores them through the separate backup helper. Fixed a fault in the helper: a backup that had to wait more than an hour for another one could be skipped until the next day without a message. It now stays queued until it has run. Tests with made-up data pass on a Mac, an iPhone 16 Pro Max and iPhone and iPad simulators; transfers over a real server pass on the iPhone. The iPhone and iPad version is ready in App Store Connect but not submitted."
+    }
+  ],
   "images": {
-    "thumbnail": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-optimized.webp",
+    "thumbnail": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-backups-optimized.webp",
     "icon": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/app-icon-optimized.webp",
-    "hero": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-optimized.webp"
+    "hero": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-backups-optimized.webp"
   },
   "portfolioCategory": "released",
   "tags": [
@@ -71,16 +82,10 @@
   ],
   "assets": [
     {
-      "id": "mac-browser",
+      "id": "iphone-files-backups",
       "type": "image",
-      "path": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/mac-browser-optimized.webp",
-      "label": "Files & Backups for Mac showing a shared drive (made-up files)"
-    },
-    {
-      "id": "iphone-ipad",
-      "type": "image",
-      "path": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/iphone-ipad-optimized.webp",
-      "label": "iPhone and iPad: locations, transfers and a shared drive (made-up files)"
+      "path": "/projects/files_backups_1185b98e-d26d-5efe-86cc-ec9b38cd45c6/images/iphone-files-backups-optimized.webp",
+      "label": "iPhone: a folder, the backups, and choosing files to restore (made-up data)"
     }
   ]
 }

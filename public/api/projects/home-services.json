@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.detail",
-  "generated_at": "2026-12-31T08:53:59.843909+00:00",
+  "generated_at": "2027-01-01T14:26:08.946752+00:00",
   "data": {
     "id": "d4ea7bc6-6816-5397-867d-289ba6d1518f",
     "slug": "home-services",
@@ -16,7 +16,7 @@
     "phase": "Released",
     "featured": false,
     "isPublic": true,
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2027-01-01",
     "tags": [
       "Raspberry Pi",
       "Linux",
@@ -76,11 +76,30 @@
         "The install guide was followed on a clean Debian 13 system; removing the disk stopped all writes."
       ]
     },
+    "assets": [
+      {
+        "id": "status-app",
+        "type": "image",
+        "path": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/images/status-app-vce269baa-optimized.webp",
+        "label": "The Mac status app on my own setup, shown with made-up data"
+      }
+    ],
+    "workLogs": [
+      {
+        "id": "home-services-status-2-2027-01-01",
+        "title": "Rebuilt the status app as a control center",
+        "entry": "Rebuilt the status app as a control center",
+        "date": "2027-01-01",
+        "sessionType": [
+          "Build"
+        ],
+        "whatHappened": "The Mac app that watches my home server now answers one question first: is everything working? It lists what needs attention with a button that leads to the fix, then backups, services, devices and recent activity, and opens the right page in Files & Backups or Camera Monitor. Its widgets show the same answer and open the problem. A status that is too old is shown as unknown, never as healthy. I use it myself; it is not released."
+      }
+    ],
     "readme": {
-      "content": "# Home Services\n\nA small private server for a Raspberry Pi or another Linux computer, and two apps that work with or without it.\n\n| Part | What it does | Get it |\n| --- | --- | --- |\n| Camera Monitor | Watch your own cameras on iPhone, iPad and Mac | [Mac download](https://github.com/ZSturman/Camera-Monitor-Public/releases/latest) |\n| Files & Backups | Move files to and from your own drives and servers | [Mac download](https://github.com/ZSturman/Files-and-Backups-Public/releases/latest) |\n| Home Services 0.5.10 | Optional server for both apps | [Install guide](https://github.com/ZSturman/Home-Services-Public/blob/main/docs/INSTALL.md) |\n\n## The problem\n\nA Mac sleeps and leaves the house. Cameras, backups and a phone still need something at home that is always on, and that does not send private files through a company's cloud.\n\n## What the server does\n\n- Keeps uploads safe: they resume after a lost connection, are checked by SHA-256, and deleted files stay in a Trash for 7 days\n- Checks before every write that the right disk is mounted. With another disk, or none, it writes nothing\n- Shows the history of an existing restic backup and restores files into a new folder\n- Records cameras, keeps motion longer, and reports a black, blocked or frozen picture\n- Gives every device its own limited token, which can be revoked at any time\n\n## How it is built\n\nPython and FastAPI behind a versioned API contract. The gateway and each worker run as separate systemd services, so a failed restore cannot stop a camera recording. State is in SQLite. The apps are SwiftUI and share no code with the server, only the contract and its generated examples.\n\n## Tested\n\nThe server has 220 automated tests; those that need a live server run separately. The install guide was followed from start to finish on a clean Debian 13 system. It runs every day on a Raspberry Pi 5.\n\n## Good to know\n\nSetup needs a terminal, and there is no web page to manage it. It must stay in a private network, such as Tailscale, and refuses public addresses. One disk is one copy: keep a second backup.\n\nOpen source under the MIT license: [source and tests](https://github.com/ZSturman/Home-Services-Public).\n",
+      "content": "# Home Services\n\nA small private server for a Raspberry Pi or another Linux computer, and two apps that work with or without it.\n\n| Part | What it does | Get it |\n| --- | --- | --- |\n| Camera Monitor | Watch your own cameras on iPhone, iPad and Mac | [Mac download](https://github.com/ZSturman/Camera-Monitor-Public/releases/latest) |\n| Files & Backups | Move files to and from your own drives and servers | [Mac download](https://github.com/ZSturman/Files-and-Backups-Public/releases/latest) |\n| Home Services 0.5.10 | Optional server for both apps | [Install guide](https://github.com/ZSturman/Home-Services-Public/blob/main/docs/INSTALL.md) |\n\n## The problem\n\nA Mac sleeps and leaves the house. Cameras, backups and a phone still need something at home that is always on, and that does not send private files through a company's cloud.\n\n## What the server does\n\n- Keeps uploads safe: they resume after a lost connection, are checked by SHA-256, and deleted files stay in a Trash for 7 days\n- Checks before every write that the right disk is mounted. With another disk, or none, it writes nothing\n- Shows the history of an existing restic backup and restores files into a new folder\n- Records cameras, keeps motion longer, and reports a black, blocked or frozen picture\n- Gives every device its own limited token, which can be revoked at any time\n\n## One place to see it all\n\nOn my own setup, a Mac app and its widgets watch the server. The first line says whether everything works. Below it are the problems, each with the next step, and then backups, services, devices and recent activity. Buttons open the matching page in Files & Backups or Camera Monitor. This app is made for my setup and is not released.\n\n## How it is built\n\nPython and FastAPI behind a versioned API contract. The gateway and each worker run as separate systemd services, so a failed restore cannot stop a camera recording. State is in SQLite. The apps are SwiftUI and share no code with the server, only the contract and its generated examples.\n\n## Tested\n\nThe server has 220 automated tests; those that need a live server run separately. The install guide was followed from start to finish on a clean Debian 13 system. It runs every day on a Raspberry Pi 5.\n\n## Good to know\n\nSetup needs a terminal, and there is no web page to manage it. It must stay in a private network, such as Tailscale, and refuses public addresses. One disk is one copy: keep a second backup.\n\nOpen source under the MIT license: [source and tests](https://github.com/ZSturman/Home-Services-Public).\n",
       "sourceUrl": "/projects/home-services_d4ea7bc6-6816-5397-867d-289ba6d1518f/README.md"
     },
-    "portfolioCategory": "released",
-    "workLogs": []
+    "portfolioCategory": "released"
   }
 }

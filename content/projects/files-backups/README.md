@@ -4,7 +4,7 @@ A free app for the files on your own drives. Browse them and move files to and f
 
 ## Install on a Mac
 
-- **Download:** [FilesBackups-1.0-mac.zip](https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.0/FilesBackups-1.0-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.
+- **Download:** [FilesBackups-1.1-mac.zip](https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.1/FilesBackups-1.1-mac.zip), signed with Developer ID and notarized by Apple. Needs macOS 14 or later.
 - **Homebrew:**
 
   ```sh
@@ -20,7 +20,9 @@ The iPhone and iPad app is not on the App Store yet.
 - Continues transfers after a lost connection or a restart
 - Checks every upload before it gets its final name, and never overwrites a file
 - Copies new photos, videos and chosen folders from an iPhone or iPad to your own drive when you open the app
-- Shows the status of Mac backups made with the separate, free backup companion
+- Shows every backup on one page: when it last worked, when it runs next, and what to do if it did not
+- Shows which files have no second copy
+- On a Mac, creates scheduled backups and restores earlier versions with the separate, free [backup helper](https://github.com/ZSturman/Files-and-Backups-Public/blob/main/docs/MAC_COMPANION.md), which is installed from source
 
 ## How it is built
 

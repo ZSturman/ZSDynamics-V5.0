@@ -129,9 +129,9 @@
           "name": "Camera Monitor",
           "slug": "camera-monitor",
           "blurb": "Watch your own cameras: RTSP, ONVIF, HLS, Frigate and more, without a cloud service.",
-          "version": "1.0",
+          "version": "1.1",
           "action": "Download for Mac",
-          "url": "https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.0/CameraMonitor-1.0-mac.zip",
+          "url": "https://github.com/ZSturman/Camera-Monitor-Public/releases/download/v1.1/CameraMonitor-1.1-mac.zip",
           "install": "brew trust --tap zsturman/tap\nbrew install --cask zsturman/tap/camera-monitor",
           "license": "MIT",
           "secondary": {
@@ -142,10 +142,10 @@
         {
           "name": "Files & Backups",
           "slug": "files-backups",
-          "blurb": "Move files to and from your own drives, shared folders and servers.",
-          "version": "1.0",
+          "blurb": "Move files to and from your own drives and servers, and see whether your backups are up to date.",
+          "version": "1.1",
           "action": "Download for Mac",
-          "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.0/FilesBackups-1.0-mac.zip",
+          "url": "https://github.com/ZSturman/Files-and-Backups-Public/releases/download/v1.1/FilesBackups-1.1-mac.zip",
           "install": "brew trust --tap zsturman/tap\nbrew install --cask zsturman/tap/files-and-backups",
           "license": "MIT",
           "secondary": {
