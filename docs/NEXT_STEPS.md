@@ -1,3 +1,11 @@
+## Transactions 1.1.1 — January 1, 2027
+
+- App Store Connect confirmed build 4, and the US and UK storefronts list 1.1.1. The Software and Transactions pages identify the release and link to the same public App Store listing.
+- The release entry explains two-person consent for auto-approve and email verification for invitations. Gallery captions identify the 1.1.0 widget screenshots.
+- Check `/software` and `/projects/transactions` after the Firebase production deployment.
+
+---
+
 ## Train of Thought Agent 0.8.1 — January 2, 2027
 
 - The project and Software pages link to the current PyPI package, GitHub release and public browser demo. The project page explains desktop installation and the iPhone and iPad test coverage.

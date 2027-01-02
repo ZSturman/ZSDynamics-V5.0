@@ -283,7 +283,7 @@
     "featured": true,
     "featuredOrder": 8,
     "createdAt": "2024-08-12",
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "isPublic": true,
     "tags": [
       "Next.js",
@@ -301,7 +301,7 @@
     "genres": [],
     "topics": [],
     "subjects": [],
-    "description": "Transactions records shared expenses, requests, approvals, disputes and settlements between people. Native Expo/React Native clients share Firebase Authentication and Firestore records with the Next.js web app. Transactions: Shared Ledger is available on the App Store. Version 1.1.0 introduces a Balance widget for viewing what you owe and are owed, either across all contacts or for an individual. The Quick Log widget lets users initiate transaction requests without opening the app, while preserving the existing approval workflow. Android store publication remains deferred. CSV import/export and native sharing keep records portable. Transactions records obligations; it does not transfer money or connect to bank accounts.",
+    "description": "Transactions records shared expenses, requests, approvals, disputes and settlements between people. Native Expo/React Native clients share Firebase Authentication and Firestore records with the Next.js web app. Transactions: Shared Ledger is available on the App Store. Version 1.1.0 introduces a Balance widget for viewing what you owe and are owed, either across all contacts or for an individual. The Quick Log widget lets users initiate transaction requests without opening the app, while preserving the existing approval workflow. Version 1.1.1 requires both people to agree before auto-approve is enabled and requires a verified email address to send or accept an invitation. Android store publication remains deferred. CSV import/export and native sharing keep records portable. Transactions records obligations; it does not transfer money or connect to bank accounts.",
     "story": "",
     "images": {
       "thumbnail": "thumb-vae28541b.png",
@@ -359,6 +359,16 @@
     ],
     "collection": {},
     "workLogs": [
+      {
+        "id": "transactions-ios-1-1-1-released",
+        "title": "Released Transactions 1.1.1 for iPhone and iPad",
+        "entry": "Released Transactions 1.1.1 for iPhone and iPad",
+        "date": "2027-01-01",
+        "sessionType": [
+          "Build"
+        ],
+        "whatHappened": "Verified version 1.1.1 (build 4) is available free in the US and UK App Store. Both people must agree before auto-approve takes effect, and either can turn it off. Invitations require a verified email address, and each balance change is tied to an approved transaction."
+      },
       {
         "id": "transactions-ios-1-1-0-released",
         "title": "Released the Balance and Quick Log widgets on the App Store",
