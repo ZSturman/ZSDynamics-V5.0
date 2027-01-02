@@ -210,7 +210,7 @@
           "name": "tot-agent",
           "slug": "train-of-thought-agent",
           "blurb": "Teach a small agent to recognize places, correct it, and see everything it remembers.",
-          "version": "0.8.0",
+          "version": "0.8.1",
           "action": "Open demo",
           "url": "https://zsturman.github.io/Train-of-Thought-Agent/",
           "install": "pipx install tot-agent",

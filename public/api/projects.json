@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "projects.list",
-  "generated_at": "2027-01-01T14:27:24.192897+00:00",
+  "generated_at": "2027-01-02T00:29:21.782730+00:00",
   "data": [
     {
       "id": "3f5aec94-4d3c-8116-99d5-c9752bb4af87",
@@ -235,7 +235,7 @@
       "id": "332aec94-4d3c-807a-ba3b-d0950cd03a66",
       "slug": "train-of-thought-agent",
       "title": "Train of Thought Agent",
-      "summary": "Many learning systems are hard to look inside and harder to repair. This experiment goes the other way. You show the agent how bright a place is and tell it where that was. It guesses the next one and says why. When it is wrong, you correct it, and every example it holds is there to see, rename or remove.\n\nYou can try it in the browser with nothing to install. The same page also runs on your own computer, and there is a terminal version, a Python library and a web service. It is for anyone curious about how learning from correction works, for teaching, and for developers who want a memory they can inspect.\n\nIt is still research. Brightness is its only sense, so it recognizes light rather than what a picture shows, and two equally bright rooms look the same to it. The longer question is whether memory becomes more useful when it starts from place and context.",
+      "summary": "Many learning systems are hard to look inside and harder to repair. This experiment goes the other way. You show the agent how bright a place is and tell it where that was. It guesses the next one and says why. When it is wrong, you correct it, and every example it holds is there to see, rename or remove.\n\nYou can try it in the browser with nothing to install. Version 0.8.1 is also available on PyPI for macOS, Windows and Linux with Python 3.10 or later. It includes the visual page, a terminal interface and a Python library. An optional HTTP API supports self-hosted integrations. It is for anyone curious about how learning from correction works, for teaching, and for developers who want a memory they can inspect.\n\nIt is still research. Brightness is its only sense, so it recognizes light rather than what a picture shows, and two equally bright rooms look the same to it. The longer question is whether memory becomes more useful when it starts from place and context.",
       "oneLiner": "A small Python agent that learns places from examples, explains its guesses, takes corrections, and shows everything it remembers.",
       "tags": [
         "AI",
@@ -255,7 +255,7 @@
       "category": "AI Model",
       "href": "/projects/train-of-thought-agent",
       "primaryImageUrl": "/projects/train_of_thought_agent_332aec94-4d3c-807a-ba3b-d0950cd03a66/thumbnail-v74357d4a-optimized.webp",
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2027-01-02"
     },
     {
       "id": "332aec94-4d3c-8040-87a1-e4f349ef0994",

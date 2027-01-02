@@ -1,3 +1,11 @@
+## Train of Thought Agent 0.8.1 — January 2, 2027
+
+- The project and Software pages link to the current PyPI package, GitHub release and public browser demo. The project page explains desktop installation and the iPhone and iPad test coverage.
+- Physical Android and screen-reader testing remain open. The two gallery images show the 0.8.0 interface and are labeled with that version.
+- Open `/projects/train-of-thought-agent` and `/software` to verify that both show version 0.8.1 and link to the browser demo.
+
+---
+
 ## Files & Backups 1.1, Camera Monitor 1.1 and the Home Services status app — January 1, 2027
 
 - **Changed:** downloads, versions, descriptions, pictures and work logs for both apps; a section and picture about the Mac status app on Home Services (it says that the app is not released); Camera Monitor's privacy policy now covers saving pictures.
